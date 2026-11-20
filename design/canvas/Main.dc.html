@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ANW · The Night Campus · Homepage</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Pinyon+Script&amp;family=Space+Grotesk:wght@400;500;600&amp;display=swap">
+<style>
+body{margin:0;background:#0B1510}
+a{color:#D9B565}a:hover{color:#F0D58C}
+@keyframes anwSpin{to{transform:rotate(360deg)}}
+@keyframes anwBreath{0%,100%{opacity:.5}50%{opacity:1}}
+@keyframes anwFade{0%,100%{opacity:.18}50%{opacity:.7}}
+@keyframes anwRise{0%{transform:translateY(0);opacity:0}25%{opacity:.7}100%{transform:translateY(-220px);opacity:0}}
+.anw-orbit{transform-box:view-box;transform-origin:260px 260px;animation:anwSpin 160s linear infinite}
+.anw-orbit-rev{transform-box:view-box;transform-origin:260px 260px;animation:anwSpin 240s linear infinite reverse}
+.anw-breath{animation:anwBreath 8s ease-in-out infinite}
+.anw-fade{animation:anwFade 9s ease-in-out infinite}
+.anw-mote{animation:anwRise 14s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){.anw-orbit,.anw-orbit-rev,.anw-breath,.anw-fade,.anw-mote{animation:none}}
+</style>
+</helmet>
+<div style="background: #0B1510; color: #F7F2E4; font-family: 'Space Grotesk', system-ui, sans-serif; min-height: 100vh">
+
+<!-- NAV -->
+<header style="border-bottom: 1px solid rgba(217,181,101,0.18)">
+<nav aria-label="Primary" style="max-width: 1280px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px">
+<a href="#top" style="display: flex; align-items: center; gap: 14px; text-decoration: none; color: #F7F2E4">
+<svg width="44" height="44" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="none" stroke="#D9B565" stroke-width="3"></circle><circle cx="100" cy="100" r="80" fill="none" stroke="#D9B565" stroke-width="1.5"></circle><text x="100" y="118" text-anchor="middle" fill="#D9B565" font-family="'EB Garamond', serif" font-size="56" font-weight="500">A</text></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.1">
+<span style="font-family: 'EB Garamond', serif; font-size: 22px; letter-spacing: 0.02em">Academy of Natural Wellness</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.22em; color: #D9B565">EST. MMXXVI</span>
+</span>
+</a>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 14px; letter-spacing: 0.04em">
+<a href="#schools" style="color: rgba(247,242,228,0.82); text-decoration: none">The Six Schools</a>
+<a href="#campus" style="color: rgba(247,242,228,0.82); text-decoration: none">The Campus</a>
+<a href="#method" style="color: rgba(247,242,228,0.82); text-decoration: none">How We Teach</a>
+<a href="#credentials" style="color: rgba(247,242,228,0.82); text-decoration: none">Credentials</a>
+<a href="#apply" style="display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border: 1px solid #D9B565; color: #0B1510; background: #D9B565; text-decoration: none; font-weight: 600">Apply for Admission</a>
+</div>
+</nav>
+</header>
+
+<!-- HERO -->
+<section id="top" style="position: relative; overflow: hidden; background-color: #0B1510; background-image: radial-gradient(1.5px 1.5px at 12% 18%, rgba(247,242,228,0.7), transparent), radial-gradient(1px 1px at 28% 62%, rgba(247,242,228,0.5), transparent), radial-gradient(1.2px 1.2px at 46% 12%, rgba(217,181,101,0.8), transparent), radial-gradient(1px 1px at 63% 74%, rgba(247,242,228,0.5), transparent), radial-gradient(1.5px 1.5px at 82% 22%, rgba(247,242,228,0.6), transparent), radial-gradient(1px 1px at 91% 58%, rgba(217,181,101,0.7), transparent), radial-gradient(1px 1px at 7% 84%, rgba(247,242,228,0.4), transparent), radial-gradient(1.2px 1.2px at 38% 88%, rgba(247,242,228,0.45), transparent), radial-gradient(ellipse 60% 70% at 72% 50%, rgba(217,181,101,0.14), transparent 70%), radial-gradient(ellipse 80% 60% at 20% 100%, rgba(18,32,24,1), transparent)">
+<svg viewBox="0 0 1440 700" preserveAspectRatio="none" style="position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none" aria-hidden="true">
+<g fill="#F0D58C"><circle class="anw-mote" cx="180" cy="660" r="1.6"></circle><circle class="anw-mote" cx="420" cy="690" r="1.2" style="animation-delay: 3s"></circle><circle class="anw-mote" cx="760" cy="670" r="1.8" style="animation-delay: 6s"></circle><circle class="anw-mote" cx="980" cy="690" r="1.3" style="animation-delay: 1.5s"></circle><circle class="anw-mote" cx="1180" cy="660" r="1.6" style="animation-delay: 8s"></circle><circle class="anw-mote" cx="1320" cy="690" r="1.2" style="animation-delay: 4.5s"></circle><circle class="anw-mote" cx="600" cy="680" r="1.4" style="animation-delay: 10s"></circle></g>
+</svg>
+<div style="position: relative; max-width: 1280px; margin: 0 auto; padding: 96px 32px 112px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 28px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.28em; color: #D9B565">A SCHOOL OF TRADITIONAL MEDICINE</p>
+<h1 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-size: clamp(48px, 6.4vw, 92px); line-height: 0.98; letter-spacing: -0.01em">Learn to see <em style="color: #D9B565; font-style: italic">the whole person.</em></h1>
+<p style="margin: 0; max-width: 560px; font-size: 19px; line-height: 1.6; color: rgba(247,242,228,0.78)">Homeopathy, herbal medicine and the healing traditions, taught the way they always have been: patiently, in full, by people who have practiced for years.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; padding-top: 8px">
+<a href="#apply" style="display: inline-flex; align-items: center; gap: 12px; min-height: 52px; padding: 0 28px; background: #D9B565; color: #0B1510; text-decoration: none; font-weight: 600; font-size: 15px; letter-spacing: 0.04em">Begin with Lesson One
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+<a href="#method" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 28px; border: 1px solid rgba(247,242,228,0.4); color: #F7F2E4; text-decoration: none; font-size: 15px; letter-spacing: 0.04em">Read the Prospectus</a>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center">
+<svg viewBox="0 0 520 520" style="width: 100%; max-width: 500px; height: auto" role="img" aria-label="The Academy seal, ringed by the sigils of the six schools">
+<defs>
+<radialGradient id="hglow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#D9B565" stop-opacity="0.35"></stop><stop offset="60%" stop-color="#D9B565" stop-opacity="0.06"></stop><stop offset="100%" stop-color="#D9B565" stop-opacity="0"></stop></radialGradient>
+<path id="hsealtop" d="M 140,260 A 120,120 0 0 1 380,260"></path>
+<path id="hsealbot" d="M 150,272 A 110,110 0 0 0 370,272"></path>
+</defs>
+<circle class="anw-breath" cx="260" cy="260" r="250" fill="url(#hglow)"></circle>
+<circle class="anw-orbit-rev" cx="260" cy="260" r="228" fill="none" stroke="#D9B565" stroke-opacity="0.25" stroke-dasharray="2 8"></circle>
+<circle cx="260" cy="260" r="196" fill="none" stroke="#D9B565" stroke-opacity="0.25"></circle>
+<g class="anw-orbit">
+<g fill="#0B1510" stroke="#D9B565" stroke-width="1" stroke-opacity="0.35">
+<circle cx="260" cy="64" r="22"></circle><circle cx="430" cy="162" r="22"></circle><circle cx="430" cy="358" r="22"></circle><circle cx="260" cy="456" r="22"></circle><circle cx="90" cy="358" r="22"></circle><circle cx="90" cy="162" r="22"></circle>
+</g>
+<g fill="#D9B565" font-family="'EB Garamond', serif" font-size="17" text-anchor="middle">
+<text class="anw-fade" x="260" y="70">I</text><text class="anw-fade" x="430" y="168" style="animation-delay: 1.5s">II</text><text class="anw-fade" x="430" y="364" style="animation-delay: 3s">III</text><text class="anw-fade" x="260" y="462" style="animation-delay: 4.5s">IV</text><text class="anw-fade" x="90" y="364" style="animation-delay: 6s">V</text><text class="anw-fade" x="90" y="168" style="animation-delay: 7.5s">VI</text>
+</g>
+</g>
+<circle cx="260" cy="260" r="150" fill="#122018" stroke="#D9B565" stroke-width="3"></circle>
+<circle cx="260" cy="260" r="138" fill="none" stroke="#D9B565" stroke-width="1"></circle>
+<circle cx="260" cy="260" r="92" fill="none" stroke="#D9B565" stroke-width="1"></circle>
+<text fill="#D9B565" font-family="'EB Garamond', serif" font-size="15" letter-spacing="4"><textPath href="#hsealtop" startOffset="50%" text-anchor="middle">ACADEMY OF NATURAL WELLNESS</textPath></text>
+<text fill="#D9B565" font-family="'EB Garamond', serif" font-style="italic" font-size="14" letter-spacing="2"><textPath href="#hsealbot" startOffset="50%" text-anchor="middle">Natura Sanat · Sapientia Docet</textPath></text>
+<g fill="none" stroke="#D9B565" stroke-width="2" stroke-linecap="round">
+<path d="M260 316 C 260 270, 260 236, 260 200"></path>
+<path d="M260 288 C 238 280, 222 262, 218 240 C 240 244, 256 262, 260 288"></path>
+<path d="M260 262 C 282 254, 298 236, 302 214 C 280 218, 264 236, 260 262"></path>
+<path d="M260 234 C 244 226, 236 212, 236 196 C 252 202, 260 216, 260 234"></path>
+</g>
+<text x="260" y="352" text-anchor="middle" fill="#D9B565" font-family="'IBM Plex Mono', monospace" font-size="11" letter-spacing="4">MMXXVI</text>
+</svg>
+</div>
+</div>
+<div style="border-top: 1px solid rgba(217,181,101,0.18); border-bottom: 1px solid rgba(217,181,101,0.18)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 18px 32px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.2em; color: rgba(247,242,228,0.72)">
+<span>SIX SCHOOLS</span><span style="color: #D9B565">✦</span><span>LECTURES IN FULL</span><span style="color: #D9B565">✦</span><span>A MENTOR WHO READS YOUR WORK</span><span style="color: #D9B565">✦</span><span>DIPLOMAS ON PUBLIC RECORD</span>
+</div>
+</div>
+</section>
+
+<!-- SCHOOLS -->
+<section id="schools" style="max-width: 1280px; margin: 0 auto; padding: 120px 32px 96px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 56px">
+<div style="max-width: 640px">
+<p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.28em; color: #D9B565">THE SIX SCHOOLS</p>
+<h2 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">Begin with one. <em style="color: #D9B565">The others will call to you.</em></h2>
+</div>
+<p style="margin: 0; max-width: 380px; font-size: 16px; line-height: 1.6; color: rgba(247,242,228,0.72)">Most students come for one tradition. Many find the others belong to the same understanding.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1px; background: rgba(217,181,101,0.22); border: 1px solid rgba(217,181,101,0.22)">
+
+<article style="background: #0F1B14; padding: 36px 32px 40px; display: flex; flex-direction: column; gap: 18px; min-height: 260px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#D9B565" stroke-width="1.5" aria-hidden="true"><path d="M24 42V14"></path><path d="M24 30c-8-1-13-7-13-15 8 1 13 7 13 15z"></path><path d="M24 22c6-1 10-6 10-12-6 1-10 6-10 12z"></path></svg>
+<span class="anw-fade" style="font-family: 'EB Garamond', serif; font-size: 30px; color: #D9B565">I</span>
+</div>
+<h3 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 28px">School of Herbal Medicine</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(247,242,228,0.72)">Materia medica, preparation and dosage, and learning each plant the way the old herbalists did: one at a time.</p>
+<a href="#apply" style="margin-top: auto; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">Enter the hall →</a>
+</article>
+
+<article style="background: #0F1B14; padding: 36px 32px 40px; display: flex; flex-direction: column; gap: 18px; min-height: 260px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#D9B565" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="17"></circle><path d="M24 7a8.5 8.5 0 0 1 0 17 8.5 8.5 0 0 0 0 17"></path><circle cx="24" cy="15.5" r="2"></circle><circle cx="24" cy="32.5" r="2"></circle></svg>
+<span class="anw-fade" style="font-family: 'EB Garamond', serif; font-size: 30px; color: #D9B565">II</span>
+</div>
+<h3 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 28px">School of Traditional Chinese Medicine</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(247,242,228,0.72)">The meridians, the five phases, and pattern diagnosis: reading the whole person before naming the problem.</p>
+<a href="#apply" style="margin-top: auto; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">Enter the hall →</a>
+</article>
+
+<article style="background: #0F1B14; padding: 36px 32px 40px; display: flex; flex-direction: column; gap: 18px; min-height: 260px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#D9B565" stroke-width="1.5" aria-hidden="true"><path d="M19 6h10M21 6v12L12 38a3 3 0 0 0 3 4h18a3 3 0 0 0 3-4L27 18V6"></path><path d="M15 31h18"></path></svg>
+<span class="anw-fade" style="font-family: 'EB Garamond', serif; font-size: 30px; color: #D9B565">III</span>
+</div>
+<h3 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 28px">School of Homeopathic Studies</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(247,242,228,0.72)">The Organon, the repertory, and the art of taking a case: listening to a person until the remedy becomes clear.</p>
+<a href="#apply" style="margin-top: auto; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">Enter the hall →</a>
+</article>
+
+<article style="background: #0F1B14; padding: 36px 32px 40px; display: flex; flex-direction: column; gap: 18px; min-height: 260px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#D9B565" stroke-width="1.5" aria-hidden="true"><path d="M24 4v40"></path><path d="M24 12c-6 2-10 6-12 12M24 12c6 2 10 6 12 12M24 26c-5 2-8 6-9 12M24 26c5 2 8 6 9 12"></path><circle cx="12" cy="24" r="2.5"></circle><circle cx="36" cy="24" r="2.5"></circle><circle cx="15" cy="38" r="2.5"></circle><circle cx="33" cy="38" r="2.5"></circle></svg>
+<span class="anw-fade" style="font-family: 'EB Garamond', serif; font-size: 30px; color: #D9B565">IV</span>
+</div>
+<h3 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 28px">School of Functional Wellness</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(247,242,228,0.72)">Whole-body physiology and root causes, starting with the lymphatic Atlas, a living map of how the body clears and heals.</p>
+<a href="#apply" style="margin-top: auto; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">Enter the hall →</a>
+</article>
+
+<article style="background: #0F1B14; padding: 36px 32px 40px; display: flex; flex-direction: column; gap: 18px; min-height: 260px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#D9B565" stroke-width="1.5" aria-hidden="true"><path d="M8 42V18L24 6l16 12v24z"></path><path d="M19 42V28h10v14"></path><path d="M8 18h32"></path></svg>
+<span class="anw-fade" style="font-family: 'EB Garamond', serif; font-size: 30px; color: #D9B565">V</span>
+</div>
+<h3 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 28px">School of Practice Building</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(247,242,228,0.72)">Intake, case notes, and follow-through: running a practice that clients trust and come back to.</p>
+<a href="#apply" style="margin-top: auto; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">Enter the hall →</a>
+</article>
+
+<article style="background: #0F1B14; padding: 36px 32px 40px; display: flex; flex-direction: column; gap: 18px; min-height: 260px">
+<div style="display: flex; justify-content: space-between; align-items: center">
+<svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#D9B565" stroke-width="1.5" aria-hidden="true"><circle cx="24" cy="24" r="18"></circle><path d="M24 6v6M24 36v6M6 24h6M36 24h6"></path><path d="M30 18l-4 8-8 4 4-8z"></path></svg>
+<span class="anw-fade" style="font-family: 'EB Garamond', serif; font-size: 30px; color: #D9B565">VI</span>
+</div>
+<h3 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 500; font-size: 28px">School of Wellness Entrepreneurship</h3>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: rgba(247,242,228,0.72)">Turning a calling into a livelihood: offers, teaching, and building something that outlasts the trend.</p>
+<a href="#apply" style="margin-top: auto; font-size: 14px; letter-spacing: 0.06em; text-decoration: none">Enter the hall →</a>
+</article>
+
+</div>
+</section>
+
+<!-- CAMPUS -->
+<section id="campus" style="background: #122018; border-top: 1px solid rgba(217,181,101,0.18); border-bottom: 1px solid rgba(217,181,101,0.18)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 64px">
+<div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.28em; color: #D9B565">PHASE II · THE CAMPUS</p>
+<h2 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">A place to study, <em style="color: #D9B565">not just a page to scroll.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: rgba(247,242,228,0.78)">Walk from your hall to the Reading Room. Sit in on an evening lecture. See who else is studying tonight. Everything you complete stays with you.</p>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 14px; font-size: 15px; color: rgba(247,242,228,0.86)">
+<li style="display: flex; gap: 14px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #D9B565">01</span>Six halls, the Rotunda Reading Room, and the anatomy theater</li>
+<li style="display: flex; gap: 14px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #D9B565">02</span>Live evening lectures on the commons, recorded for the archive</li>
+<li style="display: flex; gap: 14px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #D9B565">03</span>Runs in your browser. No headset needed.</li>
+</ul>
+<a href="A-Campus.dc.html" style="align-self: flex-start; display: inline-flex; align-items: center; min-height: 48px; padding: 0 24px; border: 1px solid #D9B565; color: #D9B565; text-decoration: none; font-size: 14px; letter-spacing: 0.06em">Preview the campus map →</a>
+</div>
+<div style="flex: 1.3 1 520px; min-width: 0">
+<svg viewBox="0 0 640 480" style="width: 100%; height: auto; display: block" role="img" aria-label="Illustrated plan of the Campus: a central Rotunda ringed by six halls and gardens">
+<rect width="640" height="480" fill="#0B1510"></rect>
+<g stroke="#D9B565" stroke-opacity="0.12">
+<path d="M0 60H640M0 120H640M0 180H640M0 240H640M0 300H640M0 360H640M0 420H640M80 0V480M160 0V480M240 0V480M320 0V480M400 0V480M480 0V480M560 0V480"></path>
+</g>
+<g fill="none" stroke="#D9B565" stroke-opacity="0.5" stroke-dasharray="3 5">
+<path d="M320 240L320 80M320 240L468 160M320 240L468 320M320 240L320 400M320 240L172 320M320 240L172 160"></path>
+<circle cx="320" cy="240" r="170"></circle>
+</g>
+<g fill="#5E7A4E" fill-opacity="0.35">
+<circle cx="230" cy="110" r="22"></circle><circle cx="410" cy="110" r="18"></circle><circle cx="500" cy="240" r="20"></circle><circle cx="410" cy="372" r="22"></circle><circle cx="230" cy="372" r="18"></circle><circle cx="140" cy="240" r="20"></circle>
+</g>
+<g>
+<rect x="290" y="56" width="60" height="44" fill="#122018" stroke="#D9B565" stroke-width="1.5"></rect>
+<rect x="438" y="138" width="60" height="44" fill="#122018" stroke="#D9B565" stroke-width="1.5"></rect>
+<rect x="438" y="298" width="60" height="44" fill="#122018" stroke="#D9B565" stroke-width="1.5"></rect>
+<rect x="290" y="380" width="60" height="44" fill="#122018" stroke="#D9B565" stroke-width="1.5"></rect>
+<rect x="142" y="298" width="60" height="44" fill="#122018" stroke="#D9B565" stroke-width="1.5"></rect>
+<rect x="142" y="138" width="60" height="44" fill="#122018" stroke="#D9B565" stroke-width="1.5"></rect>
+</g>
+<g fill="#D9B565">
+<rect x="300" y="68" width="8" height="10"></rect><rect x="316" y="68" width="8" height="10"></rect><rect x="332" y="68" width="8" height="10" fill-opacity="0.25"></rect>
+<rect x="448" y="150" width="8" height="10"></rect><rect x="464" y="150" width="8" height="10" fill-opacity="0.25"></rect><rect x="480" y="150" width="8" height="10" fill-opacity="0.25"></rect>
+<rect x="448" y="310" width="8" height="10" fill-opacity="0.25"></rect><rect x="464" y="310" width="8" height="10" fill-opacity="0.25"></rect><rect x="480" y="310" width="8" height="10" fill-opacity="0.25"></rect>
+<rect x="300" y="392" width="8" height="10"></rect><rect x="316" y="392" width="8" height="10"></rect><rect x="332" y="392" width="8" height="10"></rect>
+<rect x="152" y="310" width="8" height="10" fill-opacity="0.25"></rect><rect x="168" y="310" width="8" height="10" fill-opacity="0.25"></rect><rect x="184" y="310" width="8" height="10" fill-opacity="0.25"></rect>
+<rect x="152" y="150" width="8" height="10"></rect><rect x="168" y="150" width="8" height="10" fill-opacity="0.25"></rect><rect x="184" y="150" width="8" height="10" fill-opacity="0.25"></rect>
+</g>
+<circle cx="320" cy="240" r="46" fill="#122018" stroke="#D9B565" stroke-width="2"></circle>
+<circle cx="320" cy="240" r="36" fill="none" stroke="#D9B565" stroke-width="1"></circle>
+<g font-family="'IBM Plex Mono', monospace" font-size="10" letter-spacing="2" fill="#F7F2E4" fill-opacity="0.85" text-anchor="middle">
+<text x="320" y="236">ROTUNDA</text><text x="320" y="250" fill="#D9B565">READING ROOM</text>
+<text x="320" y="46">I · HERBAL</text><text x="468" y="128">II · TCM</text><text x="468" y="362">III · HOMEOPATHIC</text><text x="320" y="446">IV · FUNCTIONAL</text><text x="172" y="362">V · PRACTICE</text><text x="172" y="128">VI · ENTERPRISE</text>
+</g>
+<g fill="#D9B565"><circle cx="320" cy="400" r="4"></circle></g>
+<text x="332" y="470" font-family="'IBM Plex Mono', monospace" font-size="10" letter-spacing="2" fill="#D9B565">YOU ARE HERE</text>
+</svg>
+</div>
+</div>
+</section>
+
+<!-- METHOD -->
+<section id="method" style="max-width: 1280px; margin: 0 auto; padding: 120px 32px">
+<div style="max-width: 760px; margin-bottom: 64px">
+<p style="margin: 0 0 16px; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.28em; color: #D9B565">HOW WE TEACH</p>
+<h2 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">Taught slowly, <em style="color: #D9B565">the way it was taught to us.</em></h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #D9B565; padding-top: 28px">
+<span style="font-family: 'Pinyon Script', cursive; font-size: 40px; line-height: 1; color: #D9B565">The Lecture</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(247,242,228,0.78)">Every subject is taught in full. Take your time with it, and listen twice if you need to. Nothing here is rushed.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #D9B565; padding-top: 28px">
+<span style="font-family: 'Pinyon Script', cursive; font-size: 40px; line-height: 1; color: #D9B565">The Mentor</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(247,242,228,0.78)">Someone who has practiced for years reads your work and writes back. That is how this knowledge has always been passed on.</p>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; border-top: 1px solid #D9B565; padding-top: 28px">
+<span style="font-family: 'Pinyon Script', cursive; font-size: 40px; line-height: 1; color: #D9B565">The Examination</span>
+<p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(247,242,228,0.78)">When you are ready, you sit the examination. Pass it, and your diploma is entered in the Academy's permanent public record.</p>
+</div>
+</div>
+</section>
+
+<!-- CREDENTIALS -->
+<section id="credentials" style="background: radial-gradient(ellipse 70% 80% at 30% 50%, rgba(217,181,101,0.10), transparent 70%), #0B1510; border-top: 1px solid rgba(217,181,101,0.18)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 120px 32px; display: flex; flex-wrap: wrap; gap: 64px; align-items: center">
+<div style="flex: 1 1 460px; min-width: 0">
+<div style="position: relative; background: linear-gradient(160deg, #1A2C21 0%, #0F1B14 60%); border: 1px solid #D9B565; padding: 40px; box-shadow: 0 40px 120px rgba(0,0,0,0.55), inset 0 0 0 6px #0F1B14, inset 0 0 0 7px rgba(217,181,101,0.4)">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 16px">
+<div>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.24em; color: #D9B565">DIPLOMA · ENTRY [No.]</p>
+<p style="margin: 18px 0 0; font-family: 'Pinyon Script', cursive; font-size: 46px; line-height: 1; color: #F7F2E4">[Graduate Name]</p>
+<p style="margin: 14px 0 0; font-family: 'EB Garamond', serif; font-size: 22px; font-style: italic; color: rgba(247,242,228,0.85)">School of Herbal Medicine</p>
+</div>
+<svg width="96" height="96" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="#D9B565"></circle><circle cx="100" cy="100" r="82" fill="none" stroke="#0B1510" stroke-width="2"></circle><circle cx="100" cy="100" r="60" fill="none" stroke="#0B1510" stroke-width="1"></circle><text x="100" y="118" text-anchor="middle" fill="#0B1510" font-family="'EB Garamond', serif" font-size="56">A</text></svg>
+</div>
+<div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(217,181,101,0.3); display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.12em; color: rgba(247,242,228,0.75)">
+<div><span style="display: block; color: #D9B565; margin-bottom: 6px">CONFERRED</span>[DATE]</div>
+<div><span style="display: block; color: #D9B565; margin-bottom: 6px">RECORD</span>On-chain · bound to holder</div>
+<div><span style="display: block; color: #D9B565; margin-bottom: 6px">VERIFY</span>[domain]/verify/[ID]</div>
+</div>
+</div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.28em; color: #D9B565">CREDENTIALS</p>
+<h2 style="margin: 0; font-family: 'EB Garamond', serif; font-weight: 400; font-size: clamp(36px, 4vw, 56px); line-height: 1.05">Your diploma, <em style="color: #D9B565">on the record.</em></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.65; color: rgba(247,242,228,0.78)">When you pass, your diploma is entered in a permanent public record in your name. A client or a board can look it up at any time. Each module you finish adds a plate to your herbarium.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px">
+<div style="aspect-ratio: 3 / 4; border: 1px solid rgba(217,181,101,0.6); background: #F7F2E4; display: flex; align-items: center; justify-content: center"><svg width="60%" viewBox="0 0 48 64" fill="none" stroke="#122018" stroke-width="1.2" aria-hidden="true"><path d="M24 60V14"></path><path d="M24 44c-9-1-14-8-14-16 9 1 14 8 14 16zM24 32c8-1 12-7 12-14-8 1-12 7-12 14z"></path><circle cx="24" cy="10" r="4"></circle></svg></div>
+<div style="aspect-ratio: 3 / 4; border: 1px solid rgba(217,181,101,0.6); background: #F7F2E4; display: flex; align-items: center; justify-content: center"><svg width="60%" viewBox="0 0 48 64" fill="none" stroke="#122018" stroke-width="1.2" aria-hidden="true"><path d="M24 60V20"></path><path d="M24 20l-10-10M24 20l10-10M24 30l-12-6M24 30l12-6M24 40l-10-4M24 40l10-4"></path><circle cx="14" cy="10" r="3"></circle><circle cx="34" cy="10" r="3"></circle></svg></div>
+<div style="aspect-ratio: 3 / 4; border: 1px solid rgba(217,181,101,0.6); background: #F7F2E4; display: flex; align-items: center; justify-content: center"><svg width="60%" viewBox="0 0 48 64" fill="none" stroke="#122018" stroke-width="1.2" aria-hidden="true"><path d="M24 60V26"></path><circle cx="24" cy="16" r="9"></circle><circle cx="24" cy="16" r="4"></circle><path d="M24 46c-6 0-10-4-10-8 6 0 10 4 10 8z"></path></svg></div>
+<div style="aspect-ratio: 3 / 4; border: 1px dashed rgba(217,181,101,0.4); display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 10px; letter-spacing: 0.18em; color: rgba(247,242,228,0.6); text-align: center">NEXT<br>PLATE</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- APPLY / FOOTER -->
+<footer id="apply" style="background: #122018; border-top: 1px solid rgba(217,181,101,0.3)">
+<div style="max-width: 1280px; margin: 0 auto; padding: 112px 32px 48px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 28px">
+<span style="font-family: 'Pinyon Script', cursive; font-size: 44px; color: #D9B565">Natura sanat, sapientia docet.</span>
+<p style="margin: 0; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: 0.24em; color: rgba(247,242,228,0.7)">NATURE HEALS · WISDOM TEACHES</p>
+<h2 style="margin: 8px 0 0; font-family: 'EB Garamond', serif; font-weight: 400; font-size: clamp(40px, 5vw, 72px); line-height: 1">When you're ready, begin.</h2>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 14px">
+<a href="#top" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; background: #D9B565; color: #0B1510; text-decoration: none; font-weight: 600; letter-spacing: 0.04em">Apply for Admission</a>
+<a href="#schools" style="display: inline-flex; align-items: center; min-height: 52px; padding: 0 32px; border: 1px solid rgba(247,242,228,0.4); color: #F7F2E4; text-decoration: none; letter-spacing: 0.04em">Request the Prospectus</a>
+</div>
+<div style="width: 100%; margin-top: 72px; padding-top: 24px; border-top: 1px solid rgba(217,181,101,0.18); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; font-size: 13px; color: rgba(247,242,228,0.6)">
+<span>© MMXXVI Academy of Natural Wellness</span>
+<span style="display: flex; gap: 24px; flex-wrap: wrap"><a href="#top" style="color: rgba(247,242,228,0.7)">Faculty</a><a href="#top" style="color: rgba(247,242,228,0.7)">Reading Room</a><a href="#credentials" style="color: rgba(247,242,228,0.7)">Verify a Diploma</a><a href="#top" style="color: rgba(247,242,228,0.7)">Contact</a></span>
+</div>
+</div>
+</footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3000}}'>
+class Component extends DCLogic {
+renderVals() {
+return {};
+}
+}
+</script>
+</body>
+</html>
