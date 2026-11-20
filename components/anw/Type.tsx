@@ -72,8 +72,8 @@ export function SectionHeader({
         )}
         <Tag
           className={cn(
-            "m-0 font-display font-normal leading-[1.05]",
-            Tag === "h1" ? "text-[clamp(40px,5.2vw,76px)] leading-[1]" : "text-[clamp(34px,4vw,56px)]",
+            "m-0 font-display font-normal",
+            Tag === "h1" ? "text-[clamp(40px,5.2vw,76px)] leading-[1]" : "text-[clamp(34px,4vw,56px)] leading-[1.05]",
             paper ? "text-ink" : "text-parchment",
           )}
         >

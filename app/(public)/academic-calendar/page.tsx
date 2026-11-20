@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getInitials } from "@/lib/utils";
-import AcademySeal from "@/components/ui/academy-seal";
+import { Eyebrow, PageHero, toRoman } from "@/components/anw";
 
 export const dynamic = "force-dynamic";
 
@@ -9,8 +9,6 @@ export const metadata = {
   title: "Academic Calendar — Academy of Natural Wellness",
 };
 
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
 
 function currentTerm(date: Date): { name: string; window: string } {
   const y = date.getFullYear();
@@ -26,7 +24,7 @@ const UPCOMING_EVENTS = [
   {
     title: "New Student Orientation",
     detail: "A guided tour of the Reading Room, Wellness Units, and the six schools.",
-    when: "Held continuously — begin any day",
+    when: "Held continuously · begin any day",
   },
   {
     title: "Advisory Board Announcements",
@@ -35,7 +33,7 @@ const UPCOMING_EVENTS = [
   },
   {
     title: "Graduation & Diploma Ceremonies",
-    detail: "Certification diplomas are issued immediately upon completion — verified publicly.",
+    detail: "Certification diplomas are issued on completion and verifiable publicly.",
     when: "Rolling, year-round",
   },
 ];
@@ -49,138 +47,104 @@ export default async function AcademicCalendarPage() {
   });
 
   return (
-    <div className="w-full bg-[#faf8f4]">
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <div className="w-full py-20" style={{ backgroundColor: FOREST }}>
-        <div className="max-w-3xl mx-auto px-6 flex flex-col items-center text-center">
-          <AcademySeal size="md" variant="gold" />
-          <h1
-            className="font-playfair text-4xl md:text-5xl font-bold mt-6 leading-tight"
-            style={{ color: "#F3ECDA" }}
-          >
-            Academic Calendar
-          </h1>
-          <p className="font-playfair italic text-[14px] text-white/60 mt-3">
-            Terms, office hours, and Academy events.
+    <div className="w-full">
+      <PageHero
+        eyebrow="The Almanac · Academic Calendar"
+        title="Terms, office hours,"
+        accent="and the Academy's year."
+        lede={
+          <p className="m-0">
+            Admissions are rolling and courses are taken at your own pace. You may begin your studies at any point in
+            the term.
           </p>
-        </div>
-      </div>
+        }
+      />
 
-      <div className="max-w-3xl mx-auto px-6 py-16 space-y-12">
-        {/* ── Current term ───────────────────────────────────────────── */}
-        <div
-          className="rounded-2xl px-8 py-7 flex items-center justify-between gap-6 flex-wrap"
-          style={{ backgroundColor: "#F5F0E8", border: "1px solid rgba(212,169,74,0.4)" }}
-        >
-          <div>
-            <p className="text-[10px] uppercase tracking-[0.25em] font-bold" style={{ color: "#8a6b30" }}>
-              Current Term
+      <div className="mx-auto grid max-w-campus gap-14 px-6 py-20 sm:px-8 lg:grid-cols-[1fr_1.4fr]">
+        {/* Current term */}
+        <div className="anw-paper self-start border border-parchment-fold p-9 shadow-letter">
+          <p className="m-0 font-mono text-[12px] uppercase tracking-[0.2em] text-copper-deep">Current term</p>
+          <h2 className="m-0 mt-3 font-display text-[40px] font-normal leading-tight text-ink">{term.name}</h2>
+          <p className="m-0 mt-2 font-mono text-[13px] tracking-[0.06em] text-sepia">{term.window}</p>
+          <div className="mt-8 border-t border-dashed border-parchment-rule pt-5">
+            <p className="m-0 font-mono text-[13px] leading-[1.75] text-sepia-deep">
+              ANW admissions are rolling and curricula are self-paced. You may begin studies at any point in the term.
             </p>
-            <h2 className="font-playfair text-3xl font-bold mt-1.5" style={{ color: FOREST }}>
-              {term.name}
-            </h2>
-            <p className="text-[13px] text-[#8a7a6a] mt-1">{term.window}</p>
           </div>
-          <p className="text-[12.5px] text-[#6b6459] max-w-[240px] leading-relaxed">
-            ANW admissions are rolling and curricula are self-paced — you may begin studies at any
-            point in the term.
-          </p>
         </div>
 
-        {/* ── Faculty office hours ───────────────────────────────────── */}
-        <div>
-          <span className="block w-8 h-1 rounded-full mb-4" style={{ backgroundColor: GOLD }} />
-          <h2 className="font-playfair text-2xl font-bold text-[#1a1a1a] mb-5">
-            Faculty Office Hours
-          </h2>
-          <div className="bg-white border border-[#e2ddd5] rounded-2xl overflow-hidden">
-            {faculty.length === 0 ? (
-              <p className="text-sm text-[#6b6459] text-center py-8">
-                Office hours will be announced as faculty appointments are made.
-              </p>
-            ) : (
-              faculty.map((f, i) => (
-                <div
-                  key={f.id}
-                  className={`flex items-center gap-4 px-6 py-4 ${
-                    i < faculty.length - 1 ? "border-b border-[#f0ece4]" : ""
-                  }`}
-                >
-                  {f.photoUrl ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
-                      src={f.photoUrl}
-                      alt={f.name}
-                      className="w-11 h-11 rounded-full object-cover flex-shrink-0"
-                      style={{ border: `2px solid ${GOLD}` }}
-                    />
-                  ) : (
-                    <div
-                      className="w-11 h-11 rounded-full flex items-center justify-center flex-shrink-0"
-                      style={{ backgroundColor: FOREST, border: `2px solid ${GOLD}` }}
-                    >
-                      <span className="font-playfair font-bold text-[13px]" style={{ color: GOLD }}>
+        <div className="flex flex-col gap-14">
+          {/* Office hours */}
+          <section aria-labelledby="office-hours">
+            <Eyebrow>Faculty office hours</Eyebrow>
+            <h2 id="office-hours" className="m-0 mt-3 font-display text-[32px] font-normal text-parchment">
+              When the faculty <em className="italic text-gold">keep their door open.</em>
+            </h2>
+            <div className="mt-6 border border-gold/20 bg-night-raised">
+              {faculty.length === 0 ? (
+                <p className="m-0 px-6 py-8 text-center text-[15px] text-parchment/70">
+                  Office hours will be announced as faculty appointments are made.
+                </p>
+              ) : (
+                faculty.map((f) => (
+                  <div key={f.id} className="flex items-center gap-4 border-b border-gold/15 px-6 py-4 last:border-0">
+                    {f.photoUrl ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={f.photoUrl} alt="" className="h-11 w-11 flex-shrink-0 rounded-full border-2 border-gold object-cover" />
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-full border-2 border-gold bg-ink font-display text-[15px] text-gold"
+                      >
                         {getInitials(f.name)}
                       </span>
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <Link href={`/faculty/${f.slug}`} className="font-display text-[19px] text-parchment no-underline hover:text-gold">
+                        {f.name}
+                      </Link>
+                      <p className="m-0 text-[13px] italic text-parchment/65">{f.title}</p>
                     </div>
-                  )}
-                  <div className="flex-1 min-w-0">
-                    <Link
-                      href={`/faculty/${f.slug}`}
-                      className="text-[14px] font-semibold text-[#1a1a1a] hover:underline"
-                    >
-                      {f.name}
-                    </Link>
-                    <p className="text-[12px] text-[#8a7a6a] italic">{f.title}</p>
+                    <span className="flex-shrink-0 font-mono text-[11px] uppercase tracking-[0.14em] text-gold">
+                      Schedule [TBD]
+                    </span>
                   </div>
-                  <span
-                    className="flex-shrink-0 text-[10.5px] font-semibold px-3 py-1 rounded-full"
-                    style={{
-                      backgroundColor: "rgba(212,169,74,0.12)",
-                      color: "#8a6b30",
-                      border: "0.5px solid rgba(212,169,74,0.35)",
-                    }}
-                  >
-                    Schedule TBD
-                  </span>
-                </div>
-              ))
-            )}
-          </div>
-          <p className="text-[12px] text-[#9a9088] mt-3">
-            Live office hours are announced to enrolled students in the Reading Room.
-          </p>
-        </div>
+                ))
+              )}
+            </div>
+            <p className="m-0 mt-3 text-[13px] text-parchment/60">
+              Live office hours are announced to enrolled students in the Reading Room.
+            </p>
+          </section>
 
-        {/* ── Upcoming events ────────────────────────────────────────── */}
-        <div>
-          <span className="block w-8 h-1 rounded-full mb-4" style={{ backgroundColor: GOLD }} />
-          <h2 className="font-playfair text-2xl font-bold text-[#1a1a1a] mb-5">Upcoming Events</h2>
-          <div className="space-y-4">
-            {UPCOMING_EVENTS.map((e) => (
-              <div
-                key={e.title}
-                className="bg-white border border-[#e2ddd5] rounded-2xl px-6 py-5 flex items-start justify-between gap-6 flex-wrap"
-              >
-                <div className="min-w-0">
-                  <h3 className="font-playfair font-bold text-[16px] text-[#1a1a1a]">{e.title}</h3>
-                  <p className="text-[12.5px] text-[#6b6459] mt-1 leading-relaxed">{e.detail}</p>
-                </div>
-                <span className="text-[11px] font-semibold text-[#8a6b30] whitespace-nowrap pt-1">
-                  {e.when}
-                </span>
-              </div>
-            ))}
-          </div>
-        </div>
+          {/* Events */}
+          <section aria-labelledby="events">
+            <Eyebrow>In the year ahead</Eyebrow>
+            <h2 id="events" className="m-0 mt-3 font-display text-[32px] font-normal text-parchment">
+              Upcoming <em className="italic text-gold">events.</em>
+            </h2>
+            <ol className="m-0 mt-6 flex list-none flex-col gap-px border border-gold/20 bg-gold/20 p-0">
+              {UPCOMING_EVENTS.map((e, i) => (
+                <li key={e.title} className="grid gap-3 bg-night-raised px-6 py-5 sm:grid-cols-[48px_1fr_auto] sm:items-baseline">
+                  <span className="font-display text-[22px] text-gold">{toRoman(i + 1)}</span>
+                  <div className="min-w-0">
+                    <h3 className="m-0 font-display text-[20px] font-normal text-parchment">{e.title}</h3>
+                    <p className="m-0 mt-1 text-[14px] leading-[1.6] text-parchment/70">{e.detail}</p>
+                  </div>
+                  <span className="font-mono text-[11.5px] tracking-[0.08em] text-gold sm:text-right">{e.when}</span>
+                </li>
+              ))}
+            </ol>
+          </section>
 
-        <div className="flex items-center justify-between pt-4" style={{ borderTop: "1px solid #e2ddd5" }}>
-          <Link href="/about" className="text-[13px] text-[#6b6459] hover:text-[#1a1a1a] transition-colors">
-            ← The Institution
-          </Link>
-          <Link href="/admissions" className="text-[13px] font-semibold text-[#4a7c59] hover:underline">
-            Apply for Admission →
-          </Link>
+          <div className="flex items-center justify-between gap-4">
+            <Link href="/about" className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-parchment/75 no-underline hover:text-parchment">
+              ← THE INSTITUTION
+            </Link>
+            <Link href="/admissions" className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-gold no-underline hover:text-gold-light">
+              APPLY FOR ADMISSION →
+            </Link>
+          </div>
         </div>
       </div>
     </div>

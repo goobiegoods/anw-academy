@@ -27,7 +27,8 @@ const SIZES: Record<ButtonSize, string> = {
 };
 
 export function buttonClasses(variant: ButtonVariant = "gold", size: ButtonSize = "md", className?: string) {
-  return cn(BASE, VARIANTS[variant], SIZES[size], className);
+  // Size first so typed (mono) variants can set their own smaller text.
+  return cn(BASE, SIZES[size], VARIANTS[variant], className);
 }
 
 export function Arrow({ className }: { className?: string }) {

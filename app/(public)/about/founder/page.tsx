@@ -1,12 +1,10 @@
 import Link from "next/link";
 import AcademySeal from "@/components/ui/academy-seal";
+import { Eyebrow, LetterPaper, Stamp } from "@/components/anw";
 
 export const metadata = {
   title: "A Message from Our Founder — Academy of Natural Wellness",
 };
-
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
 
 const LETTER_PARAGRAPHS = [
   "I built the Academy of Natural Wellness because I believe the oldest healing systems in the world deserve to be taught with the same rigor and respect as any modern discipline.",
@@ -18,70 +16,59 @@ const LETTER_PARAGRAPHS = [
 
 export default function FounderPage() {
   return (
-    <div className="w-full bg-[#faf8f4]">
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <div className="w-full py-20" style={{ backgroundColor: FOREST }}>
-        <div className="max-w-3xl mx-auto px-6 flex flex-col items-center text-center">
+    <div className="w-full">
+      <section className="anw-starfield border-b border-gold/20">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 py-20 text-center">
           <AcademySeal size="lg" variant="gold" />
-          <h1
-            className="font-playfair text-4xl md:text-5xl font-bold mt-6 leading-tight"
-            style={{ color: "#F3ECDA" }}
-          >
-            A Message from Our Founder
+          <Eyebrow>The Institution · From the Founder</Eyebrow>
+          <h1 className="m-0 font-display text-[clamp(40px,5vw,64px)] font-normal leading-[1.02] text-parchment">
+            A message from <em className="italic text-gold">our founder.</em>
           </h1>
         </div>
-      </div>
+      </section>
 
-      {/* ── Letter ───────────────────────────────────────────────────── */}
-      <div className="max-w-2xl mx-auto px-6 py-16">
-        <div className="flex justify-center mb-10">
-          <div
-            className="w-28 h-28 rounded-full flex items-center justify-center"
-            style={{ backgroundColor: FOREST, border: `3px solid ${GOLD}` }}
+      <section className="anw-desk">
+        <div className="mx-auto max-w-campus px-5 py-20 sm:px-8">
+          <LetterPaper
+            className="mx-auto max-w-[760px]"
+            tilt
+            stamp={<Stamp>From the founder</Stamp>}
+            header={["Office of the Founder", "Academy of Natural Wellness"]}
           >
-            <span className="font-playfair font-bold text-3xl" style={{ color: GOLD }}>
-              OF
-            </span>
-          </div>
-        </div>
+            <div className="anw-typed mt-8 flex flex-col gap-5 text-[16px] text-ink">
+              {LETTER_PARAGRAPHS.map((p, i) => (
+                <p
+                  key={i}
+                  className={p === "ANW is that place." ? "m-0 font-display text-[22px] italic leading-snug" : "m-0"}
+                >
+                  {p}
+                </p>
+              ))}
+            </div>
+            <div className="mt-10 border-t border-dashed border-parchment-rule pt-7">
+              <p className="m-0 font-script text-[46px] leading-none text-ink">Orel Fitch</p>
+              <p className="m-0 mt-2 font-mono text-[12px] uppercase tracking-[0.16em] text-sepia">
+                Founder &amp; Academic Director
+              </p>
+              <p className="m-0 mt-1 font-mono text-[12px] tracking-[0.08em] text-sepia">
+                Academy of Natural Wellness, Est. MMXXVI
+              </p>
+            </div>
+          </LetterPaper>
 
-        <div
-          className="rounded-2xl px-8 md:px-12 py-12"
-          style={{ backgroundColor: "#F5F0E8", border: "1px solid rgba(212,169,74,0.35)" }}
-        >
-          {LETTER_PARAGRAPHS.map((p, i) => (
-            <p
-              key={i}
-              className={`text-[15px] leading-[1.9] text-[#2a2620] ${
-                i > 0 ? "mt-6" : ""
-              } ${p === "ANW is that place." ? "font-playfair italic text-[18px]" : ""}`}
+          <div className="mx-auto mt-12 flex max-w-[760px] items-center justify-between gap-4">
+            <Link href="/about" className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-ink no-underline hover:text-copper-deep">
+              ← THE INSTITUTION
+            </Link>
+            <Link
+              href="/about/philosophy"
+              className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-copper-deep no-underline hover:text-ink"
             >
-              {p}
-            </p>
-          ))}
-
-          <div className="mt-10 pt-8" style={{ borderTop: "0.5px solid rgba(138,107,48,0.35)" }}>
-            <p className="font-caveat text-[34px] leading-none" style={{ color: FOREST }}>
-              Orel Fitch
-            </p>
-            <p className="text-[11px] uppercase tracking-[0.2em] text-[#7a7266] mt-2">
-              Founder &amp; Academic Director
-            </p>
-            <p className="text-[12px] text-[#8a7a6a] mt-1">
-              Academy of Natural Wellness, Est. 2026
-            </p>
+              ACADEMIC PHILOSOPHY →
+            </Link>
           </div>
         </div>
-
-        <div className="flex items-center justify-between mt-10">
-          <Link href="/about" className="text-[13px] text-[#6b6459] hover:text-[#1a1a1a] transition-colors">
-            ← The Institution
-          </Link>
-          <Link href="/about/philosophy" className="text-[13px] font-semibold text-[#4a7c59] hover:underline">
-            Academic Philosophy →
-          </Link>
-        </div>
-      </div>
+      </section>
     </div>
   );
 }

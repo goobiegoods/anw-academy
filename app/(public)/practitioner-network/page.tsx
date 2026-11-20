@@ -1,5 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import PractitionerDirectory from "@/components/practitioner/PractitionerDirectory";
+import { PageHero } from "@/components/anw";
 
 export const dynamic = "force-dynamic";
 
@@ -25,35 +26,23 @@ export default async function PractitionerNetworkPage() {
   }));
 
   return (
-    <div className="w-full bg-[#faf8f4]">
-      <div className="w-full bg-[#1a2e22] py-24">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="block w-10 h-px bg-[#e8b45a]" />
-            <span className="uppercase tracking-[0.25em] text-[10px] font-semibold text-white/50">
-              The Practitioner Network
-            </span>
-          </div>
-          <h1 className="font-playfair text-5xl md:text-6xl font-bold text-white leading-tight">
-            Verified graduates.{" "}
-            <span className="italic font-normal text-[#e8b45a]">
-              Real practitioners.
-            </span>
-          </h1>
-          <p
-            className="text-sm text-white/70 max-w-xl mt-6"
-            style={{ lineHeight: 1.9 }}
-          >
-            Every practitioner in this directory completed an ANW certification
-            and was verified by faculty. Filter by specialty, location, or
-            virtual availability to find the right fit.
+    <div className="w-full">
+      <PageHero
+        eyebrow="The Practitioner Network"
+        title="Verified graduates."
+        accent="Real practitioners."
+        lede={
+          <p className="m-0">
+            Every practitioner in this directory completed an ANW certification and was verified by faculty. Filter by
+            specialty, location or virtual availability to find the right fit.
           </p>
+        }
+      />
+      <section className="anw-desk">
+        <div className="mx-auto max-w-campus px-5 py-16 sm:px-8">
+          <PractitionerDirectory practitioners={directory} />
         </div>
-      </div>
-
-      <div className="max-w-7xl mx-auto px-6 py-16">
-        <PractitionerDirectory practitioners={directory} />
-      </div>
+      </section>
     </div>
   );
 }

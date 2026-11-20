@@ -1,13 +1,25 @@
 import Link from "next/link";
-import AcademySeal from "@/components/ui/academy-seal";
 import { EVIDENCE_LEVELS } from "@/lib/academy-2.0/evidence-standard";
+import { Eyebrow, LetterPaper, PageHero, toRoman } from "@/components/anw";
 
 export const metadata = {
-  title: "Curriculum Methodology — Academy of Natural Wellness",
+  title: "How We Teach — Academy of Natural Wellness",
 };
 
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
+const METHOD = [
+  {
+    name: "The Lecture",
+    body: "Every subject is taught in full. Take your time with it, and listen twice if you need to. Nothing here is rushed.",
+  },
+  {
+    name: "The Mentor",
+    body: "Someone who has practiced for years reads your work and writes back. That is how this knowledge has always been passed on.",
+  },
+  {
+    name: "The Examination",
+    body: "When you are ready, you sit the examination. Pass it, and your diploma is entered in the Academy's permanent public record.",
+  },
+];
 
 const SECTIONS = [
   {
@@ -49,85 +61,91 @@ const SECTIONS = [
 
 export default function MethodologyPage() {
   return (
-    <div className="w-full bg-[#faf8f4]">
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <div className="w-full py-20" style={{ backgroundColor: FOREST }}>
-        <div className="max-w-3xl mx-auto px-6 flex flex-col items-center text-center">
-          <AcademySeal size="md" variant="gold" />
-          <h1
-            className="font-playfair text-4xl md:text-5xl font-bold mt-6 leading-tight"
-            style={{ color: "#F3ECDA" }}
-          >
-            Curriculum Methodology
-          </h1>
-          <p className="font-playfair italic text-[14px] text-white/60 mt-3 max-w-md">
-            How the Academy builds curricula, counts credit, and stands behind its diplomas.
+    <div className="w-full">
+      <PageHero
+        eyebrow="How We Teach · Curriculum Methodology"
+        title="Taught slowly,"
+        accent="the way it was taught to us."
+        lede={
+          <p className="m-0">
+            How the Academy builds its courses, counts credit, and stands behind its diplomas.
           </p>
-        </div>
-      </div>
+        }
+      />
 
-      <div className="max-w-5xl mx-auto px-6 pt-16">
-        <section aria-labelledby="evidence-standard-title">
+      <section className="mx-auto max-w-campus px-6 py-24 sm:px-8">
+        <div className="grid gap-12 md:grid-cols-3">
+          {METHOD.map((m) => (
+            <div key={m.name} className="flex flex-col gap-3.5 border-t border-gold pt-7">
+              <span className="font-script text-[40px] leading-none text-gold">{m.name}</span>
+              <p className="m-0 text-[16px] leading-[1.65] text-parchment/80">{m.body}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section aria-labelledby="evidence-standard-title" className="border-y border-gold/20 bg-ink">
+        <div className="mx-auto max-w-campus px-6 py-24 sm:px-8">
           <div className="max-w-3xl">
-            <span className="block w-8 h-1 rounded-full mb-4" style={{ backgroundColor: GOLD }} />
-            <p className="text-[10px] uppercase tracking-[0.22em] font-bold text-[#8a6b30]">
-              The ANW Evidence Standard
-            </p>
-            <h2 id="evidence-standard-title" className="font-playfair text-3xl font-bold text-[#1a1a1a] mt-2">
-              Learn the claim—and the kind of knowing behind it.
+            <Eyebrow>The ANW Evidence Standard</Eyebrow>
+            <h2 id="evidence-standard-title" className="m-0 mt-4 font-display text-[clamp(32px,3.6vw,48px)] font-normal leading-[1.08] text-parchment">
+              Learn the claim, <em className="italic text-gold">and the kind of knowing behind it.</em>
             </h2>
-            <p className="text-[14px] text-[#4a4238] leading-[1.9] mt-4">
-              Academy 2.0 does not flatten science, tradition, early research, and theory into one voice.
-              We teach each seriously, label it clearly, and show where different frameworks agree,
-              conflict, or remain uncertain.
+            <p className="m-0 mt-5 text-[16px] leading-[1.75] text-parchment/75">
+              We do not flatten science, tradition, early research and theory into one voice. We teach each seriously,
+              label it clearly, and show where different frameworks agree, conflict, or remain uncertain.
             </p>
           </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+          <div className="mt-10 grid gap-px border border-gold/20 bg-gold/20 md:grid-cols-2">
             {EVIDENCE_LEVELS.map((level, index) => (
               <article
                 key={level.label}
-                className={`bg-white rounded-2xl border border-[#e2ddd5] p-6 ${index === EVIDENCE_LEVELS.length - 1 ? "md:col-span-2" : ""}`}
+                className={`bg-night-raised p-7 ${index === EVIDENCE_LEVELS.length - 1 && EVIDENCE_LEVELS.length % 2 === 1 ? "md:col-span-2" : ""}`}
               >
                 <div className="flex items-center gap-3">
-                  <span className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: level.color }} />
-                  <h3 className="font-playfair text-lg font-bold text-[#1a1a1a]">{level.label}</h3>
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: level.color }} aria-hidden="true" />
+                  <h3 className="m-0 font-display text-[22px] font-normal text-parchment">{level.label}</h3>
                 </div>
-                <p className="text-[13px] text-[#4a4238] leading-relaxed mt-3">{level.description}</p>
-                <p className="text-[11.5px] text-[#8a7a6a] leading-relaxed mt-3">
-                  <span className="font-semibold uppercase tracking-[0.08em]">For example:</span>{" "}
-                  {level.example}
+                <p className="m-0 mt-3 text-[15px] leading-[1.65] text-parchment/80">{level.description}</p>
+                <p className="m-0 mt-3 font-mono text-[12.5px] leading-[1.7] text-parchment/60">
+                  <span className="text-gold">FOR EXAMPLE ·</span> {level.example}
                 </p>
               </article>
             ))}
           </div>
-        </section>
-      </div>
-
-      <div className="max-w-3xl mx-auto px-6 py-16 space-y-10">
-        {SECTIONS.map((section) => (
-          <div key={section.title}>
-            <span className="block w-8 h-1 rounded-full mb-4" style={{ backgroundColor: GOLD }} />
-            <h2 className="font-playfair text-2xl font-bold text-[#1a1a1a] leading-snug mb-4">
-              {section.title}
-            </h2>
-            {section.paragraphs.map((p, i) => (
-              <p key={i} className={`text-[14px] text-[#4a4238] leading-[1.9] ${i > 0 ? "mt-4" : ""}`}>
-                {p}
-              </p>
-            ))}
-          </div>
-        ))}
-
-        <div className="flex items-center justify-between pt-4" style={{ borderTop: "1px solid #e2ddd5" }}>
-          <Link href="/about" className="text-[13px] text-[#6b6459] hover:text-[#1a1a1a] transition-colors">
-            ← The Institution
-          </Link>
-          <Link href="/verify" className="text-[13px] font-semibold text-[#4a7c59] hover:underline">
-            Verify a Graduate →
-          </Link>
         </div>
-      </div>
+      </section>
+
+      <section className="anw-desk">
+        <div className="mx-auto max-w-campus px-5 py-20 sm:px-8">
+          <LetterPaper className="mx-auto max-w-[820px]" header={["The Prospectus", "On Method", "Vol. I"]}>
+            <div className="mt-8 flex flex-col gap-12">
+              {SECTIONS.map((section, si) => (
+                <div key={section.title}>
+                  <p className="m-0 font-mono text-[12px] tracking-[0.2em] text-copper-deep">{toRoman(si + 1)}.</p>
+                  <h2 className="m-0 mt-2 font-display text-[clamp(26px,2.6vw,32px)] font-normal leading-snug text-ink">
+                    {section.title}
+                  </h2>
+                  {section.paragraphs.map((p, i) => (
+                    <p key={i} className="anw-typed m-0 mt-4 text-[15px] text-sepia-deep">
+                      {p}
+                    </p>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </LetterPaper>
+
+          <div className="mx-auto mt-12 flex max-w-[820px] items-center justify-between gap-4">
+            <Link href="/about" className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-ink no-underline hover:text-copper-deep">
+              ← THE INSTITUTION
+            </Link>
+            <Link href="/verify" className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-copper-deep no-underline hover:text-ink">
+              VERIFY A GRADUATE →
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

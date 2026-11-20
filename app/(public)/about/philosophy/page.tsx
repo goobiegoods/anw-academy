@@ -1,12 +1,9 @@
 import Link from "next/link";
-import AcademySeal from "@/components/ui/academy-seal";
+import { LetterPaper, PageHero } from "@/components/anw";
 
 export const metadata = {
   title: "Academic Philosophy — Academy of Natural Wellness",
 };
-
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
 
 const PILLARS = [
   {
@@ -37,58 +34,46 @@ const PILLARS = [
 
 export default function PhilosophyPage() {
   return (
-    <div className="w-full bg-[#faf8f4]">
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <div className="w-full py-20" style={{ backgroundColor: FOREST }}>
-        <div className="max-w-3xl mx-auto px-6 flex flex-col items-center text-center">
-          <AcademySeal size="md" variant="gold" />
-          <h1
-            className="font-playfair text-4xl md:text-5xl font-bold mt-6 leading-tight"
-            style={{ color: "#F3ECDA" }}
-          >
-            Academic Philosophy
-          </h1>
-          <p className="font-playfair italic text-[14px] text-white/60 mt-3">
-            Three pillars hold up everything we teach.
-          </p>
-        </div>
-      </div>
+    <div className="w-full">
+      <PageHero
+        eyebrow="The Institution · Academic Philosophy"
+        title="Three pillars"
+        accent="hold up everything we teach."
+      />
 
-      {/* ── Pillars ──────────────────────────────────────────────────── */}
-      <div className="max-w-3xl mx-auto px-6 py-16 space-y-12">
-        {PILLARS.map((pillar) => (
-          <div
-            key={pillar.number}
-            className="bg-white border border-[#e2ddd5] rounded-2xl px-8 md:px-10 py-9"
-          >
-            <div className="flex items-center gap-4 mb-5">
-              <span
-                className="w-11 h-11 rounded-full flex items-center justify-center font-playfair font-bold text-lg flex-shrink-0"
-                style={{ backgroundColor: "rgba(212,169,74,0.14)", color: "#8a6b30", border: `1px solid ${GOLD}` }}
-              >
-                {pillar.number}
-              </span>
-              <h2 className="font-playfair text-2xl font-bold text-[#1a1a1a] leading-snug">
-                {pillar.title}
-              </h2>
-            </div>
-            {pillar.paragraphs.map((p, i) => (
-              <p key={i} className={`text-[14px] text-[#4a4238] leading-[1.9] ${i > 0 ? "mt-4" : ""}`}>
-                {p}
-              </p>
-            ))}
+      <section className="anw-desk">
+        <div className="mx-auto flex max-w-campus flex-col gap-14 px-5 py-20 sm:px-8">
+          {PILLARS.map((pillar, i) => (
+            <LetterPaper
+              key={pillar.number}
+              className={`mx-auto w-full max-w-[820px] ${i % 2 ? "md:rotate-[0.4deg]" : "md:-rotate-[0.4deg]"}`}
+              header={["Academic Philosophy", `Pillar ${pillar.number}`]}
+            >
+              <div className="mt-8 flex items-baseline gap-5">
+                <span className="font-display text-[44px] leading-none text-copper-deep">{pillar.number}</span>
+                <h2 className="m-0 font-display text-[clamp(28px,3vw,38px)] font-normal leading-tight text-ink">{pillar.title}</h2>
+              </div>
+              {pillar.paragraphs.map((p, pi) => (
+                <p key={pi} className="anw-typed m-0 mt-5 text-[15px] text-sepia-deep">
+                  {p}
+                </p>
+              ))}
+            </LetterPaper>
+          ))}
+
+          <div className="mx-auto flex w-full max-w-[820px] items-center justify-between gap-4">
+            <Link href="/about" className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-ink no-underline hover:text-copper-deep">
+              ← THE INSTITUTION
+            </Link>
+            <Link
+              href="/about/methodology"
+              className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-copper-deep no-underline hover:text-ink"
+            >
+              HOW WE TEACH →
+            </Link>
           </div>
-        ))}
-
-        <div className="flex items-center justify-between pt-2">
-          <Link href="/about" className="text-[13px] text-[#6b6459] hover:text-[#1a1a1a] transition-colors">
-            ← The Institution
-          </Link>
-          <Link href="/about/methodology" className="text-[13px] font-semibold text-[#4a7c59] hover:underline">
-            Curriculum Methodology →
-          </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

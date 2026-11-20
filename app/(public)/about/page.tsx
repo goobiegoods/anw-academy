@@ -1,12 +1,10 @@
 import Link from "next/link";
 import AcademySeal from "@/components/ui/academy-seal";
+import { ButtonLink, Ornament, PageHero, RuledGrid, toRoman } from "@/components/anw";
 
 export const metadata = {
   title: "The Institution — Academy of Natural Wellness",
 };
-
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
 
 const LINKS = [
   {
@@ -21,13 +19,13 @@ const LINKS = [
   },
   {
     href: "/about/methodology",
-    title: "Curriculum Methodology",
-    body: "How ANW curricula are built, how Wellness Units are calculated, and what a diploma means.",
+    title: "How We Teach",
+    body: "How the courses are built, how Wellness Units are counted, and what a diploma means.",
   },
   {
     href: "/faculty",
     title: "Faculty & Practitioners",
-    body: "The practitioners, scholars, and healers who teach at the Academy.",
+    body: "The practitioners, scholars and healers who teach at the Academy.",
   },
   {
     href: "/about/advisory-board",
@@ -37,93 +35,79 @@ const LINKS = [
   {
     href: "/academic-calendar",
     title: "Academic Calendar",
-    body: "Terms, faculty office hours, and upcoming Academy events.",
+    body: "Terms, faculty office hours and upcoming Academy events.",
   },
 ];
 
 export default function InstitutionPage() {
   return (
-    <div className="w-full bg-[#faf8f4]">
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <div className="w-full py-24" style={{ backgroundColor: FOREST }}>
-        <div className="max-w-4xl mx-auto px-6 flex flex-col items-center text-center">
-          <AcademySeal size="md" variant="gold" />
-          <h1
-            className="font-playfair text-5xl md:text-6xl font-bold mt-6 leading-tight"
-            style={{ color: "#F3ECDA" }}
-          >
-            The Institution
-          </h1>
-          <p className="font-playfair italic text-[15px] tracking-[0.1em] mt-4" style={{ color: GOLD }}>
-            Natura Sanat, Sapientia Docet
+    <div className="w-full">
+      <PageHero
+        eyebrow="The Institution · Est. MMXXVI"
+        title="A school of"
+        accent="traditional medicine."
+        lede={
+          <p className="m-0">
+            <span className="font-display text-[22px] italic text-gold">Natura sanat, sapientia docet.</span>
+            <span className="mt-1 block font-mono text-[12px] tracking-[0.22em] text-parchment/60">
+              NATURE HEALS · WISDOM TEACHES
+            </span>
           </p>
-          <p className="text-[11px] text-white/45 mt-1 tracking-[0.06em]">
-            Nature Heals, Wisdom Teaches
-          </p>
-          <p className="text-[11px] uppercase tracking-[0.3em] text-white/50 mt-5">
-            Established 2026
-          </p>
-        </div>
-      </div>
+        }
+        aside={<AcademySeal size="xl" variant="gold" className="h-auto w-full max-w-[280px]" />}
+      />
 
-      {/* ── Institutional statement ──────────────────────────────────── */}
-      <div className="max-w-3xl mx-auto px-6 py-20 text-center">
-        <span className="block w-10 h-px mx-auto mb-8" style={{ backgroundColor: GOLD }} />
-        <p className="font-playfair text-2xl md:text-[28px] leading-relaxed text-[#1a1a1a]">
-          The Academy of Natural Wellness is a teaching institution for the great traditions of
-          natural medicine — herbal, Chinese, homeopathic, and functional — taught from primary
-          sources, assessed with rigor, and credentialed in public.
+      <section className="mx-auto max-w-3xl px-6 py-24 text-center">
+        <Ornament className="mx-auto mb-10 max-w-[200px]" />
+        <p className="m-0 font-display text-[clamp(24px,2.8vw,32px)] leading-[1.45] text-parchment">
+          The Academy of Natural Wellness is a teaching institution for the great traditions of natural medicine:
+          herbal, Chinese, homeopathic and functional. They are taught from primary sources, assessed with care, and
+          credentialed in public.
         </p>
-        <p className="text-[14px] text-[#6b6459] mt-8 leading-relaxed max-w-2xl mx-auto">
-          Six schools. Forty-eight curricula. Eight verifiable certifications. Every student earns
-          a permanent academic record — a transcript, a student number, and diplomas that anyone
-          can verify. We built the Academy because these traditions deserve better than weekend
-          certificates, and the people who study them deserve an institution.
+        <p className="m-0 mx-auto mt-8 max-w-2xl text-[16px] leading-[1.75] text-parchment/75">
+          Six schools. Forty-eight curricula. Eight verifiable certifications. Every student keeps a permanent academic
+          record: a transcript, a student number, and diplomas that anyone can verify. We built the Academy because
+          these traditions deserve better than weekend certificates, and the people who study them deserve an
+          institution.
         </p>
-        <span className="block w-10 h-px mx-auto mt-10" style={{ backgroundColor: GOLD }} />
-      </div>
+        <Ornament className="mx-auto mt-12 max-w-[200px]" />
+      </section>
 
-      {/* ── Links ────────────────────────────────────────────────────── */}
-      <div className="max-w-5xl mx-auto px-6 pb-24">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {LINKS.map((l) => (
-            <Link key={l.href} href={l.href}>
-              <div className="bg-white border border-[#e2ddd5] rounded-2xl p-7 h-full hover:shadow-[0_6px_20px_rgba(0,0,0,0.08)] hover:-translate-y-0.5 transition-all">
-                <span className="block w-8 h-1 rounded-full mb-5" style={{ backgroundColor: GOLD }} />
-                <h2 className="font-playfair text-lg font-bold text-[#1a1a1a] leading-snug">
-                  {l.title}
-                </h2>
-                <p className="text-[12.5px] text-[#6b6459] mt-2 leading-relaxed">{l.body}</p>
-                <span className="inline-block text-[12px] font-semibold mt-4" style={{ color: "#4a7c59" }}>
-                  Read more →
-                </span>
-              </div>
+      <section className="mx-auto max-w-campus px-6 pb-24 sm:px-8">
+        <RuledGrid>
+          {LINKS.map((l, i) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="group flex min-h-[220px] flex-col gap-3 bg-night-raised p-8 text-parchment no-underline transition-colors hover:bg-ink"
+            >
+              <span className="anw-fade font-display text-[26px] text-gold" style={{ animationDelay: `${i * 1.2}s` }}>
+                {toRoman(i + 1)}
+              </span>
+              <h2 className="m-0 font-display text-[24px] font-normal leading-snug">{l.title}</h2>
+              <p className="m-0 text-[15px] leading-[1.6] text-parchment/70">{l.body}</p>
+              <span className="mt-auto text-[14px] tracking-[0.06em] text-gold">
+                Read <span aria-hidden="true" className="inline-block transition-transform group-hover:translate-x-1">→</span>
+              </span>
             </Link>
           ))}
-        </div>
-      </div>
+        </RuledGrid>
+      </section>
 
-      {/* ── Disclaimer + CTA ─────────────────────────────────────────── */}
-      <div className="w-full bg-[#f5f1ea] py-20">
-        <div className="max-w-3xl mx-auto px-6 text-center">
-          <h2 className="font-playfair text-3xl md:text-4xl font-bold text-[#1a1a1a]">
-            Join us.
-          </h2>
-          <Link
-            href="/admissions"
-            className="inline-block bg-[#4a7c59] text-white text-sm font-bold px-9 py-3.5 rounded-full hover:bg-[#2d5240] transition-colors mt-8"
-          >
+      <section className="border-t border-gold/20 bg-ink">
+        <div className="mx-auto flex max-w-3xl flex-col items-center gap-6 px-6 py-20 text-center">
+          <h2 className="m-0 font-display text-[clamp(34px,4vw,48px)] font-normal text-parchment">Join us.</h2>
+          <ButtonLink href="/admissions" size="lg">
             Apply for Admission
-          </Link>
-          <p className="text-[11px] text-[#9a9088] mt-12" style={{ lineHeight: 1.8 }}>
-            <strong>Educational Disclaimer:</strong> The Academy of Natural Wellness provides
-            educational content for wellness learning only. Our programs are not a substitute for
-            professional medical advice, diagnosis, or treatment, and our credentials do not confer
-            medical licensure. Graduates of ANW are wellness educators, not licensed medical
-            practitioners.
+          </ButtonLink>
+          <p className="m-0 mt-6 text-[13px] leading-[1.75] text-parchment/60">
+            <strong className="font-medium text-parchment/75">Educational disclaimer.</strong> The Academy of Natural
+            Wellness provides educational content for wellness learning only. Our programs are not a substitute for
+            professional medical advice, diagnosis or treatment, and our credentials do not confer medical licensure.
+            Graduates of ANW are wellness educators, not licensed medical practitioners.
           </p>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

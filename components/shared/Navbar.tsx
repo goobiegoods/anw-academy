@@ -1,104 +1,120 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import AcademySeal from "@/components/ui/academy-seal";
+import { cn } from "@/lib/utils";
 
 const navLinks = [
-  { href: "/schools", label: "Schools" },
-  { href: "/faculty", label: "Faculty & Practitioners" },
-  { href: "/academic-calendar", label: "Academic Calendar" },
-  { href: "/about", label: "The Institution" },
+  { href: "/schools", label: "The Six Schools" },
+  { href: "/#campus", label: "The Campus" },
+  { href: "/about/methodology", label: "How We Teach" },
+  { href: "/faculty", label: "Faculty" },
+  { href: "/verify", label: "The Ledger" },
 ];
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav className="sticky top-0 z-50 bg-[#faf8f4] border-b border-[#e2ddd5]">
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between h-16">
-          <Link href="/" className="flex items-center gap-2.5">
-            <AcademySeal size="sm" variant="gold" />
-            <span className="hidden sm:block leading-tight">
-              <span className="block font-playfair font-semibold text-[#1a1a1a] text-sm leading-tight">
-                The Academy of Natural Wellness
-              </span>
-              <span
-                className="block font-playfair italic text-[#8a7a6a]"
-                style={{ fontSize: "8.5px", letterSpacing: "0.14em" }}
-              >
-                Natura Sanat, Sapientia Docet
-              </span>
+    <header className="sticky top-0 z-50 border-b border-gold/20 bg-night/90 text-parchment backdrop-blur-md">
+      <nav
+        aria-label="Primary"
+        className="mx-auto flex max-w-campus items-center justify-between gap-5 px-5 py-4 sm:px-8"
+      >
+        <Link href="/" className="flex min-h-11 items-center gap-3.5 text-parchment no-underline">
+          <AcademySeal size="sm" variant="gold" decorative />
+          <span className="flex flex-col leading-[1.1]">
+            <span className="whitespace-nowrap font-display text-[19px] tracking-[0.02em] sm:text-[22px]">
+              Academy of Natural Wellness
             </span>
-          </Link>
+            <span className="font-mono text-[10px] tracking-[0.22em] text-gold sm:text-[11px]">EST. MMXXVI</span>
+          </span>
+        </Link>
 
-          <div className="hidden md:flex items-center gap-7">
-            {navLinks.map((link) => (
+        <div className="hidden items-center gap-6 whitespace-nowrap text-[14px] tracking-[0.03em] xl:flex">
+          {navLinks.map((link) => {
+            const active = !link.href.includes("#") && pathname.startsWith(link.href);
+            return (
               <Link
                 key={link.href}
                 href={link.href}
-                className="text-[#6b6459] hover:text-[#1a1a1a] text-xs font-medium transition-colors"
+                aria-current={active ? "page" : undefined}
+                className={cn(
+                  "no-underline transition-colors hover:text-parchment",
+                  active ? "text-gold" : "text-parchment/80",
+                )}
               >
                 {link.label}
               </Link>
-            ))}
-          </div>
-
-          <div className="hidden md:flex items-center gap-3">
-            <Link
-              href="/login"
-              className="text-xs font-medium text-[#4a7c59] border border-[#4a7c59]/40 px-4 py-1.5 rounded-full hover:bg-[#4a7c59]/5 transition-colors"
-            >
-              Student Login
-            </Link>
-            <Link
-              href="/admissions"
-              className="bg-[#4a7c59] text-white text-xs font-medium px-4 py-1.5 rounded-full hover:bg-[#2d5240] transition-colors"
-            >
-              Apply for Admission
-            </Link>
-          </div>
-
-          <button
-            className="md:hidden p-2 rounded-lg text-[#6b6459] hover:bg-[#f5f1ea]"
-            onClick={() => setOpen(!open)}
-            aria-label={open ? "Close navigation" : "Open navigation"}
-            aria-expanded={open}
-            aria-controls="mobile-navigation"
+            );
+          })}
+          <Link href="/login" className="text-parchment/80 no-underline transition-colors hover:text-parchment">
+            Student Login
+          </Link>
+          <Link
+            href="/admissions"
+            className="inline-flex min-h-11 items-center bg-gold px-[22px] font-semibold text-night no-underline transition-colors hover:bg-gold-light hover:text-night"
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            Apply for Admission
+          </Link>
         </div>
-      </div>
+
+        <button
+          type="button"
+          className="flex h-11 w-11 flex-none items-center justify-center border border-gold/35 text-gold xl:hidden"
+          onClick={() => setOpen(!open)}
+          aria-label={open ? "Close navigation" : "Open navigation"}
+          aria-expanded={open}
+          aria-controls="mobile-navigation"
+        >
+          {open ? <X size={20} /> : <Menu size={20} />}
+        </button>
+      </nav>
 
       {open && (
-        <div id="mobile-navigation" className="md:hidden bg-white border-t border-[#e2ddd5] px-4 py-4 space-y-3">
-          {navLinks.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              className="block text-[#6b6459] hover:text-[#1a1a1a] py-2 text-sm font-medium"
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
-          <div className="pt-2 flex flex-col gap-2">
-            <Link href="/login" className="text-sm font-medium text-[#4a7c59] py-2">
-              Student Login
-            </Link>
-            <Link
-              href="/admissions"
-              className="bg-[#4a7c59] text-white text-sm font-medium px-4 py-2 rounded-lg text-center"
-              onClick={() => setOpen(false)}
-            >
-              Apply for Admission
-            </Link>
-          </div>
+        <div id="mobile-navigation" className="border-t border-gold/20 bg-night-raised px-5 pb-6 pt-2 xl:hidden">
+          <ul className="flex flex-col">
+            {navLinks.map((link) => (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  className="flex min-h-12 items-center border-b border-parchment/10 font-display text-[20px] text-parchment no-underline"
+                  onClick={() => setOpen(false)}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            ))}
+            <li>
+              <Link
+                href="/login"
+                className="flex min-h-12 items-center border-b border-parchment/10 font-display text-[20px] text-parchment no-underline"
+                onClick={() => setOpen(false)}
+              >
+                Student Login
+              </Link>
+            </li>
+          </ul>
+          <Link
+            href="/admissions"
+            className="mt-5 flex min-h-12 items-center justify-center bg-gold font-semibold text-night no-underline"
+            onClick={() => setOpen(false)}
+          >
+            Apply for Admission
+          </Link>
         </div>
       )}
-    </nav>
+    </header>
   );
 }

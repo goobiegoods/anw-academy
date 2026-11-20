@@ -1,12 +1,9 @@
 import Link from "next/link";
-import AcademySeal from "@/components/ui/academy-seal";
+import { PageHero, Stamp, toRoman } from "@/components/anw";
 
 export const metadata = {
   title: "Advisory Board — Academy of Natural Wellness",
 };
-
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
 
 const OPEN_POSITIONS = [
   "Herbal Medicine & Botanical Safety",
@@ -19,75 +16,44 @@ const OPEN_POSITIONS = [
 
 export default function AdvisoryBoardPage() {
   return (
-    <div className="w-full bg-[#faf8f4]">
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <div className="w-full py-20" style={{ backgroundColor: FOREST }}>
-        <div className="max-w-3xl mx-auto px-6 flex flex-col items-center text-center">
-          <AcademySeal size="md" variant="gold" />
-          <h1
-            className="font-playfair text-4xl md:text-5xl font-bold mt-6 leading-tight"
-            style={{ color: "#F3ECDA" }}
-          >
-            Advisory Board
-          </h1>
-          <p className="font-playfair italic text-[14px] text-white/60 mt-3 max-w-md">
-            Independent counsel for the Academy&apos;s standards, curriculum, and ethics.
+    <div className="w-full">
+      <PageHero
+        eyebrow="The Institution · Advisory Board"
+        title="Independent counsel"
+        accent="for our standards."
+        lede={
+          <p className="m-0">
+            The Advisory Board is being assembled. The Academy is inviting senior practitioners and scholars to serve
+            as independent advisors on curriculum quality, safety standards and academic integrity. Appointments will
+            be announced here.
           </p>
-        </div>
-      </div>
+        }
+      />
 
-      <div className="max-w-4xl mx-auto px-6 py-16">
-        <div
-          className="rounded-2xl px-8 py-6 mb-10 text-center"
-          style={{ backgroundColor: "#F5F0E8", border: "1px solid rgba(212,169,74,0.35)" }}
-        >
-          <p className="font-playfair italic text-[16px]" style={{ color: FOREST }}>
-            The Advisory Board is being assembled. Announcements coming soon.
-          </p>
-          <p className="text-[12.5px] text-[#8a7a6a] mt-2 leading-relaxed">
-            The Academy is inviting senior practitioners and scholars to serve as independent
-            advisors on curriculum quality, safety standards, and academic integrity.
-          </p>
-        </div>
-
-        {/* Placeholder seats */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {OPEN_POSITIONS.map((position) => (
-            <div
-              key={position}
-              className="rounded-2xl p-7 flex flex-col items-center text-center"
-              style={{ border: "1.5px dashed #d5cbb8", backgroundColor: "#fdfcf9" }}
-            >
-              <div
-                className="w-20 h-20 rounded-full flex items-center justify-center"
-                style={{ border: `2px dashed ${GOLD}`, backgroundColor: "rgba(212,169,74,0.06)" }}
-              >
-                <span className="font-playfair text-2xl" style={{ color: "rgba(138,107,48,0.5)" }}>
-                  ❦
-                </span>
-              </div>
-              <p
-                className="text-[10px] font-bold uppercase tracking-[0.18em] mt-4"
-                style={{ color: "#8a6b30" }}
-              >
-                Position Open
-              </p>
-              <p className="font-playfair font-bold text-[15px] text-[#3a3028] mt-1.5 leading-snug">
-                {position}
-              </p>
+      <section className="mx-auto max-w-campus px-6 py-24 sm:px-8">
+        <div className="grid gap-px border border-gold/20 bg-gold/20 sm:grid-cols-2 lg:grid-cols-3">
+          {OPEN_POSITIONS.map((position, i) => (
+            <div key={position} className="flex min-h-[260px] flex-col items-center justify-center gap-4 bg-night-raised p-8 text-center">
+              <span className="flex h-24 w-24 items-center justify-center rounded-full border border-dashed border-gold/50 font-display text-[28px] text-gold/60">
+                {toRoman(i + 1)}
+              </span>
+              <Stamp rotate={-3} tone="gold">
+                Seat open
+              </Stamp>
+              <p className="m-0 font-display text-[21px] leading-snug text-parchment">{position}</p>
             </div>
           ))}
         </div>
 
-        <div className="flex items-center justify-between mt-12">
-          <Link href="/about" className="text-[13px] text-[#6b6459] hover:text-[#1a1a1a] transition-colors">
-            ← The Institution
+        <div className="mt-14 flex items-center justify-between gap-4">
+          <Link href="/about" className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-parchment/75 no-underline hover:text-parchment">
+            ← THE INSTITUTION
           </Link>
-          <Link href="/faculty" className="text-[13px] font-semibold text-[#4a7c59] hover:underline">
-            Meet Our Faculty →
+          <Link href="/faculty" className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-gold no-underline hover:text-gold-light">
+            MEET THE FACULTY →
           </Link>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

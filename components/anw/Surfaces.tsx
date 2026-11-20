@@ -38,16 +38,21 @@ export function Panel({
 export function RuledGrid({
   children,
   className,
-  min = 300,
+  cols = 3,
 }: {
   children: React.ReactNode;
   className?: string;
-  min?: number;
+  cols?: 2 | 3 | 4;
 }) {
   return (
     <div
-      className={cn("grid gap-px border border-gold/20 bg-gold/20", className)}
-      style={{ gridTemplateColumns: `repeat(auto-fit, minmax(min(${min}px, 100%), 1fr))` }}
+      className={cn(
+        "grid grid-cols-1 gap-px border border-gold/20 bg-gold/20",
+        cols >= 2 && "md:grid-cols-2",
+        cols === 3 && "lg:grid-cols-3",
+        cols === 4 && "lg:grid-cols-4",
+        className,
+      )}
     >
       {children}
     </div>

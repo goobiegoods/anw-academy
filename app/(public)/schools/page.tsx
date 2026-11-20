@@ -1,50 +1,17 @@
 import { catalogSchools } from "@/lib/catalog";
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
+import {
+  ButtonLink,
+  Eyebrow,
+  PageHero,
+  SchoolSigil,
+  TextLink,
+  pad2,
+  schoolPresentation,
+} from "@/components/anw";
 
 export const dynamic = "force-dynamic";
-
-const SCHOOL_META: Record<
-  string,
-  { eyebrow: string; slogan: string; tags: string[]; gradient: string }
-> = {
-  "herbal-medicine": {
-    eyebrow: "School No. 01",
-    slogan: "The plants were the first physicians.",
-    tags: ["Western Herbalism", "Materia Medica", "Formulation"],
-    gradient: "linear-gradient(120deg, #2d5240 0%, #4a7c59 100%)",
-  },
-  "traditional-chinese-medicine": {
-    eyebrow: "School No. 02",
-    slogan: "Five thousand years of observed pattern.",
-    tags: ["Qi Theory", "Five Elements", "Meridians"],
-    gradient: "linear-gradient(120deg, #5e1822 0%, #8b2635 100%)",
-  },
-  "homeopathic-studies": {
-    eyebrow: "School No. 03",
-    slogan: "Like cures like — the radical idea that endured.",
-    tags: ["Classical Method", "Organon", "Repertory"],
-    gradient: "linear-gradient(120deg, #1d3557 0%, #2d5282 100%)",
-  },
-  "functional-wellness": {
-    eyebrow: "School No. 04",
-    slogan: "Root cause first. Always.",
-    tags: ["Nutrition", "Gut-Brain Axis", "Lifestyle Medicine"],
-    gradient: "linear-gradient(120deg, #124a4a 0%, #1d6e6e 100%)",
-  },
-  "practice-building": {
-    eyebrow: "School No. 05",
-    slogan: "The craft of holding space, professionally.",
-    tags: ["Consultation", "Ethics", "Scope of Practice"],
-    gradient: "linear-gradient(120deg, #3d2a21 0%, #5c4033 100%)",
-  },
-  "wellness-entrepreneurship": {
-    eyebrow: "School No. 06",
-    slogan: "A calling deserves a living.",
-    tags: ["Brand", "Marketing", "First 10 Clients"],
-    gradient: "linear-gradient(120deg, #2f3744 0%, #4a5568 100%)",
-  },
-};
 
 export default async function SchoolsPage() {
   const schools = process.env.DATABASE_URL
@@ -58,155 +25,147 @@ export default async function SchoolsPage() {
     : catalogSchools;
 
   return (
-    <div className="w-full bg-[#f5f1ea]">
-      {/* Header */}
-      <div className="w-full bg-[#faf8f4] border-b border-[#e2ddd5] py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center gap-3 mb-4">
-            <span className="block w-10 h-px bg-[#c9923a]" />
-            <span className="uppercase tracking-[0.25em] text-[10px] font-semibold text-[#9a9088]">
-              The Six Schools
-            </span>
-          </div>
-          <h1 className="font-playfair text-5xl md:text-6xl font-bold text-[#1a1a1a] leading-tight">
-            Six traditions.{" "}
-            <span className="italic font-normal text-[#4a7c59]">
-              One institution.
-            </span>
-          </h1>
-          <p
-            className="text-sm text-[#6b6459] max-w-xl mt-5"
-            style={{ lineHeight: 1.9 }}
-          >
-            Each school of the Academy is a complete curriculum with its own
-            departments, faculty voice, and certification pathway. Begin where
-            your curiosity is strongest — your Wellness Units carry across all
-            six.
+    <div className="w-full">
+      <PageHero
+        eyebrow="The Prospectus · The Six Schools"
+        title="Six schools of study."
+        accent="One understanding."
+        lede={
+          <p className="m-0">
+            Each school is a complete course of study: lectures in full, lesson letters, written work that a mentor
+            reads and returns, and an examination at the end. Begin where your interest is strongest. Your Wellness
+            Units carry across all six.
           </p>
-        </div>
-      </div>
+        }
+      />
 
-      {/* School cards */}
-      <div className="max-w-7xl mx-auto px-6 py-20 space-y-10">
-        {schools.map((school) => {
-          const meta = SCHOOL_META[school.slug] ?? {
-            eyebrow: "School",
-            slogan: school.description,
-            tags: [],
-            gradient: `linear-gradient(120deg, ${school.color}, ${school.color})`,
-          };
+      {/* ── The catalogue (index) ───────────────────────────────────── */}
+      <section aria-labelledby="catalogue-heading" className="anw-desk">
+        <div className="mx-auto max-w-campus px-6 py-20 sm:px-8">
+          <div className="anw-paper border border-parchment-rule px-[clamp(20px,4vw,48px)] py-12 shadow-letter">
+            <div className="mb-10 text-center">
+              <Eyebrow tone="copper">The Catalogue</Eyebrow>
+              <h2 id="catalogue-heading" className="m-0 mt-3 font-display text-[clamp(34px,4vw,52px)] font-normal text-ink">
+                Six Schools of Study
+              </h2>
+              <p className="m-0 mt-2 font-display text-[19px] italic text-sepia">
+                Each course: lectures · lesson letters · mentor correspondence · examination
+              </p>
+            </div>
+            <div className="border-y-[3px] border-double border-ink">
+              {schools.map((school, i) => {
+                const p = schoolPresentation(school.slug, school.order ?? i + 1);
+                return (
+                  <div
+                    key={school.id}
+                    className="flex flex-wrap items-baseline gap-x-6 gap-y-2 border-b border-ink/20 px-2 py-6 last:border-0"
+                  >
+                    <span className="min-w-[72px] font-mono text-[13px] text-copper-deep">No. {p.catalogue}</span>
+                    <span className="flex-[1_1_280px] font-display text-[28px] leading-tight text-ink">{school.name}</span>
+                    <span className="flex-[2_1_320px] font-mono text-[14px] leading-[1.6] text-sepia-deep">
+                      {p.catalogueLine || school.description}
+                    </span>
+                    <a
+                      href={`#${school.slug}`}
+                      className="inline-flex min-h-11 items-center font-mono text-[13px] tracking-[0.1em] text-copper-deep no-underline hover:text-ink"
+                    >
+                      READ ↓
+                    </a>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── Each school ─────────────────────────────────────────────── */}
+      <div className="mx-auto flex max-w-campus flex-col gap-20 px-6 py-24 sm:px-8">
+        {schools.map((school, i) => {
+          const p = schoolPresentation(school.slug, school.order ?? i + 1);
+          const wu = school.courses.reduce((n, c) => n + c.wuValue, 0);
           return (
-            <Link
-              key={school.id}
-              href={`/schools/${school.slug}`}
-              className="block rounded-2xl overflow-hidden border border-[#e2ddd5] bg-white shadow-[0_4px_24px_rgba(0,0,0,0.06)] hover:shadow-[0_8px_32px_rgba(0,0,0,0.12)] hover:-translate-y-0.5 transition-all"
-            >
-              <div
-                className="px-8 py-10 md:px-12 grid grid-cols-1 md:grid-cols-2 gap-8"
-                style={{ background: meta.gradient }}
-              >
-                <div>
-                  <p
-                    className="uppercase tracking-[0.3em] font-bold text-white/60 mb-3"
-                    style={{ fontSize: "9px" }}
-                  >
-                    {meta.eyebrow}
-                  </p>
-                  <h2 className="font-playfair text-3xl md:text-4xl font-bold text-white leading-tight">
-                    {school.name.replace("School of ", "")}
-                  </h2>
-                  <p className="font-playfair italic text-white/80 mt-2 text-lg">
-                    {meta.slogan}
-                  </p>
-                  <span className="block w-8 h-px bg-[#e8b45a] mt-5" />
-                </div>
-                <div className="flex flex-col justify-center">
-                  <p
-                    className="text-[12.5px] text-white/75"
-                    style={{ lineHeight: 1.8 }}
-                  >
-                    {school.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    {meta.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="text-[10px] uppercase tracking-[0.12em] text-white/80 border border-white/25 rounded-full px-3 py-1"
-                      >
-                        {tag}
-                      </span>
-                    ))}
+            <section key={school.id} id={school.slug} aria-labelledby={`${school.slug}-name`} className="scroll-mt-28">
+              <div className="flex flex-wrap items-end justify-between gap-6 border-b border-gold/25 pb-8">
+                <div className="flex items-center gap-6">
+                  <span className="flex h-20 w-20 flex-none items-center justify-center rounded-full border border-gold/40">
+                    <SchoolSigil sigil={p.sigil} size={40} color="#D9B565" />
+                  </span>
+                  <div>
+                    <Eyebrow>
+                      Hall {p.numeral} · No. {p.catalogue}
+                    </Eyebrow>
+                    <h2
+                      id={`${school.slug}-name`}
+                      className="m-0 mt-2 font-display text-[clamp(32px,3.6vw,48px)] font-normal leading-[1.05] text-parchment"
+                    >
+                      {school.name}
+                    </h2>
                   </div>
                 </div>
+                <ButtonLink href={`/schools/${school.slug}`} variant="outline" size="sm" arrow>
+                  Enter the hall
+                </ButtonLink>
               </div>
 
-              <div className="px-8 py-8 md:px-12 grid grid-cols-1 md:grid-cols-3 gap-8">
-                <div>
-                  <p className="uppercase tracking-[0.2em] text-[9px] font-bold text-[#c9923a] mb-3">
-                    Courses
-                  </p>
-                  <ul className="space-y-1.5">
-                    {school.courses.slice(0, 5).map((course) => (
-                      <li
-                        key={course.id}
-                        className="text-[12.5px] text-[#1a1a1a] flex items-baseline gap-2"
-                      >
-                        <span
-                          className="w-1 h-1 rounded-full flex-shrink-0"
-                          style={{ backgroundColor: school.color }}
-                        />
-                        {course.title}
+              <p className="m-0 mt-8 max-w-3xl text-[17px] leading-[1.7] text-parchment/80">{school.description}</p>
+
+              <div className="mt-10 grid gap-px border border-gold/20 bg-gold/20 lg:grid-cols-[1.6fr_1fr_1fr]">
+                <div className="bg-night-raised p-7">
+                  <p className="m-0 mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-gold">Courses</p>
+                  <ol className="m-0 flex list-none flex-col p-0">
+                    {school.courses.map((course, ci) => (
+                      <li key={course.id} className="flex items-baseline gap-4 border-b border-dashed border-parchment/10 py-2.5 last:border-0">
+                        <span className="min-w-7 font-mono text-[12px] text-gold/80">{pad2(ci + 1)}</span>
+                        <span className="font-display text-[18px] leading-snug text-parchment">{course.title}</span>
                       </li>
                     ))}
-                    {school.courses.length > 5 && (
-                      <li className="text-[11px] text-[#9a9088] italic">
-                        + {school.courses.length - 5} more courses
-                      </li>
-                    )}
-                  </ul>
+                  </ol>
                 </div>
-                <div>
-                  <p className="uppercase tracking-[0.2em] text-[9px] font-bold text-[#c9923a] mb-3">
-                    Departments
-                  </p>
-                  <ul className="space-y-1.5">
+                <div className="bg-night-raised p-7">
+                  <p className="m-0 mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-gold">Departments</p>
+                  <ul className="m-0 flex list-none flex-col gap-2.5 p-0">
                     {school.departments.map((dept) => (
-                      <li
-                        key={dept.id}
-                        className="text-[12.5px] text-[#6b6459]"
-                      >
+                      <li key={dept.id} className="text-[15px] leading-snug text-parchment/80">
                         {dept.name}
                       </li>
                     ))}
                   </ul>
                 </div>
-                <div className="flex flex-col justify-between gap-4">
+                <div className="flex flex-col justify-between gap-6 bg-night-raised p-7">
                   <div>
-                    <p className="uppercase tracking-[0.2em] text-[9px] font-bold text-[#c9923a] mb-3">
-                      Certification &amp; WU
+                    <p className="m-0 mb-4 font-mono text-[11px] uppercase tracking-[0.22em] text-gold">
+                      Certificate &amp; WU
                     </p>
-                    <p
-                      className="text-[12.5px] text-[#6b6459]"
-                      style={{ lineHeight: 1.7 }}
-                    >
-                      {school.courses.length} courses ·{" "}
-                      {school.courses.reduce((n, c) => n + c.wuValue, 0)} WU
-                      available · counts toward the school certificate and the
-                      Natural Wellness Practitioner credential.
+                    <p className="m-0 text-[15px] leading-[1.7] text-parchment/80">
+                      {school.courses.length} courses · {wu} Wellness Units available. Counts toward the school
+                      certificate and the Natural Wellness Practitioner credential.
                     </p>
                   </div>
-                  <span
-                    className="inline-flex items-center gap-2 text-[12.5px] font-semibold"
-                    style={{ color: school.color }}
-                  >
-                    Enter the school →
-                  </span>
+                  <TextLink href={`/schools/${school.slug}`}>Read the course of study</TextLink>
                 </div>
               </div>
-            </Link>
+            </section>
           );
         })}
       </div>
+
+      <section className="border-t border-gold/20 bg-ink">
+        <div className="mx-auto flex max-w-campus flex-wrap items-center justify-between gap-6 px-6 py-14 sm:px-8">
+          <p className="m-0 max-w-2xl font-display text-[24px] leading-snug text-parchment">
+            Not sure where to begin? <em className="italic text-gold">Begin with the one that keeps calling.</em>
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <ButtonLink href="/admissions">Apply for Admission</ButtonLink>
+            <Link
+              href="/programs"
+              className="inline-flex min-h-12 items-center border border-parchment/40 px-6 text-[15px] text-parchment no-underline hover:border-parchment/70 hover:text-parchment"
+            >
+              Programs &amp; certificates
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

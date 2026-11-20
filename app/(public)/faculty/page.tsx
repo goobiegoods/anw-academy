@@ -3,6 +3,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getInitials } from "@/lib/utils";
 import AcademySeal from "@/components/ui/academy-seal";
+import { PageHero } from "@/components/anw";
 
 export const dynamic = "force-dynamic";
 
@@ -11,8 +12,6 @@ export const metadata = {
   description: "Practitioners, scholars, and healers who shape the Academy.",
 };
 
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
 
 export default async function FacultyDirectoryPage({
   searchParams,
@@ -41,158 +40,85 @@ export default async function FacultyDirectoryPage({
     : faculty;
 
   return (
-    <div className="w-full bg-[#faf8f4]">
-      {/* ── Hero ─────────────────────────────────────────────────────── */}
-      <div className="w-full py-20" style={{ backgroundColor: FOREST }}>
-        <div className="max-w-7xl mx-auto px-6 flex flex-col items-center text-center">
-          <AcademySeal size="sm" variant="light" />
-          <h1
-            className="font-playfair text-5xl md:text-6xl font-bold mt-5"
-            style={{ color: "#F3ECDA" }}
-          >
-            Our Faculty
-          </h1>
-          <p className="font-playfair italic text-[15px] text-white/60 mt-3">
-            Practitioners, scholars, and healers who shape the Academy.
-          </p>
-        </div>
-      </div>
+    <div className="w-full">
+      <PageHero
+        eyebrow="The Faculty · Practitioners & Scholars"
+        title="Taught by"
+        accent="people who practice."
+        lede={<p className="m-0">Practitioners, scholars and healers who shape the Academy, and who read your work.</p>}
+      />
 
-      {/* ── Filter bar ───────────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 pt-10">
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            href="/faculty"
-            className="text-[11px] font-semibold px-3.5 py-1.5 rounded-full border transition-colors"
-            style={
-              !schoolFilter
-                ? {
-                    backgroundColor: FOREST,
-                    color: "#F3ECDA",
-                    borderColor: FOREST,
-                  }
-                : { color: "#6b6459", borderColor: "#DDD5C5" }
-            }
-          >
-            All Schools
-          </Link>
-          {schools.map((s) => (
-            <Link
-              key={s.name}
-              href={`/faculty?school=${encodeURIComponent(s.name)}`}
-              className="text-[11px] font-semibold px-3.5 py-1.5 rounded-full border transition-colors"
-              style={
-                schoolFilter === s.name
-                  ? {
-                      backgroundColor: FOREST,
-                      color: "#F3ECDA",
-                      borderColor: FOREST,
+      {/* Filter */}
+      <nav aria-label="Filter by school" className="mx-auto max-w-campus px-6 pt-12 sm:px-8">
+        <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
+          {[{ name: "", label: "All schools" }, ...schools.map((s) => ({ name: s.name, label: s.name.replace("School of ", "") }))].map(
+            (s) => {
+              const active = (schoolFilter ?? "") === s.name;
+              return (
+                <li key={s.label}>
+                  <Link
+                    href={s.name ? `/faculty?school=${encodeURIComponent(s.name)}` : "/faculty"}
+                    aria-current={active ? "page" : undefined}
+                    className={
+                      active
+                        ? "inline-flex min-h-11 items-center border border-gold bg-gold px-4 text-[13px] font-medium text-night no-underline"
+                        : "inline-flex min-h-11 items-center border border-gold/30 px-4 text-[13px] text-parchment/80 no-underline hover:border-gold/60 hover:text-parchment"
                     }
-                  : { color: "#6b6459", borderColor: "#DDD5C5" }
-              }
-            >
-              {s.name.replace("School of ", "")}
-            </Link>
-          ))}
-        </div>
-      </div>
+                  >
+                    {s.label}
+                  </Link>
+                </li>
+              );
+            },
+          )}
+        </ul>
+      </nav>
 
-      {/* ── Cards ────────────────────────────────────────────────────── */}
-      <div className="max-w-7xl mx-auto px-6 py-10 pb-24">
+      <section className="mx-auto max-w-campus px-6 pb-24 pt-10 sm:px-8">
         {filtered.length === 0 ? (
-          <div className="bg-white border border-[#e2ddd5] rounded-2xl p-12 text-center">
-            <p className="text-sm text-[#6b6459]">
-              No faculty listed for this school yet — appointments are announced
-              each term.
+          <div className="flex flex-col items-center gap-4 border border-gold/20 bg-night-raised px-8 py-16 text-center">
+            <AcademySeal size="md" variant="gold" decorative />
+            <p className="m-0 max-w-md font-display text-[22px] leading-snug text-parchment">
+              No faculty are listed for this school yet.
             </p>
+            <p className="m-0 text-[15px] text-parchment/70">Appointments are announced each term.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid gap-px border border-gold/20 bg-gold/20 md:grid-cols-2 lg:grid-cols-3">
             {filtered.map((f) => (
-              <div
-                key={f.id}
-                className="bg-white border border-[#e2ddd5] rounded-2xl p-7 flex flex-col items-center text-center shadow-[0_1px_4px_rgba(0,0,0,0.05)]"
-              >
-                {/* Photo / initials */}
+              <article key={f.id} className="flex flex-col items-start gap-3 bg-night-raised p-8">
                 {f.photoUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    src={f.photoUrl}
-                    alt={f.name}
-                    className="w-24 h-24 rounded-full object-cover"
-                    style={{ border: `3px solid ${GOLD}` }}
-                  />
+                  <img src={f.photoUrl} alt={f.name} className="h-24 w-24 rounded-full border-2 border-gold object-cover" />
                 ) : (
-                  <div
-                    className="w-24 h-24 rounded-full flex items-center justify-center"
-                    style={{
-                      backgroundColor: FOREST,
-                      border: `3px solid ${GOLD}`,
-                    }}
+                  <span
+                    aria-hidden="true"
+                    className="flex h-24 w-24 items-center justify-center rounded-full border-2 border-gold bg-ink font-display text-[28px] text-gold"
                   >
-                    <span
-                      className="font-playfair font-bold text-2xl"
-                      style={{ color: GOLD }}
-                    >
-                      {getInitials(f.name)}
-                    </span>
-                  </div>
+                    {getInitials(f.name)}
+                  </span>
                 )}
-
-                <h2 className="font-playfair text-xl font-bold text-[#1a1a1a] mt-4">
-                  {f.name}
-                </h2>
-                <p className="font-playfair italic text-[13px] text-[#6b6459] mt-0.5">
-                  {f.title}
-                </p>
-
+                <h2 className="m-0 mt-2 font-display text-[26px] font-normal leading-tight text-parchment">{f.name}</h2>
+                <p className="m-0 font-display text-[17px] italic text-parchment/75">{f.title}</p>
                 {f.credentials.length > 0 && (
-                  <div className="flex flex-wrap justify-center gap-1.5 mt-3">
-                    {f.credentials.map((c) => (
-                      <span
-                        key={c}
-                        className="text-[10px] font-semibold px-2.5 py-0.5 rounded-full"
-                        style={{
-                          backgroundColor: "rgba(212,169,74,0.14)",
-                          color: "#8a6b30",
-                          border: "0.5px solid rgba(212,169,74,0.4)",
-                        }}
-                      >
-                        {c}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="m-0 font-mono text-[11.5px] tracking-[0.12em] text-gold">{f.credentials.join(" · ")}</p>
                 )}
-
                 {f.schools.length > 0 && (
-                  <div className="flex flex-wrap justify-center gap-1.5 mt-2.5">
-                    {f.schools.map((s) => (
-                      <span
-                        key={s}
-                        className="text-[9.5px] font-medium px-2 py-0.5 rounded"
-                        style={{
-                          backgroundColor: "rgba(28,51,39,0.08)",
-                          color: FOREST,
-                        }}
-                      >
-                        {s.replace("School of ", "")}
-                      </span>
-                    ))}
-                  </div>
+                  <p className="m-0 text-[13px] text-parchment/60">
+                    {f.schools.map((s) => s.replace("School of ", "")).join(" · ")}
+                  </p>
                 )}
-
                 <Link
                   href={`/faculty/${f.slug}`}
-                  className="mt-5 text-[13px] font-semibold px-5 py-2 rounded-full border transition-colors hover:bg-[#1C3327] hover:text-[#F3ECDA]"
-                  style={{ color: FOREST, borderColor: FOREST }}
+                  className="mt-auto inline-flex min-h-11 items-center pt-3 text-[14px] tracking-[0.06em] text-gold no-underline hover:text-gold-light"
                 >
-                  View Profile →
+                  Read the profile →
                 </Link>
-              </div>
+              </article>
             ))}
           </div>
         )}
-      </div>
+      </section>
     </div>
   );
 }

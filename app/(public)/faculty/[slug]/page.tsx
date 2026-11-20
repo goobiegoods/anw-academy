@@ -4,11 +4,10 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { prisma } from "@/lib/prisma";
 import { getInitials } from "@/lib/utils";
+import { Eyebrow, SchoolSigil, schoolPresentation } from "@/components/anw";
 
 export const dynamic = "force-dynamic";
 
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
 
 export default async function FacultyProfilePage({
   params,
@@ -41,185 +40,134 @@ export default async function FacultyProfilePage({
   ]);
 
   return (
-    <div className="w-full bg-[#faf8f4]">
-      {/* ── Header ───────────────────────────────────────────────────── */}
-      <div className="w-full py-16" style={{ backgroundColor: FOREST }}>
-        <div className="max-w-4xl mx-auto px-6">
+    <div className="w-full">
+      <section className="anw-starfield border-b border-gold/20">
+        <div className="mx-auto max-w-campus px-6 pb-16 pt-12 sm:px-8">
           <Link
             href="/faculty"
-            className="text-[12px] text-white/50 hover:text-white/80 transition-colors"
+            className="inline-flex min-h-11 items-center font-mono text-[12px] tracking-[0.16em] text-gold no-underline hover:text-gold-light"
           >
-            ← Faculty Directory
+            ← THE FACULTY
           </Link>
-          <div className="flex items-center gap-8 mt-6 flex-wrap">
+          <div className="mt-8 flex flex-wrap items-center gap-10">
             {faculty.photoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img
                 src={faculty.photoUrl}
                 alt={faculty.name}
-                className="w-32 h-32 rounded-full object-cover flex-shrink-0"
-                style={{ border: `4px solid ${GOLD}` }}
+                className="h-40 w-40 flex-shrink-0 rounded-full border-[3px] border-gold object-cover shadow-[0_0_0_10px_rgba(217,181,101,0.08)]"
               />
             ) : (
-              <div
-                className="w-32 h-32 rounded-full flex items-center justify-center flex-shrink-0"
-                style={{
-                  backgroundColor: "rgba(212,169,74,0.15)",
-                  border: `4px solid ${GOLD}`,
-                }}
+              <span
+                aria-hidden="true"
+                className="flex h-40 w-40 flex-shrink-0 items-center justify-center rounded-full border-[3px] border-gold bg-ink font-display text-[48px] text-gold"
               >
-                <span
-                  className="font-playfair font-bold text-4xl"
-                  style={{ color: GOLD }}
-                >
-                  {getInitials(faculty.name)}
-                </span>
-              </div>
+                {getInitials(faculty.name)}
+              </span>
             )}
             <div className="min-w-0">
-              <h1
-                className="font-playfair text-4xl md:text-5xl font-bold"
-                style={{ color: "#F3ECDA" }}
-              >
+              <Eyebrow>Member of the Faculty</Eyebrow>
+              <h1 className="m-0 mt-3 font-display text-[clamp(40px,5vw,68px)] font-normal leading-[1] text-parchment">
                 {faculty.name}
               </h1>
-              <p className="font-playfair italic text-[16px] text-white/65 mt-1.5">
-                {faculty.title}
-              </p>
+              <p className="m-0 mt-3 font-display text-[22px] italic text-gold">{faculty.title}</p>
               {faculty.credentials.length > 0 && (
-                <div className="flex flex-wrap gap-2 mt-3">
-                  {faculty.credentials.map((c) => (
-                    <span
-                      key={c}
-                      className="text-[10.5px] font-semibold px-3 py-1 rounded-full"
-                      style={{
-                        backgroundColor: "rgba(212,169,74,0.18)",
-                        color: GOLD,
-                        border: "0.5px solid rgba(212,169,74,0.45)",
-                      }}
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
+                <p className="m-0 mt-3 font-mono text-[12px] tracking-[0.14em] text-parchment/75">
+                  {faculty.credentials.join(" · ")}
+                </p>
               )}
             </div>
           </div>
         </div>
-      </div>
+      </section>
 
-      <div className="max-w-4xl mx-auto px-6 py-14 space-y-12">
-        {/* ── Bio ────────────────────────────────────────────────────── */}
-        <div className="prose prose-sm max-w-none text-[14px] text-[#3a3028] leading-relaxed [&>p]:mb-4">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {faculty.bio}
-          </ReactMarkdown>
+      <div className="mx-auto grid max-w-campus gap-14 px-6 py-20 sm:px-8 lg:grid-cols-[1.5fr_1fr]">
+        <div className="anw-paper border border-parchment-rule p-[clamp(24px,4vw,48px)] shadow-letter">
+          <div className="flex flex-wrap justify-between gap-3 border-b-[3px] border-double border-ink pb-4 font-mono text-[12px] uppercase tracking-[0.14em] text-sepia">
+            <span>Faculty Record</span>
+            <span>{faculty.name}</span>
+          </div>
+          <div className="anw-typed mt-6 max-w-none text-[15px] text-ink [&_a]:text-copper-deep [&_li]:mb-2 [&_p]:mb-4 [&_ul]:list-disc [&_ul]:pl-5">
+            <ReactMarkdown remarkPlugins={[remarkGfm]}>{faculty.bio}</ReactMarkdown>
+          </div>
         </div>
 
-        {/* ── Specializations ────────────────────────────────────────── */}
-        {faculty.specializations.length > 0 && (
-          <div>
-            <p
-              className="text-[10px] uppercase tracking-[0.25em] font-bold mb-3"
-              style={{ color: "#8a6b30" }}
-            >
-              Specializations
-            </p>
-            <div className="flex flex-wrap gap-2">
-              {faculty.specializations.map((s) => (
-                <span
-                  key={s}
-                  className="text-[12px] font-medium px-3.5 py-1.5 rounded-full bg-white border border-[#DDD5C5] text-[#3a3028]"
-                >
-                  {s}
-                </span>
-              ))}
-            </div>
-          </div>
-        )}
+        <aside className="flex flex-col gap-10">
+          {faculty.specializations.length > 0 && (
+            <section>
+              <Eyebrow className="mb-4">Specializations</Eyebrow>
+              <ul className="m-0 flex list-none flex-col p-0">
+                {faculty.specializations.map((sp) => (
+                  <li key={sp} className="border-b border-gold/15 py-2.5 font-display text-[19px] text-parchment">
+                    {sp}
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-        {/* ── Teaches In ─────────────────────────────────────────────── */}
-        {schools.length > 0 && (
-          <div>
-            <p
-              className="text-[10px] uppercase tracking-[0.25em] font-bold mb-3"
-              style={{ color: "#8a6b30" }}
-            >
-              Teaches In
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {schools.map((s) => (
-                <Link key={s.id} href={`/schools/${s.slug}`}>
-                  <div className="bg-white border border-[#e2ddd5] rounded-xl px-5 py-4 flex items-center gap-3 hover:shadow-[0_4px_12px_rgba(0,0,0,0.07)] transition-all">
-                    <span className="text-xl">{s.icon}</span>
-                    <span className="font-playfair font-bold text-[14px] text-[#1a1a1a]">
-                      {s.name}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
+          {schools.length > 0 && (
+            <section>
+              <Eyebrow className="mb-4">Teaches in</Eyebrow>
+              <div className="flex flex-col gap-px border border-gold/20 bg-gold/20">
+                {schools.map((sc) => {
+                  const pres = schoolPresentation(sc.slug, sc.order);
+                  return (
+                    <Link
+                      key={sc.id}
+                      href={`/schools/${sc.slug}`}
+                      className="flex min-h-14 items-center gap-4 bg-night-raised px-5 py-3 text-parchment no-underline hover:bg-ink"
+                    >
+                      <SchoolSigil sigil={pres.sigil} size={28} color="#D9B565" />
+                      <span className="font-display text-[18px]">{sc.name}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            </section>
+          )}
 
-        {/* ── Curricula ──────────────────────────────────────────────── */}
-        {courses.length > 0 && (
-          <div>
-            <p
-              className="text-[10px] uppercase tracking-[0.25em] font-bold mb-3"
-              style={{ color: "#8a6b30" }}
-            >
-              Curricula
-            </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              {courses.map((c) => (
-                <div
-                  key={c.id}
-                  className="bg-white border border-[#e2ddd5] rounded-xl overflow-hidden"
-                >
-                  <div
-                    className="h-1"
-                    style={{ backgroundColor: c.school.color }}
-                  />
-                  <div className="px-5 py-4">
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-[#9a9088] mb-1">
+          {courses.length > 0 && (
+            <section>
+              <Eyebrow className="mb-4">Courses</Eyebrow>
+              <ul className="m-0 flex list-none flex-col p-0">
+                {courses.map((c) => (
+                  <li key={c.id} className="border-b border-gold/15 py-3">
+                    <span className="block font-mono text-[11px] uppercase tracking-[0.14em] text-parchment/60">
                       {c.school.name.replace("School of ", "")}
-                    </p>
-                    <p className="font-playfair font-bold text-[14px] text-[#1a1a1a] leading-snug">
-                      {c.title}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
+                    </span>
+                    <span className="mt-1 block font-display text-[18px] leading-snug text-parchment">{c.title}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
-        {/* ── Links ──────────────────────────────────────────────────── */}
-        {(faculty.linkedinUrl || faculty.personalWebsite) && (
-          <div className="flex items-center gap-4">
-            {faculty.linkedinUrl && (
-              <a
-                href={faculty.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13px] font-medium text-[#4a7c59] hover:underline"
-              >
-                LinkedIn →
-              </a>
-            )}
-            {faculty.personalWebsite && (
-              <a
-                href={faculty.personalWebsite}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-[13px] font-medium text-[#4a7c59] hover:underline"
-              >
-                Website →
-              </a>
-            )}
-          </div>
-        )}
+          {(faculty.linkedinUrl || faculty.personalWebsite) && (
+            <div className="flex flex-wrap items-center gap-6">
+              {faculty.linkedinUrl && (
+                <a
+                  href={faculty.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-[14px] text-gold no-underline hover:text-gold-light"
+                >
+                  LinkedIn →
+                </a>
+              )}
+              {faculty.personalWebsite && (
+                <a
+                  href={faculty.personalWebsite}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center text-[14px] text-gold no-underline hover:text-gold-light"
+                >
+                  Website →
+                </a>
+              )}
+            </div>
+          )}
+        </aside>
       </div>
     </div>
   );
