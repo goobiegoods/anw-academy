@@ -1,32 +1,46 @@
 import { cn } from "@/lib/utils";
 
-export type SealSize = "sm" | "md" | "lg" | "xl";
-export type SealVariant = "dark" | "gold" | "light";
+export type SealSize = "xs" | "sm" | "md" | "lg" | "xl";
+export type SealVariant = "dark" | "gold" | "light" | "paper" | "foil";
 
-const SIZE_PX: Record<SealSize, number> = { sm: 40, md: 80, lg: 120, xl: 200 };
+const SIZE_PX: Record<SealSize, number> = { xs: 32, sm: 44, md: 80, lg: 120, xl: 200 };
 
-const VARIANT_COLORS: Record<SealVariant, { fill: string; ink: string }> = {
-  dark: { fill: "#1C3327", ink: "#D4A94A" },
-  gold: { fill: "transparent", ink: "#D4A94A" },
-  light: { fill: "transparent", ink: "#FFFFFF" },
+const VARIANT_COLORS: Record<SealVariant, { fill: string; ink: string; soft: string }> = {
+  dark: { fill: "#122018", ink: "#D9B565", soft: "#D9B565" },
+  gold: { fill: "transparent", ink: "#D9B565", soft: "#D9B565" },
+  light: { fill: "transparent", ink: "#F7F2E4", soft: "#F7F2E4" },
+  paper: { fill: "transparent", ink: "#122018", soft: "#122018" },
+  foil: { fill: "#D9B565", ink: "#6E5420", soft: "#8A6A2E" },
 };
+
+/** The sprig at the centre of the seal, drawn in the 520-unit hero space. */
+const SPRIG_PATHS = [
+  "M260 316 C 260 270, 260 236, 260 200",
+  "M260 288 C 238 280, 222 262, 218 240 C 240 244, 256 262, 260 288",
+  "M260 262 C 282 254, 298 236, 302 214 C 280 218, 264 236, 260 262",
+  "M260 234 C 244 226, 236 212, 236 196 C 252 202, 260 216, 260 234",
+];
 
 /**
  * The official seal of the Academy of Natural Wellness.
- * Pure SVG — sharp at every size, no external assets.
+ * Pure SVG: sharp at every size, no external assets.
  */
 export default function AcademySeal({
   size = "md",
   variant = "gold",
   className,
+  decorative = false,
 }: {
   size?: SealSize;
   variant?: SealVariant;
   className?: string;
+  /** Hide from assistive tech when the seal sits beside the written name. */
+  decorative?: boolean;
 }) {
   const px = SIZE_PX[size];
-  const { fill, ink } = VARIANT_COLORS[variant];
+  const { fill, ink, soft } = VARIANT_COLORS[variant];
   const uid = `anw-seal-${variant}`;
+  const detailed = px >= 64;
 
   return (
     <svg
@@ -36,119 +50,189 @@ export default function AcademySeal({
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={cn("flex-shrink-0 select-none", className)}
-      role="img"
-      aria-label="Seal of the Academy of Natural Wellness — Established 2026"
+      {...(decorative
+        ? { "aria-hidden": true }
+        : { role: "img", "aria-label": "Seal of the Academy of Natural Wellness, established MMXXVI" })}
     >
       <defs>
-        {/* Full circle, starting at top, clockwise — for the outer ring text */}
-        <path
-          id={`${uid}-ring`}
-          d="M 100,16 a 84,84 0 1,1 -0.02,0"
-        />
-        {/* Bottom arc, left → right through the bottom — for the motto */}
-        <path id={`${uid}-motto`} d="M 56,126 A 56,56 0 0 0 144,126" />
+        {/* Top arc (200°, clockwise) for the name */}
+        <path id={`${uid}-name`} d="M 22.2,113.7 A 79,79 0 1,1 177.8,113.7" />
+        {/* Bottom arc (left to right through the bottom) for the motto */}
+        <path id={`${uid}-motto`} d="M 27.3,142 A 84,84 0 0,0 172.7,142" />
       </defs>
 
-      {/* Ground disc */}
       <circle cx="100" cy="100" r="98" fill={fill} />
+      <circle cx="100" cy="100" r="96" stroke={ink} strokeWidth={detailed ? 2.5 : 5} />
+      {detailed && <circle cx="100" cy="100" r="91" stroke={ink} strokeWidth="0.75" />}
 
-      {/* Outer double ring */}
-      <circle cx="100" cy="100" r="97" stroke={ink} strokeWidth="2.5" />
-      <circle cx="100" cy="100" r="92" stroke={ink} strokeWidth="0.75" />
+      {detailed ? (
+        <>
+          <text
+            fill={ink}
+            fontSize="11.5"
+            fontFamily="'EB Garamond', Garamond, Georgia, serif"
+            fontWeight="500"
+            letterSpacing="1.6"
+          >
+            <textPath href={`#${uid}-name`} startOffset="50%" textAnchor="middle">
+              ACADEMY OF NATURAL WELLNESS
+            </textPath>
+          </text>
+          <text
+            fill={soft}
+            fontSize="10"
+            fontFamily="'EB Garamond', Garamond, Georgia, serif"
+            fontStyle="italic"
+            letterSpacing="0.6"
+          >
+            <textPath href={`#${uid}-motto`} startOffset="50%" textAnchor="middle">
+              Natura Sanat · Sapientia Docet
+            </textPath>
+          </text>
+          <circle cx="100" cy="100" r="68" stroke={ink} strokeWidth="1" />
+          <circle cx="100" cy="100" r="64" stroke={ink} strokeWidth="0.5" strokeDasharray="1.5 3.5" />
+          <g fill={ink}>
+            <circle cx="24.5" cy="128" r="1.6" />
+            <circle cx="175.5" cy="128" r="1.6" />
+          </g>
+        </>
+      ) : (
+        <circle cx="100" cy="100" r="78" stroke={ink} strokeWidth="2" />
+      )}
 
-      {/* Ring text */}
-      <text
-        fill={ink}
-        fontSize="11"
-        fontFamily="'Playfair Display', Georgia, serif"
-        fontWeight="600"
-        letterSpacing="3.2"
-      >
-        <textPath href={`#${uid}-ring`} startOffset="0">
-          ACADEMY OF NATURAL WELLNESS · ESTABLISHED 2026 ·
-        </textPath>
-      </text>
-
-      {/* Inner decorative ring */}
-      <circle cx="100" cy="100" r="70" stroke={ink} strokeWidth="1.25" />
-      <circle
-        cx="100"
-        cy="100"
-        r="66"
+      <g
+        transform="translate(100 96) scale(0.5) translate(-260 -260)"
         stroke={ink}
-        strokeWidth="0.6"
-        strokeDasharray="2.5 3.5"
-      />
-
-      {/* ── Botanical leaf motif ─────────────────────────────────────── */}
-      <g stroke={ink} strokeWidth="1.6" strokeLinecap="round" fill="none">
-        {/* Stem */}
-        <path d="M 100,116 C 100,102 100,84 100,60" />
-        {/* Top bud */}
-        <path
-          d="M 100,60 C 95,54 95,46 100,40 C 105,46 105,54 100,60 Z"
-          fill={ink}
-          fillOpacity="0.9"
-          strokeWidth="1"
-        />
-        {/* Upper leaf pair */}
-        <path d="M 100,74 C 91,72 84,66 82,56 C 92,58 99,65 100,74 Z" />
-        <path d="M 100,74 C 109,72 116,66 118,56 C 108,58 101,65 100,74 Z" />
-        {/* Middle leaf pair */}
-        <path d="M 100,92 C 89,90 80,83 77,71 C 89,74 98,82 100,92 Z" />
-        <path d="M 100,92 C 111,90 120,83 123,71 C 111,74 102,82 100,92 Z" />
-        {/* Lower leaf pair */}
-        <path d="M 100,110 C 88,108 78,100 75,87 C 88,90 98,99 100,110 Z" />
-        <path d="M 100,110 C 112,108 122,100 125,87 C 112,90 102,99 100,110 Z" />
+        strokeWidth={detailed ? 3.2 : 7}
+        strokeLinecap="round"
+        fill="none"
+      >
+        {SPRIG_PATHS.map((d) => (
+          <path key={d} d={d} />
+        ))}
       </g>
 
-      {/* ANW monogram */}
-      <text
-        x="100"
-        y="138"
-        textAnchor="middle"
-        fill={ink}
-        fontSize="21"
-        fontFamily="'Playfair Display', Georgia, serif"
-        fontWeight="700"
-        letterSpacing="5"
-      >
-        ANW
-      </text>
+      {detailed && (
+        <text
+          x="100"
+          y="146"
+          textAnchor="middle"
+          fill={soft}
+          fontFamily="'IBM Plex Mono', ui-monospace, monospace"
+          fontSize="7"
+          letterSpacing="2.4"
+        >
+          MMXXVI
+        </text>
+      )}
+    </svg>
+  );
+}
 
-      {/* Motto arc */}
-      <text
-        fill={ink}
-        fontSize="6.5"
-        fontFamily="'Playfair Display', Georgia, serif"
-        fontWeight="600"
-        letterSpacing="0.8"
-      >
-        <textPath href={`#${uid}-motto`} startOffset="50%" textAnchor="middle">
-          NATURA SANAT · SAPIENTIA DOCET
+const NUMERALS = ["I", "II", "III", "IV", "V", "VI"];
+const ORBIT_POINTS: [number, number][] = [
+  [260, 64],
+  [430, 162],
+  [430, 358],
+  [260, 456],
+  [90, 358],
+  [90, 162],
+];
+
+/**
+ * The hero seal: the Academy seal ringed by the six schools, turning very
+ * slowly, with numerals that fade in and out like breath. Motion stops under
+ * prefers-reduced-motion.
+ */
+export function OrbitSeal({
+  className,
+  label = "The Academy seal, ringed by the numerals of the six schools",
+}: {
+  className?: string;
+  label?: string;
+}) {
+  return (
+    <svg
+      viewBox="0 0 520 520"
+      className={cn("h-auto w-full", className)}
+      role="img"
+      aria-label={label}
+    >
+      <defs>
+        <radialGradient id="anw-orbit-glow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#D9B565" stopOpacity="0.35" />
+          <stop offset="60%" stopColor="#D9B565" stopOpacity="0.06" />
+          <stop offset="100%" stopColor="#D9B565" stopOpacity="0" />
+        </radialGradient>
+        <path id="anw-orbit-top" d="M 140,260 A 120,120 0 0 1 380,260" />
+        <path id="anw-orbit-bottom" d="M 150,272 A 110,110 0 0 0 370,272" />
+      </defs>
+      <circle className="anw-breath" cx="260" cy="260" r="250" fill="url(#anw-orbit-glow)" />
+      <circle
+        className="anw-orbit-rev"
+        cx="260"
+        cy="260"
+        r="228"
+        fill="none"
+        stroke="#D9B565"
+        strokeOpacity="0.25"
+        strokeDasharray="2 8"
+      />
+      <circle cx="260" cy="260" r="196" fill="none" stroke="#D9B565" strokeOpacity="0.25" />
+      <g className="anw-orbit">
+        <g fill="#0B1510" stroke="#D9B565" strokeWidth="1" strokeOpacity="0.35">
+          {ORBIT_POINTS.map(([x, y]) => (
+            <circle key={`${x}-${y}`} cx={x} cy={y} r="22" />
+          ))}
+        </g>
+        <g fill="#D9B565" fontFamily="'EB Garamond', Garamond, serif" fontSize="17" textAnchor="middle">
+          {ORBIT_POINTS.map(([x, y], i) => (
+            <text
+              key={NUMERALS[i]}
+              className="anw-fade"
+              x={x}
+              y={y + 6}
+              style={{ animationDelay: `${i * 1.5}s` }}
+            >
+              {NUMERALS[i]}
+            </text>
+          ))}
+        </g>
+      </g>
+      <circle cx="260" cy="260" r="150" fill="#122018" stroke="#D9B565" strokeWidth="3" />
+      <circle cx="260" cy="260" r="138" fill="none" stroke="#D9B565" strokeWidth="1" />
+      <circle cx="260" cy="260" r="92" fill="none" stroke="#D9B565" strokeWidth="1" />
+      <text fill="#D9B565" fontFamily="'EB Garamond', Garamond, serif" fontSize="15" letterSpacing="4">
+        <textPath href="#anw-orbit-top" startOffset="50%" textAnchor="middle">
+          ACADEMY OF NATURAL WELLNESS
         </textPath>
       </text>
-
-      {/* Flanking stars beside the monogram */}
       <text
-        x="70"
-        y="137"
-        textAnchor="middle"
-        fill={ink}
-        fontSize="9"
-        fontFamily="Georgia, serif"
+        fill="#D9B565"
+        fontFamily="'EB Garamond', Garamond, serif"
+        fontStyle="italic"
+        fontSize="14"
+        letterSpacing="2"
       >
-        ✦
+        <textPath href="#anw-orbit-bottom" startOffset="50%" textAnchor="middle">
+          Natura Sanat · Sapientia Docet
+        </textPath>
       </text>
+      <g fill="none" stroke="#D9B565" strokeWidth="2" strokeLinecap="round">
+        {SPRIG_PATHS.map((d) => (
+          <path key={d} d={d} />
+        ))}
+      </g>
       <text
-        x="130"
-        y="137"
+        x="260"
+        y="352"
         textAnchor="middle"
-        fill={ink}
-        fontSize="9"
-        fontFamily="Georgia, serif"
+        fill="#D9B565"
+        fontFamily="'IBM Plex Mono', monospace"
+        fontSize="11"
+        letterSpacing="4"
       >
-        ✦
+        MMXXVI
       </text>
     </svg>
   );
@@ -163,11 +247,8 @@ export function AcademyMotto({
   color?: string;
 }) {
   return (
-    <span
-      className={cn("font-playfair italic tracking-[0.14em]", className)}
-      style={{ color }}
-    >
-      Natura Sanat, Sapientia Docet
+    <span className={cn("font-display italic tracking-[0.08em]", className)} style={{ color }}>
+      Natura Sanat · Sapientia Docet
     </span>
   );
 }

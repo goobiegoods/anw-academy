@@ -1,16 +1,43 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@300;400;500&family=Inter:wght@400;500;600;700&family=Caveat:wght@400;500;600&display=swap');
+/*
+ * Fonts are loaded with a stylesheet link (here and in app/layout.tsx)
+ * rather than next/font/google, so builds never need to download fonts.
+ * EB Garamond (display) · Space Grotesk (UI) · IBM Plex Mono (labels,
+ * typewriter) · Pinyon Script (signatures and margin notes only).
+ */
+@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Space+Grotesk:wght@400;500;600&display=swap');
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 
 :root {
+  /* Brand */
+  --anw-ink: #122018;
+  --anw-night: #0B1510;
+  --anw-night-raised: #0F1B14;
+  --anw-night-deep: #070E0A;
+  --anw-parchment: #F7F2E4;
+  --anw-paper: #FBF8EE;
+  --anw-vellum: #E6DCC2;
+  --anw-gold: #D9B565;
+  --anw-gold-light: #F0D58C;
+  --anw-copper: #A8582E;
+  --anw-copper-deep: #8E4824;
+  --anw-sepia: #5A5A48;
+  --anw-rule: rgba(217, 181, 101, 0.18);
+
+  --font-display: 'EB Garamond', Garamond, Georgia, serif;
+  --font-ui: 'Space Grotesk', system-ui, sans-serif;
+  --font-type: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-script: 'Pinyon Script', cursive;
+
+  /* Legacy names, re-pointed at the brand so older screens harmonise */
   --cream: #faf8f4;
   --cream2: #f5f1ea;
   --cream3: #ede8de;
   --green: #4a7c59;
   --green-light: #6aab7e;
   --green-deep: #2d5240;
-  --gold: #c9923a;
-  --gold-light: #e8b45a;
+  --gold: #D9B565;
+  --gold-light: #F0D58C;
   --text: #1a1a1a;
   --text-muted: #6b6459;
   --border: #e2ddd5;
@@ -30,31 +57,216 @@ body {
   overflow-x: hidden;
   background: var(--cream);
   color: var(--text);
-  font-family: 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--font-display);
 }
 
-.font-playfair {
-  font-family: 'Playfair Display', serif;
+.font-playfair,
+.font-display {
+  font-family: var(--font-display);
 }
 
 .font-mono {
-  font-family: 'DM Mono', monospace;
+  font-family: var(--font-type);
 }
 
 .font-inter {
-  font-family: 'Inter', 'DM Sans', sans-serif;
+  font-family: var(--font-ui);
 }
 
-.font-caveat {
-  font-family: 'Caveat', cursive;
+/* Handwriting is reserved for signatures and margin notes. */
+.font-caveat,
+.font-script {
+  font-family: var(--font-script);
+  font-weight: 400;
 }
 
-/* ── Print styles for official documents (transcript, diploma) ─────────── */
+::selection {
+  background: rgba(217, 181, 101, 0.35);
+  color: inherit;
+}
+
+/* ── Surfaces ──────────────────────────────────────────────────────────── */
+
+/* The night campus: deep green with a few still stars and a warm glow. */
+.anw-night {
+  background-color: var(--anw-night);
+  color: var(--anw-parchment);
+}
+
+.anw-starfield {
+  background-color: var(--anw-night);
+  background-image:
+    radial-gradient(1.5px 1.5px at 12% 18%, rgba(247, 242, 228, 0.7), transparent),
+    radial-gradient(1px 1px at 28% 62%, rgba(247, 242, 228, 0.5), transparent),
+    radial-gradient(1.2px 1.2px at 46% 12%, rgba(217, 181, 101, 0.8), transparent),
+    radial-gradient(1px 1px at 63% 74%, rgba(247, 242, 228, 0.5), transparent),
+    radial-gradient(1.5px 1.5px at 82% 22%, rgba(247, 242, 228, 0.6), transparent),
+    radial-gradient(1px 1px at 91% 58%, rgba(217, 181, 101, 0.7), transparent),
+    radial-gradient(1px 1px at 7% 84%, rgba(247, 242, 228, 0.4), transparent),
+    radial-gradient(1.2px 1.2px at 38% 88%, rgba(247, 242, 228, 0.45), transparent),
+    radial-gradient(ellipse 60% 70% at 72% 50%, rgba(217, 181, 101, 0.12), transparent 70%),
+    radial-gradient(ellipse 80% 60% at 20% 100%, rgba(18, 32, 24, 1), transparent);
+}
+
+/* A lamp-glow wash for the top of a study page. */
+.anw-lamplight {
+  background-image: radial-gradient(ellipse 60% 40% at 70% 0%, rgba(217, 181, 101, 0.10), transparent 70%);
+}
+
+/* Lesson-letter paper: warm stock with a faint tooth. */
+.anw-paper {
+  background-color: var(--anw-paper);
+  color: var(--anw-ink);
+  background-image:
+    radial-gradient(circle at 20% 15%, rgba(201, 186, 148, 0.10), transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(201, 186, 148, 0.12), transparent 45%),
+    repeating-linear-gradient(0deg, rgba(18, 32, 24, 0.012) 0 1px, transparent 1px 3px);
+}
+
+/* The desk the letters sit on. */
+.anw-desk {
+  background-color: var(--anw-vellum);
+  color: var(--anw-ink);
+}
+
+/* Ruled writing paper for "write back" textareas. */
+.anw-ruled {
+  background-color: var(--anw-paper);
+  background-image: repeating-linear-gradient(180deg, transparent 0, transparent 27px, #E6DCC2 27px, #E6DCC2 28px);
+  line-height: 28px;
+}
+
+/* Typewriter text: Plex Mono set loosely, the way a lesson letter was typed. */
+.anw-typed {
+  font-family: var(--font-type);
+  line-height: 1.95;
+}
+
+/* Diploma double rule. */
+.anw-double-rule {
+  border-bottom: 3px double currentColor;
+}
+
+/* ── Motion ────────────────────────────────────────────────────────────
+ * Slow, quiet and always optional. Every class below stops completely
+ * under prefers-reduced-motion (see the end of this file).
+ */
+@keyframes anwSpin { to { transform: rotate(360deg); } }
+@keyframes anwBreath { 0%, 100% { opacity: .5; } 50% { opacity: 1; } }
+@keyframes anwFade { 0%, 100% { opacity: .18; } 50% { opacity: .7; } }
+@keyframes anwRise {
+  0% { transform: translateY(0); opacity: 0; }
+  25% { opacity: .7; }
+  100% { transform: translateY(-220px); opacity: 0; }
+}
+@keyframes anwRiseShort {
+  0% { transform: translateY(0); opacity: 0; }
+  30% { opacity: .8; }
+  100% { transform: translateY(-160px); opacity: 0; }
+}
+@keyframes anwFlicker {
+  0%, 100% { opacity: .9; } 20% { opacity: .6; } 40% { opacity: 1; } 60% { opacity: .75; } 80% { opacity: .95; }
+}
+@keyframes anwBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(2px); } }
+@keyframes anwWrite { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(6deg); } }
+@keyframes anwFlip {
+  0%, 70% { transform: scaleX(1); }
+  85% { transform: scaleX(-1); }
+  100% { transform: scaleX(-1); opacity: 0; }
+}
+@keyframes anwStep { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+@keyframes anwReach { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes anwTwinkle { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }
+@keyframes anwDrift { 0%, 100% { transform: translateX(-40px); } 50% { transform: translateX(40px); } }
+@keyframes anwSway { 0%, 100% { transform: rotate(-1.2deg); } 50% { transform: rotate(1.2deg); } }
+@keyframes anwRipple {
+  0% { transform: scale(.4); opacity: .7; }
+  100% { transform: scale(1.8); opacity: 0; }
+}
+@keyframes anwFirefly {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 1; }
+  50% { transform: translate(14px, -10px); opacity: .2; }
+  70% { opacity: .9; }
+  85% { transform: translate(-8px, -18px); }
+}
+@keyframes anwSteam {
+  0% { transform: translateY(0) scaleX(1); opacity: 0; }
+  30% { opacity: .5; }
+  100% { transform: translateY(-26px) scaleX(1.6); opacity: 0; }
+}
+@keyframes anwPendulum { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
+@keyframes anwRain { 0% { transform: translateY(-40px); } 100% { transform: translateY(60px); } }
+@keyframes anwReel { to { transform: rotate(360deg); } }
+@keyframes anwShimmer { 0%, 100% { opacity: .35; } 50% { opacity: .75; } }
+@keyframes anwSettle {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.anw-orbit { transform-box: view-box; transform-origin: 50% 50%; animation: anwSpin 160s linear infinite; }
+.anw-orbit-rev { transform-box: view-box; transform-origin: 50% 50%; animation: anwSpin 240s linear infinite reverse; }
+.anw-breath { animation: anwBreath 8s ease-in-out infinite; }
+.anw-breath-slow { animation: anwBreath 11s ease-in-out infinite; }
+.anw-fade { animation: anwFade 9s ease-in-out infinite; }
+.anw-mote { animation: anwRise 14s ease-in-out infinite; }
+.anw-mote-short { animation: anwRiseShort 9s ease-in-out infinite; }
+.anw-flicker { animation: anwFlicker 2.6s ease-in-out infinite; }
+.anw-bob { transform-box: fill-box; transform-origin: center; animation: anwBob 5s ease-in-out infinite; }
+.anw-write { transform-box: fill-box; transform-origin: top left; animation: anwWrite 1.4s ease-in-out infinite; }
+.anw-flip { animation: anwFlip 9s ease-in-out infinite; }
+.anw-step { animation: anwStep .9s ease-in-out infinite; }
+.anw-reach { animation: anwReach 6s ease-in-out infinite; }
+.anw-twinkle { animation: anwTwinkle 4s ease-in-out infinite; }
+.anw-drift { animation: anwDrift 30s ease-in-out infinite; }
+.anw-drift-slow { animation: anwDrift 44s ease-in-out infinite reverse; }
+.anw-sway { transform-box: fill-box; transform-origin: 50% 100%; animation: anwSway 9s ease-in-out infinite; }
+.anw-ripple { transform-box: fill-box; transform-origin: center; animation: anwRipple 6s ease-out infinite; }
+.anw-firefly { animation: anwFirefly 11s ease-in-out infinite; }
+.anw-steam { transform-box: fill-box; transform-origin: 50% 100%; animation: anwSteam 4.5s ease-out infinite; }
+.anw-pendulum { transform-box: fill-box; transform-origin: 50% 0; animation: anwPendulum 2.4s ease-in-out infinite; }
+.anw-rain { animation: anwRain 1.4s linear infinite; }
+.anw-reel { transform-box: fill-box; transform-origin: center; animation: anwReel 3.2s linear infinite; }
+.anw-reel-paused { animation-play-state: paused; }
+.anw-shimmer { animation: anwShimmer 7s ease-in-out infinite; }
+.anw-settle { animation: anwSettle .7s ease-out both; }
+
+html {
+  scroll-behavior: smooth;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(155, 140, 110, 0.45);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(155, 140, 110, 0.7);
+}
+
+:focus-visible {
+  outline: 2px solid var(--anw-gold);
+  outline-offset: 3px;
+}
+
+.anw-paper :focus-visible,
+.anw-desk :focus-visible {
+  outline-color: var(--anw-copper-deep);
+}
+
+/* Print styles for official documents (transcript, diploma) */
 @media print {
   .print-hidden {
     display: none !important;
@@ -69,7 +281,7 @@ h1, h2, h3, h4, h5, h6 {
     box-shadow: none !important;
   }
   body {
-    background: #F5F0E8 !important;
+    background: #FBF8EE !important;
   }
   @page {
     size: A4 portrait;
@@ -77,51 +289,21 @@ h1, h2, h3, h4, h5, h6 {
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-::-webkit-scrollbar {
-  width: 6px;
-}
-::-webkit-scrollbar-track {
-  background: var(--cream2);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--text-muted);
-}
-
-:focus-visible {
-  outline: 2px solid var(--green);
-  outline-offset: 2px;
-}
-
 @keyframes ticker {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 @keyframes marquee {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 .animate-marquee {
   animation: marquee 35s linear infinite;
 }
 
+/* Reduced motion: everything stands still, in its resting state. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -132,5 +314,19 @@ html {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+
+  [class*="anw-"] {
+    animation: none !important;
+  }
+
+  /* Elements that only exist to move are hidden rather than frozen mid-flight. */
+  .anw-mote,
+  .anw-mote-short,
+  .anw-firefly,
+  .anw-steam,
+  .anw-rain,
+  .anw-walker {
+    opacity: 0 !important;
   }
 }
