@@ -30,39 +30,39 @@ export default function DirectoryProfileForm({
   return (
     <div className="space-y-8 max-w-2xl">
       <div>
-        <h1 className="font-playfair text-3xl font-bold text-[#1a1a1a]">
+        <h1 className="font-display text-3xl font-medium text-ink">
           Directory Profile
         </h1>
-        <p className="text-[#6b6459] mt-1">
+        <p className="text-sepia mt-1">
           Manage your public practitioner listing
         </p>
       </div>
 
-      <div className="bg-white border border-[#e2ddd5] rounded-[16px] shadow-card p-6">
+      <div className="bg-parchment-paper border border-parchment-rule p-6">
         <div className="flex items-center gap-4 mb-4">
-          <div className="text-sm font-medium text-[#6b6459]">
+          <div className="text-sm font-medium text-sepia">
             Directory Status:
           </div>
-          <StatusBadge status={saved ? "pending" : directoryStatus} />
+          <StatusBadge status={saved ? "pending" : directoryStatus} tone="paper" />
           {verifiedGraduate && (
             <span className="text-sm">Verified ANW Graduate</span>
           )}
         </div>
 
-        <div className="bg-[#f5f1ea] rounded-xl p-4 mb-6">
-          <p className="text-xs font-semibold text-[#6b6459] mb-2">
+        <div className="bg-parchment-aged p-4 mb-6">
+          <p className="text-xs font-semibold text-sepia mb-2">
             Profile Preview
           </p>
           <div className="flex items-center gap-3">
             <Avatar name={form.displayName} size="md" />
             <div>
-              <p className="font-semibold text-sm text-[#1a1a1a]">
+              <p className="font-semibold text-sm text-ink">
                 {form.displayName}
               </p>
-              <p className="text-xs text-[#4a7c59]">
+              <p className="text-xs text-copper-deep">
                 Natural Wellness Practitioner
               </p>
-              <p className="text-xs text-[#6b6459]">{form.location}</p>
+              <p className="text-xs text-sepia">{form.location}</p>
             </div>
           </div>
         </div>
@@ -94,7 +94,7 @@ export default function DirectoryProfileForm({
           }}
         >
           <div>
-            <label className="block text-sm font-medium text-[#1a1a1a] mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Display Name
             </label>
             <input
@@ -102,33 +102,33 @@ export default function DirectoryProfileForm({
               onChange={(e) =>
                 setForm({ ...form, displayName: e.target.value })
               }
-              className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59]"
+              className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-copper-deep"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1a1a1a] mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Bio
             </label>
             <textarea
               rows={4}
               value={form.bio}
               onChange={(e) => setForm({ ...form, bio: e.target.value })}
-              className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59] resize-none"
+              className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-copper-deep resize-none"
             />
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-medium text-[#1a1a1a] mb-1.5">
+              <label className="block text-sm font-medium text-ink mb-1.5">
                 Location
               </label>
               <input
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
-                className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59]"
+                className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-copper-deep"
               />
             </div>
             <div>
-              <label className="block text-sm font-medium text-[#1a1a1a] mb-1.5">
+              <label className="block text-sm font-medium text-ink mb-1.5">
                 Languages
               </label>
               <input
@@ -136,12 +136,12 @@ export default function DirectoryProfileForm({
                 onChange={(e) =>
                   setForm({ ...form, languages: e.target.value })
                 }
-                className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59]"
+                className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-copper-deep"
               />
             </div>
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1a1a1a] mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Specialties (comma-separated)
             </label>
             <input
@@ -149,11 +149,11 @@ export default function DirectoryProfileForm({
               onChange={(e) =>
                 setForm({ ...form, specialties: e.target.value })
               }
-              className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59]"
+              className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-copper-deep"
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-[#1a1a1a] mb-1.5">
+            <label className="block text-sm font-medium text-ink mb-1.5">
               Booking URL (optional)
             </label>
             <input
@@ -161,7 +161,7 @@ export default function DirectoryProfileForm({
               value={form.bookingUrl}
               onChange={(e) => setForm({ ...form, bookingUrl: e.target.value })}
               placeholder="https://calendly.com/yourname"
-              className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59]"
+              className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-copper-deep"
             />
           </div>
           <div className="flex gap-6">
@@ -190,12 +190,12 @@ export default function DirectoryProfileForm({
             <button
               disabled={pending}
               type="submit"
-              className="bg-[#4a7c59] text-white font-semibold px-6 py-2.5 rounded-xl hover:bg-[#2d5240] transition-colors"
+              className="bg-ink text-white font-semibold px-6 py-2.5 hover:bg-ink transition-colors"
             >
               Save Profile
             </button>
             {saved && (
-              <span className="text-sm text-[#4a7c59] font-medium">
+              <span className="text-sm text-copper-deep font-medium">
                 ✓ Saved!
               </span>
             )}

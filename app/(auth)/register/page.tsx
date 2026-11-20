@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AcademySeal from "@/components/ui/academy-seal";
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
@@ -77,31 +78,29 @@ export default function RegisterPage() {
     <div className="w-full max-w-md">
       <div className="text-center mb-8">
         <Link href="/" className="inline-flex items-center gap-2 mb-4">
-          <div className="w-10 h-10 rounded-full bg-[#4a7c59] flex items-center justify-center text-white font-bold font-playfair">
-            ANW
-          </div>
+          <AcademySeal size="md" variant="gold" />
         </Link>
-        <h1 className="font-playfair text-3xl font-bold text-[#1a1a1a]">
+        <h1 className="font-display text-[40px] font-normal text-parchment">
           Create your account
         </h1>
-        <p className="text-[#6b6459] mt-2">
+        <p className="mt-2 text-parchment/75">
           Begin your natural wellness journey
         </p>
       </div>
 
-      <div className="bg-white border border-[#e2ddd5] rounded-[20px] shadow-card p-8">
+      <div className="anw-paper border border-parchment-fold p-8 shadow-letter">
         {confirmationSent ? (
           <div className="text-center" role="status">
-            <p className="font-playfair text-xl font-bold text-[#1a1a1a]">
+            <p className="font-display text-xl font-medium text-ink">
               Check your email
             </p>
-            <p className="text-sm text-[#6b6459] mt-3 leading-relaxed">
+            <p className="text-sm text-sepia mt-3 leading-relaxed">
               We sent a confirmation link to <strong>{form.email}</strong>. Your
               Academy record will be created after you confirm your address.
             </p>
             <Link
               href="/login"
-              className="inline-block mt-6 text-sm font-semibold text-[#4a7c59] hover:underline"
+              className="inline-block mt-6 text-sm font-semibold text-copper-deep hover:underline"
             >
               Return to sign in
             </Link>
@@ -110,13 +109,13 @@ export default function RegisterPage() {
           <>
             <form onSubmit={handleRegister} className="space-y-4">
               {error && (
-                <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm">
+                <div className="border border-copper bg-copper/10 text-copper-deep px-4 py-3 text-sm">
                   {error}
                 </div>
               )}
               <div>
                 <label
-                  className="block text-sm font-medium text-[#1a1a1a] mb-1.5"
+                  className="block text-sm font-medium text-ink mb-1.5"
                   htmlFor="name"
                 >
                   Full Name
@@ -128,13 +127,13 @@ export default function RegisterPage() {
                   type="text"
                   value={form.name}
                   onChange={(e) => setForm({ ...form, name: e.target.value })}
-                  className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59]"
+                  className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none bg-parchment-paper text-ink focus:border-copper-deep focus:outline-none focus:ring-1 focus:ring-copper-deep"
                   placeholder="Your full name"
                 />
               </div>
               <div>
                 <label
-                  className="block text-sm font-medium text-[#1a1a1a] mb-1.5"
+                  className="block text-sm font-medium text-ink mb-1.5"
                   htmlFor="email"
                 >
                   Email Address
@@ -146,13 +145,13 @@ export default function RegisterPage() {
                   type="email"
                   value={form.email}
                   onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59]"
+                  className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none bg-parchment-paper text-ink focus:border-copper-deep focus:outline-none focus:ring-1 focus:ring-copper-deep"
                   placeholder="your@email.com"
                 />
               </div>
               <div>
                 <label
-                  className="block text-sm font-medium text-[#1a1a1a] mb-1.5"
+                  className="block text-sm font-medium text-ink mb-1.5"
                   htmlFor="password"
                 >
                   Password
@@ -166,7 +165,7 @@ export default function RegisterPage() {
                   onChange={(e) =>
                     setForm({ ...form, password: e.target.value })
                   }
-                  className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#4a7c59]"
+                  className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none bg-parchment-paper text-ink focus:border-copper-deep focus:outline-none focus:ring-1 focus:ring-copper-deep"
                   placeholder="At least 8 characters"
                   minLength={8}
                 />
@@ -174,17 +173,17 @@ export default function RegisterPage() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-[#4a7c59] text-white font-semibold py-3 rounded-xl hover:bg-[#2d5240] transition-colors disabled:opacity-60 mt-2"
+                className="w-full bg-ink text-white font-semibold py-3 hover:bg-ink transition-colors disabled:opacity-60 mt-2"
               >
                 {loading ? "Creating account…" : "Create Account"}
               </button>
             </form>
 
-            <div className="mt-6 text-center text-sm text-[#6b6459]">
+            <div className="mt-6 text-center text-sm text-sepia">
               Already have an account?{" "}
               <Link
                 href="/login"
-                className="text-[#4a7c59] font-medium hover:underline"
+                className="text-copper-deep font-medium hover:underline"
               >
                 Sign in
               </Link>

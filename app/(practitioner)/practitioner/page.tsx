@@ -23,13 +23,13 @@ export default async function PractitionerDashboard() {
   ]);
   return (
     <div className="space-y-7">
-      <header className="rounded-2xl bg-[#1C3327] text-[#F3ECDA] p-7 flex gap-5 items-center">
+      <header className="bg-ink text-[#F3ECDA] p-7 flex gap-5 items-center">
         <AcademySeal size="md" variant="gold" />
         <div>
           <p className="text-xs tracking-[.22em] uppercase text-[#D4A94A]">
             Practitioner Wellness OS
           </p>
-          <h1 className="font-playfair text-3xl mt-2">{profile.displayName}</h1>
+          <h1 className="font-display text-3xl mt-2">{profile.displayName}</h1>
           <p className="text-sm mt-2">
             {profile.location || "Your private practice workspace"}
           </p>
@@ -44,33 +44,33 @@ export default async function PractitionerDashboard() {
           ["Upcoming follow-ups", followups.length],
           ["Awarded credentials", credentials],
         ].map(([label, value]) => (
-          <div key={label} className="rounded-xl border border-[#DDD5C5] p-6">
-            <p className="font-playfair text-3xl">{value}</p>
+          <div key={label} className="border border-parchment-rule p-6">
+            <p className="font-display text-3xl">{value}</p>
             <p className="text-sm mt-2">{label}</p>
           </div>
         ))}
       </div>
       <div className="grid md:grid-cols-2 gap-6">
-        <section className="border border-[#DDD5C5] rounded-2xl p-6">
-          <h2 className="font-playfair text-xl">Recent Clients</h2>
+        <section className="border border-parchment-rule p-6">
+          <h2 className="font-display text-xl">Recent Clients</h2>
           {clients.slice(0, 5).map((c) => (
             <Link
               key={c.id}
               href={`/practitioner/clients/${c.id}`}
-              className="block py-4 border-b border-[#DDD5C5]"
+              className="block py-4 border-b border-parchment-rule"
             >
               {c.name}
             </Link>
           ))}
           <Link
-            className="block mt-5 text-sm text-[#4a7c59]"
+            className="block mt-5 text-sm text-copper-deep"
             href="/practitioner/clients"
           >
             Manage clients →
           </Link>
         </section>
-        <section className="border border-[#DDD5C5] rounded-2xl p-6">
-          <h2 className="font-playfair text-xl mb-4">Follow-up Calendar</h2>
+        <section className="border border-parchment-rule p-6">
+          <h2 className="font-display text-xl mb-4">Follow-up Calendar</h2>
           {followups.map((s) => (
             <p key={s.id} className="py-3 text-sm">
               {s.client.name} · {formatDate(s.followUpDate!)}

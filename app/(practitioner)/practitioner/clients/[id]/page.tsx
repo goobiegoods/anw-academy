@@ -19,11 +19,11 @@ export default async function ClientDetail({
   if (!client) notFound();
   return (
     <div className="space-y-6 max-w-3xl">
-      <Link href="/practitioner/clients" className="text-sm text-[#4a7c59]">
+      <Link href="/practitioner/clients" className="text-sm text-copper-deep">
         ← My Clients
       </Link>
       <header>
-        <h1 className="font-playfair text-3xl">{client.name}</h1>
+        <h1 className="font-display text-3xl">{client.name}</h1>
         <p className="text-sm mt-2">
           {client.email} · Client since {formatDate(client.createdAt)}
         </p>
@@ -33,7 +33,7 @@ export default async function ClientDetail({
           ["Goals", client.goals],
           ["Private intake notes", client.notes],
         ].map(([title, body]) => (
-          <section key={title} className="rounded-xl bg-[#F3ECDA] p-5">
+          <section key={title} className="bg-[#F3ECDA] p-5">
             <h2 className="font-semibold mb-2">{title}</h2>
             <p className="whitespace-pre-wrap break-words text-sm">
               {body || "None recorded."}
@@ -41,18 +41,18 @@ export default async function ClientDetail({
           </section>
         ))}
       </div>
-      <h2 className="font-playfair text-2xl">Session History</h2>
+      <h2 className="font-display text-2xl">Session History</h2>
       {client.sessions.map((session) => (
         <article
           key={session.id}
-          className="border border-[#DDD5C5] rounded-xl p-5"
+          className="border border-parchment-rule p-5"
         >
           <h3 className="font-semibold">{formatDate(session.sessionDate)}</h3>
           <p className="whitespace-pre-wrap break-words text-sm mt-3">
             {session.notes}
           </p>
           {session.followUpDate && (
-            <p className="text-sm mt-3 text-[#8a6b30]">
+            <p className="text-sm mt-3 text-copper-deep">
               Follow-up: {formatDate(session.followUpDate)}
             </p>
           )}
@@ -61,8 +61,8 @@ export default async function ClientDetail({
       {!client.sessions.length && (
         <p className="text-sm">No sessions recorded yet.</p>
       )}
-      <section className="border border-[#DDD5C5] bg-[#FAF7F0] rounded-2xl p-6">
-        <h2 className="font-playfair text-xl mb-4">Log a Session</h2>
+      <section className="border border-parchment-rule bg-parchment-paper p-6">
+        <h2 className="font-display text-xl mb-4">Log a Session</h2>
         <PersistedForm
           endpoint={`/api/practitioner/clients/${id}/sessions`}
           label="Save Session"

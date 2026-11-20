@@ -49,7 +49,7 @@ export default function PractitionerDirectory({
         <select
           value={specialty}
           onChange={(e) => setSpecialty(e.target.value)}
-          className="border border-[#e2ddd5] rounded-lg px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#4a7c59] min-h-[44px] md:w-64"
+          className="border border-parchment-rule px-4 py-3 text-sm bg-parchment-paper focus:outline-none focus:ring-2 focus:ring-copper-deep min-h-[44px] md:w-64"
         >
           <option value="all">All specialties</option>
           {specialties.map((s) => (
@@ -62,9 +62,9 @@ export default function PractitionerDirectory({
           value={locationQuery}
           onChange={(e) => setLocationQuery(e.target.value)}
           placeholder="Filter by location…"
-          className="border border-[#e2ddd5] rounded-lg px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#4a7c59] min-h-[44px] md:w-64"
+          className="border border-parchment-rule px-4 py-3 text-sm bg-parchment-paper focus:outline-none focus:ring-2 focus:ring-copper-deep min-h-[44px] md:w-64"
         />
-        <label className="flex items-center gap-2.5 text-sm text-[#1a1a1a] cursor-pointer min-h-[44px] px-1">
+        <label className="flex items-center gap-2.5 text-sm text-ink cursor-pointer min-h-[44px] px-1">
           <input
             type="checkbox"
             checked={virtualOnly}
@@ -73,14 +73,14 @@ export default function PractitionerDirectory({
           />
           Virtual sessions only
         </label>
-        <span className="md:ml-auto text-sm text-[#9a9088] self-center">
+        <span className="md:ml-auto text-sm text-sepia self-center">
           {filtered.length} practitioner{filtered.length === 1 ? "" : "s"}
         </span>
       </div>
 
       {/* Cards */}
       {filtered.length === 0 ? (
-        <div className="text-center py-20 text-[#9a9088] text-sm">
+        <div className="text-center py-20 text-sepia text-sm">
           No practitioners match those filters yet. Try broadening your search.
         </div>
       ) : (
@@ -88,30 +88,30 @@ export default function PractitionerDirectory({
           {filtered.map((p) => (
             <div
               key={p.id}
-              className="bg-white border border-[#e2ddd5] rounded-2xl shadow-[0_2px_12px_rgba(0,0,0,0.05)] p-7 flex flex-col"
+              className="bg-parchment-paper border border-parchment-rule p-7 flex flex-col"
             >
               <div className="flex items-center gap-4 mb-4">
-                <div className="w-14 h-14 rounded-full bg-[#4a7c59] flex items-center justify-center flex-shrink-0">
-                  <span className="text-white font-bold font-playfair">
+                <div className="w-14 h-14 rounded-full bg-ink flex items-center justify-center flex-shrink-0">
+                  <span className="text-white font-medium font-display">
                     {getInitials(p.displayName)}
                   </span>
                 </div>
                 <div className="min-w-0">
-                  <p className="font-playfair font-bold text-[#1a1a1a] text-base leading-snug">
+                  <p className="font-display font-medium text-ink text-base leading-snug">
                     {p.displayName}
                   </p>
-                  <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-[0.12em] font-bold text-[#4a7c59] border border-[#4a7c59]/30 rounded-full px-2 py-0.5 mt-1">
+                  <span className="inline-flex items-center gap-1 text-[9px] uppercase tracking-[0.12em] font-bold text-copper-deep border border-ink/50 rounded-full px-2 py-0.5 mt-1">
                     ✓ Verified Graduate
                   </span>
                 </div>
               </div>
 
               {p.certifications[0] && (
-                <p className="text-[11px] text-[#c9923a] font-semibold mb-2">
+                <p className="text-[11px] text-copper-deep font-semibold mb-2">
                   {p.certifications[0]}
                 </p>
               )}
-              <p className="text-[12px] text-[#6b6459] flex-1" style={{ lineHeight: 1.7 }}>
+              <p className="text-[12px] text-sepia flex-1" style={{ lineHeight: 1.7 }}>
                 {p.bio}
               </p>
 
@@ -119,14 +119,14 @@ export default function PractitionerDirectory({
                 {p.specialties.map((s) => (
                   <span
                     key={s}
-                    className="text-[10px] text-[#4a7c59] bg-[#4a7c59]/8 border border-[#4a7c59]/20 rounded-full px-2.5 py-1"
+                    className="text-[10px] text-copper-deep bg-ink/8 border border-ink/50 rounded-full px-2.5 py-1"
                   >
                     {s}
                   </span>
                 ))}
               </div>
 
-              <div className="flex items-center justify-between mt-5 pt-4 border-t border-[#f0ece4] text-[11px] text-[#9a9088]">
+              <div className="flex items-center justify-between mt-5 pt-4 border-t border-parchment-rule text-[11px] text-sepia">
                 <span>{p.location}</span>
                 <span>
                   {[

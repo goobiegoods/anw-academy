@@ -13,11 +13,11 @@ export default async function ClientsPage() {
   return (
     <div className="space-y-7">
       <header>
-        <p className="text-xs uppercase tracking-[.25em] text-[#8a6b30]">
+        <p className="text-xs uppercase tracking-[.25em] text-copper-deep">
           Practitioner Wellness OS
         </p>
-        <h1 className="font-playfair text-3xl mt-3">My Clients</h1>
-        <p className="text-sm text-[#6b6459] mt-2">
+        <h1 className="font-display text-3xl mt-3">My Clients</h1>
+        <p className="text-sm text-sepia mt-2">
           {clients.length} private client records
         </p>
       </header>
@@ -27,12 +27,12 @@ export default async function ClientsPage() {
         ))}
       </div>
       {!clients.length && (
-        <p className="rounded-xl border border-[#DDD5C5] p-6">
+        <p className="border border-parchment-rule p-6">
           Your practice starts here. Add your first client below.
         </p>
       )}
-      <details className="rounded-2xl border border-[#DDD5C5] bg-[#FAF7F0] p-6">
-        <summary className="font-playfair text-xl cursor-pointer">
+      <details className="border border-parchment-rule bg-parchment-paper p-6">
+        <summary className="font-display text-xl cursor-pointer">
           Add a client
         </summary>
         <div className="mt-5">

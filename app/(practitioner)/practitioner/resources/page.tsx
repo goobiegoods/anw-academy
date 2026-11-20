@@ -1,8 +1,8 @@
 export default function Resources() {
   return (
     <div className="space-y-6 max-w-3xl">
-      <h1 className="font-playfair text-3xl">Practice Library</h1>
-      <p className="text-sm text-[#6b6459]">
+      <h1 className="font-display text-3xl">Practice Library</h1>
+      <p className="text-sm text-sepia">
         Working templates for thoughtful wellness education.
       </p>
       {[
@@ -37,9 +37,9 @@ export default function Resources() {
       ].map(([title, lines]) => (
         <section
           key={String(title)}
-          className="bg-[#FAF7F0] border border-[#DDD5C5] rounded-2xl p-6"
+          className="bg-parchment-paper border border-parchment-rule p-6"
         >
-          <h2 className="font-playfair text-xl mb-4">{title}</h2>
+          <h2 className="font-display text-xl mb-4">{title}</h2>
           <ul className="list-disc pl-5 space-y-3 text-sm leading-relaxed">
             {(lines as string[]).map((line) => (
               <li key={line}>{line}</li>

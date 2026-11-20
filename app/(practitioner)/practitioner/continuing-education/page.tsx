@@ -10,16 +10,16 @@ export default async function ContinuingEducation() {
   });
   return (
     <div className="space-y-6">
-      <h1 className="font-playfair text-3xl">Continuing Education</h1>
+      <h1 className="font-display text-3xl">Continuing Education</h1>
       <p className="text-sm">
         Your active academic studies. Academy Wellness Units are internal
         educational recognition; external CE acceptance must be verified with
         the relevant body.
       </p>
       {enrollments.map((e) => (
-        <section key={e.id} className="border border-[#DDD5C5] rounded-xl p-6">
+        <section key={e.id} className="border border-parchment-rule p-6">
           <p className="text-xs">{e.course.school.name}</p>
-          <h2 className="font-playfair text-xl my-3">{e.course.title}</h2>
+          <h2 className="font-display text-xl my-3">{e.course.title}</h2>
           <p className="text-sm">{e.progressPercent}% complete</p>
         </section>
       ))}
@@ -29,7 +29,7 @@ export default async function ContinuingEducation() {
           arrange enrollment.
         </p>
       )}
-      <Link className="text-[#4a7c59]" href="/schools">
+      <Link className="text-copper-deep" href="/schools">
         Browse the academic catalog →
       </Link>
     </div>
