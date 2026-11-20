@@ -19,8 +19,8 @@ export default async function Billing() {
     : [];
   return (
     <div className="max-w-2xl space-y-7">
-      <h1 className="font-playfair text-3xl">Tuition & Enrollment</h1>
-      <section className="border border-[#DDD5C5] bg-[#FAF7F0] rounded-2xl p-6">
+      <h1 className="font-display text-3xl">Tuition & Enrollment</h1>
+      <section className="border border-gold/20 bg-night-raised p-6">
         {courses.length ? (
           <TuitionCheckout courses={courses} />
         ) : (
@@ -30,9 +30,9 @@ export default async function Billing() {
           </p>
         )}
       </section>
-      <h2 className="font-playfair text-xl">Payment Record</h2>
+      <h2 className="font-display text-xl">Payment Record</h2>
       {orders.map((o) => (
-        <div key={o.id} className="border rounded-xl p-5 text-sm">
+        <div key={o.id} className="border p-5 text-sm">
           {o.status} ·{" "}
           {new Intl.NumberFormat("en-US", {
             style: "currency",
@@ -44,7 +44,7 @@ export default async function Billing() {
       {!orders.length && (
         <p className="text-sm">No tuition payments recorded.</p>
       )}
-      <p className="text-sm text-[#6b6459]">
+      <p className="text-sm text-parchment/75">
         Returning from checkout does not confirm payment. Course access is
         granted only after a verified payment notification.
       </p>

@@ -42,22 +42,89 @@ function AssignmentCard({ item }: { item: AssignmentWorkspaceItem }) {
   }
 
   return (
-    <article className="rounded-[18px] border border-[#ded7cb] bg-white p-6">
-      <div className="flex flex-wrap items-start justify-between gap-4">
-        <div><p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#8a7a6a]">{item.school} · {item.course}</p><h2 className="mt-2 font-playfair text-xl font-bold text-[#1C3327]">{item.title}</h2></div>
-        <div className="flex items-center gap-3"><StatusBadge status={status} /><span className="text-[12px] font-semibold text-[#8a6b30]">{item.wuValue} WU after approval</span></div>
+    <article className="anw-paper border border-parchment-fold p-[clamp(20px,4vw,40px)] shadow-letter">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b-[3px] border-double border-ink pb-4 font-mono text-[11.5px] uppercase tracking-[0.14em] text-sepia">
+        <span>Write back · {item.course}</span>
+        <span className="flex items-center gap-3">
+          <StatusBadge status={status} tone="paper" />
+          <span className="text-copper-deep">{item.wuValue} WU after approval</span>
+        </span>
       </div>
-      <p className="mt-4 whitespace-pre-wrap text-[13px] leading-7 text-[#5f584f]">{item.prompt}</p>
-      <label className="mt-5 block text-[11px] font-bold uppercase tracking-[0.13em] text-[#6b6459]" htmlFor={`assignment-${item.id}`}>Your response</label>
-      <textarea id={`assignment-${item.id}`} rows={7} value={content} disabled={locked || busy} onChange={(event) => setContent(event.target.value)} className="mt-2 w-full rounded-xl border border-[#d8d0c4] bg-[#fcfaf6] px-4 py-3 text-[13px] leading-6 focus:outline-none focus:ring-2 focus:ring-[#4a7c59] disabled:opacity-70" placeholder="Develop your response with evidence, reasoning, and reflection." />
-      {item.submission?.feedback && <div className="mt-4 rounded-xl border border-[#cfe0d3] bg-[#f0f7f3] p-4"><p className="text-[10px] font-bold uppercase tracking-[0.13em] text-[#4a7c59]">Faculty feedback</p><p className="mt-2 text-[12px] leading-6 text-[#2d5240]">{item.submission.feedback}</p></div>}
-      {error && <p role="alert" className="mt-3 text-[12px] text-red-700">{error}</p>}
-      {!locked && <div className="mt-4 flex flex-wrap gap-3"><button type="button" onClick={() => save("draft")} disabled={busy || content.trim().length === 0} className="min-h-11 rounded-xl border border-[#cfc6b8] px-5 text-[12px] font-semibold text-[#4f473f] disabled:opacity-40">Save draft</button><button type="button" onClick={() => save("submit")} disabled={busy || content.trim().length < 50} className="min-h-11 rounded-xl bg-[#1C3327] px-6 text-[12px] font-semibold text-white disabled:opacity-40">{busy ? "Saving…" : "Submit for faculty review"}</button></div>}
+      <p className="m-0 mt-5 font-mono text-[11px] uppercase tracking-[0.16em] text-copper-deep">{item.school}</p>
+      <h2 className="m-0 mt-1.5 font-display text-[28px] font-normal leading-tight text-ink">{item.title}</h2>
+      <p className="m-0 mt-4 whitespace-pre-wrap font-display text-[19px] leading-[1.55] text-ink">{item.prompt}</p>
+
+      <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_260px]">
+        <div>
+          <label className="block font-mono text-[12px] uppercase tracking-[0.14em] text-ink" htmlFor={`assignment-${item.id}`}>
+            Your letter
+          </label>
+          <textarea
+            id={`assignment-${item.id}`}
+            rows={9}
+            value={content}
+            disabled={locked || busy}
+            onChange={(event) => setContent(event.target.value)}
+            className="anw-ruled mt-2 w-full resize-y border border-parchment-rule px-4 py-0 font-mono text-[14px] text-ink placeholder:text-sepia/70 focus:border-copper-deep focus:outline-none disabled:opacity-75"
+            placeholder="Dear mentor,"
+          />
+          {error && (
+            <p role="alert" className="m-0 mt-3 font-mono text-[12.5px] text-copper-deep">
+              {error}
+            </p>
+          )}
+          {!locked && (
+            <div className="mt-4 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => save("draft")}
+                disabled={busy || content.trim().length === 0}
+                className="min-h-12 border border-ink px-5 font-mono text-[12px] uppercase tracking-[0.14em] text-ink transition-colors hover:bg-ink/5 disabled:opacity-40"
+              >
+                Keep as draft
+              </button>
+              <button
+                type="button"
+                onClick={() => save("submit")}
+                disabled={busy || content.trim().length < 50}
+                className="min-h-12 bg-ink px-6 font-mono text-[12px] uppercase tracking-[0.16em] text-parchment transition-colors hover:bg-ink-lift disabled:opacity-40"
+              >
+                {busy ? "Posting…" : "Post to my mentor"}
+              </button>
+            </div>
+          )}
+          {!locked && (
+            <p className="m-0 mt-3 font-mono text-[11.5px] text-sepia">At least 50 characters before posting. Drafts are kept here.</p>
+          )}
+        </div>
+        <aside aria-label="Notes from your mentor" className="border-l border-copper/50 pl-5">
+          <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-copper-deep">
+            {item.submission?.feedback ? "In the mail · Returned" : "Your mentor's notes"}
+          </p>
+          {item.submission?.feedback ? (
+            <p className="m-0 mt-3 whitespace-pre-wrap font-display text-[18px] italic leading-[1.5] text-copper-deep">
+              {item.submission.feedback}
+            </p>
+          ) : (
+            <p className="m-0 mt-3 font-mono text-[12.5px] leading-[1.7] text-sepia">
+              When your mentor returns this letter, their notes will appear here.
+            </p>
+          )}
+        </aside>
+      </div>
     </article>
   );
 }
 
 export default function AssignmentWorkspace({ items }: { items: AssignmentWorkspaceItem[] }) {
-  if (items.length === 0) return <div className="rounded-[18px] border border-[#ded7cb] bg-[#F5F0E8] p-10 text-center"><h2 className="font-playfair text-xl font-bold text-[#1C3327]">No enrolled coursework is assigned</h2><p className="mt-2 text-[13px] text-[#6b6459]">Assignments appear here when they belong to one of your active courses.</p></div>;
-  return <div className="space-y-4">{items.map((item) => <AssignmentCard key={item.id} item={item} />)}</div>;
+  if (items.length === 0)
+    return (
+      <div className="anw-paper border border-parchment-fold p-10 text-center shadow-letter">
+        <h2 className="m-0 font-display text-[26px] font-normal text-ink">No letters are waiting for a reply.</h2>
+        <p className="m-0 mt-2 font-mono text-[13px] text-sepia-deep">
+          Written assignments appear here when they belong to one of your active courses.
+        </p>
+      </div>
+    );
+  return <div className="flex flex-col gap-8">{items.map((item) => <AssignmentCard key={item.id} item={item} />)}</div>;
 }

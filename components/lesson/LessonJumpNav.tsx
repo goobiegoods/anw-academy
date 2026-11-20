@@ -1,6 +1,7 @@
 "use client";
 
-import { BookOpen, LayoutGrid } from "lucide-react";
+import { BookOpen, Files } from "lucide-react";
+import { toRoman } from "@/components/anw/schools";
 
 type Section = {
   id: string;
@@ -16,128 +17,59 @@ type Props = {
   onSectionClick: (idx: number, id: string) => void;
 };
 
-export default function LessonJumpNav({
-  sections,
-  activeSection,
-  mode,
-  swipeSectionIdx,
-  onModeChange,
-  onSectionClick,
-}: Props) {
+/** Contents of the letter, and a choice between one long read and page by page. */
+export default function LessonJumpNav({ sections, activeSection, mode, swipeSectionIdx, onModeChange, onSectionClick }: Props) {
+  const tab = (active: boolean) =>
+    `flex min-h-11 flex-1 items-center justify-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.12em] transition-colors ${
+      active ? "bg-gold text-ink" : "text-parchment/75 hover:bg-parchment/5 hover:text-parchment"
+    }`;
+  const row = (active: boolean) =>
+    `flex min-h-10 w-full items-center gap-3 px-2 text-left text-[13.5px] no-underline transition-colors ${
+      active ? "bg-gold/15 text-parchment" : "text-parchment/75 hover:bg-parchment/5 hover:text-parchment"
+    }`;
+
   return (
-    <div className="flex flex-col gap-6 py-8 px-5">
-      {/* Mode toggle */}
+    <div className="flex flex-col gap-5 px-4 py-5">
       <div>
-        <p className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#6b6459] mb-2">
-          View Mode
-        </p>
-        <div className="flex rounded-lg overflow-hidden border border-[#e2ddd5]">
-          <button
-            onClick={() => onModeChange("read")}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-[11px] font-medium transition-colors ${
-              mode === "read"
-                ? "bg-[#2d5240] text-white"
-                : "bg-white text-[#6b6459] hover:bg-[#f5f1ea]"
-            }`}
-          >
-            <BookOpen size={12} />
-            Read
+        <p className="m-0 mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Reading</p>
+        <div className="flex border border-gold/30" role="group" aria-label="Reading mode">
+          <button onClick={() => onModeChange("read")} aria-pressed={mode === "read"} className={tab(mode === "read")}>
+            <BookOpen size={13} aria-hidden="true" />
+            Whole
           </button>
-          <button
-            onClick={() => onModeChange("swipe")}
-            className={`flex-1 flex items-center justify-center gap-1.5 py-2 text-[11px] font-medium transition-colors ${
-              mode === "swipe"
-                ? "bg-[#2d5240] text-white"
-                : "bg-white text-[#6b6459] hover:bg-[#f5f1ea]"
-            }`}
-          >
-            <LayoutGrid size={12} />
-            Swipe
+          <button onClick={() => onModeChange("swipe")} aria-pressed={mode === "swipe"} className={tab(mode === "swipe")}>
+            <Files size={13} aria-hidden="true" />
+            Pages
           </button>
         </div>
       </div>
 
-      {/* Section links */}
       <div>
-        <p className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#6b6459] mb-2">
-          Lesson Content
-        </p>
-        <ol className="space-y-0.5">
+        <p className="m-0 mb-2 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">Contents</p>
+        <ol className="m-0 flex list-none flex-col gap-0.5 p-0">
           {sections.map((section, i) => {
-            const isActive =
-              mode === "swipe"
-                ? swipeSectionIdx === i
-                : activeSection === section.id;
+            const isActive = mode === "swipe" ? swipeSectionIdx === i : activeSection === section.id;
+            const inner = (
+              <>
+                <span className="w-7 flex-shrink-0 font-display text-[15px] text-gold">{toRoman(i + 1)}</span>
+                <span className="leading-tight">{section.label}</span>
+              </>
+            );
             return (
               <li key={section.id}>
                 {mode === "read" ? (
-                  <a
-                    href={`#${section.id}`}
-                    onClick={() => onSectionClick(i, section.id)}
-                    className={`flex items-center gap-2 py-1.5 px-2 rounded-md text-[12px] transition-colors ${
-                      isActive
-                        ? "bg-[#f0f7f3] text-[#2d5240] font-medium"
-                        : "text-[#6b6459] hover:text-[#3a3530] hover:bg-[#f9f7f4]"
-                    }`}
-                  >
-                    <span
-                      className={`flex-shrink-0 w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold ${
-                        isActive
-                          ? "bg-[#2d5240] text-white"
-                          : "bg-[#e2ddd5] text-[#6b6459]"
-                      }`}
-                    >
-                      {i + 1}
-                    </span>
-                    <span className="leading-tight">{section.label}</span>
+                  <a href={`#${section.id}`} onClick={() => onSectionClick(i, section.id)} className={row(isActive)}>
+                    {inner}
                   </a>
                 ) : (
-                  <button
-                    onClick={() => onSectionClick(i, section.id)}
-                    className={`w-full flex items-center gap-2 py-1.5 px-2 rounded-md text-[12px] transition-colors text-left ${
-                      isActive
-                        ? "bg-[#f0f7f3] text-[#2d5240] font-medium"
-                        : "text-[#6b6459] hover:text-[#3a3530] hover:bg-[#f9f7f4]"
-                    }`}
-                  >
-                    <span
-                      className={`flex-shrink-0 w-4 h-4 rounded-full text-[10px] flex items-center justify-center font-bold ${
-                        isActive
-                          ? "bg-[#2d5240] text-white"
-                          : "bg-[#e2ddd5] text-[#6b6459]"
-                      }`}
-                    >
-                      {i + 1}
-                    </span>
-                    <span className="leading-tight">{section.label}</span>
+                  <button onClick={() => onSectionClick(i, section.id)} className={row(isActive)}>
+                    {inner}
                   </button>
                 )}
               </li>
             );
           })}
         </ol>
-      </div>
-
-      {/* Resources */}
-      <div>
-        <p className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#6b6459] mb-2">
-          Resources
-        </p>
-        <div className="space-y-1">
-          {[
-            { label: "Download Study Guide", icon: "⬇" },
-            { label: "View References", icon: "📚" },
-            { label: "Related Cases", icon: "🔗" },
-          ].map(({ label, icon }) => (
-            <button
-              key={label}
-              className="w-full flex items-center gap-2 py-1.5 px-2 rounded-md text-[12px] text-[#6b6459] hover:bg-[#f9f7f4] hover:text-[#3a3530] transition-colors text-left"
-            >
-              <span className="text-[11px]">{icon}</span>
-              {label}
-            </button>
-          ))}
-        </div>
       </div>
     </div>
   );

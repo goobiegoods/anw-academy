@@ -12,8 +12,8 @@ interface ProgressBarProps {
 export default function ProgressBar({
   value,
   max = 100,
-  color = "#4a7c59",
-  height = 8,
+  color = "#D9B565",
+  height = 3,
   showLabel = false,
   className,
 }: ProgressBarProps) {
@@ -22,17 +22,17 @@ export default function ProgressBar({
   return (
     <div className={cn("w-full", className)}>
       {showLabel && (
-        <div className="flex justify-between text-xs text-[#6b6459] mb-1">
+        <div className="flex justify-between text-xs text-parchment/75 mb-1">
           <span>{value} / {max}</span>
           <span>{percent}%</span>
         </div>
       )}
       <div
-        className="w-full bg-[#ede8de] rounded-full overflow-hidden"
+        className="w-full overflow-hidden bg-parchment/15"
         style={{ height }}
       >
         <div
-          className="h-full rounded-full transition-all duration-500 ease-out"
+          className="h-full transition-all duration-500 ease-out"
           style={{ width: `${percent}%`, backgroundColor: color }}
         />
       </div>

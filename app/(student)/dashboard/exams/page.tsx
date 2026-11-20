@@ -49,13 +49,13 @@ export default async function ExamsPage() {
   return (
     <div className="space-y-8">
       <div>
-        <h1 className="font-playfair text-3xl font-bold text-[#1a1a1a]">Assessments</h1>
-        <p className="text-[#6b6459] mt-1">Test your knowledge and earn Wellness Units</p>
+        <h1 className="font-display text-3xl font-medium text-parchment">Assessments</h1>
+        <p className="text-parchment/75 mt-1">Test your knowledge and earn Wellness Units</p>
       </div>
 
       {quizzes.length === 0 ? (
-        <div className="rounded-2xl p-8 text-center" style={{ backgroundColor: "#FAF7F0", border: "0.5px solid #DDD5C5" }}>
-          <p className="text-sm text-[#6b6459]">
+        <div className="p-8 text-center" style={{ backgroundColor: "#0F1B14", border: "1px solid rgba(217,181,101,0.22)" }}>
+          <p className="text-sm text-parchment/75">
             No exams available yet. Enroll in a course to unlock midterm and final exams.
           </p>
         </div>
@@ -69,10 +69,10 @@ export default async function ExamsPage() {
 
             // Button: sole status indicator — no pill anywhere on card
             const btnStyle: React.CSSProperties = attempt?.passed
-              ? { border: "1px solid #DDD5C5", color: "#6b6459", backgroundColor: "rgba(255,255,255,0.80)" }
+              ? { border: "1px solid rgba(217,181,101,0.4)", color: "#F7F2E4", backgroundColor: "transparent" }
               : attempt
-              ? { backgroundColor: "#C0392B", color: "#ffffff" }
-              : { backgroundColor: "#27500A", color: "#ffffff" };
+              ? { backgroundColor: "#8E4824", color: "#F7F2E4" }
+              : { backgroundColor: "#D9B565", color: "#0B1510" };
             const btnLabel = attempt?.passed
               ? `Review · ${attempt.score}%`
               : attempt
@@ -82,8 +82,8 @@ export default async function ExamsPage() {
             return (
               <div
                 key={quiz.id}
-                className="rounded-[16px] overflow-hidden hover:shadow-[0_4px_16px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 transition-all"
-                style={{ backgroundColor: "#FAF7F0", border: "0.5px solid #DDD5C5" }}
+                className="overflow-hidden hover:-translate-y-0.5 transition-all"
+                style={{ backgroundColor: "#0F1B14", border: "1px solid rgba(217,181,101,0.22)" }}
               >
                 <div className="flex">
                   {/* School identity: ONLY this 4px stripe */}
@@ -96,14 +96,14 @@ export default async function ExamsPage() {
                       <div className="flex-1 min-w-0">
                         <p
                           className="text-[10px] uppercase tracking-[0.18em] font-bold mb-1"
-                          style={{ color: schoolColor }}
+                          style={{ color: "#D9B565" }}
                         >
                           {contextName.replace("School of ", "")}
                         </p>
-                        <h2 className="font-playfair font-bold text-[15px] text-[#1a1a1a] leading-snug mb-1">
+                        <h2 className="font-display font-medium text-[15px] text-parchment leading-snug mb-1">
                           {quiz.title}
                         </h2>
-                        <p className="text-[11px] text-[#8a7a6a]">
+                        <p className="text-[11px] text-parchment/60">
                           Pass threshold: {quiz.passingScore}%
                         </p>
                       </div>
@@ -111,16 +111,16 @@ export default async function ExamsPage() {
                       {/* Right: WU + action button */}
                       <div className="flex items-center gap-4 flex-shrink-0">
                         <div className="flex flex-col items-end">
-                          <span className="font-playfair font-bold text-[#c9923a] text-2xl leading-none">
+                          <span className="font-display font-medium text-gold text-2xl leading-none">
                             {quiz.wuValue}
                           </span>
-                          <span className="text-[9px] font-semibold uppercase tracking-wide text-[#c9923a]/70 mt-0.5">
+                          <span className="text-[9px] font-semibold uppercase tracking-wide text-gold mt-0.5">
                             WU
                           </span>
                         </div>
                         <Link
                           href={`/dashboard/exams/${quiz.id}`}
-                          className="inline-flex items-center text-[13px] font-bold px-5 py-2.5 rounded-xl transition-opacity hover:opacity-90 flex-shrink-0 whitespace-nowrap"
+                          className="inline-flex items-center text-[13px] font-bold px-5 py-2.5 transition-opacity hover:opacity-90 flex-shrink-0 whitespace-nowrap"
                           style={btnStyle}
                         >
                           {btnLabel}

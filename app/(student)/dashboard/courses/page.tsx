@@ -2,8 +2,8 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import ProgressBar from "@/components/shared/ProgressBar";
-import WUBadge from "@/components/shared/WUBadge";
-import SectionHeader from "@/components/shared/SectionHeader";
+import StudyHeader from "@/components/study/StudyHeader";
+import { ButtonLink, SchoolSigil, TextLink, schoolPresentation, toRoman } from "@/components/anw";
 
 export const dynamic = "force-dynamic";
 
@@ -45,44 +45,49 @@ export default async function CoursesPage() {
   });
 
   return (
-    <div className="space-y-10">
-      <div>
-        <h1 className="font-playfair text-3xl font-bold text-[#1a1a1a]">Current Studies</h1>
-        <p className="text-[#6b6459] mt-1">Your enrolled curricula and academic progress</p>
-      </div>
+    <div className="flex flex-col gap-12">
+      <StudyHeader
+        eyebrow="My Courses · The Course Folder"
+        title="Your courses,"
+        accent="one letter at a time."
+        lede="Your enrolled courses and how far you have come in each."
+      />
 
-      <section>
-        <h2 className="font-playfair text-xl font-bold text-[#1a1a1a] mb-5">Enrolled Curricula</h2>
+      <section aria-labelledby="enrolled">
+        <h2 id="enrolled" className="m-0 mb-5 font-display text-[26px] font-normal text-parchment">Enrolled</h2>
         {enrollments.length === 0 ? (
-          <div className="bg-white border border-[#e2ddd5] rounded-2xl p-8 text-center">
-            <p className="text-sm text-[#6b6459]">You are not enrolled in any courses yet.</p>
+          <div className="border border-gold/20 bg-night-raised p-8 text-center">
+            <p className="m-0 text-[15px] text-parchment/75">You are not enrolled in any courses yet.</p>
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid gap-px border border-gold/20 bg-gold/20 md:grid-cols-2 lg:grid-cols-3">
             {enrollments.map((e) => {
               const lessons = e.course.modules.flatMap((m) => m.lessons);
               const doneCount = lessons.filter((l) => completedSet.has(l.id)).length;
               const pct = lessons.length ? Math.round((doneCount / lessons.length) * 100) : 0;
+              const pres = schoolPresentation(e.course.school.slug, e.course.school.order);
               return (
-                <Link key={e.id} href={`/dashboard/courses/${e.course.slug}`}>
-                  <div className="bg-white border border-[#e2ddd5] rounded-[16px] shadow-card hover:shadow-card-hover hover:-translate-y-0.5 transition-all duration-200 overflow-hidden h-full">
-                    <div className="h-1.5" style={{ backgroundColor: e.course.school.color }} />
-                    <div className="p-5">
-                      <p className="text-xs text-[#6b6459] mb-2 flex items-center gap-1">
-                        {e.course.school.icon} {e.course.school.name.replace("School of ", "")}
-                      </p>
-                      <h3 className="font-semibold text-[#1a1a1a] mb-1 leading-snug">{e.course.title}</h3>
-                      <div className="flex items-center gap-3 text-xs text-[#6b6459] mb-4">
-                        <span>Academic Level {e.course.level}</span>
-                        <span>·</span>
-                        <span>{e.course.estimatedHours} Academic Hours</span>
-                      </div>
-                      <ProgressBar value={pct} showLabel />
-                      <div className="flex items-center justify-between mt-2 text-xs text-[#6b6459]">
-                        <span>{pct}% complete</span>
-                        <WUBadge value={e.course.wuValue} size="sm" />
-                      </div>
-                    </div>
+                <Link
+                  key={e.id}
+                  href={`/dashboard/courses/${e.course.slug}`}
+                  className="group flex flex-col gap-3 bg-night-raised p-6 text-parchment no-underline transition-colors hover:bg-ink"
+                >
+                  <div className="flex items-center justify-between">
+                    <SchoolSigil sigil={pres.sigil} size={30} color="#D9B565" />
+                    <span className="font-mono text-[11px] tracking-[0.16em] text-gold">HALL {pres.numeral}</span>
+                  </div>
+                  <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-parchment/60">
+                    {e.course.school.name.replace("School of ", "")}
+                  </p>
+                  <h3 className="m-0 font-display text-[22px] font-normal leading-snug">{e.course.title}</h3>
+                  <p className="m-0 font-mono text-[11.5px] text-parchment/60">
+                    Level {toRoman(e.course.level)} · {e.course.estimatedHours} hours · {e.course.wuValue} WU
+                  </p>
+                  <div className="mt-auto pt-2">
+                    <ProgressBar value={pct} />
+                    <p className="m-0 mt-2 font-mono text-[11.5px] text-parchment/70">
+                      {doneCount} of {lessons.length} letters · {pct}%
+                    </p>
                   </div>
                 </Link>
               );
@@ -91,40 +96,31 @@ export default async function CoursesPage() {
         )}
       </section>
 
-      <section>
-        <div className="flex items-center justify-between mb-5">
-          <h2 className="font-playfair text-xl font-bold text-[#1a1a1a]">Continue Your Studies</h2>
-          <Link href="/schools" className="text-sm text-[#4a7c59] font-medium hover:underline">
-            Browse all schools →
-          </Link>
+      <section aria-labelledby="continue">
+        <div className="mb-5 flex items-center justify-between gap-4">
+          <h2 id="continue" className="m-0 font-display text-[26px] font-normal text-parchment">
+            From the catalogue
+          </h2>
+          <TextLink href="/schools">All six schools</TextLink>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {availableCourses.map((course) => (
-            <div
-              key={course.id}
-              className="bg-white border border-[#e2ddd5] rounded-[16px] shadow-card overflow-hidden"
-            >
-              <div className="h-1.5" style={{ backgroundColor: course.school.color }} />
-              <div className="p-5">
-                <p className="text-xs text-[#6b6459] mb-2 flex items-center gap-1">
-                  {course.school.icon} {course.school.name.replace("School of ", "")}
+        <div className="grid gap-px border border-gold/20 bg-gold/20 md:grid-cols-2 lg:grid-cols-3">
+          {availableCourses.map((course) => {
+            const pres = schoolPresentation(course.school.slug, course.school.order);
+            return (
+              <div key={course.id} className="flex flex-col gap-3 bg-night-raised p-6">
+                <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
+                  No. {pres.catalogue} · {course.school.name.replace("School of ", "")}
                 </p>
-                <h3 className="font-semibold text-[#1a1a1a] mb-1 leading-snug">{course.title}</h3>
-                <div className="flex items-center gap-3 text-xs text-[#6b6459] mb-4">
-                  <span>Academic Level {course.level}</span>
-                  <span>·</span>
-                  <span>{course.estimatedHours} Academic Hours</span>
-                  <WUBadge value={course.wuValue} size="sm" />
-                </div>
-                <Link
-                  href={`/dashboard/courses/${course.slug}`}
-                  className="block w-full bg-[#4a7c59] text-white text-sm font-medium py-2 rounded-lg hover:bg-[#2d5240] transition-colors text-center"
-                >
-                  View Curriculum
-                </Link>
+                <h3 className="m-0 font-display text-[21px] font-normal leading-snug text-parchment">{course.title}</h3>
+                <p className="m-0 font-mono text-[11.5px] text-parchment/60">
+                  Level {toRoman(course.level)} · {course.estimatedHours} hours · {course.wuValue} WU
+                </p>
+                <ButtonLink href={`/dashboard/courses/${course.slug}`} variant="outline" size="sm" className="mt-auto">
+                  Read the course of study
+                </ButtonLink>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </section>
     </div>

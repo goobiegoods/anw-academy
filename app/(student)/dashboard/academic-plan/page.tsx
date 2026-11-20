@@ -23,9 +23,9 @@ export default async function AcademicPlanPage() {
 
   return (
     <div className="space-y-9">
-      <header className="rounded-[26px] bg-[#1C3327] px-6 py-8 text-white sm:px-9">
-        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-[#D4A94A]">Your Academy journey</p>
-        <h1 className="mt-3 font-playfair text-4xl font-bold">Academic Plan</h1>
+      <header className="rounded-[26px] bg-gold px-6 py-8 text-night sm:px-9">
+        <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Your Academy journey</p>
+        <h1 className="mt-3 font-display text-4xl font-medium">Academic Plan</h1>
         <p className="mt-3 max-w-3xl text-[13px] leading-7 text-white/70">
           One view of where you are, what the Academy has verified, and the next useful steps across courses, the Human Body foundation, practical work, assessment, and credentials.
         </p>
@@ -33,27 +33,27 @@ export default async function AcademicPlanPage() {
 
       <section aria-labelledby="next-actions-title">
         <div className="mb-4 flex items-center justify-between gap-4">
-          <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#8a6b30]">Priority queue</p><h2 id="next-actions-title" className="font-playfair text-2xl font-bold text-[#1a1a1a]">What to do next</h2></div>
-          <span className="text-[11px] text-[#8a7a6a]">Derived from recorded Academy activity</span>
+          <div><p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gold">Priority queue</p><h2 id="next-actions-title" className="font-display text-2xl font-medium text-parchment">What to do next</h2></div>
+          <span className="text-[11px] text-parchment/60">Derived from recorded Academy activity</span>
         </div>
         <div className="grid gap-4 lg:grid-cols-2">
           {snapshot.nextActions.map((action, index) => (
-            <Link key={`${action.kind}-${action.href}`} href={action.href} className="group flex min-h-32 items-center justify-between gap-5 rounded-[18px] border border-[#ddd5c8] bg-white p-6 transition hover:border-[#4a7c59]">
-              <div><p className="text-[10px] font-bold uppercase tracking-[0.15em] text-[#8a7a6a]">{String(index + 1).padStart(2, "0")} · {action.kind}</p><h3 className="mt-2 font-playfair text-xl font-bold text-[#1C3327]">{action.title}</h3><p className="mt-1 text-[12px] leading-6 text-[#6b6459]">{action.description}</p></div>
-              <ArrowRight className="shrink-0 text-[#4a7c59] transition-transform group-hover:translate-x-1" size={20} />
+            <Link key={`${action.kind}-${action.href}`} href={action.href} className="group flex min-h-32 items-center justify-between gap-5 border border-gold/20 bg-night-raised p-6 transition hover:border-gold/60">
+              <div><p className="text-[10px] font-bold uppercase tracking-[0.15em] text-parchment/60">{String(index + 1).padStart(2, "0")} · {action.kind}</p><h3 className="mt-2 font-display text-xl font-medium text-parchment">{action.title}</h3><p className="mt-1 text-[12px] leading-6 text-parchment/75">{action.description}</p></div>
+              <ArrowRight className="shrink-0 text-gold transition-transform group-hover:translate-x-1" size={20} />
             </Link>
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="journey-title" className="rounded-[22px] border border-[#ddd5c8] bg-[#F5F0E8] p-6 sm:p-8">
-        <div className="flex items-center gap-3"><Network size={20} className="text-[#4a7c59]" /><h2 id="journey-title" className="font-playfair text-2xl font-bold text-[#1a1a1a]">Institutional journey</h2></div>
+      <section aria-labelledby="journey-title" className="rounded-[22px] border border-gold/20 bg-parchment/[0.05] p-6 sm:p-8">
+        <div className="flex items-center gap-3"><Network size={20} className="text-gold" /><h2 id="journey-title" className="font-display text-2xl font-medium text-parchment">Institutional journey</h2></div>
         <div className="mt-6 grid gap-3">
           {stages.map((stage) => (
-            <Link key={stage.label} href={stage.href} className="flex min-h-16 items-center gap-4 rounded-xl border border-[#e1d9cc] bg-white px-4 py-3 hover:border-[#4a7c59]">
-              {stage.complete ? <CheckCircle2 size={19} className="shrink-0 text-[#4a7c59]" /> : <Circle size={19} className="shrink-0 text-[#b7aa97]" />}
-              <div className="min-w-0 flex-1"><p className="text-[13px] font-semibold text-[#1a1a1a]">{stage.label}</p><p className="text-[11px] leading-5 text-[#6b6459]">{stage.detail}</p></div>
-              <ArrowRight size={15} className="shrink-0 text-[#8a7a6a]" />
+            <Link key={stage.label} href={stage.href} className="flex min-h-16 items-center gap-4 border border-gold/20 bg-night-raised px-4 py-3 hover:border-gold/60">
+              {stage.complete ? <CheckCircle2 size={19} className="shrink-0 text-gold" /> : <Circle size={19} className="shrink-0 text-parchment/60" />}
+              <div className="min-w-0 flex-1"><p className="text-[13px] font-semibold text-parchment">{stage.label}</p><p className="text-[11px] leading-5 text-parchment/75">{stage.detail}</p></div>
+              <ArrowRight size={15} className="shrink-0 text-parchment/60" />
             </Link>
           ))}
         </div>
@@ -61,12 +61,12 @@ export default async function AcademicPlanPage() {
 
       <section className="grid gap-4 md:grid-cols-3" aria-label="Academic record summary">
         {[{ icon: BookOpen, value: snapshot.completedLessonCount, label: "Lessons completed" }, { icon: ShieldCheck, value: snapshot.recordedWU, label: "Recorded Wellness Units" }, { icon: GraduationCap, value: snapshot.credentialRequirements.filter((item) => item.eligible).length, label: "Requirement sets satisfied" }].map(({ icon: Icon, value, label }) => (
-          <div key={label} className="rounded-[18px] border border-[#e2ddd5] bg-white p-5"><Icon size={18} className="text-[#8a6b30]" /><p className="mt-4 font-playfair text-3xl font-bold text-[#1C3327]">{value}</p><p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-[#8a7a6a]">{label}</p></div>
+          <div key={label} className="border border-gold/20 bg-night-raised p-5"><Icon size={18} className="text-gold" /><p className="mt-4 font-display text-3xl font-medium text-parchment">{value}</p><p className="mt-1 text-[11px] uppercase tracking-[0.12em] text-parchment/60">{label}</p></div>
         ))}
       </section>
 
       {snapshot.wuReconciliation.drift !== 0 && (
-        <p className="rounded-xl border border-[#e8d4a8] bg-[#fef6e7] px-5 py-4 text-[12px] leading-6 text-[#7a5c1e]">
+        <p className="border border-gold/20 bg-gold/10 px-5 py-4 text-[12px] leading-6 text-gold">
           Your recorded WU balance includes academic history that may not yet be itemized in the activity ledger. The Academy treats this record as unreconciled until registrar review; it is not used here as proof of mastery.
         </p>
       )}

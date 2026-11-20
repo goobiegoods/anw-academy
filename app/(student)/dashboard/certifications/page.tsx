@@ -3,10 +3,12 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { formatDate } from "@/lib/utils";
 import AcademySeal from "@/components/ui/academy-seal";
+import ProgressBar from "@/components/shared/ProgressBar";
+import StudyHeader from "@/components/study/StudyHeader";
+import { TextLink, toRoman } from "@/components/anw";
 
 export const dynamic = "force-dynamic";
 
-const FOREST = "#1C3327";
 
 export default async function CertificationsPage() {
   const user = await getCurrentUser();
@@ -14,11 +16,11 @@ export default async function CertificationsPage() {
   if (!user) {
     return (
       <div className="text-center py-24">
-        <h1 className="font-playfair text-2xl font-bold text-[#1a1a1a]">
+        <h1 className="font-display text-2xl font-medium text-parchment">
           Certifications
         </h1>
-        <p className="text-[#6b6459] mt-2 text-sm">
-          <Link href="/login" className="text-[#4a7c59] font-medium">
+        <p className="text-parchment/75 mt-2 text-sm">
+          <Link href="/login" className="text-gold font-medium">
             Sign in
           </Link>{" "}
           to view your certifications.
@@ -44,190 +46,101 @@ export default async function CertificationsPage() {
   const totalWU = profile?.totalWU ?? 0;
   const byCertId = new Map(studentCerts.map((sc) => [sc.certificationId, sc]));
 
-  return (
-    <div className="space-y-8">
-      <div>
-        <h1 className="font-playfair text-3xl font-bold text-[#1a1a1a]">
-          Certifications
-        </h1>
-        <p className="text-[#6b6459] mt-1">
-          Track your progress toward the Academy&apos;s eight certifications
-        </p>
-      </div>
+  const awarded = certifications.filter((c) => byCertId.get(c.id)?.status === "awarded");
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+  return (
+    <div className="flex flex-col gap-10">
+      <StudyHeader
+        eyebrow="Records · Diplomas & the Public Ledger"
+        title="Your diplomas,"
+        accent="on the record."
+        lede="Each diploma is conferred by the registrar and entered in the Academy's public register under its own number."
+      >
+        <span className="font-mono text-[12px] tracking-[0.16em] text-gold">
+          {awarded.length} CONFERRED · {totalWU.toLocaleString()} WU
+        </span>
+      </StudyHeader>
+
+      <div className="grid gap-6 md:grid-cols-2">
         {certifications.map((cert) => {
           const sc = byCertId.get(cert.id);
           const isAwarded = sc?.status === "awarded";
-          const progress = Math.min(
-            100,
-            Math.round((totalWU / cert.requiredWU) * 100),
-          );
+          const progress = Math.min(100, Math.round((totalWU / cert.requiredWU) * 100));
 
-          return (
-            <div
-              key={cert.id}
-              className="rounded-[16px] overflow-hidden flex flex-col"
-              style={
-                isAwarded
-                  ? {
-                      backgroundColor: FOREST,
-                      border: "0.5px solid rgba(255,255,255,0.08)",
-                    }
-                  : {
-                      backgroundColor: "#FAF7F0",
-                      border: "0.5px solid #DDD5C5",
-                    }
-              }
-            >
-              {isAwarded ? (
-                <div className="flex-1 p-8 text-center flex flex-col items-center justify-center">
-                  <div className="mb-3">
-                    <AcademySeal size="md" variant="dark" />
-                  </div>
-                  <p className="font-playfair italic text-[13px] text-[#D4A94A] mb-3">
-                    Diploma Awarded
+          if (isAwarded) {
+            return (
+              <article key={cert.id} className="anw-paper relative flex flex-col items-center border border-parchment-fold p-3 text-center shadow-letter">
+                <div className="flex w-full flex-1 flex-col items-center gap-2 border-2 border-ink px-6 py-8 outline outline-1 outline-offset-4 outline-ink">
+                  <p className="m-0 font-mono text-[11px] tracking-[0.26em] text-sepia">DIPLOMA · LEVEL {toRoman(cert.level)}</p>
+                  <h2 className="m-0 font-display text-[26px] font-medium leading-snug text-ink">{cert.title}</h2>
+                  <AcademySeal size="md" variant="foil" className="my-2" decorative />
+                  <p className="m-0 font-mono text-[11px] tracking-[0.14em] text-sepia">
+                    {sc?.awardedAt ? `CONFERRED ${formatDate(sc.awardedAt).toUpperCase()}` : "CONFERRED"}
+                    {sc?.certificateNumber ? ` · No. ${sc.certificateNumber}` : ""}
                   </p>
-                  <p
-                    className="text-[10px] uppercase tracking-[0.22em] font-semibold mb-2"
-                    style={{ color: "rgba(255,255,255,0.45)" }}
-                  >
-                    Level {cert.level}
-                  </p>
-                  <h2 className="font-playfair text-2xl font-bold text-white leading-snug mb-2">
-                    {cert.title}
-                  </h2>
-                  {sc?.awardedAt && (
-                    <p
-                      className="text-[12px] mt-1"
-                      style={{ color: "rgba(255,255,255,0.50)" }}
-                    >
-                      Awarded {formatDate(sc.awardedAt)}
-                    </p>
-                  )}
-                  {sc?.certificateNumber && (
-                    <p
-                      className="text-[11px] font-mono mt-1"
-                      style={{ color: "rgba(212,169,74,0.7)" }}
-                    >
-                      {sc.certificateNumber}
-                    </p>
-                  )}
                   <Link
                     href={`/dashboard/certifications/${sc?.id}/diploma`}
-                    className="mt-5 bg-[#D4A94A] text-[#1C3327] font-bold text-[13px] px-6 py-2.5 rounded-xl hover:bg-[#e8c060] transition-colors"
+                    className="mt-4 inline-flex min-h-11 items-center bg-ink px-6 font-mono text-[12px] uppercase tracking-[0.16em] text-parchment no-underline hover:bg-ink-lift hover:text-parchment"
                   >
-                    View Diploma →
+                    View the diploma
                   </Link>
                 </div>
-              ) : (
-                <div className="flex-1 p-8">
-                  <p className="text-[10px] uppercase tracking-[0.22em] font-semibold text-[#8a7a6a] mb-2">
-                    Level {cert.level} · {sc ? "In Progress" : "Available"}
-                  </p>
-                  <h2 className="font-playfair text-2xl font-bold text-[#1a1a1a] leading-snug mb-1">
-                    {cert.title}
-                  </h2>
-                  <p className="text-[13px] text-[#6b6459] mb-6 leading-relaxed">
-                    {cert.description}
-                  </p>
+              </article>
+            );
+          }
 
-                  <div
-                    className="h-1.5 rounded-full overflow-hidden mb-2"
-                    style={{ backgroundColor: "#EDE5D5" }}
-                  >
-                    <div
-                      className="h-full rounded-full"
-                      style={{
-                        width: `${progress}%`,
-                        backgroundColor: "#B98A2E",
-                      }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between text-[11px] text-[#8a7a6a]">
-                    <span>
-                      {totalWU.toLocaleString()} of{" "}
-                      {cert.requiredWU.toLocaleString()} WU
-                    </span>
-                    <span>{progress}%</span>
-                  </div>
-                  {(cert.requiredCourses.length > 0 ||
-                    cert.requiredCaseStudies > 0 ||
-                    cert.requiredCapstone) && (
-                    <p className="text-[11px] text-[#8a7a6a] mt-3">
-                      Also requires:{" "}
-                      {[
-                        cert.requiredCourses.length > 0
-                          ? `${cert.requiredCourses.length} required course${cert.requiredCourses.length === 1 ? "" : "s"}`
-                          : null,
-                        cert.requiredCaseStudies > 0
-                          ? `${approvedCaseStudies}/${cert.requiredCaseStudies} approved case studies`
-                          : null,
-                        cert.requiredCapstone ? "an approved capstone" : null,
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                  )}
+          return (
+            <article key={cert.id} className="flex flex-col border border-gold/20 bg-night-raised">
+              <div className="flex-1 p-7">
+                <p className="m-0 mb-2 font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+                  Level {toRoman(cert.level)} · {sc ? "In progress" : "Open to you"}
+                </p>
+                <h2 className="m-0 mb-2 font-display text-[24px] font-normal leading-snug text-parchment">{cert.title}</h2>
+                <p className="m-0 mb-6 text-[14px] leading-[1.65] text-parchment/75">{cert.description}</p>
+                <ProgressBar value={progress} />
+                <div className="mt-2 flex items-center justify-between font-mono text-[11.5px] text-parchment/65">
+                  <span>
+                    {totalWU.toLocaleString()} of {cert.requiredWU.toLocaleString()} WU
+                  </span>
+                  <span>{progress}%</span>
                 </div>
-              )}
-
-              <div
-                className="px-6 py-3.5 flex items-center justify-center gap-5"
-                style={{
-                  borderTop: isAwarded
-                    ? "0.5px solid rgba(255,255,255,0.10)"
-                    : "0.5px solid #DDD5C5",
-                }}
-              >
-                <span
-                  className="text-[12px]"
-                  style={{
-                    color: isAwarded ? "rgba(255,255,255,0.50)" : "#6b6459",
-                  }}
-                >
-                  {cert.duration}
-                </span>
-                <span
-                  className="w-1 h-1 rounded-full flex-shrink-0"
-                  style={{
-                    backgroundColor: isAwarded
-                      ? "rgba(255,255,255,0.20)"
-                      : "#c8bfb0",
-                  }}
-                />
-                <span
-                  className="text-[12px]"
-                  style={{
-                    color: isAwarded ? "rgba(255,255,255,0.50)" : "#6b6459",
-                  }}
-                >
-                  {cert.requiredWU.toLocaleString()} WU required
-                </span>
+                {(cert.requiredCourses.length > 0 || cert.requiredCaseStudies > 0 || cert.requiredCapstone) && (
+                  <p className="m-0 mt-3 text-[13px] text-parchment/65">
+                    Also requires:{" "}
+                    {[
+                      cert.requiredCourses.length > 0
+                        ? `${cert.requiredCourses.length} required course${cert.requiredCourses.length === 1 ? "" : "s"}`
+                        : null,
+                      cert.requiredCaseStudies > 0
+                        ? `${approvedCaseStudies}/${cert.requiredCaseStudies} approved case studies`
+                        : null,
+                      cert.requiredCapstone ? "an approved capstone" : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  </p>
+                )}
               </div>
-            </div>
+              <div className="flex items-center justify-center gap-4 border-t border-gold/15 px-6 py-3.5 font-mono text-[11.5px] text-parchment/60">
+                <span>{cert.duration}</span>
+                <span aria-hidden="true">·</span>
+                <span>{cert.requiredWU.toLocaleString()} WU required</span>
+              </div>
+            </article>
           );
         })}
       </div>
 
-      <div
-        className="rounded-[16px] p-6"
-        style={{ backgroundColor: "#FAF7F0", border: "0.5px solid #DDD5C5" }}
-      >
-        <h2 className="font-playfair text-lg font-bold text-[#1a1a1a] mb-1">
-          Certification Pathways
-        </h2>
-        <p className="text-[13px] text-[#6b6459] mb-3 leading-relaxed">
-          ANW diplomas are awarded upon completing required coursework and
-          Wellness Unit milestones. Every diploma is publicly verifiable.
-        </p>
-        <Link
-          href="/schools"
-          className="text-[13px] text-[#4a7c59] font-medium hover:underline"
-        >
-          View all schools →
-        </Link>
-      </div>
+      <section className="flex flex-wrap items-center justify-between gap-5 border border-gold/20 p-7">
+        <div className="max-w-xl">
+          <h2 className="m-0 font-display text-[22px] font-normal text-parchment">The Public Ledger</h2>
+          <p className="m-0 mt-1.5 text-[14px] leading-[1.65] text-parchment/70">
+            Diplomas are awarded on completing the required coursework and Wellness Unit milestones. Every diploma can be
+            looked up by its certificate number.
+          </p>
+        </div>
+        <TextLink href="/verify">Open the Ledger</TextLink>
+      </section>
     </div>
   );
 }

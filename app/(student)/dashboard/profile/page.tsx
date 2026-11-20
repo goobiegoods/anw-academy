@@ -9,10 +9,7 @@ export const dynamic = "force-dynamic";
 
 const FOREST = "#1C3327";
 const GOLD = "#D4A94A";
-const CARD = {
-  backgroundColor: "#FAF7F0",
-  border: "0.5px solid #DDD5C5",
-} as const;
+const CARD = { backgroundColor: "#0F1B14", border: "1px solid rgba(217,181,101,0.22)" } as const;
 
 export default async function StudentRecordPage() {
   const user = await getCurrentUser();
@@ -20,11 +17,11 @@ export default async function StudentRecordPage() {
   if (!user) {
     return (
       <div className="text-center py-24">
-        <h1 className="font-playfair text-2xl font-bold text-[#1a1a1a]">
+        <h1 className="font-display text-2xl font-medium text-parchment">
           Student Record
         </h1>
-        <p className="text-[#6b6459] mt-2 text-sm">
-          <Link href="/login" className="text-[#4a7c59] font-medium">
+        <p className="text-parchment/75 mt-2 text-sm">
+          <Link href="/login" className="text-gold font-medium">
             Sign in
           </Link>{" "}
           to view your record.
@@ -94,11 +91,11 @@ export default async function StudentRecordPage() {
   return (
     <div className="space-y-6 max-w-2xl">
       {/* ── 1. Header ─────────────────────────────────────────────────── */}
-      <div className="rounded-[16px] p-6" style={CARD}>
+      <div className="p-6" style={CARD}>
         <div className="flex items-center gap-5 flex-wrap">
           <AcademySeal size="md" variant="dark" />
           <div className="min-w-0">
-            <h1 className="font-playfair text-2xl font-bold text-[#1a1a1a]">
+            <h1 className="font-display text-2xl font-medium text-parchment">
               {user.name}
             </h1>
             <div className="flex items-center gap-2 mt-2 flex-wrap">
@@ -106,7 +103,7 @@ export default async function StudentRecordPage() {
                 className="text-[11px] font-semibold px-3 py-1 rounded-full"
                 style={{
                   backgroundColor: "rgba(212,169,74,0.15)",
-                  color: "#8a6b30",
+                  color: "#D9B565",
                   border: `0.5px solid rgba(212,169,74,0.4)`,
                 }}
               >
@@ -126,12 +123,12 @@ export default async function StudentRecordPage() {
       </div>
 
       {/* ── 2. Identity block ─────────────────────────────────────────── */}
-      <div className="rounded-[16px] overflow-hidden" style={CARD}>
+      <div className="overflow-hidden" style={CARD}>
         <div
           className="px-6 py-4"
-          style={{ borderBottom: "0.5px solid #DDD5C5" }}
+          style={{ borderBottom: "1px solid rgba(217,181,101,0.22)" }}
         >
-          <h2 className="font-playfair text-lg font-bold text-[#1a1a1a]">
+          <h2 className="font-display text-lg font-medium text-parchment">
             Student Identity
           </h2>
         </div>
@@ -146,15 +143,13 @@ export default async function StudentRecordPage() {
                   : undefined
               }
             >
-              <dt className="text-[12px] uppercase tracking-[0.12em] font-semibold text-[#8a7a6a] flex-shrink-0">
+              <dt className="text-[12px] uppercase tracking-[0.12em] font-semibold text-parchment/60 flex-shrink-0">
                 {label}
               </dt>
               <dd
                 className={`text-[13.5px] text-right ${
-                  label === "Student No."
-                    ? "font-mono font-semibold"
-                    : "font-medium"
-                } text-[#1a1a1a]`}
+                  label === "Student No." ? "font-mono font-semibold" : "font-medium"
+                } text-parchment`}
               >
                 {value}
               </dd>
@@ -164,34 +159,34 @@ export default async function StudentRecordPage() {
       </div>
 
       {/* ── 3. Academic Progress ──────────────────────────────────────── */}
-      <div className="rounded-[16px] p-6" style={CARD}>
-        <h2 className="font-playfair text-lg font-bold text-[#1a1a1a] mb-1">
+      <div className="p-6" style={CARD}>
+        <h2 className="font-display text-lg font-medium text-parchment mb-1">
           Academic Progress
         </h2>
-        <p className="text-[13px] text-[#6b6459] mb-4">
+        <p className="text-[13px] text-parchment/75 mb-4">
           {earnedCerts.length} of {certTarget} Certifications Earned
         </p>
         <div
           className="h-2.5 rounded-full overflow-hidden"
-          style={{ backgroundColor: "#EDE5D5" }}
+          style={{ backgroundColor: "rgba(247,242,228,0.08)" }}
         >
           <div
             className="h-full rounded-full transition-all"
             style={{ width: `${certPct}%`, backgroundColor: GOLD }}
           />
         </div>
-        <p className="text-[11px] text-[#8a7a6a] mt-2">
+        <p className="text-[11px] text-parchment/60 mt-2">
           {profile.totalWU.toLocaleString()} Wellness Units earned to date
         </p>
       </div>
 
       {/* ── 4. Certifications Earned ──────────────────────────────────── */}
-      <div className="rounded-[16px] overflow-hidden" style={CARD}>
+      <div className="overflow-hidden" style={CARD}>
         <div
           className="px-6 py-4"
-          style={{ borderBottom: "0.5px solid #DDD5C5" }}
+          style={{ borderBottom: "1px solid rgba(217,181,101,0.22)" }}
         >
-          <h2 className="font-playfair text-lg font-bold text-[#1a1a1a]">
+          <h2 className="font-display text-lg font-medium text-parchment">
             Certifications Earned
           </h2>
         </div>
@@ -203,16 +198,16 @@ export default async function StudentRecordPage() {
                 className="px-6 py-4 flex items-center gap-4"
                 style={
                   i < earnedCerts.length - 1
-                    ? { borderBottom: "0.5px solid #DDD5C5" }
+                    ? { borderBottom: "1px solid rgba(217,181,101,0.22)" }
                     : undefined
                 }
               >
                 <AcademySeal size="sm" variant="gold" />
                 <div className="min-w-0 flex-1">
-                  <p className="font-semibold text-[13px] text-[#1a1a1a] leading-snug">
+                  <p className="font-semibold text-[13px] text-parchment leading-snug">
                     {cert.certification.title}
                   </p>
-                  <p className="text-[11px] text-[#8a7a6a] mt-0.5">
+                  <p className="text-[11px] text-parchment/60 mt-0.5">
                     {cert.awardedAt
                       ? `Awarded ${formatDate(cert.awardedAt)}`
                       : "Awarded"}
@@ -224,7 +219,7 @@ export default async function StudentRecordPage() {
                 <Link
                   href={`/dashboard/certifications/${cert.id}/diploma`}
                   className="flex-shrink-0 text-[12px] font-semibold hover:underline"
-                  style={{ color: "#8a6b30" }}
+                  style={{ color: "#D9B565" }}
                 >
                   View Diploma →
                 </Link>
@@ -233,7 +228,7 @@ export default async function StudentRecordPage() {
           </div>
         ) : (
           <div className="px-6 py-6 text-center">
-            <p className="text-sm text-[#6b6459] italic leading-relaxed">
+            <p className="text-sm text-parchment/75 italic leading-relaxed">
               Your first certification is within reach — keep learning.
             </p>
           </div>
@@ -244,10 +239,10 @@ export default async function StudentRecordPage() {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <Link href="/dashboard/transcript">
           <div
-            className="rounded-[16px] p-5 h-full hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all"
+            className="p-5 h-full transition-all"
             style={{ backgroundColor: FOREST }}
           >
-            <p className="font-playfair font-bold text-white text-[15px]">
+            <p className="font-display font-medium text-white text-[15px]">
               View Official Transcript
             </p>
             <p
@@ -260,19 +255,19 @@ export default async function StudentRecordPage() {
         </Link>
         <Link href="/dashboard/ai-tutor">
           <div
-            className="rounded-[16px] p-5 h-full hover:shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all"
+            className="p-5 h-full transition-all"
             style={{
               backgroundColor: "rgba(212,169,74,0.15)",
               border: "0.5px solid rgba(212,169,74,0.4)",
             }}
           >
             <p
-              className="font-playfair font-bold text-[15px]"
-              style={{ color: "#8a6b30" }}
+              className="font-display font-medium text-[15px]"
+              style={{ color: "#D9B565" }}
             >
               Consult the Scholar
             </p>
-            <p className="text-[12px] text-[#8a7a6a] mt-1">
+            <p className="text-[12px] text-parchment/60 mt-1">
               Your AI study companion →
             </p>
           </div>

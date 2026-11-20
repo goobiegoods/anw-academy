@@ -1,78 +1,83 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import DashboardNav from "./DashboardNav";
+import AcademySeal from "@/components/ui/academy-seal";
 
-const SIDEBAR_BG = "#1C3327";
-const CREAM      = "#F3ECDA";
-const GOLD       = "#D4A94A";
+/** Pages that draw their own full-bleed surface (scenes, the lesson letter). */
+function isFullBleed(pathname: string) {
+  return (
+    pathname.startsWith("/dashboard/reading-room") ||
+    pathname.startsWith("/dashboard/campus") ||
+    /^\/dashboard\/courses\/[^/]+\/lessons\//.test(pathname) ||
+    /^\/dashboard\/certifications\/[^/]+\/diploma/.test(pathname)
+  );
+}
 
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const pathname = usePathname();
+  const fullBleed = isFullBleed(pathname);
+
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMobileOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [mobileOpen]);
 
   return (
-    <div className="flex h-screen bg-[#faf8f4] overflow-hidden print:h-auto print:overflow-visible print:block">
-
-      {/* Mobile header — white top bar, only visible on small screens */}
-      <header className="lg:hidden print:hidden fixed top-0 left-0 right-0 z-30 h-14 bg-white border-b border-[#e2ddd5] flex items-center px-4 gap-3 flex-shrink-0">
+    <div className="anw-night flex h-screen overflow-hidden font-sans print:block print:h-auto print:overflow-visible print:bg-white">
+      {/* Mobile header */}
+      <header className="fixed left-0 right-0 top-0 z-30 flex h-14 flex-shrink-0 items-center gap-3 border-b border-gold/20 bg-night-raised px-3 lg:hidden print:hidden">
         <button
           onClick={() => setMobileOpen(true)}
-          className="p-1.5 rounded-lg text-[#6b6459] hover:bg-[#f5f1ea] transition-colors flex-shrink-0"
+          className="flex h-11 w-11 flex-shrink-0 items-center justify-center text-gold"
           aria-label="Open navigation"
+          aria-expanded={mobileOpen}
         >
           <Menu size={20} />
         </button>
-        <Link href="/" className="flex items-center gap-2 min-w-0">
-          <div
-            className="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold font-playfair flex-shrink-0"
-            style={{ backgroundColor: GOLD, color: SIDEBAR_BG }}
-          >
-            ANW
-          </div>
-          <span className="font-playfair font-semibold text-[#1a1a1a] text-sm truncate">
-            Academy of Natural Wellness
-          </span>
+        <Link href="/dashboard" className="flex min-w-0 items-center gap-2 text-parchment no-underline">
+          <AcademySeal size="xs" variant="gold" className="h-7 w-7" decorative />
+          <span className="truncate font-display text-[17px]">Academy of Natural Wellness</span>
         </Link>
       </header>
 
-      {/* Mobile nav drawer */}
+      {/* Mobile drawer */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 flex">
-          <div
-            className="w-72 max-w-[85vw] h-full flex flex-col shadow-2xl relative"
-            style={{ backgroundColor: SIDEBAR_BG }}
-          >
+        <div className="fixed inset-0 z-50 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Study navigation">
+          <div className="relative flex h-full w-72 max-w-[85vw] flex-col bg-night-raised shadow-2xl">
             <button
               onClick={() => setMobileOpen(false)}
-              className="absolute top-3.5 right-3 p-1.5 rounded-lg transition-colors z-10 hover:bg-[#F3ECDA]/[0.08]"
-              style={{ color: CREAM }}
+              className="absolute right-2 top-4 z-10 flex h-11 w-11 items-center justify-center text-parchment"
               aria-label="Close navigation"
             >
               <X size={18} />
             </button>
             <DashboardNav onNavClick={() => setMobileOpen(false)} />
           </div>
-          <div className="flex-1 bg-black/40" onClick={() => setMobileOpen(false)} />
+          <button className="flex-1 bg-black/50" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />
         </div>
       )}
 
-      {/* Desktop sidebar */}
-      <aside
-        className="hidden lg:flex print:!hidden w-64 flex-shrink-0 flex-col"
-        style={{ backgroundColor: SIDEBAR_BG }}
-      >
+      {/* Desktop rail */}
+      <aside className="hidden w-64 flex-shrink-0 flex-col border-r border-gold/15 bg-night-raised lg:flex print:!hidden">
         <DashboardNav />
       </aside>
 
-      {/* Main content */}
-      <main className="flex-1 overflow-y-auto pt-14 lg:pt-0 print:pt-0 print:overflow-visible">
-        <div className="max-w-6xl mx-auto px-6 py-8 print:p-0 print:max-w-none">
-          {children}
-        </div>
+      <main className="flex-1 overflow-y-auto pt-14 lg:pt-0 print:overflow-visible print:pt-0">
+        {fullBleed ? (
+          children
+        ) : (
+          <div className="anw-lamplight min-h-full">
+            <div className="mx-auto max-w-6xl px-5 py-8 sm:px-8 lg:px-12 lg:py-10 print:max-w-none print:p-0">{children}</div>
+          </div>
+        )}
       </main>
-
     </div>
   );
 }

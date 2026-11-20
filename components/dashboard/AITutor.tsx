@@ -62,7 +62,8 @@ export default function AITutor({
   const scrollRef = useRef<HTMLDivElement>(null);
 
   const activeSchool = schools.find((s) => s.name === schoolContext);
-  const accent = activeSchool?.color ?? "#4a7c59";
+  // The Scholar keeps one quiet gold voice regardless of school.
+  const accent = "#D9B565";
   const starters = (schoolContext && STARTERS[schoolContext]) || GENERIC_STARTERS;
 
   useEffect(() => {
@@ -124,23 +125,21 @@ export default function AITutor({
       {/* Header */}
       <div className="flex-shrink-0">
         <div className="flex items-center gap-3 mb-1">
-          <div className="w-10 h-10 rounded-full bg-[#2d5240] flex items-center justify-center flex-shrink-0">
-            <span className="text-[#e8b45a] font-playfair font-bold text-sm">A</span>
-          </div>
+          <span className="anw-breath h-3 w-3 flex-shrink-0 rounded-full bg-gold shadow-lamp" aria-hidden="true" />
           <div>
-            <h1 className="font-playfair text-2xl font-bold text-[#1a1a1a]">The Academy Scholar</h1>
-            <p className="text-[12px] text-[#6b6459]">
-              Your intelligent wellness learning companion — drawing from the full depth of the ANW
-              curriculum.
+            <p className="m-0 font-mono text-[11px] uppercase tracking-[0.24em] text-gold">Study companion</p>
+            <h1 className="m-0 font-display text-[clamp(30px,3.4vw,40px)] font-normal leading-tight text-parchment">Scholar</h1>
+            <p className="m-0 text-[14px] text-parchment/75">
+              A patient study companion that draws on the full ANW curriculum. It explains; it does not certify.
             </p>
           </div>
         </div>
 
-        <div className="mt-4 rounded-xl border border-[#d9d1c3] bg-[#f5f1ea] px-4 py-3">
-          <p className="text-[10px] uppercase tracking-[0.16em] font-bold text-[#8a6b30]">
+        <div className="mt-4 border border-gold/20 bg-parchment/[0.05] px-4 py-3">
+          <p className="text-[10px] uppercase tracking-[0.16em] font-bold text-gold">
             Evidence-aware tutoring
           </p>
-          <p className="text-[11.5px] text-[#6b6459] mt-1 leading-relaxed">
+          <p className="text-[11.5px] text-parchment/75 mt-1 leading-relaxed">
             The Scholar distinguishes established science, evidence-informed practice, emerging
             research, traditional or historical frameworks, and theoretical claims. It supports
             learning—it does not diagnose, prescribe, or replace faculty or licensed care.
@@ -156,7 +155,7 @@ export default function AITutor({
               setSchoolContext(e.target.value);
               setCourseContext("");
             }}
-            className="flex-1 border border-[#e2ddd5] rounded-lg px-3 py-2.5 text-[13px] bg-white focus:outline-none focus:ring-2 focus:ring-[#4a7c59] min-h-[44px]"
+            className="flex-1 border border-gold/20 px-3 py-2.5 text-[13px] text-parchment bg-night-raised focus:outline-none focus:ring-2 focus:ring-gold min-h-[44px]"
           >
             <option value="">All schools</option>
             {schools.map((s) => (
@@ -168,7 +167,7 @@ export default function AITutor({
             value={courseContext}
             onChange={(e) => setCourseContext(e.target.value)}
             disabled={!activeSchool}
-            className="flex-1 border border-[#e2ddd5] rounded-lg px-3 py-2.5 text-[13px] bg-white focus:outline-none focus:ring-2 focus:ring-[#4a7c59] min-h-[44px] disabled:opacity-50"
+            className="flex-1 border border-gold/20 px-3 py-2.5 text-[13px] text-parchment bg-night-raised focus:outline-none focus:ring-2 focus:ring-gold min-h-[44px] disabled:opacity-50"
           >
             <option value="">{activeSchool ? "All courses" : "Select a school first"}</option>
             {activeSchool?.courses.map((c) => (
@@ -178,7 +177,7 @@ export default function AITutor({
           {messages.length > 0 && (
             <button
               onClick={() => setMessages([])}
-              className="text-[13px] font-medium text-[#6b6459] border border-[#e2ddd5] rounded-lg px-4 py-2.5 min-h-[44px] hover:bg-[#f5f1ea]"
+              className="text-[13px] font-medium text-parchment/75 border border-gold/20 px-4 py-2.5 min-h-[44px] hover:bg-parchment/[0.05]"
             >
               Clear
             </button>
@@ -190,15 +189,15 @@ export default function AITutor({
       <div ref={scrollRef} className="flex-1 overflow-y-auto py-5 space-y-4">
         {messages.length === 0 ? (
           <div className="h-full flex flex-col items-center justify-center text-center px-4">
-            <p className="font-playfair italic text-[#6b6459] mb-6" style={{ color: accent }}>
-              Ask the Scholar anything — it will teach, not merely summarize.
+            <p className="mb-6 font-display text-[22px] italic" style={{ color: accent }}>
+              Ask anything. The Scholar will teach, not merely summarize.
             </p>
             <div className="space-y-2 w-full max-w-md">
               {starters.map((s) => (
                 <button
                   key={s}
                   onClick={() => send(s)}
-                  className="w-full text-left text-[13px] text-[#1a1a1a] bg-white border border-[#e2ddd5] rounded-xl px-4 py-3 min-h-[44px] hover:border-[#4a7c59] transition-colors"
+                  className="w-full text-left text-[13px] text-parchment bg-night-raised border border-gold/20 px-4 py-3 min-h-[44px] hover:border-gold/60 transition-colors"
                 >
                   {s}
                 </button>
@@ -210,50 +209,50 @@ export default function AITutor({
             <div key={i} className={`flex ${m.role === "user" ? "justify-end" : "justify-start"}`}>
               {m.role === "user" ? (
                 <div
-                  className="max-w-[85%] rounded-2xl px-4 py-3 text-[13.5px] whitespace-pre-wrap"
-                  style={{ lineHeight: 1.8, backgroundColor: accent, color: "#ffffff" }}
+                  className="max-w-[85%] px-4 py-3 text-[13.5px] whitespace-pre-wrap"
+                  style={{ lineHeight: 1.8, backgroundColor: "rgba(217,181,101,0.14)", color: "#F7F2E4", border: "1px solid rgba(217,181,101,0.35)" }}
                 >
                   {m.content}
                 </div>
               ) : (
                 <div
-                  className="max-w-[85%] rounded-2xl px-4 py-3 text-[13.5px]"
-                  style={{ lineHeight: 1.8, backgroundColor: "#ffffff", color: "#1a1a1a", border: "1px solid #e2ddd5" }}
+                  className="max-w-[85%] px-4 py-3 text-[13.5px]"
+                  style={{ lineHeight: 1.8, backgroundColor: "#0F1B14", color: "#F7F2E4", border: "1px solid rgba(217,181,101,0.22)" }}
                 >
                   {m.content ? (
                     <ReactMarkdown
                       remarkPlugins={[remarkGfm]}
                       components={{
-                        h1: ({ children }) => <h1 className="font-playfair text-lg font-bold text-[#1a1a1a] mt-3 mb-1.5 first:mt-0">{children}</h1>,
-                        h2: ({ children }) => <h2 className="font-playfair text-base font-bold text-[#1a1a1a] mt-3 mb-1 first:mt-0">{children}</h2>,
-                        h3: ({ children }) => <h3 className="font-semibold text-[#1a1a1a] mt-2 mb-0.5 first:mt-0">{children}</h3>,
+                        h1: ({ children }) => <h1 className="font-display text-lg font-medium text-parchment mt-3 mb-1.5 first:mt-0">{children}</h1>,
+                        h2: ({ children }) => <h2 className="font-display text-base font-medium text-parchment mt-3 mb-1 first:mt-0">{children}</h2>,
+                        h3: ({ children }) => <h3 className="font-semibold text-parchment mt-2 mb-0.5 first:mt-0">{children}</h3>,
                         p: ({ children }) => <p className="mb-2.5 last:mb-0">{children}</p>,
-                        strong: ({ children }) => <strong className="font-semibold text-[#1a1a1a]">{children}</strong>,
+                        strong: ({ children }) => <strong className="font-semibold text-parchment">{children}</strong>,
                         em: ({ children }) => <em className="italic">{children}</em>,
                         ul: ({ children }) => <ul className="list-disc pl-5 mb-2.5 space-y-0.5">{children}</ul>,
                         ol: ({ children }) => <ol className="list-decimal pl-5 mb-2.5 space-y-0.5">{children}</ol>,
                         li: ({ children }) => <li>{children}</li>,
                         blockquote: ({ children }) => (
-                          <blockquote className="border-l-4 border-[#c9923a] bg-[#fdf6e8] pl-3 pr-2 py-1.5 my-2.5 rounded-r italic text-[#6b6459]">
+                          <blockquote className="border-l-4 border-gold/60 bg-gold/10 pl-3 pr-2 py-1.5 my-2.5 italic text-parchment/75">
                             {children}
                           </blockquote>
                         ),
                         table: ({ children }) => (
                           <div className="overflow-x-auto my-2.5">
-                            <table className="w-full text-[12px] border-collapse border border-[#e2ddd5]">{children}</table>
+                            <table className="w-full text-[12px] border-collapse border border-gold/20">{children}</table>
                           </div>
                         ),
-                        thead: ({ children }) => <thead className="bg-[#f5f1ea]">{children}</thead>,
-                        th: ({ children }) => <th className="border border-[#e2ddd5] px-2.5 py-1.5 text-left font-semibold">{children}</th>,
-                        td: ({ children }) => <td className="border border-[#e2ddd5] px-2.5 py-1.5">{children}</td>,
-                        code: ({ children }) => <code className="bg-[#f5f1ea] px-1 py-0.5 rounded text-[11.5px] font-mono">{children}</code>,
-                        hr: () => <hr className="border-[#e2ddd5] my-3" />,
+                        thead: ({ children }) => <thead className="bg-parchment/[0.05]">{children}</thead>,
+                        th: ({ children }) => <th className="border border-gold/20 px-2.5 py-1.5 text-left font-semibold">{children}</th>,
+                        td: ({ children }) => <td className="border border-gold/20 px-2.5 py-1.5">{children}</td>,
+                        code: ({ children }) => <code className="bg-parchment/[0.05] px-1 py-0.5 text-[11.5px] font-mono">{children}</code>,
+                        hr: () => <hr className="border-gold/20 my-3" />,
                       }}
                     >
                       {m.content}
                     </ReactMarkdown>
                   ) : (
-                    <span className="inline-flex gap-1 items-center text-[#9a9088]">
+                    <span className="inline-flex gap-1 items-center text-parchment/60">
                       <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse" />
                       The Scholar is thinking…
                     </span>
@@ -266,7 +265,7 @@ export default function AITutor({
       </div>
 
       {/* Composer */}
-      <div className="flex-shrink-0 pt-3 border-t border-[#e2ddd5]">
+      <div className="flex-shrink-0 pt-3 border-t border-gold/20">
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -279,13 +278,12 @@ export default function AITutor({
             onChange={(e) => setInput(e.target.value)}
             placeholder="Ask the Scholar a question…"
             disabled={streaming}
-            className="flex-1 border border-[#e2ddd5] rounded-full px-5 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#4a7c59] min-h-[44px] disabled:opacity-60"
+            className="flex-1 border border-gold/35 px-5 py-3 text-sm text-parchment placeholder:text-parchment/45 bg-night focus:outline-none focus:ring-2 focus:ring-gold min-h-[44px] disabled:opacity-60"
           />
           <button
             type="submit"
             disabled={streaming || !input.trim()}
-            className="text-white font-semibold px-6 rounded-full min-h-[44px] disabled:opacity-40"
-            style={{ backgroundColor: accent }}
+            className="min-h-[44px] bg-gold px-6 font-semibold text-night disabled:opacity-40"
           >
             Send
           </button>

@@ -41,7 +41,7 @@ export default function TuitionCheckout({
         Course
         <select
           name="courseId"
-          className="block w-full border rounded-xl p-3 mt-2"
+          className="block w-full border p-3 mt-2"
         >
           {courses.map((c) => (
             <option key={c.id} value={c.id}>
@@ -56,7 +56,7 @@ export default function TuitionCheckout({
       </p>
       <button
         disabled={pending}
-        className="bg-[#1C3327] text-white px-5 py-3 rounded-xl"
+        className="bg-gold text-night px-5 py-3"
       >
         Review Tuition at Checkout
       </button>

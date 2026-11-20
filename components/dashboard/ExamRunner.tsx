@@ -124,12 +124,12 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
       <div className="max-w-2xl space-y-6">
         <Link
           href="/dashboard/courses"
-          className="text-[13px] text-[#6b6459] hover:text-[#1a1a1a]"
+          className="text-[13px] text-parchment/75 hover:text-parchment"
         >
           ← Back to courses
         </Link>
         <div
-          className="rounded-2xl px-8 py-10 text-white"
+          className="px-8 py-10 text-white"
           style={{ backgroundColor: color }}
         >
           <p className="text-[10px] uppercase tracking-[0.25em] font-bold text-white/60 mb-2">
@@ -138,9 +138,9 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
               : "Course Midterm Exam"}{" "}
             · {exam.contextName}
           </p>
-          <h1 className="font-playfair text-3xl font-bold">{exam.title}</h1>
+          <h1 className="font-display text-3xl font-medium">{exam.title}</h1>
         </div>
-        <div className="bg-white border border-[#e2ddd5] rounded-2xl p-7">
+        <div className="bg-night-raised border border-gold/20 p-7">
           <div className="grid grid-cols-2 gap-5 mb-6">
             {[
               { label: "Questions", value: exam.questionCount },
@@ -155,19 +155,19 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
             ].map((s) => (
               <div key={s.label}>
                 <p
-                  className="font-playfair text-2xl font-bold"
-                  style={{ color }}
+                  className="font-display text-2xl font-medium"
+                  style={{ color: "#D9B565" }}
                 >
                   {s.value}
                 </p>
-                <p className="text-[10px] uppercase tracking-[0.15em] text-[#9a9088]">
+                <p className="text-[10px] uppercase tracking-[0.15em] text-parchment/60">
                   {s.label}
                 </p>
               </div>
             ))}
           </div>
           <ul
-            className="text-[13px] text-[#6b6459] space-y-2 mb-6"
+            className="text-[13px] text-parchment/75 space-y-2 mb-6"
             style={{ lineHeight: 1.6 }}
           >
             <li>
@@ -181,7 +181,7 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
             <li>• You earn {exam.wuValue} WU the first time you pass.</li>
           </ul>
           {error && (
-            <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm mb-4">
+            <div className="bg-copper/15 border border-copper/50 text-[#E3A07A] px-4 py-3 text-sm mb-4">
               {error}
             </div>
           )}
@@ -203,7 +203,7 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
     return (
       <div className="max-w-2xl space-y-6">
         <div
-          className="rounded-2xl px-8 py-10 text-center text-white"
+          className="px-8 py-10 text-center text-white"
           style={{ backgroundColor: result.passed ? color : "#7c2a2a" }}
         >
           <p className="text-[10px] uppercase tracking-[0.25em] font-bold text-white/60 mb-3">
@@ -213,36 +213,36 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
                 ? "Passed"
                 : "Not Passed"}
           </p>
-          <p className="font-playfair text-6xl font-bold">{result.score}%</p>
+          <p className="font-display text-6xl font-medium">{result.score}%</p>
           <p className="text-white/80 text-sm mt-2">
             {result.correct} of {result.total} correct · {result.passingScore}%
             required
           </p>
           {result.passed && (
-            <p className="mt-4 inline-block bg-white/15 rounded-full px-5 py-2 text-sm font-semibold">
+            <p className="mt-4 inline-block bg-parchment/10 rounded-full px-5 py-2 text-sm font-semibold">
               +{result.wuValue} WU earned
             </p>
           )}
         </div>
 
-        <div className="bg-white border border-[#e2ddd5] rounded-2xl p-6">
-          <h2 className="font-playfair text-lg font-bold text-[#1a1a1a] mb-4">
+        <div className="bg-night-raised border border-gold/20 p-6">
+          <h2 className="font-display text-lg font-medium text-parchment mb-4">
             Score Breakdown
           </h2>
           <div className="space-y-4">
             {result.breakdown.map((b, i) => (
               <div
                 key={b.id}
-                className="border-b border-[#f0ece4] pb-4 last:border-b-0"
+                className="border-b border-gold/20 pb-4 last:border-b-0"
               >
-                <p className="text-[13px] font-medium text-[#1a1a1a] mb-1">
-                  <span style={{ color: b.isCorrect ? "#4a7c59" : "#b3403f" }}>
+                <p className="text-[13px] font-medium text-parchment mb-1">
+                  <span style={{ color: b.isCorrect ? "#8FBF7A" : "#E3A07A" }}>
                     {b.isCorrect ? "✓" : "✗"}
                   </span>{" "}
                   {i + 1}. {b.prompt}
                 </p>
                 {!b.isCorrect && (
-                  <p className="text-[12px] text-[#6b6459] ml-4">
+                  <p className="text-[12px] text-parchment/75 ml-4">
                     Correct answer:{" "}
                     <strong>{b.correctAnswer.toUpperCase()}</strong>
                     {b.explanation ? ` — ${b.explanation}` : ""}
@@ -257,7 +257,7 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
           <Link
             href="/dashboard/courses"
             className="flex-1 text-center border font-semibold py-3 rounded-full min-h-[44px]"
-            style={{ borderColor: color, color }}
+            style={{ borderColor: "#D9B565", color: "#D9B565" }}
           >
             Back to Courses
           </Link>
@@ -288,8 +288,8 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
   return (
     <div className="max-w-2xl space-y-5 pb-24">
       {/* Sticky timer */}
-      <div className="sticky top-0 z-10 bg-[#faf8f4] py-3 flex items-center justify-between border-b border-[#e2ddd5]">
-        <p className="text-[13px] font-semibold text-[#1a1a1a]">
+      <div className="sticky top-0 z-10 bg-night-raised py-3 flex items-center justify-between border-b border-gold/20">
+        <p className="text-[13px] font-semibold text-parchment">
           {answeredCount} / {questions.length} answered
         </p>
         {secondsLeft !== null && (
@@ -308,10 +308,10 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
       {questions.map((q, qi) => (
         <div
           key={q.id}
-          className="bg-white border border-[#e2ddd5] rounded-xl p-5"
+          className="bg-night-raised border border-gold/20 p-5"
         >
           <p
-            className="text-[14px] font-medium text-[#1a1a1a] mb-3"
+            className="text-[14px] font-medium text-parchment mb-3"
             style={{ lineHeight: 1.6 }}
           >
             {qi + 1}. {q.prompt}
@@ -324,7 +324,7 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
                 <button
                   key={oi}
                   onClick={() => setAnswers((a) => ({ ...a, [q.id]: letter }))}
-                  className="w-full text-left rounded-lg border px-4 py-3 min-h-[44px] transition-colors"
+                  className="w-full text-left border px-4 py-3 min-h-[44px] transition-colors"
                   style={{
                     borderColor: selected ? color : "#e2ddd5",
                     backgroundColor: selected ? `${color}12` : "#fff",
@@ -341,7 +341,7 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
                       {LETTERS[oi]}
                     </span>
                     <span
-                      className="text-[13px] text-[#1a1a1a] pt-0.5"
+                      className="text-[13px] text-parchment pt-0.5"
                       style={{ lineHeight: 1.5 }}
                     >
                       {opt.replace(/^[A-D][.):]\s*/, "")}
@@ -355,12 +355,12 @@ export default function ExamRunner({ exam }: { exam: ExamMeta }) {
       ))}
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm">
+        <div className="bg-copper/15 border border-copper/50 text-[#E3A07A] px-4 py-3 text-sm">
           {error}
         </div>
       )}
 
-      <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-[#e2ddd5] px-4 py-3">
+      <div className="fixed bottom-0 left-0 right-0 bg-night-raised border-t border-gold/20 px-4 py-3">
         <div className="max-w-2xl mx-auto">
           <button
             onClick={submit}

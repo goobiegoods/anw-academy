@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 const inputClass =
-  "w-full border border-[#e2ddd5] rounded-lg px-4 py-3 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#4a7c59]";
+  "w-full border border-gold/20 px-4 py-3 text-sm bg-night-raised focus:outline-none focus:ring-2 focus:ring-gold";
 
 const SECTIONS: { key: keyof FormState; label: string; placeholder: string; hint: string }[] = [
   { key: "title", label: "Case title", placeholder: "A short descriptive title", hint: "" },
@@ -65,17 +65,17 @@ export default function CaseStudyForm() {
   if (done) {
     return (
       <div className="max-w-2xl text-center py-20">
-        <div className="w-16 h-16 rounded-full bg-[#4a7c59] flex items-center justify-center mx-auto mb-6">
+        <div className="w-16 h-16 rounded-full bg-ink flex items-center justify-center mx-auto mb-6">
           <span className="text-white text-2xl">✓</span>
         </div>
-        <h1 className="font-playfair text-3xl font-bold text-[#1a1a1a]">Case study submitted.</h1>
-        <p className="text-sm text-[#6b6459] mt-3" style={{ lineHeight: 1.8 }}>
+        <h1 className="font-display text-3xl font-medium text-parchment">Case study submitted.</h1>
+        <p className="text-sm text-parchment/75 mt-3" style={{ lineHeight: 1.8 }}>
           A faculty mentor will review your case study and award 10–25 WU based on its depth and
           quality. You can track its status from your dashboard.
         </p>
         <Link
           href="/dashboard/case-studies"
-          className="inline-block mt-8 bg-[#4a7c59] text-white text-sm font-semibold px-7 py-3 rounded-full"
+          className="inline-block mt-8 bg-gold text-night text-sm font-semibold px-7 py-3 rounded-full"
         >
           Back to Case Studies
         </Link>
@@ -86,14 +86,14 @@ export default function CaseStudyForm() {
   return (
     <div className="max-w-3xl space-y-6">
       <div>
-        <h1 className="font-playfair text-3xl font-bold text-[#1a1a1a]">New Case Study</h1>
-        <p className="text-[#6b6459] mt-1 text-sm">
+        <h1 className="font-display text-3xl font-medium text-parchment">New Case Study</h1>
+        <p className="text-parchment/75 mt-1 text-sm">
           Mentor-reviewed; earns 10–25 WU based on assessment.
         </p>
       </div>
 
-      <div className="bg-[#fef6e7] border border-[#e8d4a8] rounded-xl px-6 py-4">
-        <p className="text-[12.5px] text-[#7a5c1e]" style={{ lineHeight: 1.7 }}>
+      <div className="bg-gold/10 border border-gold/20 px-6 py-4">
+        <p className="text-[12.5px] text-gold" style={{ lineHeight: 1.7 }}>
           <strong>Educational exercise.</strong> This is a learning exercise. Do not use any real
           client data or identifying information. Construct a hypothetical or fully anonymized
           scenario.
@@ -101,16 +101,16 @@ export default function CaseStudyForm() {
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm">
+        <div className="bg-copper/15 border border-copper/50 text-[#E3A07A] px-4 py-3 text-sm">
           {error}
         </div>
       )}
 
-      <div className="bg-white border border-[#e2ddd5] rounded-2xl p-7 space-y-5">
+      <div className="bg-night-raised border border-gold/20 p-7 space-y-5">
         {SECTIONS.map((s) => (
           <div key={s.key}>
-            <label className="block text-sm font-medium text-[#1a1a1a] mb-1">{s.label}</label>
-            {s.hint && <p className="text-[11px] text-[#9a9088] mb-1.5">{s.hint}</p>}
+            <label className="block text-sm font-medium text-parchment mb-1">{s.label}</label>
+            {s.hint && <p className="text-[11px] text-parchment/60 mb-1.5">{s.hint}</p>}
             {s.key === "title" ? (
               <input value={form[s.key]} onChange={set(s.key)} className={`${inputClass} min-h-[44px]`} placeholder={s.placeholder} />
             ) : (
@@ -121,7 +121,7 @@ export default function CaseStudyForm() {
         <button
           onClick={submit}
           disabled={busy || Object.values(form).some((v) => !v.trim())}
-          className="w-full bg-[#4a7c59] text-white font-semibold py-3.5 rounded-full min-h-[44px] disabled:opacity-40"
+          className="w-full bg-gold text-night font-semibold py-3.5 rounded-full min-h-[44px] disabled:opacity-40"
         >
           {busy ? "Submitting…" : "Submit for Mentor Review"}
         </button>

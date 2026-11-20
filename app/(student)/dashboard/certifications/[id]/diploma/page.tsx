@@ -8,8 +8,7 @@ import DocumentActions from "@/components/dashboard/DocumentActions";
 
 export const dynamic = "force-dynamic";
 
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
+const GOLD = "#9C7C36";
 
 /** Botanical corner ornament for the diploma border. */
 function CornerOrnament({ flip }: { flip?: "x" | "y" | "xy" }) {
@@ -81,204 +80,116 @@ export default async function DiplomaPage({
   const verifyPath = `/verify/${certificateNumber ?? ""}`;
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
-      {/* Actions — hidden in print */}
-      <div className="print:hidden flex items-center justify-between gap-4 flex-wrap">
-        <div>
+    <div className="min-h-full bg-[radial-gradient(ellipse_60%_70%_at_38%_45%,#1F3427,#122018_70%)] print:bg-none">
+      <div className="mx-auto flex max-w-[1360px] flex-wrap items-start gap-10 px-5 py-10 sm:px-8 lg:py-12 print:block print:p-0">
+        {/* ── The diploma ──────────────────────────────────────────── */}
+        <div className="flex min-w-0 flex-[999_1_620px] flex-col gap-4">
           <Link
             href="/dashboard/certifications"
-            className="text-[12px] text-[#8a7a6a] hover:text-[#1a1a1a] transition-colors"
+            className="inline-flex min-h-11 items-center self-start font-mono text-[12px] tracking-[0.16em] text-gold no-underline hover:text-gold-light print:hidden"
           >
-            ← Certifications
+            ← MY DIPLOMAS
           </Link>
-          <h1 className="font-playfair text-2xl font-bold text-[#1a1a1a] mt-1">
-            Your Diploma
-          </h1>
-        </div>
-        <DocumentActions
-          printLabel="Download Diploma"
-          shareUrl={verifyPath}
-          shareLabel="Share"
-        />
-      </div>
-
-      {/* ── The diploma ──────────────────────────────────────────────── */}
-      <div
-        className="print-document relative overflow-hidden rounded-sm shadow-[0_6px_32px_rgba(0,0,0,0.14)]"
-        style={{
-          background: "linear-gradient(160deg, #F5F0E8 0%, #EDE5D0 100%)",
-          padding: "10px",
-        }}
-      >
-        {/* Double-line gold border */}
-        <div
-          className="relative"
-          style={{ border: `2.5px solid ${GOLD}`, padding: "3px" }}
-        >
-          <div
-            className="relative px-8 md:px-14 py-12"
-            style={{ border: `1px solid ${GOLD}` }}
-          >
-            {/* Corner ornaments */}
-            <div className="absolute top-2 left-2">
-              <CornerOrnament />
-            </div>
-            <div className="absolute top-2 right-2">
-              <CornerOrnament flip="x" />
-            </div>
-            <div className="absolute bottom-2 left-2">
-              <CornerOrnament flip="y" />
-            </div>
-            <div className="absolute bottom-2 right-2">
-              <CornerOrnament flip="xy" />
-            </div>
-
-            {/* Watermark seal behind content */}
-            <div
-              className="absolute inset-0 flex items-center justify-center pointer-events-none"
-              style={{ opacity: 0.06 }}
-            >
-              <AcademySeal
-                size="xl"
-                variant="dark"
-                className="w-[420px] h-[420px]"
-              />
-            </div>
-
-            {/* Content */}
-            <div className="relative flex flex-col items-center text-center">
-              <AcademySeal size="xl" variant="gold" />
-
-              <h1
-                className="font-playfair font-bold text-[26px] md:text-[30px] uppercase tracking-[0.22em] mt-7 leading-snug"
-                style={{ color: FOREST }}
-              >
-                Academy of Natural Wellness
-              </h1>
-              <p
-                className="font-playfair italic text-[13px] tracking-[0.12em] mt-1.5"
-                style={{ color: "#8a6b30" }}
-              >
-                Natura Sanat, Sapientia Docet
-              </p>
-
-              <div
-                className="w-36 h-px my-7"
-                style={{ backgroundColor: GOLD }}
-              />
-
-              <p
-                className="font-playfair italic text-[15px]"
-                style={{ color: "#7a7266" }}
-              >
-                This is to certify that
-              </p>
-
-              <p
-                className="font-playfair font-bold mt-4 leading-tight"
-                style={{ color: FOREST, fontSize: "38px" }}
-              >
-                {user.name}
-              </p>
-
-              <p
-                className="font-playfair italic text-[14px] mt-4"
-                style={{ color: "#7a7266" }}
-              >
-                has successfully completed all requirements for the
-              </p>
-
-              <p
-                className="font-playfair font-bold text-[24px] md:text-[27px] mt-3 leading-snug"
-                style={{ color: "#B8860B" }}
-              >
-                {studentCert.certification.title}
-              </p>
-
-              <p
-                className="font-playfair italic text-[14px] mt-4"
-                style={{ color: "#7a7266" }}
-              >
-                and is hereby awarded the designation of
-              </p>
-
-              <p
-                className="font-playfair italic text-[19px] mt-2"
-                style={{ color: FOREST }}
-              >
-                {studentCert.certification.title}
-              </p>
-
-              <div
-                className="w-36 h-px my-7"
-                style={{ backgroundColor: GOLD }}
-              />
-
-              <p className="text-[13px]" style={{ color: "#5a5348" }}>
-                {awardedDate}
-              </p>
-              <p
-                className="text-[11px] font-mono mt-1.5"
-                style={{ color: "#8a7a6a" }}
-              >
-                Certificate No: {certificateNumber ?? "Pending"}
-              </p>
-
-              {/* Signatures */}
-              <div className="w-full grid grid-cols-2 gap-10 md:gap-16 mt-12 max-w-lg">
-                <div className="flex flex-col items-center">
-                  <p
-                    className="font-caveat text-[30px] leading-none"
-                    style={{ color: FOREST }}
-                  >
-                    Orel Fitch
-                  </p>
-                  <div
-                    className="w-full h-px mt-1"
-                    style={{ backgroundColor: "#8a7a6a" }}
-                  />
-                  <p
-                    className="text-[9px] uppercase tracking-[0.2em] mt-2"
-                    style={{ color: "#7a7266" }}
-                  >
-                    Founder &amp; Academic Director
-                  </p>
-                </div>
-                <div className="flex flex-col items-center justify-end">
-                  <div className="h-[30px]" />
-                  <div
-                    className="w-full h-px mt-1"
-                    style={{ backgroundColor: "#8a7a6a" }}
-                  />
-                  <p
-                    className="text-[9px] uppercase tracking-[0.2em] mt-2"
-                    style={{ color: "#7a7266" }}
-                  >
-                    Registrar
-                  </p>
-                </div>
+          <figure className="print-document anw-paper relative m-0 border border-parchment-fold p-[clamp(20px,4vw,56px)] shadow-[0_40px_100px_rgba(0,0,0,0.45)]">
+            <div className="relative flex flex-col items-center gap-3.5 border-2 border-ink px-[clamp(18px,4vw,48px)] py-[clamp(28px,4vw,52px)] text-center outline outline-1 outline-offset-[6px] outline-ink">
+              <div className="absolute left-2 top-2"><CornerOrnament /></div>
+              <div className="absolute right-2 top-2"><CornerOrnament flip="x" /></div>
+              <div className="absolute bottom-2 left-2"><CornerOrnament flip="y" /></div>
+              <div className="absolute bottom-2 right-2"><CornerOrnament flip="xy" /></div>
+              <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-[0.05]" aria-hidden="true">
+                <AcademySeal size="xl" variant="paper" className="h-[420px] w-[420px]" decorative />
               </div>
 
-              <p
-                className="text-[10px] uppercase tracking-[0.25em] mt-10"
-                style={{ color: "#8a7a6a" }}
-              >
-                Est. 2026
+              <p className="relative m-0 font-mono text-[12px] tracking-[0.3em] text-sepia">ACADEMY OF NATURAL WELLNESS</p>
+              <p className="relative m-0 font-display text-[15px] italic text-sepia">Natura sanat, sapientia docet</p>
+              <p className="relative m-0 mt-5 font-mono text-[12px] tracking-[0.3em] text-sepia">BE IT KNOWN THAT</p>
+              <p className="relative m-0 font-script text-[clamp(48px,6vw,76px)] leading-none text-ink">{user.name}</p>
+              <p className="relative m-0 max-w-[560px] font-display text-[20px] italic leading-[1.5] text-ink">
+                has successfully completed all requirements for the
               </p>
-            </div>
+              <p className="relative m-0 mt-1.5 font-display text-[clamp(28px,3.2vw,42px)] font-medium leading-tight tracking-[0.01em] text-ink">
+                {studentCert.certification.title}
+              </p>
+              <p className="relative m-0 font-display text-[17px] italic text-sepia">
+                and is hereby awarded the designation of {studentCert.certification.title}
+              </p>
 
-            {/* QR code — bottom right */}
-            <div className="absolute bottom-4 right-5 flex flex-col items-center">
-              <DiplomaQR verifyPath={verifyPath} size={72} />
-              <p
-                className="text-[6.5px] mt-1 max-w-[90px] text-center leading-tight"
-                style={{ color: "#8a7a6a" }}
-              >
-                Verify authenticity at anw-academy.vercel.app/verify
+              <div className="relative mt-7 flex w-full flex-wrap items-end justify-between gap-6">
+                <div className="flex-[1_1_160px] text-center">
+                  <p className="m-0 font-script text-[30px] leading-none text-ink">Orel Fitch</p>
+                  <p className="m-0 mt-1.5 border-t border-ink pt-1.5 font-mono text-[10.5px] tracking-[0.16em] text-ink">
+                    FOUNDER &amp; ACADEMIC DIRECTOR
+                  </p>
+                </div>
+                <svg width="130" height="150" viewBox="0 0 130 150" role="img" aria-label="Gold foil seal with copper ribbons" className="flex-none">
+                  <path d="M48 90L34 148L52 134L62 150L66 96Z" fill="#A8582E" />
+                  <path d="M82 90L96 148L78 134L68 150L64 96Z" fill="#8E4824" />
+                  <circle cx="65" cy="62" r="56" fill="#D9B565" />
+                  <circle cx="65" cy="62" r="48" fill="none" stroke="#9C7C36" strokeWidth="1.5" />
+                  <circle cx="65" cy="62" r="30" fill="none" stroke="#9C7C36" strokeWidth="1" />
+                  <g fill="none" stroke="#7A5E22" strokeWidth="2" strokeLinecap="round">
+                    <path d="M65 84V44" />
+                    <path d="M65 72c-9-2-14-8-14-16 9 2 14 8 14 16zM65 60c8-2 12-7 12-14-8 2-12 7-12 14z" />
+                  </g>
+                </svg>
+                <div className="flex-[1_1_160px] text-center">
+                  <p className="m-0 h-[30px]" />
+                  <p className="m-0 mt-1.5 border-t border-ink pt-1.5 font-mono text-[10.5px] tracking-[0.16em] text-ink">REGISTRAR</p>
+                </div>
+              </div>
+              <p className="relative m-0 mt-5 font-mono text-[11px] tracking-[0.16em] text-sepia">
+                CONFERRED {awardedDate.toUpperCase()} · CERTIFICATE No. {certificateNumber ?? "PENDING"} · EST. MMXXVI
               </p>
+              <div className="relative mt-2 flex flex-col items-center">
+                <DiplomaQR verifyPath={verifyPath} size={72} />
+                <p className="m-0 mt-1 max-w-[160px] text-center font-mono text-[8px] leading-tight text-sepia">
+                  Verify authenticity at anw-academy.vercel.app/verify
+                </p>
+              </div>
             </div>
-          </div>
+          </figure>
         </div>
+
+        {/* ── Ledger entry ─────────────────────────────────────────── */}
+        <aside className="flex min-w-0 flex-[1_1_340px] flex-col gap-6 lg:pt-14 print:hidden">
+          <section aria-label="Ledger entry" className="flex flex-col gap-4 border border-gold/45 bg-night p-6">
+            <div className="flex items-center justify-between">
+              <p className="m-0 font-mono text-[11px] tracking-[0.22em] text-gold">PUBLIC LEDGER · ENTRY</p>
+              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] tracking-[0.14em] text-moss-lit">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" aria-hidden="true">
+                  <path d="M5 12l5 5 9-10" />
+                </svg>
+                CONFERRED
+              </span>
+            </div>
+            <dl className="m-0 grid grid-cols-[auto_1fr] gap-x-5 gap-y-3 font-mono text-[13px] text-parchment">
+              <dt className="text-parchment/65">Holder</dt>
+              <dd className="m-0">{user.name}</dd>
+              <dt className="text-parchment/65">Award</dt>
+              <dd className="m-0">{studentCert.certification.title}</dd>
+              <dt className="text-parchment/65">Recorded</dt>
+              <dd className="m-0">{awardedDate}</dd>
+              <dt className="text-parchment/65">Certificate</dt>
+              <dd className="m-0 break-all">{certificateNumber}</dd>
+              {studentCert.user.studentId && (
+                <>
+                  <dt className="text-parchment/65">Student No.</dt>
+                  <dd className="m-0">{studentCert.user.studentId}</dd>
+                </>
+              )}
+            </dl>
+            <DocumentActions printLabel="Print the diploma" shareUrl={verifyPath} shareLabel="Share verify link" />
+          </section>
+          <section className="flex flex-col gap-3 border-t border-gold/25 pt-5">
+            <p className="m-0 font-mono text-[11px] tracking-[0.22em] text-gold">ON THE RECORD</p>
+            <p className="m-0 font-display text-[21px] leading-[1.4] text-parchment">
+              Anyone you show this diploma to can look it up by its certificate number.
+            </p>
+            <Link href={verifyPath} className="inline-flex min-h-11 items-center font-mono text-[12px] tracking-[0.14em] text-gold no-underline hover:text-gold-light">
+              SEE THE PUBLIC ENTRY →
+            </Link>
+          </section>
+        </aside>
       </div>
     </div>
   );

@@ -9,7 +9,7 @@ export default function LymphaticFlowPlate({ structures }: { structures: AtlasSt
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-      <figure className="rounded-[24px] border border-[#d9d1c3] bg-[#f7f2e8] p-4 sm:p-7">
+      <figure className="rounded-[24px] border border-gold/20 bg-parchment/[0.05] p-4 sm:p-7">
         <svg
           viewBox="0 0 760 390"
           role="img"
@@ -62,13 +62,13 @@ export default function LymphaticFlowPlate({ structures }: { structures: AtlasSt
           <text x="20" y="35" className="fill-[#1c3327] text-[15px] font-semibold">COLLECTION → TRANSPORT → CHECKPOINT → RETURN</text>
           <text x="20" y="58" className="fill-[#776d5e] text-[11px]">A systems map—not a diagnostic image or a to-scale anatomical plate.</text>
         </svg>
-        <figcaption className="mt-3 border-t border-[#ded5c6] pt-4 text-[12px] leading-relaxed text-[#776d5e]">
+        <figcaption className="mt-3 border-t border-gold/20 pt-4 text-[12px] leading-relaxed text-parchment/80">
           The network is distributed throughout the body. This simplified route is designed to make direction and relationship legible before regional anatomy is added.
         </figcaption>
       </figure>
 
       <div>
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#8a6b30]">Select a structure</p>
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gold">Select a structure</p>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-1">
           {structures.map((structure) => {
             const active = structure.id === selected?.id;
@@ -78,7 +78,7 @@ export default function LymphaticFlowPlate({ structures }: { structures: AtlasSt
                 type="button"
                 onClick={() => setSelectedId(structure.id)}
                 aria-pressed={active}
-                className="min-h-11 rounded-xl border px-4 py-3 text-left text-[13px] font-semibold transition-colors"
+                className="min-h-11 border px-4 py-3 text-left text-[13px] font-semibold transition-colors"
                 style={{
                   borderColor: active ? "#1C3327" : "#ded8cd",
                   backgroundColor: active ? "#1C3327" : "#ffffff",
@@ -91,12 +91,12 @@ export default function LymphaticFlowPlate({ structures }: { structures: AtlasSt
           })}
         </div>
         {selected ? (
-          <div className="mt-4 rounded-2xl border border-[#d9d1c3] bg-white p-5" aria-live="polite">
-            <p className="font-playfair text-lg font-bold text-[#1C3327]">{selected.title}</p>
-            <p className="mt-2 text-[13px] leading-relaxed text-[#4a4238]">{selected.plainRole}</p>
-            <div className="mt-4 border-t border-[#eee8de] pt-4">
-              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#8a6b30]">Study deeper</p>
-              <p className="mt-2 text-[12px] leading-relaxed text-[#6b6459]">{selected.deeperRole}</p>
+          <div className="mt-4 border border-gold/20 bg-night-raised p-5" aria-live="polite">
+            <p className="font-display text-lg font-medium text-parchment">{selected.title}</p>
+            <p className="mt-2 text-[13px] leading-relaxed text-parchment">{selected.plainRole}</p>
+            <div className="mt-4 border-t border-gold/20 pt-4">
+              <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-gold">Study deeper</p>
+              <p className="mt-2 text-[12px] leading-relaxed text-parchment/75">{selected.deeperRole}</p>
             </div>
           </div>
         ) : null}

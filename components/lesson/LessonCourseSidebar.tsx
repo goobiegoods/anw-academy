@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Check, Lock } from "lucide-react";
+import { pad2 } from "@/components/anw/schools";
 
 type LessonItem = {
   id: string;
@@ -22,108 +22,87 @@ type ModuleGroup = {
 type Props = {
   courseSlug: string;
   courseTitle: string;
-  color: string;
+  /** Kept for API compatibility; the folder uses the paper palette. */
+  color?: string;
   modules: ModuleGroup[];
   totalLessons: number;
   completedCount: number;
 };
 
-export default function LessonCourseSidebar({
-  courseSlug,
-  courseTitle,
-  color,
-  modules,
-  totalLessons,
-  completedCount,
-}: Props) {
+/**
+ * The course folder: one tab per lesson letter. Returned letters carry a
+ * tick, the open letter stands out of the folder, and later letters stay
+ * sealed until the one before is complete.
+ */
+export default function LessonCourseSidebar({ courseSlug, courseTitle, modules, totalLessons, completedCount }: Props) {
   const pct = totalLessons > 0 ? Math.round((completedCount / totalLessons) * 100) : 0;
+  const numberOf = new Map<string, number>();
+  modules.flatMap((m) => m.lessons).forEach((l, i) => numberOf.set(l.id, i + 1));
 
   return (
-    <div className="flex flex-col h-full bg-white border-r border-[#e2ddd5]">
-      {/* Header */}
-      <div className="p-5 border-b border-[#e2ddd5]" style={{ backgroundColor: "#2d5240" }}>
+    <nav aria-label="Lessons in this course" className="flex h-full max-h-[inherit] flex-col">
+      <div className="mb-4">
         <Link
           href={`/dashboard/courses/${courseSlug}`}
-          className="text-[10px] uppercase tracking-[0.18em] text-white/60 hover:text-white/90 transition-colors block mb-2"
+          className="inline-flex min-h-9 items-center font-mono text-[11px] uppercase tracking-[0.16em] text-copper-deep no-underline hover:text-ink"
         >
-          ← Back to Course
+          ← Course folder
         </Link>
-        <p className="text-white font-semibold text-sm leading-snug line-clamp-3">{courseTitle}</p>
-        <div className="mt-3">
-          <div className="flex items-center justify-between mb-1">
-            <span className="text-[10px] uppercase tracking-[0.15em] text-white/50">
-              Course Progress
-            </span>
-            <span className="text-[11px] text-white/70 font-medium">{pct}%</span>
-          </div>
-          <div className="h-1 rounded-full bg-white/20 overflow-hidden">
-            <div
-              className="h-full rounded-full transition-all duration-500"
-              style={{ width: `${pct}%`, backgroundColor: "#c9923a" }}
-            />
-          </div>
-          <p className="text-[10px] text-white/50 mt-1">
-            {completedCount} of {totalLessons} lessons
-          </p>
+        <p className="m-0 mt-1 font-display text-[20px] leading-snug text-ink">{courseTitle}</p>
+        <div className="mt-3 h-[3px] bg-parchment-rule/60" role="progressbar" aria-label="Course progress" aria-valuenow={pct} aria-valuemin={0} aria-valuemax={100}>
+          <div className="h-full bg-copper" style={{ width: `${pct}%` }} />
         </div>
+        <p className="m-0 mt-1.5 font-mono text-[11px] tracking-[0.08em] text-sepia">
+          {completedCount} of {totalLessons} letters complete
+        </p>
       </div>
 
-      {/* Module list */}
-      <nav className="flex-1 overflow-y-auto py-3">
+      <div className="flex-1 overflow-y-auto pr-3">
         {modules.map((mod) => (
-          <div key={mod.id} className="mb-1">
-            <p className="px-5 py-2 text-[10px] uppercase tracking-[0.18em] font-bold text-[#6b6459]">
-              {mod.title}
-            </p>
-            <ul>
-              {mod.lessons.map((lesson) => (
-                <li key={lesson.id}>
-                  {lesson.isLocked ? (
-                    <div className="flex items-start gap-2.5 px-5 py-2.5 opacity-40 cursor-not-allowed">
-                      <Lock size={12} className="mt-0.5 flex-shrink-0 text-[#6b6459]" />
-                      <span className="text-[12px] text-[#6b6459] leading-snug line-clamp-2">
-                        {lesson.title}
+          <div key={mod.id} className="mb-4">
+            <p className="m-0 mb-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] text-sepia">{mod.title}</p>
+            <ul className="m-0 flex list-none flex-col gap-1.5 p-0">
+              {mod.lessons.map((lesson) => {
+                const label = `${pad2(numberOf.get(lesson.id) ?? 0)} · ${lesson.title}`;
+                if (lesson.isLocked) {
+                  return (
+                    <li key={lesson.id}>
+                      <span
+                        className="flex min-h-11 items-center justify-between gap-2 border-l-4 border-parchment-rule bg-parchment-fold/70 px-3 py-2 font-mono text-[12px] text-sepia"
+                        aria-label={`${lesson.title}, sealed`}
+                      >
+                        <span className="line-clamp-2">{label}</span>
+                        <span className="flex-shrink-0 text-[10px] tracking-[0.1em]">SEALED</span>
                       </span>
-                    </div>
-                  ) : (
+                    </li>
+                  );
+                }
+                return (
+                  <li key={lesson.id}>
                     <Link
                       href={`/dashboard/courses/${courseSlug}/lessons/${lesson.id}`}
-                      className={`flex items-start gap-2.5 px-5 py-2.5 transition-colors ${
+                      aria-current={lesson.isCurrent ? "page" : undefined}
+                      className={
                         lesson.isCurrent
-                          ? "bg-[#f0f7f3] border-l-2 border-[#4a7c59]"
-                          : "hover:bg-[#f9f7f4]"
-                      }`}
+                          ? "-mr-3 flex min-h-12 items-center justify-between gap-2 border-l-4 border-copper bg-parchment-paper px-3 py-2 font-mono text-[12px] font-medium text-ink no-underline shadow-[0_6px_16px_rgba(18,32,24,0.12)]"
+                          : "flex min-h-11 items-center justify-between gap-2 border-l-4 border-moss bg-parchment-tab px-3 py-2 font-mono text-[12px] text-ink no-underline hover:bg-parchment-aged"
+                      }
                     >
-                      <span
-                        className={`mt-0.5 flex-shrink-0 w-3.5 h-3.5 rounded-full flex items-center justify-center ${
-                          lesson.isCompleted
-                            ? "bg-[#4a7c59]"
-                            : lesson.isCurrent
-                            ? "border-2 border-[#4a7c59]"
-                            : "border border-[#c8c0b4]"
-                        }`}
-                      >
-                        {lesson.isCompleted && <Check size={8} className="text-white" strokeWidth={3} />}
-                      </span>
-                      <span
-                        className={`text-[12px] leading-snug line-clamp-2 ${
-                          lesson.isCurrent
-                            ? "font-semibold text-[#2d5240]"
-                            : lesson.isCompleted
-                            ? "text-[#4a7c59]"
-                            : "text-[#3a3530]"
-                        }`}
-                      >
-                        {lesson.title}
+                      <span className="line-clamp-2">{label}</span>
+                      <span className="flex-shrink-0 text-[10px] tracking-[0.1em] text-copper-deep">
+                        {lesson.isCurrent ? "OPEN" : lesson.isCompleted ? <span aria-label="complete">✓</span> : ""}
                       </span>
                     </Link>
-                  )}
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </div>
         ))}
-      </nav>
-    </div>
+        <p className="m-0 mt-2 font-mono text-[11.5px] leading-[1.7] text-sepia">
+          The next letter is unsealed when you complete the one before it.
+        </p>
+      </div>
+    </nav>
   );
 }

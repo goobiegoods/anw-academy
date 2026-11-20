@@ -16,12 +16,12 @@ export default function WUBadge({ value, size = "md", className }: WUBadgeProps)
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full font-semibold bg-[#c9923a]/10 text-[#c9923a] border border-[#c9923a]/20",
+        "inline-flex items-center gap-1 rounded-full font-semibold bg-gold/10 text-gold border border-gold/60",
         sizeClasses[size],
         className
       )}
     >
-      <span className="text-[#c9923a]">✦</span>
+      <span className="text-gold">✦</span>
       {value} WU
     </span>
   );

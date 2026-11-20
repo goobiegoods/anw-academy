@@ -86,44 +86,44 @@ export default function DiscussionThread({ discussion, posts }: DiscussionThread
 
   return (
     <div className="space-y-6 max-w-3xl">
-      <Link href="/dashboard/courses" className="text-[13px] text-[#6b6459] hover:text-[#1a1a1a]">
+      <Link href="/dashboard/courses" className="text-[13px] text-parchment/75 hover:text-parchment">
         ← Back to courses
       </Link>
 
       {/* Prompt */}
-      <div className="rounded-2xl px-7 py-7 text-white" style={{ backgroundColor: color }}>
+      <div className="px-7 py-7 text-white" style={{ backgroundColor: color }}>
         <p className="text-[10px] uppercase tracking-[0.25em] font-bold text-white/60 mb-2">
           Module Discussion · {discussion.courseName}
         </p>
-        <h1 className="font-playfair text-2xl font-bold">{discussion.title}</h1>
+        <h1 className="font-display text-2xl font-medium">{discussion.title}</h1>
         <p className="text-[13.5px] text-white/85 mt-3" style={{ lineHeight: 1.8 }}>
           {discussion.prompt}
         </p>
       </div>
 
       {/* Requirements */}
-      <div className="bg-white border border-[#e2ddd5] rounded-xl px-6 py-4 flex flex-wrap gap-4 text-[12.5px]">
-        <span className={myOriginal ? "text-[#4a7c59] font-semibold" : "text-[#6b6459]"}>
+      <div className="bg-night-raised border border-gold/20 px-6 py-4 flex flex-wrap gap-4 text-[12.5px]">
+        <span className={myOriginal ? "text-gold font-semibold" : "text-parchment/80"}>
           {myOriginal ? "✓" : "○"} Original post (≥{MIN_POST} words · {discussion.wuOriginalPost} WU)
         </span>
-        <span className={myReply ? "text-[#4a7c59] font-semibold" : "text-[#6b6459]"}>
+        <span className={myReply ? "text-gold font-semibold" : "text-parchment/80"}>
           {myReply ? "✓" : "○"} Peer reply (≥{MIN_REPLY} words · {discussion.wuReply} WU)
         </span>
-        <span className="ml-auto font-semibold" style={{ color: requirementsMet ? "#4a7c59" : "#c9923a" }}>
+        <span className="ml-auto font-semibold" style={{ color: requirementsMet ? "#8FBF7A" : "#D9B565" }}>
           {requirementsMet ? "Next module unlocked" : "Both required to unlock next module"}
         </span>
       </div>
 
       {error && (
-        <div className="bg-red-50 border border-red-200 text-red-700 rounded-lg px-4 py-3 text-sm">
+        <div className="bg-copper/15 border border-copper/50 text-[#E3A07A] px-4 py-3 text-sm">
           {error}
         </div>
       )}
 
       {/* Original post composer */}
       {!myOriginal && (
-        <div className="bg-white border border-[#e2ddd5] rounded-xl p-6">
-          <p className="text-[10px] uppercase tracking-[0.18em] font-bold text-[#c9923a] mb-3">
+        <div className="bg-night-raised border border-gold/20 p-6">
+          <p className="text-[10px] uppercase tracking-[0.18em] font-bold text-gold mb-3">
             Your Original Post
           </p>
           <textarea
@@ -131,11 +131,11 @@ export default function DiscussionThread({ discussion, posts }: DiscussionThread
             value={postText}
             onChange={(e) => setPostText(e.target.value)}
             placeholder="Share your insight (minimum 150 words)…"
-            className="w-full border border-[#e2ddd5] rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2"
+            className="w-full border border-gold/20 px-4 py-3 text-sm focus:outline-none focus:ring-2"
             style={{ outlineColor: color }}
           />
           <div className="flex items-center justify-between mt-3">
-            <span className="text-[11px]" style={{ color: postWords >= MIN_POST ? "#4a7c59" : "#9a9088" }}>
+            <span className="text-[11px]" style={{ color: postWords >= MIN_POST ? "#8FBF7A" : "rgba(247,242,228,0.6)" }}>
               {postWords} / {MIN_POST} words
             </span>
             <button
@@ -152,45 +152,45 @@ export default function DiscussionThread({ discussion, posts }: DiscussionThread
 
       {/* Thread */}
       <div className="space-y-4">
-        <h2 className="font-playfair text-lg font-bold text-[#1a1a1a]">
+        <h2 className="font-display text-lg font-medium text-parchment">
           Discussion ({posts.length})
         </h2>
         {topLevel.length === 0 && (
-          <p className="text-[13px] text-[#9a9088]">Be the first to post.</p>
+          <p className="text-[13px] text-parchment/60">Be the first to post.</p>
         )}
         {topLevel.map((post) => (
-          <div key={post.id} className="bg-white border border-[#e2ddd5] rounded-xl p-5">
+          <div key={post.id} className="bg-night-raised border border-gold/20 p-5">
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-8 h-8 rounded-full bg-[#4a7c59] flex items-center justify-center flex-shrink-0">
+              <div className="w-8 h-8 rounded-full bg-ink flex items-center justify-center flex-shrink-0">
                 <span className="text-white text-[10px] font-bold">{getInitials(post.authorName)}</span>
               </div>
               <div>
-                <p className="text-[13px] font-semibold text-[#1a1a1a]">
+                <p className="text-[13px] font-semibold text-parchment">
                   {post.authorName}
-                  {post.isMine && <span className="text-[#9a9088] font-normal"> (you)</span>}
+                  {post.isMine && <span className="text-parchment/60 font-normal"> (you)</span>}
                 </p>
-                <p className="text-[10px] text-[#9a9088]">
+                <p className="text-[10px] text-parchment/60">
                   {new Date(post.createdAt).toLocaleDateString()}
                 </p>
               </div>
             </div>
-            <p className="text-[13px] text-[#3d3a34] whitespace-pre-wrap" style={{ lineHeight: 1.8 }}>
+            <p className="text-[13px] text-parchment whitespace-pre-wrap" style={{ lineHeight: 1.8 }}>
               {post.content}
             </p>
 
             {/* Replies */}
             {(repliesByParent[post.id] ?? []).map((reply) => (
-              <div key={reply.id} className="mt-4 ml-6 pl-4 border-l-2 border-[#f0ece4]">
+              <div key={reply.id} className="mt-4 ml-6 pl-4 border-l-2 border-gold/20">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="w-6 h-6 rounded-full bg-[#c9923a] flex items-center justify-center flex-shrink-0">
+                  <div className="w-6 h-6 rounded-full bg-ink flex items-center justify-center flex-shrink-0">
                     <span className="text-white text-[9px] font-bold">{getInitials(reply.authorName)}</span>
                   </div>
-                  <p className="text-[12px] font-semibold text-[#1a1a1a]">
+                  <p className="text-[12px] font-semibold text-parchment">
                     {reply.authorName}
-                    {reply.isMine && <span className="text-[#9a9088] font-normal"> (you)</span>}
+                    {reply.isMine && <span className="text-parchment/60 font-normal"> (you)</span>}
                   </p>
                 </div>
-                <p className="text-[12.5px] text-[#3d3a34] whitespace-pre-wrap" style={{ lineHeight: 1.75 }}>
+                <p className="text-[12.5px] text-parchment whitespace-pre-wrap" style={{ lineHeight: 1.75 }}>
                   {reply.content}
                 </p>
               </div>
@@ -206,17 +206,17 @@ export default function DiscussionThread({ discussion, posts }: DiscussionThread
                       value={replyText}
                       onChange={(e) => setReplyText(e.target.value)}
                       placeholder="Write a thoughtful reply (minimum 75 words)…"
-                      className="w-full border border-[#e2ddd5] rounded-lg px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
+                      className="w-full border border-gold/20 px-4 py-2.5 text-sm focus:outline-none focus:ring-2"
                       style={{ outlineColor: color }}
                     />
                     <div className="flex items-center justify-between mt-2">
-                      <span className="text-[11px]" style={{ color: replyWords >= MIN_REPLY ? "#4a7c59" : "#9a9088" }}>
+                      <span className="text-[11px]" style={{ color: replyWords >= MIN_REPLY ? "#8FBF7A" : "rgba(247,242,228,0.6)" }}>
                         {replyWords} / {MIN_REPLY} words
                       </span>
                       <div className="flex gap-2">
                         <button
                           onClick={() => { setReplyTo(null); setReplyText(""); }}
-                          className="text-[13px] text-[#6b6459] px-3 py-2 min-h-[44px]"
+                          className="text-[13px] text-parchment/75 px-3 py-2 min-h-[44px]"
                         >
                           Cancel
                         </button>
@@ -235,7 +235,7 @@ export default function DiscussionThread({ discussion, posts }: DiscussionThread
                   <button
                     onClick={() => setReplyTo(post.id)}
                     className="text-[12px] font-semibold min-h-[36px]"
-                    style={{ color }}
+                    style={{ color: "#D9B565" }}
                   >
                     Reply to this post →
                   </button>

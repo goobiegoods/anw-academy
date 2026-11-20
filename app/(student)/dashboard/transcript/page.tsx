@@ -3,13 +3,13 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { formatDate } from "@/lib/utils";
 import AcademySeal from "@/components/ui/academy-seal";
+import StudyHeader from "@/components/study/StudyHeader";
 import DocumentActions from "@/components/dashboard/DocumentActions";
 
 export const dynamic = "force-dynamic";
 
-const PARCHMENT = "#F5F0E8";
-const FOREST = "#1C3327";
-const GOLD = "#D4A94A";
+const FOREST = "#122018";
+const GOLD = "#9C7C36";
 
 const SMALLCAPS = "uppercase tracking-[0.25em]";
 
@@ -116,39 +116,37 @@ export default async function TranscriptPage() {
     status === "Completed"
       ? { color: FOREST, fontWeight: 600 }
       : status === "In Progress"
-        ? { color: "#8a6b30", fontWeight: 500 }
+        ? { color: "#8E4824", fontWeight: 500 }
         : { color: "#8a7a6a" };
 
   return (
-    <div className="space-y-6 max-w-3xl mx-auto">
-      {/* Actions — hidden in print */}
-      <div className="print:hidden flex items-center justify-between gap-4 flex-wrap">
-        <div>
-          <h1 className="font-playfair text-2xl font-bold text-[#1a1a1a]">
-            Official Transcript
-          </h1>
-          <p className="text-[13px] text-[#6b6459] mt-0.5">
-            Your complete academic record, ready to print or share.
-          </p>
-        </div>
-        <DocumentActions
-          printLabel="Download as PDF"
-          shareUrl={`/verify/${user.studentId ?? ""}`}
-        />
+    <div className="mx-auto flex max-w-4xl flex-col gap-8">
+      <div className="print:hidden">
+        <StudyHeader
+          eyebrow="Records · Office of the Registrar"
+          title="Official"
+          accent="transcript."
+          lede="Your complete academic record, ready to print or share."
+        >
+          <div className="w-full max-w-sm">
+            <DocumentActions printLabel="Download as PDF" shareUrl={`/verify/${user.studentId ?? ""}`} />
+          </div>
+        </StudyHeader>
       </div>
 
       {/* ── The document ─────────────────────────────────────────────── */}
       <div
-        className="print-document rounded-lg shadow-[0_4px_24px_rgba(0,0,0,0.1)] overflow-hidden"
-        style={{
-          backgroundColor: PARCHMENT,
-          border: `1px solid rgba(212,169,74,0.35)`,
-        }}
+        className="print-document anw-paper overflow-hidden border border-parchment-fold shadow-letter"
       >
-        <div className="px-8 md:px-12 py-10">
+        <div className="px-6 py-10 sm:px-8 md:px-12">
+          <div className="mb-8 flex flex-wrap justify-between gap-3 border-b-[3px] border-double border-ink pb-4 font-mono text-[11.5px] uppercase tracking-[0.14em] text-sepia">
+            <span>Office of the Registrar</span>
+            <span>Transcript of Record</span>
+            <span>{transcriptDate}</span>
+          </div>
           {/* 1. Header */}
           <div className="flex flex-col items-center text-center">
-            <AcademySeal size="lg" variant="gold" />
+            <AcademySeal size="lg" variant="paper" />
             <p
               className={`font-playfair font-bold text-[19px] ${SMALLCAPS} mt-5`}
               style={{ color: FOREST }}
@@ -157,7 +155,7 @@ export default async function TranscriptPage() {
             </p>
             <p
               className={`font-playfair text-[13px] ${SMALLCAPS} mt-1.5`}
-              style={{ color: "#8a6b30" }}
+              style={{ color: "#8E4824" }}
             >
               Official Academic Transcript
             </p>
@@ -190,12 +188,12 @@ export default async function TranscriptPage() {
           <div className="mt-10">
             <p
               className={`text-[10px] font-bold ${SMALLCAPS} mb-3`}
-              style={{ color: "#8a6b30" }}
+              style={{ color: "#8E4824" }}
             >
               Academic Standing
             </p>
             <div className="flex items-center gap-3">
-              <AcademySeal size="sm" variant="gold" />
+              <AcademySeal size="sm" variant="paper" decorative />
               <p
                 className="font-playfair text-xl font-bold"
                 style={{ color: FOREST }}
@@ -209,16 +207,16 @@ export default async function TranscriptPage() {
           <div className="mt-10">
             <p
               className={`text-[10px] font-bold ${SMALLCAPS} mb-3`}
-              style={{ color: "#8a6b30" }}
+              style={{ color: "#8E4824" }}
             >
               Certifications Earned
             </p>
             {earnedCerts.length === 0 ? (
               <p className="text-[13px] italic" style={{ color: "#8a7a6a" }}>
-                No certifications awarded yet — coursework in progress.
+                No certifications awarded yet. Coursework in progress.
               </p>
             ) : (
-              <table className="w-full text-left border-collapse">
+              <div className="overflow-x-auto"><table className="w-full min-w-[520px] border-collapse text-left">
                 <thead>
                   <tr style={{ borderBottom: `1.5px solid ${FOREST}` }}>
                     {[
@@ -265,7 +263,7 @@ export default async function TranscriptPage() {
                       </td>
                       <td className="py-2.5">
                         <span
-                          className="text-[10px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 rounded-full whitespace-nowrap"
+                          className="text-[10px] font-bold uppercase tracking-[0.1em] px-2.5 py-1 whitespace-nowrap"
                           style={{
                             backgroundColor: "rgba(28,51,39,0.08)",
                             color: FOREST,
@@ -278,7 +276,7 @@ export default async function TranscriptPage() {
                     </tr>
                   ))}
                 </tbody>
-              </table>
+              </table></div>
             )}
           </div>
 
@@ -286,7 +284,7 @@ export default async function TranscriptPage() {
           <div className="mt-10">
             <p
               className={`text-[10px] font-bold ${SMALLCAPS} mb-3`}
-              style={{ color: "#8a6b30" }}
+              style={{ color: "#8E4824" }}
             >
               Coursework
             </p>
@@ -303,7 +301,7 @@ export default async function TranscriptPage() {
                   >
                     {school.name}
                   </h3>
-                  <table className="w-full text-left border-collapse">
+                  <div className="overflow-x-auto"><table className="w-full min-w-[520px] border-collapse text-left">
                     <thead>
                       <tr style={{ borderBottom: `1.5px solid ${FOREST}` }}>
                         {[
@@ -364,7 +362,7 @@ export default async function TranscriptPage() {
                         </tr>
                       ))}
                     </tbody>
-                  </table>
+                  </table></div>
                 </div>
               ))
             )}
@@ -372,7 +370,7 @@ export default async function TranscriptPage() {
 
           {/* 5. WU Summary */}
           <div
-            className="mt-10 rounded-lg px-6 py-4 flex items-center justify-between"
+            className="mt-10 flex flex-wrap items-center justify-between gap-3 px-6 py-4"
             style={{
               backgroundColor: "rgba(28,51,39,0.06)",
               border: "0.5px solid rgba(28,51,39,0.15)",
@@ -382,7 +380,7 @@ export default async function TranscriptPage() {
               className={`text-[10px] font-bold ${SMALLCAPS}`}
               style={{ color: FOREST }}
             >
-              Academic Credits — Wellness Units (WU)
+              Academic Credits · Wellness Units (WU)
             </p>
             <p
               className="font-playfair text-2xl font-bold"
@@ -405,11 +403,11 @@ export default async function TranscriptPage() {
               Wellness.
             </p>
             <div className="flex justify-center my-4">
-              <AcademySeal size="sm" variant="gold" />
+              <AcademySeal size="sm" variant="paper" decorative />
             </div>
             <p
               className="font-playfair italic text-[12px] tracking-[0.08em]"
-              style={{ color: "#8a6b30" }}
+              style={{ color: "#8E4824" }}
             >
               Natura Sanat, Sapientia Docet
             </p>

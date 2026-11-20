@@ -6,15 +6,12 @@ import { createClient } from "@/lib/supabase/client";
 import { Send } from "lucide-react";
 
 const INPUT =
-  "w-full bg-[#FAF7F0] border border-[#DDD5C5] rounded-lg px-4 py-2.5 text-sm text-[#1a1a1a] placeholder:text-[#a09080] focus:outline-none focus:border-[#4a7c59] focus:ring-1 focus:ring-[#4a7c59]/30 transition-colors";
+  "w-full bg-parchment/[0.05] border border-gold/20 px-4 py-2.5 text-sm text-parchment placeholder:text-parchment/40 focus:outline-none focus:border-gold/50 focus:ring-1 focus:ring-gold transition-colors";
 
-const CARD = {
-  backgroundColor: "#FAF7F0",
-  border: "0.5px solid #DDD5C5",
-} as const;
+const CARD = { backgroundColor: "#0F1B14", border: "1px solid rgba(217,181,101,0.22)" } as const;
 
 const BTN =
-  "text-white font-semibold text-sm px-6 py-2.5 rounded-xl transition-opacity hover:opacity-90";
+  "text-white font-semibold text-sm px-6 py-2.5 transition-opacity hover:opacity-90";
 
 export default function ProfileForms({
   initialName,
@@ -128,14 +125,14 @@ export default function ProfileForms({
   return (
     <>
       {/* ── Personal Details ─────────────────────────────────────────── */}
-      <div className="rounded-[16px] p-6" style={CARD}>
-        <h2 className="font-playfair text-lg font-bold text-[#1a1a1a] mb-5">
+      <div className="p-6" style={CARD}>
+        <h2 className="font-display text-lg font-medium text-parchment mb-5">
           Personal Details
         </h2>
         <form className="space-y-4" onSubmit={saveProfile}>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
-              <label className="block text-[13px] font-medium text-[#3a3028] mb-1.5">
+              <label className="block text-[13px] font-medium text-parchment mb-1.5">
                 Full Name
               </label>
               <input
@@ -145,7 +142,7 @@ export default function ProfileForms({
               />
             </div>
             <div>
-              <label className="block text-[13px] font-medium text-[#3a3028] mb-1.5">
+              <label className="block text-[13px] font-medium text-parchment mb-1.5">
                 Email
               </label>
               <input
@@ -157,7 +154,7 @@ export default function ProfileForms({
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[13px] font-medium text-[#3a3028] mb-1.5">
+              <label className="block text-[13px] font-medium text-parchment mb-1.5">
                 Location
               </label>
               <input
@@ -168,7 +165,7 @@ export default function ProfileForms({
               />
             </div>
             <div className="sm:col-span-2">
-              <label className="block text-[13px] font-medium text-[#3a3028] mb-1.5">
+              <label className="block text-[13px] font-medium text-parchment mb-1.5">
                 Bio
               </label>
               <textarea
@@ -192,26 +189,26 @@ export default function ProfileForms({
             {saved && (
               <span
                 className="text-sm font-medium"
-                style={{ color: "#4a7c59" }}
+                style={{ color: "#8FBF7A" }}
               >
                 ✓ Saved!
               </span>
             )}
           </div>
-          <p role="status" className="text-sm text-red-700">
+          <p role="status" className="text-sm text-[#E3A07A]">
             {profileError}
           </p>
         </form>
       </div>
 
       {/* ── Change Password ──────────────────────────────────────────── */}
-      <div className="rounded-[16px] p-6" style={CARD}>
-        <h2 className="font-playfair text-lg font-bold text-[#1a1a1a] mb-5">
+      <div className="p-6" style={CARD}>
+        <h2 className="font-display text-lg font-medium text-parchment mb-5">
           Change Password
         </h2>
         <form onSubmit={changePassword} className="space-y-3">
           <div>
-            <label className="block text-[13px] font-medium text-[#3a3028] mb-1.5">
+            <label className="block text-[13px] font-medium text-parchment mb-1.5">
               Current Password
             </label>
             <input
@@ -225,7 +222,7 @@ export default function ProfileForms({
             />
           </div>
           <div>
-            <label className="block text-[13px] font-medium text-[#3a3028] mb-1.5">
+            <label className="block text-[13px] font-medium text-parchment mb-1.5">
               New Password
             </label>
             <input
@@ -255,23 +252,23 @@ export default function ProfileForms({
       </div>
 
       {/* ── Contact Support ──────────────────────────────────────────── */}
-      <div className="rounded-[16px] p-6" style={CARD}>
-        <h2 className="font-playfair text-lg font-bold text-[#1a1a1a] mb-1">
+      <div className="p-6" style={CARD}>
+        <h2 className="font-display text-lg font-medium text-parchment mb-1">
           Contact Support
         </h2>
-        <p className="text-[13px] text-[#6b6459] mb-5">
+        <p className="text-[13px] text-parchment/75 mb-5">
           Have a question or issue? Our team typically responds within one
           business day.
         </p>
 
         {supportStatus === "sent" ? (
-          <div className="rounded-xl bg-green-50 border border-green-200 px-5 py-4 flex items-center gap-3">
-            <Send size={16} className="text-green-600 flex-shrink-0" />
+          <div className="bg-moss/15 border border-moss/40 px-5 py-4 flex items-center gap-3">
+            <Send size={16} className="text-moss-lit flex-shrink-0" />
             <div>
-              <p className="text-[13px] font-semibold text-green-800">
+              <p className="text-[13px] font-semibold text-moss-lit">
                 Message sent!
               </p>
-              <p className="text-[12px] text-green-700 mt-0.5">
+              <p className="text-[12px] text-moss-lit mt-0.5">
                 We&apos;ll get back to you at {form.email}.
               </p>
             </div>
@@ -279,7 +276,7 @@ export default function ProfileForms({
         ) : (
           <form onSubmit={handleSupportSubmit} className="space-y-3">
             <div>
-              <label className="block text-[13px] font-medium text-[#3a3028] mb-1.5">
+              <label className="block text-[13px] font-medium text-parchment mb-1.5">
                 Subject
               </label>
               <input
@@ -293,7 +290,7 @@ export default function ProfileForms({
               />
             </div>
             <div>
-              <label className="block text-[13px] font-medium text-[#3a3028] mb-1.5">
+              <label className="block text-[13px] font-medium text-parchment mb-1.5">
                 Message
               </label>
               <textarea
@@ -308,7 +305,7 @@ export default function ProfileForms({
               />
             </div>
             {supportStatus === "error" && (
-              <p className="text-[12px] text-red-600">
+              <p className="text-[12px] text-[#E3A07A]">
                 Something went wrong. Please try again.
               </p>
             )}

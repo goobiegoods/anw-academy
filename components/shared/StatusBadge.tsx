@@ -1,36 +1,56 @@
 import { cn } from "@/lib/utils";
 
-const statusStyles: Record<string, string> = {
-  active: "bg-green-50 text-green-700 border-green-200",
-  completed: "bg-blue-50 text-blue-700 border-blue-200",
-  pending: "bg-amber-50 text-amber-700 border-amber-200",
-  submitted: "bg-purple-50 text-purple-700 border-purple-200",
-  under_review: "bg-blue-50 text-blue-700 border-blue-200",
-  revision_requested: "bg-amber-50 text-amber-700 border-amber-200",
-  approved: "bg-green-50 text-green-700 border-green-200",
-  accepted: "bg-green-50 text-green-700 border-green-200",
-  rejected: "bg-red-50 text-red-700 border-red-200",
-  waitlisted: "bg-yellow-50 text-yellow-700 border-yellow-200",
-  draft: "bg-gray-50 text-gray-600 border-gray-200",
-  in_progress: "bg-amber-50 text-amber-700 border-amber-200",
-  published: "bg-green-50 text-green-700 border-green-200",
+type Mood = "good" | "waiting" | "attention" | "quiet";
+
+const MOODS: Record<string, Mood> = {
+  active: "good",
+  completed: "quiet",
+  pending: "waiting",
+  submitted: "waiting",
+  under_review: "waiting",
+  revision_requested: "attention",
+  approved: "good",
+  accepted: "good",
+  rejected: "attention",
+  waitlisted: "waiting",
+  draft: "quiet",
+  in_progress: "waiting",
+  published: "good",
+  not_started: "quiet",
 };
 
-interface StatusBadgeProps {
+const NIGHT: Record<Mood, string> = {
+  good: "border-moss-lit/60 text-moss-lit",
+  waiting: "border-gold/60 text-gold",
+  attention: "border-[#E3A07A]/70 text-[#E3A07A]",
+  quiet: "border-parchment/30 text-parchment/75",
+};
+
+const PAPER: Record<Mood, string> = {
+  good: "border-moss-deep text-moss-deep",
+  waiting: "border-ink/70 text-ink",
+  attention: "border-copper-deep text-copper-deep",
+  quiet: "border-sepia/70 text-sepia",
+};
+
+/** A small typed stamp for a record's status. */
+export default function StatusBadge({
+  status,
+  className,
+  tone = "night",
+}: {
   status: string;
   className?: string;
-}
-
-export default function StatusBadge({ status, className }: StatusBadgeProps) {
-  const style = statusStyles[status.toLowerCase()] || "bg-gray-50 text-gray-600 border-gray-200";
-  const label = status.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-
+  tone?: "night" | "paper";
+}) {
+  const mood = MOODS[status.toLowerCase()] ?? "quiet";
+  const label = status.replace(/_/g, " ");
   return (
     <span
       className={cn(
-        "inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border",
-        style,
-        className
+        "inline-flex items-center border px-2 py-0.5 font-mono text-[10.5px] uppercase tracking-[0.14em]",
+        (tone === "paper" ? PAPER : NIGHT)[mood],
+        className,
       )}
     >
       {label}
