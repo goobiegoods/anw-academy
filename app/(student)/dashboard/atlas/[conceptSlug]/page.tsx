@@ -99,7 +99,7 @@ export default async function AtlasConceptPage({
         </div>
       </section>
 
-      <section id="evidence" className="scroll-mt-16 rounded-[26px] px-6 py-9 sm:px-9" style={{ backgroundColor: "#F3ECDA" }} aria-labelledby="evidence-title">
+      <section id="evidence" className="scroll-mt-16 px-6 py-9 sm:px-9" style={{ backgroundColor: "#F3ECDA" }} aria-labelledby="evidence-title">
         <div className="max-w-3xl">
           <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Interpret · Evidence ledger</p>
           <h2 id="evidence-title" className="mt-2 font-display text-3xl font-medium text-parchment">Different claims require different confidence</h2>
@@ -119,7 +119,7 @@ export default async function AtlasConceptPage({
       </section>
 
       <section id="lab" className="scroll-mt-16 py-12" aria-labelledby="lab-title">
-        <div className="grid overflow-hidden rounded-[26px] border border-gold/20 bg-night-raised lg:grid-cols-[0.7fr_1.3fr]">
+        <div className="grid overflow-hidden border border-gold/20 bg-night-raised lg:grid-cols-[0.7fr_1.3fr]">
           <div className="p-7 text-white sm:p-9" style={{ backgroundColor: FOREST }}>
             <Beaker size={24} style={{ color: GOLD }} aria-hidden="true" />
             <p className="mt-5 text-[10px] font-bold uppercase tracking-[0.22em]" style={{ color: GOLD }}>Practical learning · Safety tier {concept.lab.safetyTier}</p>
@@ -151,7 +151,7 @@ export default async function AtlasConceptPage({
         </div>
       </section>
 
-      <section aria-labelledby="safety-title" className="rounded-[22px] border border-gold/20 bg-parchment/[0.05] p-6 sm:p-8">
+      <section aria-labelledby="safety-title" className=" border border-gold/20 bg-parchment/[0.05] p-6 sm:p-8">
         <div className="flex gap-4">
           <ShieldAlert className="mt-1 shrink-0 text-[#E3A07A]" size={22} aria-hidden="true" />
           <div>
@@ -167,7 +167,7 @@ export default async function AtlasConceptPage({
       </section>
 
       <section className="grid gap-6 py-12 lg:grid-cols-2">
-        <div className="rounded-[22px] border border-gold/20 bg-night-raised p-6 sm:p-7">
+        <div className=" border border-gold/20 bg-night-raised p-6 sm:p-7">
           <BookOpen size={20} className="text-gold" aria-hidden="true" />
           <h2 className="mt-3 font-display text-2xl font-medium text-parchment">Continue through the curriculum</h2>
           <div className="mt-5 divide-y divide-gold/15">
@@ -181,7 +181,7 @@ export default async function AtlasConceptPage({
           </div>
         </div>
 
-        <div className="rounded-[22px] p-6 text-white sm:p-7" style={{ background: `linear-gradient(145deg, ${FOREST}, #2d5240)` }}>
+        <div className=" p-6 text-white sm:p-7" style={{ background: `linear-gradient(145deg, ${FOREST}, #2d5240)` }}>
           <Bot size={20} style={{ color: GOLD }} aria-hidden="true" />
           <h2 className="mt-3 font-display text-2xl font-medium">Study with the Academy Scholar</h2>
           <p className="mt-2 text-[12px] leading-6 text-white/65">Open a focused conversation with the system and evidence context already framed.</p>

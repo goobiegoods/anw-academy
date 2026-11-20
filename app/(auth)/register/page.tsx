@@ -84,7 +84,7 @@ export default function RegisterPage() {
           Create your account
         </h1>
         <p className="mt-2 text-parchment/75">
-          Begin your natural wellness journey
+          Begin your studies at the Academy
         </p>
       </div>
 

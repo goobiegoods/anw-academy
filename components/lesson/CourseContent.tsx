@@ -40,7 +40,6 @@ type CourseContentProps = {
 
 export default function CourseContent({ course, completedLessonIds, taughtBy }: CourseContentProps) {
   const [completed] = useState(new Set(completedLessonIds));
-  const color = course.school.color;
 
   const orderedLessons = useMemo(
     () => course.modules.flatMap((m) => m.lessons),

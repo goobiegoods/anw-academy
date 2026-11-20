@@ -41,7 +41,7 @@ export default function CassettePlayer({
   url?: string | null;
   /** Typed label, e.g. "LECTURE 04 · SIDE A". */
   label: string;
-  /** Garamond title, e.g. "Full lecture, recorded unedited". */
+  /** Garamond title, e.g. "The lecture, in full". */
   title: string;
   /** Small line beneath the deck. */
   note?: React.ReactNode;

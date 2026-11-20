@@ -9,7 +9,7 @@ const GOLD = "#D4A94A";
 export default function AtlasPage() {
   return (
     <div className="space-y-10 pb-12">
-      <header className="overflow-hidden rounded-[28px] border border-gold/50 px-6 py-8 text-white sm:px-9 sm:py-10" style={{ background: `linear-gradient(135deg, ${FOREST}, #2d5240)` }}>
+      <header className="overflow-hidden border border-gold/50 px-6 py-8 text-white sm:px-9 sm:py-10" style={{ background: `linear-gradient(135deg, ${FOREST}, #2d5240)` }}>
         <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-[10px] font-bold uppercase tracking-[0.26em]" style={{ color: GOLD }}>Academy 2.0 · Common Core</p>
@@ -43,7 +43,7 @@ export default function AtlasPage() {
         </div>
 
         <Link href={`/dashboard/atlas/${LYMPHATIC_SYSTEM.slug}`} className="group block">
-          <article className="relative overflow-hidden rounded-[26px] border border-gold/20 bg-night-raised transition-transform duration-200 group-hover:-translate-y-0.5">
+          <article className="relative overflow-hidden border border-gold/20 bg-night-raised transition-transform duration-200 group-hover:-translate-y-0.5">
             <div className="grid lg:grid-cols-[0.8fr_1.2fr]">
               <div className="flex min-h-[250px] items-center justify-center p-8" style={{ background: "radial-gradient(circle at 50% 50%, #e4efe7 0%, #f4f0e7 68%)" }}>
                 <div className="relative h-44 w-44 rounded-full border border-gold/20">
@@ -77,7 +77,7 @@ export default function AtlasPage() {
         </Link>
       </section>
 
-      <section aria-labelledby="spine-title" className="rounded-[24px] border border-gold/20 bg-parchment/[0.05] p-6 sm:p-8">
+      <section aria-labelledby="spine-title" className=" border border-gold/20 bg-parchment/[0.05] p-6 sm:p-8">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
           <div>
             <div className="flex h-10 w-10 items-center justify-center rounded-full bg-ink text-gold"><Compass size={19} aria-hidden="true" /></div>

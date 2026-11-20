@@ -23,7 +23,7 @@ export default async function AcademicPlanPage() {
 
   return (
     <div className="space-y-9">
-      <header className="rounded-[26px] bg-gold px-6 py-8 text-night sm:px-9">
+      <header className=" bg-gold px-6 py-8 text-night sm:px-9">
         <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-gold">Your Academy journey</p>
         <h1 className="mt-3 font-display text-4xl font-medium">Academic Plan</h1>
         <p className="mt-3 max-w-3xl text-[13px] leading-7 text-white/70">
@@ -46,7 +46,7 @@ export default async function AcademicPlanPage() {
         </div>
       </section>
 
-      <section aria-labelledby="journey-title" className="rounded-[22px] border border-gold/20 bg-parchment/[0.05] p-6 sm:p-8">
+      <section aria-labelledby="journey-title" className=" border border-gold/20 bg-parchment/[0.05] p-6 sm:p-8">
         <div className="flex items-center gap-3"><Network size={20} className="text-gold" /><h2 id="journey-title" className="font-display text-2xl font-medium text-parchment">Institutional journey</h2></div>
         <div className="mt-6 grid gap-3">
           {stages.map((stage) => (

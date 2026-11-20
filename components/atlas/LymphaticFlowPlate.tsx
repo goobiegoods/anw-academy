@@ -9,7 +9,7 @@ export default function LymphaticFlowPlate({ structures }: { structures: AtlasSt
 
   return (
     <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
-      <figure className="rounded-[24px] border border-gold/20 bg-parchment/[0.05] p-4 sm:p-7">
+      <figure className=" border border-gold/20 bg-parchment/[0.05] p-4 sm:p-7">
         <svg
           viewBox="0 0 760 390"
           role="img"
