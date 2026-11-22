@@ -53,12 +53,12 @@ const config: Config = {
         border: "#e2ddd5",
       },
       fontFamily: {
-        display: ["EB Garamond", "Garamond", "Georgia", "serif"],
-        sans: ["Space Grotesk", "system-ui", "sans-serif"],
-        mono: ["IBM Plex Mono", "ui-monospace", "monospace"],
-        script: ["Pinyon Script", "cursive"],
+        display: ["var(--font-garamond)", "Garamond", "Georgia", "serif"],
+        sans: ["var(--font-garamond)", "Georgia", "serif"],
+        mono: ["var(--font-plex-mono)", "ui-monospace", "monospace"],
+        script: ["var(--font-pinyon)", "cursive"],
         // Legacy alias: everything that asked for Playfair now gets Garamond.
-        playfair: ["EB Garamond", "Garamond", "Georgia", "serif"],
+        playfair: ["var(--font-garamond)", "Garamond", "Georgia", "serif"],
       },
       borderRadius: {
         card: "2px",

@@ -1,12 +1,17 @@
 /*
- * Fonts are loaded with a stylesheet link (here and in app/layout.tsx)
- * rather than next/font/google, so builds never need to download fonts.
- * EB Garamond (display) · Space Grotesk (UI) · IBM Plex Mono (labels,
- * typewriter) · Pinyon Script (signatures and margin notes only).
+ * Fonts come from next/font (app/layout.tsx), self-hosted with no layout shift.
+ * Three voices: EB Garamond (printed), IBM Plex Mono (typed), Pinyon Script
+ * (signatures only). Space Grotesk is retired.
  */
-@import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=Pinyon+Script&family=Space+Grotesk:wght@400;500;600&display=swap');
 @import "tailwindcss";
 @config "../tailwind.config.ts";
+@import "./ds.css";
+
+:root {
+  --f-print: var(--font-garamond), "Iowan Old Style", Georgia, serif;
+  --f-typed: var(--font-plex-mono), ui-monospace, Menlo, monospace;
+  --f-signed: var(--font-pinyon), "Snell Roundhand", cursive;
+}
 
 :root {
   /* Brand */
@@ -24,10 +29,10 @@
   --anw-sepia: #5A5A48;
   --anw-rule: rgba(217, 181, 101, 0.18);
 
-  --font-display: 'EB Garamond', Garamond, Georgia, serif;
-  --font-ui: 'Space Grotesk', system-ui, sans-serif;
-  --font-type: 'IBM Plex Mono', ui-monospace, monospace;
-  --font-script: 'Pinyon Script', cursive;
+  --font-display: var(--font-garamond), Garamond, Georgia, serif;
+  --font-ui: var(--font-garamond), Georgia, serif;
+  --font-type: var(--font-plex-mono), ui-monospace, monospace;
+  --font-script: var(--font-pinyon), cursive;
 
   /* Legacy names, re-pointed at the brand so older screens harmonise */
   --cream: #faf8f4;

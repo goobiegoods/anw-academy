@@ -1,0 +1,74 @@
+/**
+ * Every passage of site copy Orel can edit in Admin › Words on the site.
+ * The default is what the site shows until it is edited. "[PLACEHOLDER: …]"
+ * text is shown as-is (visibly) until replaced. Dependency-free.
+ *
+ * kind: "line" (one line), "text" (a paragraph or more), "placeholder"
+ * (a fact the Academy still has to supply).
+ */
+export type CopyKind = "line" | "text" | "placeholder";
+export type CopyEntry = { group: string; label: string; kind: CopyKind; default: string; help?: string };
+
+export const COPY = {
+  /* ---------- Homepage ---------- */
+  "home.eyebrow": { group: "Homepage", label: "Line above the headline", kind: "line", default: "A school of traditional medicine" },
+  "home.headline": { group: "Homepage", label: "Headline (the part in gold is after the |)", kind: "line", default: "Learn to see|the whole person." },
+  "home.lede": { group: "Homepage", label: "Opening paragraph", kind: "text", default: "Homeopathy, herbal medicine and the healing traditions, taught the way they always have been: patiently, in full, by people who have practiced for years." },
+  "home.facts": { group: "Homepage", label: "The four short facts (one per line)", kind: "text", default: "Six schools\nLectures given in full\nA mentor who writes back\nDiplomas in a public register" },
+  "home.cta.primary": { group: "Homepage", label: "Gold button", kind: "line", default: "Read the first lesson" },
+  "home.cta.secondary": { group: "Homepage", label: "Second button", kind: "line", default: "The prospectus" },
+  "home.hour.dawn": { group: "Homepage", label: "Line under the garden at dawn", kind: "line", default: "Early morning at the Academy. The mist hasn't lifted yet." },
+  "home.hour.day": { group: "Homepage", label: "Line under the garden by day", kind: "line", default: "Daytime at the Academy. The glasshouse doors are open." },
+  "home.hour.dusk": { group: "Homepage", label: "Line under the garden at dusk", kind: "line", default: "Evening at the Academy. The lanterns are being lit." },
+  "home.hour.night": { group: "Homepage", label: "Line under the garden at night", kind: "line", default: "Night at the Academy. The Reading Room is still open." },
+  "home.heart.title": { group: "Homepage", label: "Homeopathy section title (gold after |)", kind: "line", default: "Homeopathy,|taught properly." },
+  "home.heart.lede": { group: "Homepage", label: "Homeopathy section, first paragraph", kind: "text", default: "Most people come to us for homeopathy, so we teach it the way it deserves: from the sources. You read Hahnemann's Organon yourself, then Kent, Hering and the modern teachers, and you learn to take a case the careful way." },
+  "home.heart.honest": { group: "Homepage", label: "Homeopathy section, the honest stance", kind: "text", default: "We are honest about it, too. You will learn what Hahnemann wrote, what his followers built, what the critics say and what the evidence shows. A good practitioner can hold all four." },
+  "home.heart.margin": { group: "Homepage", label: "Handwritten note on the course list", kind: "line", default: "Start with the Organon, and read it slowly. The second time through, it starts to make sense." },
+  "home.schools.title": { group: "Homepage", label: "Schools section title (gold after |)", kind: "line", default: "Six schools,|one garden." },
+  "home.schools.lede": { group: "Homepage", label: "Schools section line", kind: "text", default: "Most students come for one tradition. Many find the others belong to the same understanding." },
+  "home.method.title": { group: "Homepage", label: "How we teach title (gold after |)", kind: "line", default: "The way it was taught|before everything got rushed." },
+  "home.method.lede": { group: "Homepage", label: "How we teach line", kind: "text", default: "Nothing here is a ten-minute clip. Every course comes the same way, one lesson at a time." },
+  "home.method.steps": { group: "Homepage", label: "The six steps (Title: text, one per line)", kind: "text", default: "You apply: Tell us who you are and why you've come. A person reads every application.\nYour lesson arrives: A lesson letter with its readings, and the lecture in full.\nYou write back: Case notes, preparations and questions, in your own words.\nYour mentor replies: Your work comes back with notes in the margin, not a score from a machine.\nThe examination: When the course is done, you sit a proper examination for your school.\nInto the register: Your diploma is entered under its own number, for anyone to look up." },
+  "home.mentor.title": { group: "Homepage", label: "Mentor section title (gold after |)", kind: "line", default: "Someone reads your work|and writes back." },
+  "home.mentor.lede": { group: "Homepage", label: "Mentor section paragraph", kind: "text", default: "Your mentor has practiced for years. They read what you send, mark the places that matter, and tell you plainly what to do next. That is how this knowledge has always been passed on." },
+  "home.mentor.sample": { group: "Homepage", label: "Example letter (student's words)", kind: "text", default: "She told me about the headaches first, and I wanted to ask straight away whether they were worse in the morning. I didn't. I waited, and after a long pause she said that they come on the day after she has had to be cheerful for other people. I would never have thought to ask that.\n\nI've written it down in her own words, as you said. I still don't know what it means." },
+  "home.mentor.note": { group: "Homepage", label: "Example letter (mentor's margin note)", kind: "line", default: "This is the case. You didn't need to know what it meant. You only needed not to get in its way." },
+  "home.register.title": { group: "Homepage", label: "Register section title (gold after |)", kind: "line", default: "Every diploma is|on the record." },
+  "home.register.lede": { group: "Homepage", label: "Register section paragraph", kind: "text", default: "When you pass your examination, your diploma is entered in the Academy's register under its own number. A client, an employer or another school can look it up at any time." },
+  "home.close.title": { group: "Homepage", label: "Closing title (gold after |)", kind: "line", default: "When you're ready,|begin." },
+  "home.close.lede": { group: "Homepage", label: "Closing line", kind: "text", default: "Applications are open for every school. A person reads each one and writes back." },
+
+  /* ---------- Founder ---------- */
+  "founder.status": { group: "The founder's letter", label: "Stamp (leave DRAFT until it's final, or clear it)", kind: "line", default: "DRAFT" },
+  "founder.date": { group: "The founder's letter", label: "Date", kind: "placeholder", default: "[DATE]" },
+  "founder.title": { group: "The founder's letter", label: "Title", kind: "line", default: "Why this school exists" },
+  "founder.body": { group: "The founder's letter", label: "The letter", kind: "text", default: "I learned this work from a teacher who never hurried. She would read a case twice before she said a word, and she expected the same of me.\n\n[PLACEHOLDER: the founder's own words. A few plain paragraphs about Michelle, what she taught, and why the Academy teaches the way it does.]\n\nIf that is the kind of education you have been looking for, you are welcome here." },
+  "founder.signature": { group: "The founder's letter", label: "Signature", kind: "placeholder", default: "[Founder's signature]" },
+
+  /* ---------- Admissions & tuition ---------- */
+  "tuition.summary": { group: "Admissions & tuition", label: "Tuition, as shown on the homepage and admissions", kind: "placeholder", default: "[PLACEHOLDER: tuition and payment terms]" },
+  "tuition.notOpen": { group: "Admissions & tuition", label: "When online payment isn't switched on", kind: "text", default: "Online payment for this course isn't open yet. Write to the Registrar and we will enrol you by hand." },
+  "admissions.intro": { group: "Admissions & tuition", label: "Admissions introduction", kind: "text", default: "Tell us who you are and why you've come. A person reads every application and writes back, usually within [PLACEHOLDER: days] days." },
+  "admissions.thanks": { group: "Admissions & tuition", label: "After someone applies", kind: "text", default: "Thank you. Your application has arrived and a person will read it. We'll write to you at the address you gave." },
+  "admissions.accepted": { group: "Admissions & tuition", label: "Acceptance letter (sent by you; {name} and {link} are filled in)", kind: "text", default: "Dear {name},\n\nWe're glad to offer you a place at the Academy of Natural Wellness. When you're ready, create your account here and your Study will be waiting for you:\n\n{link}\n\nTake your time with it.\n\nThe Registrar" },
+  "registrar.email": { group: "Admissions & tuition", label: "Registrar's email address", kind: "placeholder", default: "[PLACEHOLDER: registrar email]" },
+
+  /* ---------- Study, letters, lectures ---------- */
+  "mentor.replyDays": { group: "Study & letters", label: "How long mentors usually take to reply", kind: "placeholder", default: "[N] days" },
+  "lecture.defaultTime": { group: "Study & letters", label: "Evening lecture time, when none is scheduled", kind: "placeholder", default: "[time]" },
+  "readingRoom.caption": { group: "Study & letters", label: "Reading Room, line under the scene", kind: "line", default: "Come in and sit down. Nobody here will hurry you." },
+  "readingRoom.drawn": { group: "Study & letters", label: "Reading Room, while presence is off", kind: "text", default: "For now the people at the tables are drawn. Once live presence is switched on, each figure will be a student studying when you are." },
+  "lesson.scope": { group: "Study & letters", label: "Scope note at the foot of every lesson", kind: "text", default: "A note on scope: this course teaches a way of seeing and listening. It doesn't train you to diagnose or treat illness. If someone you're working with is unwell, the first thing to say is \"see a doctor,\" and to say it early." },
+  "discovery.note": { group: "Study & letters", label: "The note tucked in the Reading Room book", kind: "line", default: "Read this one twice." },
+  "discovery.signed": { group: "Study & letters", label: "Who signed it", kind: "line", default: "M." },
+
+  /* ---------- Footer & legal ---------- */
+  "footer.motto": { group: "Footer", label: "Motto", kind: "line", default: "Natura Sanat · Sapientia Docet" },
+  "footer.mottoEnglish": { group: "Footer", label: "Motto in English", kind: "line", default: "Nature heals · Wisdom teaches" },
+  "footer.disclaimer": { group: "Footer", label: "Educational disclaimer", kind: "text", default: "The Academy of Natural Wellness teaches traditional and natural health practices. Its courses are education. They do not train or license anyone to diagnose or treat disease, and nothing here replaces care from a qualified medical professional." },
+  "footer.established": { group: "Footer", label: "Established", kind: "line", default: "Est. MMXXVI" },
+} satisfies Record<string, CopyEntry>;
+
+export type CopyKey = keyof typeof COPY;
+export const COPY_KEYS = Object.keys(COPY) as CopyKey[];
