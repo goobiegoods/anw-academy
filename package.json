@@ -10,7 +10,12 @@
     "test:academic-integrity": "ts-node --project tsconfig.verify.json scripts/verify-academic-integrity.ts",
     "test:academic-domain": "ts-node --project tsconfig.verify.json scripts/verify-academic-domain.ts",
     "test:journeys": "node scripts/verify-isolated-journeys.mjs",
-    "test:request-security": "ts-node --project tsconfig.verify.json scripts/verify-request-security.ts"
+    "test:request-security": "ts-node --project tsconfig.verify.json scripts/verify-request-security.ts",
+    "local": "node scripts/local/dev.mjs dev",
+    "local:seed": "node scripts/local/dev.mjs seed",
+    "local:reset": "node scripts/local/dev.mjs reset",
+    "local:serve": "node scripts/local/dev.mjs serve",
+    "local:build": "node scripts/local/dev.mjs build"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.102.0",

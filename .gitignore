@@ -44,3 +44,6 @@ next-env.d.ts
 
 # Disposable local journey-test build caches
 /.next-journeys*/
+
+# Local disposable environment
+/.local/

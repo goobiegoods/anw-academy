@@ -44,6 +44,13 @@ model User {
   certifications     StudentCertification[]
   lessonProgress     LessonProgress[]
   supportMessages    SupportMessage[]
+  collectibles       StudentCollectible[]
+  mentorOf           MentorAssignment[]       @relation("MentorOf")
+  mentoredBy         MentorAssignment[]       @relation("MentoredBy")
+  marginNotes        MarginNote[]
+  claimedLetters     AssignmentSubmission[]   @relation("ClaimedLetters")
+  lectureProgress    LectureProgress[]
+  circleMemberships  CircleMembership[]
 }
 
 model StudentProfile {
@@ -56,6 +63,8 @@ model StudentProfile {
   status                String   @default("active")
   bio                   String?
   location              String?
+  /// Personal settings: pinned light, presence visibility, locale.
+  preferences           Json?
 }
 
 model Application {
@@ -71,6 +80,8 @@ model Application {
   status          AppStatus @default(SUBMITTED)
   submittedAt     DateTime  @default(now())
   reviewedAt      DateTime?
+  /// Written when accepted; shown to the admin to send, and to the student on sign-up.
+  acceptanceNote  String?
 }
 
 model School {
@@ -82,7 +93,19 @@ model School {
   accent      String
   icon        String
   order       Int
+  /// Presentation (Admin > Schools). A new school takes a free garden plot.
+  numeral     String?
+  catalogueNo String?
+  sigil       String?
+  placeKey    String?
+  placeName   String?
+  tagline     String?
+  isHeart     Boolean      @default(false)
+  published   Boolean      @default(true)
   departments Department[]
+  lectures    Lecture[]
+  circles     StudyCircle[]
+  translations SchoolTranslation[]
   courses     Course[]
   quizzes     Quiz[]
 }
@@ -110,7 +133,12 @@ model Course {
   wuValue        Int
   status         String               @default("published")
   order          Int
+  /// Stripe price for checkout (falls back to ANW_COURSE_PRICE_IDS).
+  stripePriceId  String?
+  /// What the prospectus shows for tuition.
+  tuitionLabel   String?
   modules        Module[]
+  translations   CourseTranslation[]
   enrollments    Enrollment[]
   quizzes        Quiz[]
   assignments    Assignment[]
@@ -141,7 +169,13 @@ model Lesson {
   reflectionQuestion String?
   order              Int
   wuValue            Int              @default(1)
+  /// Opening of the lesson letter, in the school voice.
+  letterIntro        String?
+  /// Printed margin notes, one per entry.
+  printedNotes       String[]         @default([])
   lessonProgress     LessonProgress[]
+  lectures           Lecture[]
+  translations       LessonTranslation[]
 }
 
 model LessonProgress {
@@ -154,6 +188,7 @@ model LessonProgress {
   completedAt DateTime?
 
   @@unique([userId, lessonId])
+  @@index([userId, completedAt])
 }
 
 model Enrollment {
@@ -221,6 +256,8 @@ model Assignment {
   title       String
   prompt      String
   wuValue     Int                  @default(5)
+  moduleId    String?
+  lessonId    String?
   submissions AssignmentSubmission[]
 }
 
@@ -235,6 +272,13 @@ model AssignmentSubmission {
   feedback     String?
   submittedAt  DateTime   @default(now())
   reviewedAt   DateTime?
+  reviewedById String?
+  claimedById  String?
+  claimedBy    User?      @relation("ClaimedLetters", fields: [claimedById], references: [id])
+  claimedUntil DateTime?
+  notes        MarginNote[]
+
+  @@index([status, submittedAt])
 }
 
 model Discussion {
@@ -259,6 +303,8 @@ model DiscussionPost {
   parentPostId String?
   content      String
   createdAt    DateTime   @default(now())
+
+  @@index([discussionId, createdAt])
 }
 
 model CaseStudy {
@@ -304,6 +350,9 @@ model StudentCertification {
   progressPercent   Int           @default(0)
   certificateNumber String?       @unique
   awardedAt         DateTime?
+  revokedAt         DateTime?
+  revokedReason     String?
+  issued            IssuedCredential[]
 
   @@index([certificateNumber])
 }
@@ -439,4 +488,209 @@ model TuitionOrder {
   createdAt       DateTime @default(now())
   paidAt          DateTime?
   @@index([userId, courseId])
+}
+
+// --- Hinges (Stage 2) ---------------------------------------------------------
+
+/// Words on the site, edited in Admin > Words on the site.
+/// Keys are registered in lib/copy.ts with their default text.
+model SiteCopy {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+  updatedBy String?
+}
+
+/// Switch a hinge on or off without a redeploy (Admin > Switches).
+model FeatureFlag {
+  key            String   @id
+  enabled        Boolean  @default(false)
+  rolloutPercent Int      @default(100)
+  roles          String[] @default([])
+  allowlist      String[] @default([])
+  updatedAt      DateTime @updatedAt
+}
+
+/// A herbarium plate or a wax seal that can be earned.
+model Collectible {
+  key        String               @id
+  kind       String
+  title      String
+  latinName  String?
+  note       String?
+  artKey     String
+  sourceType String
+  sourceId   String?
+  order      Int                  @default(0)
+  earned     StudentCollectible[]
+
+  @@index([sourceType, sourceId])
+}
+
+model StudentCollectible {
+  id             String      @id @default(uuid())
+  userId         String
+  user           User        @relation(fields: [userId], references: [id])
+  collectibleKey String
+  collectible    Collectible @relation(fields: [collectibleKey], references: [key], onDelete: Cascade)
+  sourceId       String?
+  earnedAt       DateTime    @default(now())
+
+  @@unique([userId, collectibleKey])
+}
+
+/// A mentor reads the letters of the students assigned to them.
+model MentorAssignment {
+  id        String   @id @default(uuid())
+  mentorId  String
+  mentor    User     @relation("MentorOf", fields: [mentorId], references: [id])
+  studentId String
+  student   User     @relation("MentoredBy", fields: [studentId], references: [id])
+  schoolId  String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+
+  @@unique([mentorId, studentId])
+  @@index([studentId, active])
+}
+
+/// A note in the margin of a student's letter, anchored to a quoted passage.
+model MarginNote {
+  id           String               @id @default(uuid())
+  submissionId String
+  submission   AssignmentSubmission @relation(fields: [submissionId], references: [id], onDelete: Cascade)
+  authorId     String
+  author       User                 @relation(fields: [authorId], references: [id])
+  quote        String
+  start        Int
+  end          Int
+  body         String
+  createdAt    DateTime             @default(now())
+
+  @@index([submissionId])
+}
+
+/// One entity for recorded and live lectures; a live lecture becomes recorded.
+model Lecture {
+  id          String            @id @default(uuid())
+  title       String
+  lecturer    String?
+  facultyId   String?
+  schoolId    String?
+  school      School?           @relation(fields: [schoolId], references: [id])
+  lessonId    String?
+  lesson      Lesson?           @relation(fields: [lessonId], references: [id])
+  kind        String            @default("recorded")
+  status      String            @default("archived")
+  scheduledAt DateTime?
+  mediaUrl    String?
+  streamUrl   String?
+  durationSec Int?
+  summary     String?
+  placeKey    String?           @default("reading-room")
+  published   Boolean           @default(true)
+  createdAt   DateTime          @default(now())
+  progress    LectureProgress[]
+
+  @@index([status, scheduledAt])
+  @@index([lessonId])
+}
+
+model LectureProgress {
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id])
+  lectureId   String
+  lecture     Lecture  @relation(fields: [lectureId], references: [id], onDelete: Cascade)
+  positionSec Int      @default(0)
+  updatedAt   DateTime @updatedAt
+
+  @@unique([userId, lectureId])
+}
+
+model StudyCircle {
+  id          String             @id @default(uuid())
+  title       String
+  description String?
+  schoolId    String?
+  school      School?            @relation(fields: [schoolId], references: [id])
+  schedule    String
+  capacity    Int                @default(12)
+  open        Boolean            @default(true)
+  createdAt   DateTime           @default(now())
+  members     CircleMembership[]
+}
+
+model CircleMembership {
+  id       String      @id @default(uuid())
+  circleId String
+  circle   StudyCircle @relation(fields: [circleId], references: [id], onDelete: Cascade)
+  userId   String
+  user     User        @relation(fields: [userId], references: [id])
+  joinedAt DateTime    @default(now())
+
+  @@unique([circleId, userId])
+}
+
+/// The Academy calendar: evening lectures, circle meetings, the Commons.
+model Event {
+  id          String   @id @default(uuid())
+  kind        String
+  title       String
+  description String?
+  startsAt    DateTime
+  placeKey    String?  @default("reading-room")
+  lectureId   String?
+  circleId    String?
+  published   Boolean  @default(true)
+
+  @@index([startsAt])
+}
+
+/// A portable, signed copy of a diploma in the register.
+model IssuedCredential {
+  id                     String               @id @default(uuid())
+  studentCertificationId String
+  studentCertification   StudentCertification @relation(fields: [studentCertificationId], references: [id])
+  format                 String
+  document               String
+  issuedAt               DateTime             @default(now())
+  revokedAt              DateTime?
+
+  @@index([studentCertificationId])
+}
+
+model SchoolTranslation {
+  id          String  @id @default(uuid())
+  schoolId    String
+  school      School  @relation(fields: [schoolId], references: [id], onDelete: Cascade)
+  locale      String
+  name        String
+  description String
+  tagline     String?
+
+  @@unique([schoolId, locale])
+}
+
+model CourseTranslation {
+  id          String @id @default(uuid())
+  courseId    String
+  course      Course @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  locale      String
+  title       String
+  description String
+
+  @@unique([courseId, locale])
+}
+
+model LessonTranslation {
+  id          String  @id @default(uuid())
+  lessonId    String
+  lesson      Lesson  @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  locale      String
+  title       String
+  letterIntro String?
+  content     String?
+
+  @@unique([lessonId, locale])
 }
