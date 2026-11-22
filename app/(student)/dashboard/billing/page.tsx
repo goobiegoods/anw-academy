@@ -2,13 +2,12 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { tuitionPrices } from "@/lib/billing";
 import TuitionCheckout from "@/components/dashboard/TuitionCheckout";
-export const dynamic = "force-dynamic";
 export default async function Billing() {
   const user = await getCurrentUser();
   if (!user) return null;
   const prices = tuitionPrices();
   const courses = await prisma.course.findMany({
-    where: { slug: { in: Object.keys(prices) }, status: "published" },
+    where: { status: "published", OR: [{ slug: { in: Object.keys(prices) } }, { stripePriceId: { not: null } }] },
     select: { id: true, title: true },
   });
   const orders = process.env.STRIPE_SECRET_KEY

@@ -2,17 +2,21 @@ import { redirect } from "next/navigation";
 import DashboardLayout from "@/components/dashboard/DashboardLayout";
 import { getCurrentUser } from "@/lib/auth";
 import { isAdminEmail } from "@/lib/admin-emails";
+import { flagsFor } from "@/lib/flags";
+import { prisma } from "@/lib/prisma";
 
-export default async function StudentLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function StudentLayout({ children }: { children: React.ReactNode }) {
   const user = await getCurrentUser();
-
   if (!user) redirect("/login");
   if (isAdminEmail(user.email) || user.role === "ADMIN") redirect("/admin");
   if (!["STUDENT", "PRACTITIONER", "MENTOR"].includes(user.role)) redirect("/");
-
-  return <DashboardLayout>{children}</DashboardLayout>;
+  const [flags, newLetters] = await Promise.all([
+    flagsFor(user),
+    prisma.assignmentSubmission.count({ where: { userId: user.id, status: { in: ["approved", "rejected"] }, reviewedAt: { gte: new Date(Date.now() - 14 * 86400000) } } }),
+  ]);
+  return (
+    <DashboardLayout state={{ flags, newLetters, name: user.name, studentId: user.studentId, isMentor: user.role === "MENTOR" }}>
+      {children}
+    </DashboardLayout>
+  );
 }

@@ -5,6 +5,8 @@ import { getCurrentUser } from "@/lib/auth";
 import AcademySeal from "@/components/ui/academy-seal";
 import DiplomaQR from "@/components/dashboard/DiplomaQR";
 import DocumentActions from "@/components/dashboard/DocumentActions";
+import PortableDiploma from "@/components/dashboard/PortableDiploma";
+import { isOn } from "@/lib/flags";
 
 export const dynamic = "force-dynamic";
 
@@ -60,7 +62,8 @@ export default async function DiplomaPage({
   if (
     !studentCert ||
     studentCert.userId !== user.id ||
-    studentCert.status !== "awarded"
+    studentCert.status !== "awarded" ||
+    studentCert.revokedAt
   ) {
     notFound();
   }
@@ -78,6 +81,7 @@ export default async function DiplomaPage({
   );
 
   const verifyPath = `/verify/${certificateNumber ?? ""}`;
+  const portable = await isOn("credentials.portable", user);
 
   return (
     <div className="min-h-full bg-[radial-gradient(ellipse_60%_70%_at_38%_45%,#1F3427,#122018_70%)] print:bg-none">
@@ -179,6 +183,7 @@ export default async function DiplomaPage({
               )}
             </dl>
             <DocumentActions printLabel="Print the diploma" shareUrl={verifyPath} shareLabel="Share verify link" />
+            {portable ? <PortableDiploma id={studentCert.id} /> : null}
           </section>
           <section className="flex flex-col gap-3 border-t border-gold/25 pt-5">
             <p className="m-0 font-mono text-[11px] tracking-[0.22em] text-gold">ON THE RECORD</p>

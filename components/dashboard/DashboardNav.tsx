@@ -55,46 +55,51 @@ function ScholarIcon({ size = 18, className }: { size?: number; className?: stri
   );
 }
 
-type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number; className?: string }> };
+type Item = { href: string; label: string; icon: React.ComponentType<{ size?: number; className?: string }>; count?: number; later?: boolean };
+export type NavState = { flags: Record<string, boolean>; newLetters: number; name: string; studentId: string | null; isMentor: boolean };
 
-const groups: { heading: string; items: Item[] }[] = [
-  {
-    heading: "Study",
-    items: [
+function groupsFor(s: NavState): { heading: string; items: Item[] }[] {
+  const g: { heading: string; items: Item[] }[] = [
+    { heading: "Study", items: [
       { href: "/dashboard", label: "My Study", icon: StudyIcon },
-      { href: "/dashboard/campus", label: "The Campus", icon: CampusIcon },
-      { href: "/dashboard/reading-room", label: "Reading Room", icon: ReadingIcon },
-      { href: "/dashboard/courses", label: "My Courses", icon: BookOpen },
-      { href: "/dashboard/atlas", label: "Human Body Atlas", icon: Network },
-      { href: "/dashboard/academic-plan", label: "Academic Plan", icon: Route },
-    ],
-  },
-  {
-    heading: "Correspondence",
-    items: [
-      { href: "/dashboard/assignments", label: "Letters & Coursework", icon: FileText },
+      { href: "/dashboard/courses", label: "Lesson letters", icon: BookOpen },
+      { href: "/dashboard/reading-room", label: "The Reading Room", icon: ReadingIcon },
+      ...(s.flags["world.explore"] ? [{ href: "/dashboard/campus", label: "The Garden", icon: CampusIcon }] : []),
+    ] },
+    { heading: "Correspondence", items: [
+      { href: "/dashboard/letters", label: "Letters", icon: FileText, count: s.newLetters },
+      ...(s.flags["lectures.archive"] ? [{ href: "/dashboard/lectures", label: "Lectures", icon: ScholarIcon }] : []),
       { href: "/dashboard/exams", label: "Examinations", icon: GraduationCap },
-      { href: "/dashboard/case-studies", label: "Case Studies", icon: Stethoscope },
-      { href: "/dashboard/discussions", label: "Academic Forum", icon: MessageSquare },
       { href: "/dashboard/ai-tutor", label: "Scholar", icon: ScholarIcon },
-    ],
-  },
-  {
-    heading: "Records",
-    items: [
-      { href: "/dashboard/certifications", label: "Diplomas", icon: Award },
+    ] },
+    { heading: "Records", items: [
+      ...(s.flags["collection"] ? [{ href: "/dashboard/collection", label: "My collection", icon: Library }] : []),
+      { href: "/dashboard/certifications", label: "Diploma & register", icon: Award },
       { href: "/dashboard/transcript", label: "Transcript", icon: ScrollText },
-      { href: "/dashboard/wellness-units", label: "Wellness Units", icon: Coins },
-      { href: "/dashboard/resources", label: "Library", icon: Library },
-      { href: "/dashboard/student-life", label: "Student Life", icon: Landmark },
-      { href: "/dashboard/profile", label: "Student Record", icon: User },
-      { href: "/dashboard/billing", label: "Tuition & Enrollment", icon: Receipt },
-    ],
-  },
-];
+      { href: "/dashboard/billing", label: "Tuition & enrolment", icon: Receipt },
+      { href: "/dashboard/profile", label: "Student record", icon: User },
+    ] },
+  ];
+  if (s.flags["community.circles"] || s.flags["community.commons"]) g.push({ heading: "Together", items: [
+    ...(s.flags["community.circles"] ? [{ href: "/dashboard/circles", label: "Study circles", icon: MessageSquare }] : []),
+    { href: "/dashboard/discussions", label: "Academic forum", icon: MessageSquare },
+    { href: "/dashboard/commons", label: "The Commons", icon: Landmark, later: !s.flags["community.commons"] },
+  ] });
+  g.push({ heading: "More", items: [
+    { href: "/dashboard/atlas", label: "Human Body Atlas", icon: Network },
+    { href: "/dashboard/academic-plan", label: "Academic plan", icon: Route },
+    { href: "/dashboard/case-studies", label: "Case studies", icon: Stethoscope },
+    { href: "/dashboard/wellness-units", label: "Wellness units", icon: Coins },
+    { href: "/dashboard/resources", label: "Library", icon: Library },
+    { href: "/dashboard/student-life", label: "Student life", icon: Landmark },
+  ] });
+  if (s.isMentor) g.unshift({ heading: "Mentor", items: [{ href: "/mentor", label: "The Mentor's desk", icon: FileText }] });
+  return g;
+}
 
-export default function DashboardNav({ onNavClick }: { onNavClick?: () => void }) {
+export default function DashboardNav({ onNavClick, state }: { onNavClick?: () => void; state: NavState }) {
   const pathname = usePathname();
+  const groups = groupsFor(state);
 
   return (
     <nav aria-label="Study navigation" className="flex h-full flex-col">
@@ -114,8 +119,11 @@ export default function DashboardNav({ onNavClick }: { onNavClick?: () => void }
           <div key={g.heading} className="mb-5">
             <p className="m-0 mb-1.5 px-3 font-mono text-[10px] uppercase tracking-[0.24em] text-gold/80">{g.heading}</p>
             <ul className="m-0 list-none p-0">
-              {g.items.map(({ href, label, icon: Icon }) => {
+              {g.items.map(({ href, label, icon: Icon, count, later }) => {
                 const active = pathname === href || (href !== "/dashboard" && pathname.startsWith(href));
+                if (later) return (
+                  <li key={href}><span className="flex min-h-11 items-center gap-3 border-l-2 border-transparent px-3 text-[14.5px] text-parchment/45"><Icon size={17} className="flex-shrink-0 text-parchment/35" />{label}<span className="ml-auto font-mono text-[9.5px] tracking-[0.12em]">LATER</span></span></li>
+                );
                 return (
                   <li key={href}>
                     <Link
@@ -131,6 +139,7 @@ export default function DashboardNav({ onNavClick }: { onNavClick?: () => void }
                     >
                       <Icon size={17} className={cn("flex-shrink-0", active ? "text-gold" : "text-parchment/55")} />
                       {label}
+                      {count ? <span className="ml-auto bg-copper px-1.5 py-0.5 font-mono text-[10.5px] text-[#fff3e8]" aria-label={`${count} new`}>{count}</span> : null}
                     </Link>
                   </li>
                 );
@@ -148,8 +157,12 @@ export default function DashboardNav({ onNavClick }: { onNavClick?: () => void }
             <span className="anw-breath h-1.5 w-1.5 rounded-full bg-gold shadow-lamp" aria-hidden="true" />
             THE READING ROOM
           </span>
-          <span className="font-display text-[17px] leading-tight">Open all night. Take a seat.</span>
+          <span className="font-display text-[17px] leading-tight">Open at all hours. Take a seat.</span>
         </Link>
+        <div className="mx-1 mt-5 px-2">
+          <p className="m-0 font-display text-[16px] text-parchment">{state.name}</p>
+          {state.studentId ? <p className="m-0 font-mono text-[11px] tracking-[0.06em] text-parchment/50">{state.studentId}</p> : null}
+        </div>
       </div>
 
       <div className="flex-shrink-0 border-t border-gold/15 px-3 py-3">

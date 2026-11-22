@@ -1,91 +1,67 @@
-import { redirect } from "next/navigation";
 import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
-import CampusMap, { type CampusSchool } from "@/components/scenes/CampusMap";
-import { schoolPresentation } from "@/components/anw";
+import { getCopy } from "@/lib/copy";
+import { isOn } from "@/lib/flags";
+import { getSchools } from "@/lib/schools";
+import { CAMERAS, campusPlaces, PLOTS } from "@/lib/world/scene";
+import SceneStage from "@/components/world/SceneStage";
+import CampusExplorer, { type ExplorerPlace } from "@/components/world/CampusExplorer";
+import HourLine from "@/components/site/HourLine";
+import { Eyebrow } from "@/components/ds";
+import "@/components/world/campus.css";
 
-export const dynamic = "force-dynamic";
-
-export const metadata = { title: "The Campus — Academy of Natural Wellness" };
-
+/** The garden, with a lamp lit in each school's windows for the lessons this student has finished. */
 export default async function CampusPage() {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-
-  const [enrollments, completed, schools, diplomas] = await Promise.all([
-    prisma.enrollment.findMany({
-      where: { userId: user.id },
-      include: {
-        course: {
-          include: {
-            school: true,
-            modules: { orderBy: { order: "asc" }, include: { lessons: { orderBy: { order: "asc" }, select: { id: true } } } },
-          },
-        },
-      },
-      orderBy: { startedAt: "desc" },
-    }),
-    prisma.lessonProgress.findMany({ where: { userId: user.id, completed: true }, select: { lessonId: true } }),
-    prisma.school.findMany({ orderBy: { order: "asc" }, include: { _count: { select: { courses: true } } } }),
-    prisma.studentCertification.count({ where: { userId: user.id, status: "awarded" } }),
+  if (!(await isOn("world.explore", user))) notFound();
+  const [c, schools, enrollments] = await Promise.all([
+    getCopy(), getSchools(),
+    prisma.enrollment.findMany({ where: { userId: user.id }, include: { course: { select: { schoolId: true, slug: true, modules: { select: { lessons: { select: { id: true } } } } } } } }),
   ]);
-
-  const done = new Set(completed.map((c) => c.lessonId));
-  const campusSchools: CampusSchool[] = schools.map((s) => {
-    const pres = schoolPresentation(s.slug, s.order);
-    const lessonIds = enrollments
-      .filter((e) => e.course.schoolId === s.id)
-      .flatMap((e) => e.course.modules.flatMap((m) => m.lessons.map((l) => l.id)));
-    return {
-      sigil: pres.sigil,
-      name: s.name,
-      slug: s.slug,
-      numeral: pres.numeral,
-      line: pres.line,
-      done: lessonIds.filter((id) => done.has(id)).length,
-      total: lessonIds.length,
-      courses: s._count.courses,
-    };
-  });
-
-  let nextLessonHref: string | null = null;
+  const lessonIds = enrollments.flatMap((e) => e.course.modules.flatMap((m) => m.lessons.map((l) => l.id)));
+  const done = new Set((await prisma.lessonProgress.findMany({ where: { userId: user.id, completed: true, lessonId: { in: lessonIds } }, select: { lessonId: true } })).map((p) => p.lessonId));
+  const bySchool = new Map<string, { done: number; total: number; slug: string }>();
   for (const e of enrollments) {
-    const next = e.course.modules.flatMap((m) => m.lessons).find((l) => !done.has(l.id));
-    if (next) {
-      nextLessonHref = `/dashboard/courses/${e.course.slug}/lessons/${next.id}`;
-      break;
-    }
+    const ids = e.course.modules.flatMap((m) => m.lessons.map((l) => l.id));
+    const cur = bySchool.get(e.course.schoolId) ?? { done: 0, total: 0, slug: e.course.slug };
+    cur.done += ids.filter((i) => done.has(i)).length;
+    cur.total += ids.length;
+    bySchool.set(e.course.schoolId, cur);
   }
-
+  const lit: Record<string, number> = {};
+  for (const s of schools) { const p = bySchool.get(s.id); lit[s.slug] = p ? Math.min(2, Math.ceil((p.done / Math.max(p.total, 1)) * 2)) : 0; }
+  const places = campusPlaces(schools);
+  const bySlug = new Map(schools.map((s) => [s.slug, s]));
+  const explorer: ExplorerPlace[] = places.map((p) => {
+    if (p.key === "reading-room") return { ...p, line: c("garden.readingRoom"), href: "/dashboard/reading-room", go: "Go in and sit down" };
+    if (p.key === "commons") return { ...p, line: c("garden.commons"), reserved: true };
+    const s = bySlug.get(p.key)!;
+    const prog = bySchool.get(s.id);
+    return { ...p, line: s.tagline, lamps: prog ? [prog.done, prog.total] : null, href: prog ? "/dashboard/courses" : `/schools/${s.slug}`, go: prog ? "Your letters in this school" : "Read the course of study" };
+  });
+  const mine = schools.find((s) => bySchool.has(s.id));
+  const west = schools.some((s) => s.placeKey && PLOTS[s.placeKey]?.free);
   return (
-    <div className="flex min-h-full flex-col bg-night-deep">
-      <header className="flex flex-wrap items-center justify-between gap-4 border-b border-gold/15 bg-night/90 px-5 py-4 sm:px-8">
-        <div className="flex items-center gap-4">
-          <Link
-            href="/dashboard"
-            aria-label="Back to my study"
-            className="flex h-11 w-11 items-center justify-center border border-gold/35 text-gold"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M19 12H5M11 6l-6 6 6 6" />
-            </svg>
-          </Link>
-          <div>
-            <p className="m-0 font-mono text-[11px] tracking-[0.24em] text-gold">THE CAMPUS · DUSK</p>
-            <h1 className="m-0 mt-0.5 font-display text-[28px] font-normal text-parchment">The Garden Grounds</h1>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-2.5 font-mono text-[12px] tracking-[0.12em]">
-          <span className="inline-flex min-h-9 items-center gap-2 border border-parchment/20 px-3.5 text-parchment/85">
-            <span className="h-2 w-2 rounded-full bg-moss-lit" aria-hidden="true" />[N] ON CAMPUS
-          </span>
-          <span className="inline-flex min-h-9 items-center border border-gold/40 px-3.5 text-gold">
-            {completed.length} {completed.length === 1 ? "PLATE" : "PLATES"} · {diplomas} {diplomas === 1 ? "DIPLOMA" : "DIPLOMAS"}
-          </span>
-        </div>
+    <div>
+      <header className="c-head">
+        <div className="c-title"><Link className="back" href="/dashboard" aria-label="Back to your Study">←</Link><div><Eyebrow>The grounds</Eyebrow><h1>{c("garden.title")}</h1></div></div>
+        <span className="typed live">Presence opens soon</span>
       </header>
-      <CampusMap schools={campusSchools} plates={completed.length} diplomas={diplomas} nextLessonHref={nextLessonHref} />
+      <main className="c-layout">
+        <section className="c-stage" aria-label="The garden, with the schools and the Reading Room">
+          <SceneStage scene="campus" fit="meet" camera={west ? CAMERAS.campusWide : CAMERAS.campusFull} schools={schools} lit={lit} pan={1100} label="The Academy garden, with lamps lit in the windows of your school." />
+          <p className="c-hint" aria-hidden="true">← SLIDE TO LOOK AROUND →</p>
+          <div className="c-now">
+            <HourLine className="scene-caption" style={{ margin: 0 }} lines={{ dawn: c("garden.hour.dawn"), day: c("garden.hour.day"), dusk: c("garden.hour.dusk"), night: c("garden.hour.night") }} />
+            <p className="typed faint legend" style={{ margin: 0 }}><span>Numerals · the schools</span><span>● the Reading Room</span><span>◌ kept for later</span></p>
+          </div>
+        </section>
+        <aside className="c-side"><CampusExplorer places={explorer} initial={mine?.slug ?? "reading-room"} /></aside>
+      </main>
+      <footer className="c-foot"><p className="scene-caption" style={{ margin: 0, maxWidth: "40em" }}>{c("garden.caption")}</p></footer>
     </div>
   );
 }

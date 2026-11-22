@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
-import { stripeKey, stripeRequest, tuitionPrices } from "@/lib/billing";
+import { stripeKey, stripeRequest, priceFor } from "@/lib/billing";
 import { apiError, HttpError, readObject, textField } from "@/lib/http";
 import { randomUUID } from "node:crypto";
 export async function POST(req: Request) {
@@ -15,7 +15,7 @@ export async function POST(req: Request) {
       where: { id: courseId, status: "published" },
     });
     if (!course) throw new HttpError(404, "Course not found.");
-    const priceId = tuitionPrices()[course.slug];
+    const priceId = priceFor(course);
     if (!priceId)
       throw new HttpError(
         503,

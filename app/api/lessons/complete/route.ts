@@ -3,10 +3,12 @@ import { NextResponse } from "next/server";
 import { awardWUInTransaction, getCurrentUser } from "@/lib/auth";
 import { gradeLessonFinal } from "@/lib/lesson-types";
 import { prisma } from "@/lib/prisma";
+import { awardForLessonInTransaction, type EarnedItem } from "@/lib/collection";
 
 type CompletionResult = {
   wuAwarded: number;
   alreadyCompleted: boolean;
+  earned?: EarnedItem[];
 };
 
 export async function POST(req: Request) {
@@ -218,9 +220,13 @@ export async function POST(req: Request) {
             lesson.id,
           );
 
+          const moduleOf = lesson.module.course.modules.find((m) => m.lessons.some((l) => l.id === lessonId))!;
+          const earned = await awardForLessonInTransaction(tx, user.id, lessonId, moduleOf.id, moduleOf.lessons.map((l) => l.id));
+
           return {
             wuAwarded: awarded ? lesson.wuValue : 0,
             alreadyCompleted: false,
+            earned,
           };
         },
         { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
@@ -249,5 +255,6 @@ export async function POST(req: Request) {
     total: grade.total,
     wuAwarded: completion.wuAwarded,
     alreadyCompleted: completion.alreadyCompleted,
+    earned: completion.earned ?? [],
   });
 }

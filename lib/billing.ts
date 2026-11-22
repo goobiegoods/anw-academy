@@ -50,3 +50,14 @@ export function tuitionPrices(): Record<string, string> {
     return {};
   }
 }
+
+/** The Stripe price for a course: set in Admin › Courses, else the env JSON. */
+export function priceFor(course: { slug: string; stripePriceId?: string | null }): string | null {
+  if (course.stripePriceId && /^price_[a-zA-Z0-9]+$/.test(course.stripePriceId)) return course.stripePriceId;
+  return tuitionPrices()[course.slug] ?? null;
+}
+
+/** True when online checkout can run at all (a permitted Stripe key is set). */
+export function checkoutReady(): boolean {
+  try { stripeKey(); return true; } catch { return false; }
+}

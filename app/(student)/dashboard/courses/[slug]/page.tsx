@@ -2,8 +2,10 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import CourseContent from "@/components/lesson/CourseContent";
+import EnrolPanel from "@/components/dashboard/EnrolPanel";
+import { checkoutReady, priceFor } from "@/lib/billing";
+import { getCopy } from "@/lib/copy";
 
-export const dynamic = "force-dynamic";
 
 export default async function CourseDetailPage({
   params,
@@ -48,11 +50,19 @@ export default async function CourseDetailPage({
   const instructor =
     facultyMatches.find((f) => f.coursesTaught.includes(course.slug)) ?? facultyMatches[0] ?? null;
 
+  const enrollment = user ? await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: user.id, courseId: course.id } } }) : null;
+  const enrolled = !!enrollment && ["active", "completed"].includes(enrollment.status);
+  const c = await getCopy();
+
   const completedLessonIds = progress
     .filter((p) => p.completed)
     .map((p) => p.lessonId);
 
   return (
+    <>
+    {!enrolled && user ? (
+      <EnrolPanel courseId={course.id} courseTitle={course.title} tuition={course.tuitionLabel || c("tuition.summary")} checkout={checkoutReady() && !!priceFor(course)} notOpen={c("tuition.notOpen")} name={user.name} email={user.email} />
+    ) : null}
     <CourseContent
       course={{
         id: course.id,
@@ -102,5 +112,6 @@ export default async function CourseDetailPage({
           : null
       }
     />
+    </>
   );
 }

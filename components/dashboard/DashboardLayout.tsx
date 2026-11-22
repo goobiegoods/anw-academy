@@ -4,12 +4,13 @@ import { useEffect, useState } from "react";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import DashboardNav from "./DashboardNav";
+import DashboardNav, { type NavState } from "./DashboardNav";
 import AcademySeal from "@/components/ui/academy-seal";
 
 /** Pages that draw their own full-bleed surface (scenes, the lesson letter). */
 function isFullBleed(pathname: string) {
   return (
+    pathname === "/dashboard" ||
     pathname.startsWith("/dashboard/reading-room") ||
     pathname.startsWith("/dashboard/campus") ||
     /^\/dashboard\/courses\/[^/]+\/lessons\//.test(pathname) ||
@@ -17,7 +18,7 @@ function isFullBleed(pathname: string) {
   );
 }
 
-export default function DashboardLayout({ children }: { children: React.ReactNode }) {
+export default function DashboardLayout({ children, state }: { children: React.ReactNode; state: NavState }) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const pathname = usePathname();
   const fullBleed = isFullBleed(pathname);
@@ -30,7 +31,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
   }, [mobileOpen]);
 
   return (
-    <div className="anw-night flex h-screen overflow-hidden font-sans print:block print:h-auto print:overflow-visible print:bg-white">
+    <div className="ds-root anw-night flex h-screen overflow-hidden font-sans print:block print:h-auto print:overflow-visible print:bg-white">
       {/* Mobile header */}
       <header className="fixed left-0 right-0 top-0 z-30 flex h-14 flex-shrink-0 items-center gap-3 border-b border-gold/20 bg-night-raised px-3 lg:hidden print:hidden">
         <button
@@ -58,7 +59,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             >
               <X size={18} />
             </button>
-            <DashboardNav onNavClick={() => setMobileOpen(false)} />
+            <DashboardNav onNavClick={() => setMobileOpen(false)} state={state} />
           </div>
           <button className="flex-1 bg-black/50" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />
         </div>
@@ -66,7 +67,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
 
       {/* Desktop rail */}
       <aside className="hidden w-64 flex-shrink-0 flex-col border-r border-gold/15 bg-night-raised lg:flex print:!hidden">
-        <DashboardNav />
+        <DashboardNav state={state} />
       </aside>
 
       <main className="flex-1 overflow-y-auto pt-14 lg:pt-0 print:overflow-visible print:pt-0">
