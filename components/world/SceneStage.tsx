@@ -11,6 +11,7 @@ export default function SceneStage({
   label,
   camera,
   fit,
+  align,
   schools,
   lit,
   interactive = true,
@@ -24,6 +25,7 @@ export default function SceneStage({
   label: string;
   camera?: Camera;
   fit?: "meet" | "slice";
+  align?: "xMinYMid" | "xMidYMid" | "xMaxYMid";
   schools?: SceneSchool[];
   lit?: Record<string, number>;
   interactive?: boolean;
@@ -34,7 +36,7 @@ export default function SceneStage({
   pan?: number;
   discovery?: { note: string; signed: string; where: string };
 }) {
-  const svg = renderScene(scene, { camera, fit, label, schools, lit, interactive, people });
+  const svg = renderScene(scene, { camera, fit, align, label, schools, lit, interactive, people });
   return (
     <SceneLive className={["scene", className].filter(Boolean).join(" ")} style={style} pan={pan} svg={svg} discovery={discovery} />
   );

@@ -52,6 +52,8 @@ export function renderScene(
   opts: {
     camera?: Camera;
     fit?: "meet" | "slice";
+    /** Which edge to keep when slicing (default centre). */
+    align?: "xMinYMid" | "xMidYMid" | "xMaxYMid";
     label: string;
     schools?: SceneSchool[];
     lit?: Record<string, number>;
@@ -64,7 +66,7 @@ export function renderScene(
   const cam = opts.camera ?? { x: 0, y: 0, w: spec.w, h: spec.h };
   const people = opts.people ?? (spec.seats ? placeholderPresence(spec.id, spec.seats).people : []);
   const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
-  return `<svg viewBox="${cam.x} ${cam.y} ${cam.w} ${cam.h}" preserveAspectRatio="${opts.fit === "meet" ? "xMidYMid meet" : "xMidYMid slice"}" role="img" aria-label="${esc(opts.label)}" focusable="false">${spec.draw(id, { ...opts, people })}</svg>`;
+  return `<svg viewBox="${cam.x} ${cam.y} ${cam.w} ${cam.h}" preserveAspectRatio="${opts.align ?? "xMidYMid"} ${opts.fit === "meet" ? "meet" : "slice"}" role="img" aria-label="${esc(opts.label)}" focusable="false">${spec.draw(id, { ...opts, people })}</svg>`;
 }
 
 export function sealSvg(opts: { size?: number; orbit?: boolean; label?: string } = {}): string {

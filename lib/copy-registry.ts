@@ -63,6 +63,16 @@ export const COPY = {
   "discovery.note": { group: "Study & letters", label: "The note tucked in the Reading Room book", kind: "line", default: "Read this one twice." },
   "discovery.signed": { group: "Study & letters", label: "Who signed it", kind: "line", default: "M." },
 
+  /* ---------- The garden ---------- */
+  "garden.title": { group: "The garden", label: "Page title", kind: "line", default: "The Garden" },
+  "garden.readingRoom": { group: "The garden", label: "The Reading Room, as described in the garden", kind: "text", default: "The library cottage under the old oak. The books the courses refer to are kept here, and there is always a seat." },
+  "garden.commons": { group: "The garden", label: "The Commons (kept for later)", kind: "text", default: "The meadow is kept for the Commons, where study circles and evening talks will meet. It isn't open yet." },
+  "garden.caption": { group: "The garden", label: "Line under the garden", kind: "text", default: "A lamp is lit in your school's windows for each lesson you finish. The garden looks different at every hour. It keeps the same time you do." },
+  "garden.hour.dawn": { group: "The garden", label: "At dawn", kind: "line", default: "Early morning. Mist on the pond, and the first lamp lit in the library cottage." },
+  "garden.hour.day": { group: "The garden", label: "By day", kind: "line", default: "Daytime in the garden. The glasshouse is warm and the paths are dry." },
+  "garden.hour.dusk": { group: "The garden", label: "At dusk", kind: "line", default: "Evening is coming in. The lanterns along the paths are being lit." },
+  "garden.hour.night": { group: "The garden", label: "At night", kind: "line", default: "Night in the garden. The Reading Room stays open, and there is always a lamp on." },
+
   /* ---------- Footer & legal ---------- */
   "footer.motto": { group: "Footer", label: "Motto", kind: "line", default: "Natura Sanat · Sapientia Docet" },
   "footer.mottoEnglish": { group: "Footer", label: "Motto in English", kind: "line", default: "Nature heals · Wisdom teaches" },

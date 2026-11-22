@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { apiError, HttpError, readObject, textField } from "@/lib/http";
-import { catalogSchools } from "@/lib/catalog";
+
 export async function POST(req: Request) {
   try {
     const b = await readObject(req),
@@ -16,7 +16,7 @@ export async function POST(req: Request) {
       !["beginner", "intermediate", "advanced"].includes(experienceLevel) ||
       !["personal", "practitioner", "entrepreneur"].includes(pathway) ||
       ![
-        ...catalogSchools.map((s) => s.name),
+        ...(await prisma.school.findMany({ where: { published: true }, select: { name: true } })).map((s) => s.name),
         "Multiple Schools / Undecided",
       ].includes(schoolInterest)
     )

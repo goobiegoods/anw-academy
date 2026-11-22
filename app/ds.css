@@ -419,3 +419,17 @@ hr.rule { border: 0; border-top: var(--rule); margin: 0; }
 dialog::backdrop { background: rgba(5,10,8,.7); }
 .scene .discovery { cursor: pointer; }
 .ds-root .scene-pan::-webkit-scrollbar { display: none; }
+
+@media (max-width: 1060px) { .scene-pan > .scene { min-width: var(--pan-min, 0px); } }
+
+/* Buttons and special links keep their own colours inside .ds-root */
+.ds-root .btn--gold, .ds-root .btn--gold:hover { color: var(--ink); }
+.ds-root .btn--ghost { color: var(--parchment); }
+.ds-root .btn--ink, .ds-root .btn--ink:hover { color: var(--parchment); }
+.ds-root .link-arrow { color: var(--gold); }
+.ds-root .paper .link-arrow { color: var(--copper-deep); }
+.ds-root .brand, .ds-root .brand:hover { color: var(--on-night); }
+.ds-root .nav a { color: var(--on-night-muted); }
+.ds-root .nav a:hover, .ds-root .nav a[aria-current] { color: var(--on-night); }
+.ds-root .nav a.btn--gold { color: var(--ink); }
+.ds-root .paper a:not(.btn) { color: var(--copper-deep); }

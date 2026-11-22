@@ -1,24 +1,18 @@
 import PreviewNotice from "@/components/shared/PreviewNotice";
-import Navbar from "@/components/shared/Navbar";
-import Footer from "@/components/shared/Footer";
+import SiteHeader from "@/components/site/SiteHeader";
+import SiteFooter from "@/components/site/SiteFooter";
+import { Seal } from "@/components/ds";
+import { getCurrentUser } from "@/lib/auth";
 
-export default function PublicLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+  const user = await getCurrentUser();
   return (
-    <div className="anw-night min-h-screen font-sans">
-      <a
-        href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-gold focus:px-4 focus:py-3 focus:text-night"
-      >
-        Skip to content
-      </a>
+    <div className="ds-root anw-night min-h-screen" style={{ position: "relative" }}>
+      <a className="skip" href="#main">Skip to content</a>
       <PreviewNotice />
-      <Navbar />
+      <SiteHeader seal={<Seal size={46} />} signedIn={!!user} />
       <main id="main">{children}</main>
-      <Footer />
+      <SiteFooter />
     </div>
   );
 }

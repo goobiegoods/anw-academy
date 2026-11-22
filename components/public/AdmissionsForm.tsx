@@ -26,7 +26,7 @@ const labelClass = "block font-mono text-[12px] uppercase tracking-[0.14em] text
  * The application, set as a typed form on paper. Submits exactly the same
  * payload to /api/applications as before.
  */
-export default function AdmissionsForm({ initialSchool = "" }: { initialSchool?: string }) {
+export default function AdmissionsForm({ initialSchool = "", schools = ADMISSION_SCHOOLS, thanks }: { initialSchool?: string; schools?: string[]; thanks?: string }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -34,7 +34,7 @@ export default function AdmissionsForm({ initialSchool = "" }: { initialSchool?:
     location: "",
     motivation: "",
     experienceLevel: "",
-    schoolInterest: ADMISSION_SCHOOLS.includes(initialSchool) ? initialSchool : "",
+    schoolInterest: schools.includes(initialSchool) ? initialSchool : "",
     pathway: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -77,9 +77,7 @@ export default function AdmissionsForm({ initialSchool = "" }: { initialSchool?:
         <p className="m-0 mt-6 font-mono text-[12px] tracking-[0.2em] text-copper-deep">RECEIVED BY THE REGISTRAR</p>
         <h2 className="m-0 mt-3 font-display text-[40px] font-normal leading-tight text-ink">Your letter has arrived.</h2>
         <p className="m-0 mt-4 font-mono text-[14px] leading-[1.8] text-sepia-deep">
-          Thank you, {form.name.split(" ")[0] || "applicant"}. Your application has been received and will be read
-          personally by our admissions team. You&rsquo;ll hear from us at{" "}
-          <span className="text-ink">{form.email}</span> within five business days.
+          {thanks ?? "Thank you. Your application has arrived and a person will read it."} <span className="text-ink">({form.email})</span>
         </p>
         <Link
           href="/"
@@ -167,7 +165,7 @@ export default function AdmissionsForm({ initialSchool = "" }: { initialSchool?:
           </label>
           <select id="app-school" required value={form.schoolInterest} onChange={set("schoolInterest")} className={fieldClass}>
             <option value="">Select a school…</option>
-            {ADMISSION_SCHOOLS.map((s) => (
+            {schools.map((s) => (
               <option key={s} value={s}>
                 {s}
               </option>

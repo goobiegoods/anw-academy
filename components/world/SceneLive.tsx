@@ -53,7 +53,7 @@ export default function SceneLive({
     return () => { io.disconnect(); el.removeEventListener("click", onClick); el.removeEventListener("keydown", onKey); window.removeEventListener("anw:select-place", onSelect); };
   }, [pan]);
 
-  const inner = <div ref={ref} className={className} style={{ ...(pan ? { minWidth: pan } : null), ...style }} dangerouslySetInnerHTML={{ __html: svg }} />;
+  const inner = <div ref={ref} className={className} style={{ ...(pan ? ({ "--pan-min": `${pan}px` } as React.CSSProperties) : null), ...style }} dangerouslySetInnerHTML={{ __html: svg }} />;
   return (
     <>
       {pan ? <div ref={wrap} className="scene-pan" style={{ overflowX: "auto", scrollbarWidth: "none" }}>{inner}</div> : inner}

@@ -57,8 +57,9 @@ export async function updateSession(request: NextRequest) {
       return supabaseResponse;
     }
 
-    const protectedPaths = ["/dashboard", "/practitioner"];
-    const isProtected = protectedPaths.some((p) => pathname.startsWith(p));
+    const protectedPaths = ["/dashboard", "/practitioner", "/mentor"];
+    // Match whole segments only: /practitioner-network is public.
+    const isProtected = protectedPaths.some((p) => pathname === p || pathname.startsWith(p + "/"));
 
     if (!user && isProtected) {
       const url = request.nextUrl.clone();
@@ -70,9 +71,7 @@ export async function updateSession(request: NextRequest) {
   } catch {
     // If session verification fails on a protected path, redirect to login
     if (
-      pathname.startsWith("/admin") ||
-      pathname.startsWith("/dashboard") ||
-      pathname.startsWith("/practitioner")
+      ["/admin", "/dashboard", "/practitioner", "/mentor"].some((p) => pathname === p || pathname.startsWith(p + "/"))
     ) {
       const url = request.nextUrl.clone();
       url.pathname = "/login";

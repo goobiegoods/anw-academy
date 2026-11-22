@@ -1,7 +1,8 @@
-import { catalogSchools } from "@/lib/catalog";
+import { getSchools } from "@/lib/schools";
+import { getCopy } from "@/lib/copy";
+import { Placeholderish } from "@/components/ds";
 import { Eyebrow, PageHero, toRoman } from "@/components/anw";
 import AdmissionsForm from "@/components/public/AdmissionsForm";
-import { ADMISSION_SCHOOLS } from "@/components/public/admission-options";
 
 const STEPS = [
   { title: "You write to us", body: "A short application: who you are, what you have studied, and the school that calls to you." },
@@ -16,8 +17,10 @@ export default async function AdmissionsPage({
 }) {
   const { school } = await searchParams;
   const slug = typeof school === "string" ? school : "";
-  const schoolName = catalogSchools.find((s) => s.slug === slug)?.name ?? "";
-  const initialSchool = ADMISSION_SCHOOLS.includes(schoolName) ? schoolName : "";
+  const [all, c] = await Promise.all([getSchools(), getCopy()]);
+  const names = [...all.map((s) => s.name), "Multiple Schools / Undecided"];
+  const schoolName = all.find((s) => s.slug === slug || s.name === slug)?.name ?? "";
+  const initialSchool = names.includes(schoolName) ? schoolName : "";
 
   return (
     <div className="w-full">
@@ -26,10 +29,7 @@ export default async function AdmissionsPage({
         title="Apply to"
         accent="the Academy."
         lede={
-          <p className="m-0">
-            We admit students, not numbers. Tell us where you are, what draws you, and where you want to go. Every
-            application is read by a person.
-          </p>
+          <p className="m-0"><Placeholderish text={c("admissions.intro")} /></p>
         }
       >
         <ol className="m-0 grid max-w-[640px] list-none gap-px border border-gold/20 bg-gold/20 p-0 sm:grid-cols-3">
@@ -48,10 +48,10 @@ export default async function AdmissionsPage({
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <Eyebrow tone="copper">Form A-1</Eyebrow>
             <p className="m-0 mt-3 font-display text-[20px] italic text-sepia-deep">
-              Tuition: [PLACEHOLDER: tuition and payment terms].
+              Tuition: <Placeholderish text={c("tuition.summary")} />
             </p>
           </div>
-          <AdmissionsForm initialSchool={initialSchool} />
+          <AdmissionsForm initialSchool={initialSchool} schools={names} thanks={c("admissions.thanks")} />
         </div>
       </section>
     </div>
