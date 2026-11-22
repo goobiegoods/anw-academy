@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your Study · Academy of Natural Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="anw.css">
+<link rel="stylesheet" href="scene.css">
+<style>
+  body { background: var(--night); }
+  .shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100vh; }
+
+  /* ---------- Rail ---------- */
+  .rail { border-right: var(--rule); padding: 22px 18px; display: flex; flex-direction: column; gap: 26px; position: sticky; top: 0; height: 100vh; overflow-y: auto; background: #0a130e; }
+  .rail .brand .name { font-size: 1.12rem; }
+  .rail nav { display: grid; gap: 22px; }
+  .rail h2 { font-family: var(--f-typed); font-size: 10.5px; letter-spacing: .16em; color: var(--on-night-faint); font-weight: 500; margin: 0 0 6px 10px; text-transform: uppercase; }
+  .rail ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .rail a.item { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 42px; padding: 0 10px; color: var(--on-night-muted); text-decoration: none; font-size: 1.08rem; border-left: 2px solid transparent; }
+  .rail a.item:hover { color: var(--on-night); background: rgba(217,181,101,.05); }
+  .rail a.item[aria-current="page"] { color: var(--on-night); border-left-color: var(--gold); background: rgba(217,181,101,.08); }
+  .rail .count { font-family: var(--f-typed); font-size: 10.5px; background: var(--copper); color: #fff3e8; padding: 2px 6px; }
+  .rail .later { font-family: var(--f-typed); font-size: 9.5px; letter-spacing: .12em; color: var(--on-night-faint); }
+  .rail .me { margin-top: auto; border-top: var(--rule); padding-top: 16px; display: grid; gap: 2px; }
+  .rail .me .id { font-family: var(--f-typed); font-size: 11px; color: var(--on-night-faint); letter-spacing: .06em; }
+
+  /* ---------- Window over the garden ---------- */
+  .window { position: relative; height: 260px; border-bottom: var(--rule); overflow: hidden; isolation: isolate; }
+  .window .scene, .window .scene svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -2; }
+  .window::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(8,14,11,.94) 0%, rgba(8,14,11,.82) 38%, rgba(8,14,11,.15) 72%, rgba(8,14,11,.05)); }
+  .window .mullions { position: absolute; inset: 0; z-index: -1; pointer-events: none; background:
+      linear-gradient(90deg, transparent calc(70% - 3px), rgba(10,19,14,.92) calc(70% - 3px) calc(70% + 3px), transparent calc(70% + 3px)),
+      linear-gradient(180deg, transparent calc(48% - 3px), rgba(10,19,14,.92) calc(48% - 3px) calc(48% + 3px), transparent calc(48% + 3px)); mask-image: linear-gradient(90deg, transparent 45%, #000 60%); -webkit-mask-image: linear-gradient(90deg, transparent 45%, #000 60%); }
+  .window .greet { padding: 40px clamp(20px, 4vw, 52px); max-width: 640px; }
+  .window h1 { font-size: clamp(2.2rem, 4vw, 3.2rem); }
+  .window h1 em { color: var(--gold); }
+  .window p { color: #d6d9cc; margin: 12px 0 0; font-size: 1.15rem; }
+
+  /* ---------- Desk ---------- */
+  .desk { padding: 34px clamp(20px, 4vw, 52px) 110px; display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 36px; }
+  .col { display: grid; gap: 30px; align-content: start; }
+  .label-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+  .label-row h2 { font-size: 1.5rem; }
+
+  .lesson-letter { padding: 30px 34px 30px; display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 30px; }
+  .lesson-letter .letter-head { display: flex; justify-content: space-between; font-family: var(--f-typed); font-size: 11px; letter-spacing: .12em; color: var(--on-paper-faint); grid-column: 1 / -1; }
+  .lesson-letter h3 { font-size: 2.1rem; line-height: 1.05; }
+  .lesson-letter .sub { font-style: italic; color: var(--on-paper-muted); font-size: 1.2rem; margin: 8px 0 16px; }
+  .deck { background: #16201a; color: var(--on-night); padding: 14px; display: grid; gap: 10px; align-content: start; }
+  .deck .reels { display: flex; gap: 14px; justify-content: center; padding: 8px 0; }
+  .deck .reel { width: 30px; height: 30px; border-radius: 50%; border: 2px solid var(--gold); position: relative; }
+  .deck .reel::after { content: ""; position: absolute; inset: 9px; border-radius: 50%; background: var(--gold); }
+  .meter { height: 3px; background: rgba(217,181,101,.2); }
+  .meter i { display: block; height: 100%; background: var(--gold); }
+  .paper .meter { background: #e4d9bf; } .paper .meter i { background: var(--copper); }
+
+  .envelope { display: grid; grid-template-columns: 92px minmax(0, 1fr) auto; gap: 22px; align-items: center; padding: 22px 24px; background: #efe5cc; color: var(--on-paper); position: relative; box-shadow: var(--shadow-paper); }
+  .envelope .flap { width: 92px; height: 64px; position: relative; background: #e2d4b0; border: 1px solid #cdbb8f; }
+  .envelope .flap::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom right, transparent 49%, #cdbb8f 50%, transparent 51%), linear-gradient(to bottom left, transparent 49%, #cdbb8f 50%, transparent 51%); background-size: 100% 60%; background-repeat: no-repeat; }
+  .envelope .wax { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); width: 30px; height: 30px; font-size: 13px; font-style: italic; }
+  .envelope q { font-style: italic; color: var(--copper-deep); font-size: 1.18rem; quotes: "“" "”"; }
+
+  .shelf { background: linear-gradient(180deg, #1a140d, #120d08); border: 1px solid rgba(217,181,101,.18); padding: 22px 22px 0; position: relative; }
+  .shelf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: linear-gradient(180deg, #3a2a1c, #22180f); box-shadow: 0 6px 10px -4px rgba(0,0,0,.8); }
+  .shelf .items { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 16px; align-items: end; padding-bottom: 22px; }
+  .shelf .plate { cursor: pointer; transition: transform .8s var(--ease); }
+  .shelf .plate:hover { transform: translateY(-4px) rotate(-1deg); }
+  .seal-slot { display: grid; justify-items: center; gap: 8px; text-align: center; font-family: var(--f-typed); font-size: 9.5px; letter-spacing: .1em; color: var(--on-night-faint); padding-bottom: 6px; }
+
+  .card { background: var(--night-raised); border: var(--rule); padding: 20px; }
+  .card h3 { font-size: 1.35rem; margin: 6px 0 6px; }
+  .card p { font-size: 1.04rem; color: var(--on-night-muted); margin: 0 0 12px; }
+  .presence-room { display: flex; gap: 6px; margin: 12px 0 10px; }
+  .presence-room span { width: 30px; height: 30px; border-radius: 50%; display: inline-grid; place-items: center; border: 2px solid var(--night-raised); margin-left: -10px; }
+  .presence-room span:first-child { margin-left: 0; }
+  .path { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; margin: 12px 0 8px; }
+  .path i { height: 6px; background: rgba(217,181,101,.18); }
+  .path i.done { background: var(--gold); }
+  .path i.now { background: linear-gradient(90deg, var(--gold) 30%, rgba(217,181,101,.18) 30%); }
+  .ask { display: flex; gap: 8px; }
+  .ask input { flex: 1; min-width: 0; font: inherit; font-size: 1rem; background: rgba(255,255,255,.04); border: 1px solid rgba(217,181,101,.3); color: var(--on-night); padding: 10px 12px; min-height: 44px; }
+
+  .mobile-bar { display: none; }
+  @media (max-width: 1180px) { .desk { grid-template-columns: 1fr; } }
+  @media (max-width: 860px) {
+    .shell { grid-template-columns: 1fr; }
+    .rail { display: none; }
+    .mobile-bar { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: var(--rule); background: #0a130e; position: sticky; top: 0; z-index: 10; }
+    .window { height: 230px; }
+    .window::before { background: linear-gradient(0deg, rgba(8,14,11,.94) 10%, rgba(8,14,11,.55) 70%, rgba(8,14,11,.3)); }
+    .window .greet { position: absolute; bottom: 0; padding: 22px 18px; }
+    .window .mullions { display: none; }
+    .lesson-letter { grid-template-columns: 1fr; padding: 24px 22px; }
+    .envelope { grid-template-columns: 1fr; }
+    .lesson-letter .letter-head { flex-direction: column; gap: 4px; }
+    .label-row { flex-wrap: wrap; }
+    .envelope .flap { display: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#desk">Skip to your desk</a>
+<div class="shell">
+  <aside class="rail" aria-label="Your Study">
+    <a class="brand" href="index.html" id="brand"></a>
+    <nav aria-label="Student">
+      <div><h2>Study</h2><ul>
+        <li><a class="item" href="study.html" aria-current="page">My Study</a></li>
+        <li><a class="item" href="lesson.html">Lesson letters</a></li>
+        <li><a class="item" href="reading-room.html">The Reading Room</a></li>
+        <li><a class="item" href="campus.html">The Garden</a></li>
+      </ul></div>
+      <div><h2>Correspondence</h2><ul>
+        <li><a class="item" href="#letters">Letters <span class="count" aria-label="1 new">1</span></a></li>
+        <li><a class="item" href="#lectures" data-hinge="7">Lectures</a></li>
+      </ul></div>
+      <div><h2>Records</h2><ul>
+        <li><a class="item" href="#collection" data-hinge="3">My collection</a></li>
+        <li><a class="item" href="#diploma" data-hinge="4">Diploma &amp; register</a></li>
+        <li><a class="item" href="#">Transcript</a></li>
+      </ul></div>
+      <div data-hinge="6 · Community (flagged off)"><h2>Together</h2><ul>
+        <li><a class="item" href="#circle">Study circles</a></li>
+        <li><a class="item" href="#" aria-disabled="true" style="opacity:.6">The Commons <span class="later">LATER</span></a></li>
+      </ul></div>
+    </nav>
+    <div class="me">
+      <span style="font-size:1.08rem">Ruth Calder</span>
+      <span class="id">ANW-2026-00412</span>
+      <a href="index.html" class="typed faint" style="margin-top:8px;text-decoration:none;min-height:32px;display:inline-flex;align-items:center">Sign out</a>
+    </div>
+  </aside>
+
+  <div>
+    <div class="mobile-bar"><span id="brand-m"></span><button class="menu-btn" style="display:inline-flex" type="button" aria-label="Open the Study menu">☰</button></div>
+
+    <header class="window" data-hinge="1 · Scene (your window on the garden)">
+      <div id="window-scene" aria-hidden="true"></div>
+      <div class="mullions" aria-hidden="true"></div>
+      <div class="greet">
+        <div class="typed eyebrow" id="hour-label">Your Study</div>
+        <h1 style="margin-top:12px">Welcome back, <em>Ruth.</em></h1>
+        <p id="hour-line"></p>
+      </div>
+    </header>
+
+    <main class="desk" id="desk">
+      <div class="col">
+        <!-- The lesson letter waiting on the desk -->
+        <section aria-labelledby="desk-h">
+          <div class="label-row"><h2 id="desk-h">On your desk</h2><span class="typed faint">Course 301.4 · Letter 1 of 6</span></div>
+          <article class="paper lesson-letter">
+            <div class="letter-head"><span>SCHOOL III · THE ART OF CASE-TAKING</span><span>LESSON LETTER No. 01</span></div>
+            <div>
+              <h3>The Unprejudiced Observer</h3>
+              <p class="sub">Organon §83, and the discipline of not knowing</p>
+              <p style="font-size:1.1rem;color:var(--on-paper-muted)">Before you can take a case, you have to learn to stop deciding what it is. This first letter is about listening without a theory, and writing down what the person actually said.</p>
+              <div class="row" style="margin-top:20px"><a class="btn btn--ink" href="lesson.html">Open the letter</a><span class="typed faint">You stopped at 12:40 in the lecture</span></div>
+            </div>
+            <div class="deck" aria-label="Lecture, given in full" data-hinge="7 · One player for live + recorded">
+              <span class="typed" style="color:var(--gold);font-size:10px">Lecture in full</span>
+              <div class="reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></div>
+              <div class="meter"><i style="width:28%"></i></div>
+              <span class="typed faint" style="font-size:10px">12:40 / [mm:ss]</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- A letter has come back -->
+        <section id="letters" aria-labelledby="letters-h" data-hinge="5 · Mentor correspondence">
+          <div class="label-row"><h2 id="letters-h">A letter has come back</h2><a class="link-arrow" href="#">All letters</a></div>
+          <article class="envelope">
+            <div class="flap" aria-hidden="true"><span class="wax">A</span></div>
+            <div>
+              <div class="typed faint" style="color:var(--on-paper-faint)">From your mentor · on Course 301.3, Letter 4</div>
+              <p style="margin:8px 0 0"><q>Good. You saw the restlessness and you didn't explain it away. Now read Pulsatilla again and tell me what has changed for you.</q></p>
+            </div>
+            <a class="btn btn--ink btn--small" href="#">Read it</a>
+          </article>
+        </section>
+
+        <!-- Collection -->
+        <section id="collection" aria-labelledby="col-h" data-hinge="3 · Collectibles">
+          <div class="label-row"><h2 id="col-h">Your collection</h2><span class="typed faint">3 plates · 1 seal</span></div>
+          <div class="shelf">
+            <div class="items" id="shelf"></div>
+          </div>
+          <p class="faint" style="font-size:1rem;margin:12px 0 0">A pressed plate for each lesson you finish, and a wax seal for each module. They are yours to keep.</p>
+        </section>
+      </div>
+
+      <div class="col">
+        <section class="card" aria-labelledby="rr-h" data-hinge="2 · Presence">
+          <div class="typed eyebrow">In the Reading Room</div>
+          <h3 id="rr-h">There's a seat by the window</h3>
+          <div class="presence-room" id="presence" aria-hidden="true"></div>
+          <p>Live presence opens soon. Then you'll see who is studying now, and where.</p>
+          <a class="link-arrow" href="reading-room.html">Go and sit down</a>
+        </section>
+
+        <section class="card" id="lectures" aria-labelledby="lec-h" data-hinge="7 · Lectures">
+          <div class="typed eyebrow">Evening lecture · Thursday</div>
+          <h3 id="lec-h">On taking the case</h3>
+          <p>Given live in the Lecture Hall at [time]. If you can't come, it will be in the archive the next morning, with the others.</p>
+          <div class="row"><a class="btn btn--ghost btn--small" href="#">Remind me</a><a class="link-arrow" href="#">The archive</a></div>
+        </section>
+
+        <section class="card" id="diploma" aria-labelledby="dip-h" data-hinge="4 · Credential">
+          <div class="typed eyebrow">Toward your diploma</div>
+          <h3 id="dip-h">Homeopathic Studies</h3>
+          <div class="path" aria-label="3 of 8 courses complete, the fourth in progress"><i class="done"></i><i class="done"></i><i class="done"></i><i class="now"></i><i></i><i></i><i></i><i></i></div>
+          <p>Three courses finished, the fourth begun. When you pass the examination, your diploma is entered in the register under its own number.</p>
+        </section>
+
+        <section class="card" id="circle" aria-labelledby="circ-h" data-hinge="6 · Study circles">
+          <div class="typed eyebrow">Study circle</div>
+          <h3 id="circ-h">Reading the Organon together</h3>
+          <p>Homeopathy, first year. Tuesdays, a few aphorisms at a time. [N] places left.</p>
+          <a class="link-arrow" href="#">Ask to join</a>
+        </section>
+
+        <section class="card" aria-labelledby="sch-h">
+          <div class="typed eyebrow">Scholar · study companion</div>
+          <h3 id="sch-h" style="font-size:1.15rem">A question while you read?</h3>
+          <form class="ask" action="#"><label class="sr" for="q">Your question</label><input id="q" placeholder="What does §83 ask of me?"><button class="btn btn--gold btn--small" type="submit" aria-label="Ask">Ask</button></form>
+          <p class="faint" style="font-size:.92rem;margin:10px 0 0">Scholar answers from the course texts. Your mentor answers everything else.</p>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+
+<script src="scene.js"></script>
+<script>
+  const brand = ANW.seal({ size: 40 }) + `<span><span class="name">Academy of Natural Wellness</span></span>`;
+  document.getElementById("brand").innerHTML = brand;
+  document.getElementById("brand-m").innerHTML = `<a class="brand" href="index.html">${ANW.seal({ size: 34 })}<span class="name" style="font-size:1.05rem">Your Study</span></a>`;
+
+  /* The window looks out on the same garden, at the same hour. */
+  ANW.mount(document.getElementById("window-scene"), "campus", { camera: { x: 640, y: 330, w: 900, h: 300 }, interactive: false });
+
+  const HOURS = {
+    dawn: ["Early morning", "You're up early. The mist is still on the pond."],
+    day: ["Daytime", "The glasshouse doors are open. Your letter is where you left it."],
+    dusk: ["Evening", "The lanterns are lit in the garden. A good hour for reading."],
+    night: ["Late", "It's late, and the Reading Room is still open. Don't stay up too long."],
+  };
+  const setHour = (t) => { const [a, b] = HOURS[t] || HOURS.day; document.getElementById("hour-label").textContent = a + " · Your Study"; document.getElementById("hour-line").textContent = b; };
+  setHour(ANW.currentTod()); document.addEventListener("anw:tod", (e) => setHour(e.detail));
+
+  /* Collection: earned plates, one module seal, then the empty places still to fill. */
+  const plates = [["calendula", "Calendula officinalis", "No. 01"], ["chamomile", "Matricaria chamomilla", "No. 02"], ["pulsatilla", "Pulsatilla nigricans", "No. 03"]];
+  document.getElementById("shelf").innerHTML =
+    plates.map(([k, n, no]) => `<figure class="plate" style="margin:0" tabindex="0" aria-label="Herbarium plate ${no}: ${n}"><span class="plate-no">${no}</span>${ANW.botanical(k)}<figcaption class="plate-name">${n}</figcaption></figure>`).join("") +
+    `<div class="seal-slot"><span class="wax" aria-hidden="true" style="font-style:italic;font-size:1.3rem">I</span>MODULE I<br>SEALED</div>` +
+    `<div class="plate plate--empty" aria-label="An empty place for your next plate"><span class="typed" style="font-size:9.5px">No. 04</span></div>` ;
+
+  /* Presence placeholder: same provider interface the Reading Room uses. */
+  const snap = ANW.presence.snapshot("reading-room", ANW.scenes.readingRoom.seats);
+  document.getElementById("presence").innerHTML = snap.people.slice(0, 6).map((p) => { const L = ANW.look(p.seed); return `<span style="background:${L.coat}"></span>`; }).join("") + `<span style="background:transparent;border:1px dashed rgba(217,181,101,.5)"></span>`;
+</script>
+<script src="review.js"></script>
+</body>
+</html>

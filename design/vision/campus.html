@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Grounds · Academy of Natural Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="anw.css">
+<link rel="stylesheet" href="scene.css">
+<style>
+  .c-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(16px, 3vw, 32px); border-bottom: var(--rule); }
+  @media (max-width: 560px) { .c-head .live { display: none; } }
+  .c-head .back { display: inline-grid; place-items: center; width: 44px; height: 44px; border: var(--rule); color: var(--gold); text-decoration: none; }
+  .c-title { display: flex; align-items: center; gap: 16px; }
+  .c-title h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .c-layout { display: grid; grid-template-columns: minmax(0, 1fr) 380px; }
+  .c-stage { border-right: var(--rule); position: relative; }
+  .c-stage .scene svg { aspect-ratio: 16 / 9; }
+  .c-hint { position: absolute; left: 16px; bottom: 14px; font-family: var(--f-typed); font-size: 11px; letter-spacing: .12em; color: var(--on-night); background: rgba(8,14,11,.72); padding: 7px 10px; display: none; }
+  .c-side { padding: 28px 26px; display: grid; gap: 26px; align-content: start; }
+  .place-card .numeral { font-size: 3.4rem; line-height: 1; color: var(--gold); font-style: italic; }
+  .place-card h2 { font-size: 2rem; margin: 6px 0 2px; }
+  .place-card .where { color: var(--gold); }
+  .place-card p { font-size: 1.12rem; color: var(--on-night-muted); margin: 12px 0 18px; }
+  .lamps { display: flex; gap: 7px; align-items: center; margin: 4px 0 6px; }
+  .lamps i { width: 12px; height: 16px; border: 1px solid rgba(217,181,101,.5); display: inline-block; }
+  .lamps i.on { background: var(--gold-light); box-shadow: 0 0 10px rgba(240,213,140,.7); border-color: var(--gold-light); }
+  .places { list-style: none; margin: 0; padding: 0; }
+  .places button { all: unset; box-sizing: border-box; cursor: pointer; display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: baseline; width: 100%; padding: 12px 0; min-height: 48px; border-bottom: 1px solid rgba(217,181,101,.12); }
+  .places button:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+  .places .n { font-style: italic; color: var(--gold); font-size: 1.15rem; }
+  .places .nm { font-size: 1.08rem; }
+  .places .wh { display: block; font-family: var(--f-typed); font-size: 10.5px; letter-spacing: .12em; color: var(--on-night-faint); text-transform: uppercase; margin-top: 2px; }
+  .places [aria-pressed="true"] .nm { color: var(--gold-light); }
+  .places .later { font-family: var(--f-typed); font-size: 10px; letter-spacing: .1em; color: var(--on-night-faint); }
+  .c-now { display: flex; justify-content: space-between; gap: 18px 32px; flex-wrap: wrap; align-items: baseline; padding: 18px clamp(16px, 3vw, 32px) 22px; border-top: var(--rule); }
+  .c-now .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 11px; }
+  .c-side { position: sticky; top: 0; align-self: start; }
+  .places button { padding: 9px 0; }
+  .c-foot { padding: 18px clamp(16px, 3vw, 32px) 90px; border-top: var(--rule); display: flex; gap: 24px; flex-wrap: wrap; justify-content: space-between; }
+  @media (max-width: 1060px) {
+    .c-layout { grid-template-columns: minmax(0, 1fr); }
+    .c-side { position: static; }
+    .c-stage { border-right: 0; }
+    .c-stage .pan { overflow-x: auto; scrollbar-width: none; }
+    .c-stage .pan .scene { width: 1100px; }
+    .c-hint { display: block; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#places">Skip to the list of places</a>
+<header class="c-head">
+  <div class="c-title">
+    <a class="back" href="study.html" aria-label="Back to your Study">←</a>
+    <div>
+      <div class="typed eyebrow">The grounds</div>
+      <h1>The Garden</h1>
+    </div>
+  </div>
+  <span class="typed live" data-hinge="2 · Presence">Presence opens soon</span>
+</header>
+
+<main class="c-layout">
+  <section class="c-stage" aria-label="The garden, with the six schools and the Reading Room" data-hinge="1 · Campus world (2D now, explorable later)">
+    <div class="pan" id="pan"><div id="campus"></div></div>
+    <p class="c-hint" aria-hidden="true">← SLIDE TO LOOK AROUND →</p>
+    <div class="c-now">
+      <p class="scene-caption" id="now" style="margin:0"></p>
+      <p class="typed faint legend" style="margin:0"><span>I–VI · the six schools</span><span>● the Reading Room</span><span>◌ kept for later</span></p>
+    </div>
+  </section>
+
+  <aside class="c-side">
+    <article class="place-card" id="card" aria-live="polite"></article>
+    <section aria-labelledby="places-h">
+      <h2 id="places-h" class="typed eyebrow" style="margin:0 0 4px">Everywhere in the garden</h2>
+      <ul class="places" id="places"></ul>
+    </section>
+  </aside>
+</main>
+
+<footer class="c-foot">
+  <p class="scene-caption" style="margin:0;max-width:40em">A lamp is lit in your school's windows for each lesson you finish. The garden looks different at every hour. It keeps the same time you do.</p>
+  <p class="typed faint" style="margin:0" data-hinge="3 · Collection">Your collection lives in the Study</p>
+</footer>
+
+<script src="scene.js"></script>
+<script>
+  /* Sample student: Homeopathic Studies, 3 of 8 lessons finished in the current course. */
+  const PLACE_COPY = {
+    "reading-room": { line: "The library cottage under the old oak. The books the courses refer to are kept here, and there is always a seat.", go: "Go in and sit down", href: "reading-room.html" },
+    "homeopathic-studies": { line: "Homeopathy is taught in the glasshouse. Eight courses, from Hahnemann's Organon to taking a case properly, read closely and honestly.", go: "Go into the glasshouse", href: "lesson.html", lamps: [3, 8] },
+    "herbal-medicine": { line: "The plants you study grow along these walls. You learn them one at a time, the way herbalists always have.", go: "Walk into the garden", href: "#" , lamps: [0, 8]},
+    "traditional-chinese-medicine": { line: "A quiet shelter by the water, for the meridians, the five phases, and reading the whole pattern before naming anything.", go: "Sit by the pond", href: "#", lamps: [0, 8] },
+    "functional-wellness": { line: "Herbs dry under the eaves. Inside: physiology, root causes, and the lymphatic Atlas.", go: "Go in", href: "#", lamps: [0, 8] },
+    "practice-building": { line: "Set up like a real consulting room, because that is what it is for: intake, case notes and follow-up.", go: "Go in", href: "#", lamps: [0, 8] },
+    "wellness-entrepreneurship": { line: "Up among the fruit trees, for the practical side of the work: what you offer, how you teach it, and a practice that lasts.", go: "Go in", href: "#", lamps: [0, 8] },
+    "commons": { line: "The meadow is kept for the Commons, where study circles and evening talks will meet. It isn't open yet.", go: null },
+  };
+  const spec = ANW.scenes.campus;
+  const card = document.getElementById("card");
+  const list = document.getElementById("places");
+  let active = "homeopathic-studies";
+
+  function show(key) {
+    active = key;
+    const p = spec.places.find((x) => x.key === key), c = PLACE_COPY[key];
+    document.querySelectorAll(".scene .place").forEach((a) => a.classList.toggle("is-active", a.dataset.place === key));
+    list.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.key === key)));
+    const lamps = c.lamps ? `<div class="typed faint" style="margin-top:16px">Lamps lit · ${c.lamps[0]} of ${c.lamps[1]}</div><div class="lamps" aria-label="${c.lamps[0]} of ${c.lamps[1]} lessons finished">${Array.from({ length: c.lamps[1] }, (_, i) => `<i class="${i < c.lamps[0] ? "on" : ""}"></i>`).join("")}</div>` : "";
+    card.innerHTML = `${p.numeral ? `<div class="numeral" aria-hidden="true">${p.numeral}</div>` : ""}<div class="typed where">${p.sub}</div><h2>${p.name}</h2>${lamps}<p>${c.line}</p>` +
+      (c.go ? `<a class="btn btn--gold" style="width:100%" href="${c.href}">${c.go}</a>` : `<span class="btn btn--ghost" aria-disabled="true" style="width:100%;opacity:.6">Opening later</span>`);
+  }
+
+  ANW.mount(document.getElementById("campus"), "campus", {
+    fit: "meet",
+    label: "The Academy garden: a library cottage under an old oak at the heart, a glasshouse, stone cottages, a walled herb garden, a pond with a timber shelter, and gravel paths with lanterns.",
+    lit: { "homeopathic-studies": 1 },
+    onPlace: show,
+  });
+
+  list.innerHTML = spec.places.map((p) => `<li><button type="button" data-key="${p.key}" aria-pressed="false"><span class="n">${p.numeral || "·"}</span><span><span class="nm">${p.name}</span><span class="wh">${p.sub.toLowerCase()}</span></span>${p.reserved ? `<span class="later">LATER</span>` : ""}</button></li>`).join("");
+  list.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) show(b.dataset.key); });
+  show(active);
+
+  const NOW = {
+    dawn: "Early morning. Mist on the pond, and the first lamp lit in the library cottage.",
+    day: "Daytime in the garden. The glasshouse is warm and the paths are dry.",
+    dusk: "Evening is coming in. The lanterns along the paths are being lit.",
+    night: "Night in the garden. The Reading Room stays open, and there is always a lamp on.",
+  };
+  const nowEl = document.getElementById("now");
+  const setNow = (t) => (nowEl.textContent = NOW[t] || NOW.day);
+  setNow(ANW.currentTod());
+  document.addEventListener("anw:tod", (e) => setNow(e.detail));
+
+  /* On a phone the garden pans; start the view at the heart. */
+  const pan = document.getElementById("pan");
+  const centre = () => { pan.scrollLeft = (pan.scrollWidth - pan.clientWidth) * 0.5; };
+  requestAnimationFrame(() => requestAnimationFrame(centre)); addEventListener("load", centre);
+</script>
+<script src="review.js"></script>
+</body>
+</html>

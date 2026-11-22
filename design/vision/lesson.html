@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Unprejudiced Observer · Lesson letter · Academy of Natural Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="anw.css">
+<link rel="stylesheet" href="scene.css">
+<style>
+  body { background: radial-gradient(120% 60% at 50% 0%, #1a2b22 0%, var(--night) 60%); }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px clamp(16px, 3vw, 32px); border-bottom: var(--rule); }
+  .top .back { display: inline-flex; align-items: center; gap: 10px; color: var(--on-night-muted); text-decoration: none; min-height: 44px; }
+  .crumbs { font-family: var(--f-typed); font-size: 11px; letter-spacing: .12em; color: var(--on-night-faint); text-transform: uppercase; }
+
+  .layout { display: grid; grid-template-columns: 250px minmax(0, 860px) 1fr; gap: 40px; padding: 40px clamp(16px, 3vw, 40px) 120px; justify-content: center; }
+
+  /* Course folder */
+  .folder { position: sticky; top: 24px; align-self: start; }
+  .folder h2 { font-size: 1.25rem; margin: 8px 0 16px; }
+  .tabs { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  .tabs a { display: grid; grid-template-columns: 30px 1fr; gap: 8px; align-items: baseline; padding: 10px 12px; min-height: 44px; text-decoration: none; background: #e9dfc6; color: var(--on-paper); font-size: 1rem; line-height: 1.2; border-left: 3px solid transparent; }
+  .tabs .no { font-family: var(--f-typed); font-size: 11px; color: var(--on-paper-faint); }
+  .tabs a[aria-current="page"] { background: var(--paper); border-left-color: var(--copper); box-shadow: 0 10px 20px -12px rgba(0,0,0,.7); transform: translateX(10px); }
+  .tabs a.sealed { background: #2a3a30; color: var(--on-night-muted); }
+  .tabs a.sealed .no { color: var(--on-night-faint); }
+  .tabs .st { display: block; font-family: var(--f-typed); font-size: 9.5px; letter-spacing: .12em; margin-top: 4px; color: var(--copper-deep); }
+  .tabs a.sealed .st { color: var(--on-night-faint); }
+
+  /* The letter */
+  .letter { padding: clamp(28px, 5vw, 64px) clamp(22px, 5vw, 64px); }
+  .letter .body { display: grid; grid-template-columns: minmax(0, 33em) minmax(140px, 190px); column-gap: clamp(24px, 3vw, 44px); align-items: start; }
+  .letter .body > * { grid-column: 1; }
+  .letter .body > .mnote { grid-column: 2; }
+  .lhead { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; font-family: var(--f-typed); font-size: 11.5px; letter-spacing: .12em; color: var(--on-paper-faint); }
+  .letter h1 { font-size: clamp(2.3rem, 4.4vw, 3.4rem); margin: 26px 0 8px; }
+  .letter .sub { font-style: italic; font-size: 1.35rem; color: var(--on-paper-muted); margin: 0 0 30px; }
+  .letter .body p { font-size: 1.24rem; line-height: 1.68; max-width: 32em; }
+  .letter .body p.salute { font-style: italic; }
+  .letter blockquote { margin: 26px 0; padding: 4px 0 4px 22px; border-left: 2px solid var(--copper); font-size: 1.32rem; font-style: italic; line-height: 1.5; }
+  .letter blockquote cite { display: block; font-style: normal; font-family: var(--f-typed); font-size: 11px; letter-spacing: .1em; color: var(--on-paper-faint); margin-top: 10px; }
+  .letter .task { background: rgba(168,88,46,.06); border: 1px solid rgba(168,88,46,.25); padding: 18px 22px; margin: 28px 0; }
+  .letter .task h2 { font-family: var(--f-typed); font-size: 11.5px; letter-spacing: .14em; color: var(--copper-deep); font-weight: 500; margin-bottom: 8px; }
+  .letter .task p { margin: 0; font-size: 1.15rem; }
+  .letter .scope { font-size: 1rem; color: var(--on-paper-muted); border-top: 1px solid var(--paper-rule); padding-top: 16px; margin-top: 30px; }
+  .letter .signoff { margin-top: 34px; }
+  .letter .signoff .signed { font-size: 2.3rem; color: var(--sepia); }
+
+  /* margin notes sit in the paper's right margin */
+  .mnote { font-size: 1.1rem; line-height: 1.3; margin: 4px 0 0; }
+  .mnote .who { display: block; font-family: var(--f-typed); font-style: normal; font-size: 9.5px; letter-spacing: .12em; color: var(--on-paper-faint); margin-bottom: 4px; text-transform: uppercase; }
+  .mnote.printed { color: var(--on-paper-muted); font-style: italic; }
+  .mnote.mentor { transform: rotate(1.8deg); }
+  .mnote.mentor::before { content: ""; position: absolute; left: -16px; top: 18px; width: 10px; height: 1px; background: var(--copper); }
+
+  /* Player: one component for recorded and live lectures */
+  .player { background: #16201a; color: var(--on-night); display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 18px; align-items: center; padding: 14px 18px; margin: 0 0 34px; box-shadow: 0 10px 24px -14px rgba(0,0,0,.8); }
+  .player .play { width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--ink); border: 0; cursor: pointer; display: grid; place-items: center; font-size: 18px; }
+  .player .title { font-size: 1.12rem; }
+  .player .meta { font-family: var(--f-typed); font-size: 10.5px; letter-spacing: .12em; color: var(--gold); text-transform: uppercase; }
+  .player .bar { height: 3px; background: rgba(217,181,101,.2); margin-top: 10px; position: relative; }
+  .player .bar i { position: absolute; inset: 0 auto 0 0; width: 28%; background: var(--gold); }
+  .player .bar b { position: absolute; left: 28%; top: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--gold-light); transform: translateX(-50%); }
+  .player .time { font-family: var(--f-typed); font-size: 11.5px; color: var(--on-night-muted); white-space: nowrap; }
+  .player .reels { display: flex; gap: 8px; }
+  .player .reel { width: 22px; height: 22px; border-radius: 50%; border: 2px solid rgba(217,181,101,.7); background: radial-gradient(circle, var(--gold) 0 3px, transparent 4px); }
+
+  /* After the letter */
+  .after { display: grid; gap: 28px; margin-top: 34px; }
+  .writeback { padding: clamp(24px, 4vw, 44px); }
+  .writeback .lhead { margin-bottom: 18px; }
+  .exam-finish { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .sealed-plate { display: grid; grid-template-columns: 96px 1fr; gap: 18px; align-items: center; }
+  .sealed-plate .plate { background: #e9dfc6; }
+  .sealed-plate .plate::after { content: ""; position: absolute; inset: 0; background: repeating-linear-gradient(45deg, rgba(91,74,54,.06) 0 6px, transparent 6px 12px); }
+  .lang-inline { display: inline-flex; align-items: center; gap: 6px; }
+  .lang-inline select { font: inherit; background: transparent; border: 0; color: inherit; letter-spacing: inherit; cursor: pointer; min-height: 32px; }
+
+  @media (max-width: 1240px) { .layout { grid-template-columns: 220px minmax(0, 1fr); } .layout > .spacer { display: none; } }
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: minmax(0, 1fr); padding-top: 18px; gap: 22px; }
+    .crumbs, .lang-inline label { display: none; }
+    .folder { min-width: 0; }
+    .folder { position: static; }
+    .tabs { grid-auto-flow: column; grid-auto-columns: 74%; overflow-x: auto; padding-bottom: 6px; }
+    .tabs a[aria-current="page"] { transform: none; }
+    .letter .body { grid-template-columns: minmax(0, 1fr); }
+    .letter .body > .mnote { grid-column: 1; margin: -8px 0 22px; }
+    .mnote.mentor { transform: none; padding-left: 14px; border-left: 2px solid rgba(168,88,46,.5); }
+    .mnote.mentor::before { display: none; }
+    .player { grid-template-columns: auto minmax(0, 1fr); }
+    .player > .row { grid-column: 1 / -1; }
+    .player .reels { display: none; }
+    .exam-finish { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#letter">Skip to the letter</a>
+<header class="top">
+  <a class="back" href="study.html"><span aria-hidden="true">←</span> <span>Your Study</span></a>
+  <span class="crumbs">School III · Course 301.4 · The Art of Case-Taking</span>
+  <span class="typed faint lang-inline" data-hinge="8 · Languages"><label for="lang">Read in</label><select id="lang"><option>English</option><option disabled>Español (later)</option></select></span>
+</header>
+
+<div class="layout">
+  <nav class="folder" aria-labelledby="folder-h">
+    <div class="typed eyebrow">Your course folder</div>
+    <h2 id="folder-h">The Art of Case-Taking</h2>
+    <ol class="tabs">
+      <li><a href="lesson.html" aria-current="page"><span class="no">01</span><span>The Unprejudiced Observer<span class="st">OPEN</span></span></a></li>
+      <li><a class="sealed" href="#" aria-disabled="true"><span class="no">02</span><span>The Spontaneous Account<span class="st">SEALED</span></span></a></li>
+      <li><a class="sealed" href="#" aria-disabled="true"><span class="no">03</span><span>Completing the Picture<span class="st">SEALED</span></span></a></li>
+      <li><a class="sealed" href="#" aria-disabled="true"><span class="no">04</span><span>The Hierarchy<span class="st">SEALED</span></span></a></li>
+      <li><a class="sealed" href="#" aria-disabled="true"><span class="no">05</span><span>The Faithful Record<span class="st">SEALED</span></span></a></li>
+      <li><a class="sealed" href="#" aria-disabled="true"><span class="no">06</span><span>The Follow-Up<span class="st">SEALED</span></span></a></li>
+    </ol>
+    <p class="faint" style="font-size:.98rem;margin-top:16px">Each letter opens when you've finished the one before.</p>
+  </nav>
+
+  <main id="letter">
+    <article class="paper letter" aria-labelledby="lt">
+      <div class="lhead"><span>LESSON LETTER No. 01</span><span>COURSE 301.4 · MODULE I, RECEIVING THE CASE</span></div>
+      <div class="double-rule" style="margin-top:14px"></div>
+      <h1 id="lt">The Unprejudiced Observer</h1>
+      <p class="sub">Organon §83, and the discipline of not knowing</p>
+
+      <section class="player" aria-label="Lecture player" data-hinge="7 · Lecture player (recorded today, live later)">
+        <button class="play" type="button" aria-label="Play the lecture">▶</button>
+        <div>
+          <div class="meta">Lecture in full · recorded</div>
+          <div class="title">Listening before deciding</div>
+          <div class="bar" role="slider" aria-label="Position in lecture" aria-valuemin="0" aria-valuemax="100" aria-valuenow="28" tabindex="0"><i></i><b></b></div>
+        </div>
+        <div class="row" style="gap:14px"><span class="reels" aria-hidden="true"><span class="reel"></span><span class="reel"></span></span><span class="time">12:40 / [mm:ss]</span></div>
+      </section>
+
+      <div class="body">
+        <p class="salute">Dear Ruth,</p>
+        <p>This is the first letter of <em>The Art of Case-Taking</em>, and it is about one thing: listening to a person without deciding what is wrong with them.</p>
+        <p>Hahnemann put it simply. Taking a case, he wrote, asks for nothing more than</p>
+        <p class="mnote printed" aria-label="Printed margin note"><span class="who">In the margin</span>Read §83 aloud once. It's only a few lines.</p>
+        <blockquote>“freedom from prejudice and sound senses, attention in observing and fidelity in tracing the picture.”<cite>ORGANON OF MEDICINE, §83 · 6TH EDITION</cite></blockquote>
+        <p>It sounds easy. It is the hardest thing in this course.</p>
+        <p>Here is why. Within a minute of someone starting to talk, you will have an idea. Perhaps a remedy, perhaps something half-remembered from a book. From then on you hear what fits it. You ask the questions that confirm it, and the case you write down becomes your idea instead of their story.</p>
+        <p class="mnote mentor hand" data-hinge="5 · Mentor note on this letter"><span class="who">Your mentor · 12 Nov</span>Ruth, you tend to ask too soon. This letter is for you.</p>
+        <p>The unprejudiced observer still has thoughts. She notices them and puts them aside for later. She writes down what the person said, in their own words and in the order they said it, and leaves the meaning for afterwards.</p>
+        <p>Listen to the lecture first. It's long, and I would rather you heard it in one sitting if you can. Then read §83 to §90 slowly. They're short.</p>
+
+        <div class="task">
+          <h2>BEFORE YOU WRITE BACK</h2>
+          <p>Ask someone you know to tell you about a time they felt unwell. For five minutes, don't ask a single question. Afterwards, write down what they said as closely as you can. Then notice what you wanted to ask, and didn't.</p>
+        </div>
+
+        <p>That's your letter for this week. Take your time with it.</p>
+        <div class="signoff">
+          <span class="signed">[Instructor]</span>
+          <div class="typed faint" style="margin-top:6px">For the School of Homeopathic Studies</div>
+        </div>
+        <p class="scope">A note on scope: this course teaches a way of listening. It doesn't train you to diagnose or treat illness. If the person you're listening to is unwell, the first thing to say is "see a doctor," and to say it early.</p>
+      </div>
+    </article>
+
+    <div class="after">
+      <section class="paper writeback" aria-labelledby="wb-h" data-hinge="5 · Write back (queued to your mentor)">
+        <div class="lhead"><span>YOUR LETTER BACK · No. 01</span><span>TO YOUR MENTOR</span></div>
+        <h2 id="wb-h" class="h3" style="margin-bottom:6px">Write back</h2>
+        <p class="muted" style="font-size:1.08rem">Tell your mentor what the person said, and what you wanted to ask. Plain words are best. Your mentor usually replies within [N] days.</p>
+        <div class="field"><label for="wb" class="sr">Your letter</label><textarea id="wb" class="textarea" placeholder="Dear …"></textarea></div>
+        <div class="row" style="margin-top:16px"><button class="btn btn--ink" type="button">Send to my mentor</button><button class="btn" type="button" style="color:var(--copper-deep)">Keep as a draft</button></div>
+      </section>
+
+      <div class="exam-finish">
+        <section class="card panel panel-pad" aria-labelledby="ex-h">
+          <div class="typed eyebrow">Examination · this letter</div>
+          <h2 id="ex-h" class="h3" style="font-size:1.5rem;margin:8px 0">Three questions</h2>
+          <p class="muted" style="font-size:1.04rem">Take them when you're ready. If it doesn't go well, you can sit them again the next day.</p>
+          <a class="btn btn--ghost btn--small" href="#">Begin the questions</a>
+        </section>
+        <section class="panel panel-pad sealed-plate" aria-labelledby="pl-h" data-hinge="3 · Collectible earned on completion">
+          <div class="plate" aria-hidden="true"><span class="plate-no">No. 04</span><div style="display:grid;place-items:center;color:#a8987a;font-size:2rem;font-style:italic">?</div><span class="plate-name" style="color:#8a7a5c">pressed on finishing</span></div>
+          <div>
+            <div class="typed eyebrow">When you finish</div>
+            <h2 id="pl-h" style="font-size:1.35rem;margin:8px 0 6px">A plate is pressed</h2>
+            <p class="muted" style="font-size:1.02rem;margin:0">It goes on the shelf in your Study. You'll see which plant when it's yours.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+  <div class="spacer" aria-hidden="true"></div>
+</div>
+
+<script src="scene.js"></script>
+<script src="review.js"></script>
+</body>
+</html>

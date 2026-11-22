@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Academy of Natural Wellness · A school of traditional medicine</title>
+<meta name="description" content="Homeopathy, herbal medicine and the healing traditions, taught the way they always have been: lectures in full, lesson letters, a mentor who writes back, a real examination, and a diploma entered in a public register.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="anw.css">
+<link rel="stylesheet" href="scene.css">
+<style>
+  /* ---------- Hero: the garden, at the visitor's own hour ---------- */
+  .hero { position: relative; min-height: min(92vh, 860px); display: grid; grid-template-rows: auto 1fr auto; isolation: isolate; }
+  .hero .site-head { position: relative; z-index: 3; }
+  .hero-scene { position: absolute; inset: 0; z-index: -2; }
+  .hero-scene .scene, .hero-scene .scene svg { width: 100%; height: 100%; }
+  .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      linear-gradient(90deg, rgba(8,14,11,.92) 0%, rgba(8,14,11,.78) 30%, rgba(8,14,11,.18) 62%, rgba(8,14,11,0) 80%),
+      linear-gradient(0deg, rgba(11,21,16,1) 0%, rgba(11,21,16,0) 22%),
+      linear-gradient(180deg, rgba(8,14,11,.65) 0%, rgba(8,14,11,0) 18%); }
+  .hero-copy { align-self: center; padding-block: 40px 64px; }
+  .hero-copy .lede { color: #d9dccf; }
+  .hero-hour { position: absolute; right: clamp(16px, 3vw, 40px); bottom: 26px; z-index: 2; font-style: italic; color: var(--on-night); background: rgba(8,14,11,.55); padding: 6px 12px; font-size: 1rem; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; padding-top: 20px; border-top: var(--rule); max-width: 40em; }
+  .facts span { color: var(--on-night-muted); }
+  .facts span::before { content: "·"; color: var(--gold); margin-right: 10px; }
+
+  /* ---------- Homeopathy ---------- */
+  .heart { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .contents { list-style: none; padding: 0; margin: 22px 0 0; counter-reset: c; }
+  .contents li { display: grid; grid-template-columns: 52px 1fr auto; gap: 12px; align-items: baseline; padding: 11px 0; border-bottom: 1px dotted #c9b98f; }
+  .contents .no { font-family: var(--f-typed); font-size: 12px; color: var(--on-paper-faint); }
+  .contents .t { font-size: 1.16rem; }
+  .contents .lv { font-family: var(--f-typed); font-size: 11px; color: var(--on-paper-faint); letter-spacing: .08em; }
+  .letter-head { display: flex; justify-content: space-between; gap: 12px; font-family: var(--f-typed); font-size: 11.5px; letter-spacing: .12em; color: var(--on-paper-faint); }
+  .margin { position: absolute; right: -18px; top: 120px; width: 210px; transform: rotate(2.4deg); font-size: 1.18rem; line-height: 1.3; }
+  .margin::before { content: ""; position: absolute; left: -26px; top: 12px; width: 20px; height: 1px; background: var(--copper); }
+  @media (max-width: 1100px) { .margin { position: static; width: auto; transform: none; margin-top: 18px; } .margin::before { display: none; } }
+
+  /* ---------- Catalogue of schools ---------- */
+  .catalogue { list-style: none; margin: 40px 0 0; padding: 0; border-top: var(--rule); }
+  .catalogue li a { display: grid; grid-template-columns: 70px minmax(0, 1.2fr) minmax(0, 1.6fr) 120px; gap: 24px; align-items: baseline; padding: 26px 0; border-bottom: var(--rule); text-decoration: none; color: var(--on-night); transition: background 1s var(--ease); }
+  .catalogue li a:hover { background: linear-gradient(90deg, rgba(217,181,101,.06), transparent 70%); }
+  .catalogue .num { font-size: 2rem; font-style: italic; color: var(--gold); }
+  .catalogue h3 { font-size: 1.7rem; }
+  .catalogue .where { display: block; margin-top: 6px; color: var(--gold); }
+  .catalogue p { margin: 0; color: var(--on-night-muted); font-size: 1.1rem; }
+  .catalogue .go { justify-self: end; }
+  .catalogue .heart-row h3::after { content: "At the heart of the Academy"; display: block; font-family: var(--f-typed); font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--copper); color: #e7a77c; margin-top: 8px; }
+  @media (max-width: 860px) { .catalogue li a { grid-template-columns: 48px 1fr; } .catalogue p, .catalogue .go { grid-column: 2; justify-self: start; } }
+
+  /* ---------- How it arrives ---------- */
+  .post { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-top: 48px; border-top: var(--rule); }
+  .post li { list-style: none; padding: 24px 20px 0 0; position: relative; }
+  .post li::before { content: ""; position: absolute; top: -5px; left: 0; width: 9px; height: 9px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px var(--night); }
+  .post h3 { font-size: 1.3rem; margin: 10px 0 8px; }
+  .post p { font-size: 1.02rem; color: var(--on-night-muted); margin: 0; }
+  @media (max-width: 1000px) { .post { grid-template-columns: 1fr 1fr; row-gap: 32px; } }
+  @media (max-width: 560px) { .post { grid-template-columns: 1fr; } }
+
+  /* ---------- Returned work ---------- */
+  .returned { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .sheet { padding: clamp(28px, 4vw, 52px) clamp(24px, 4vw, 52px); padding-right: clamp(24px, 15vw, 230px); transform: rotate(-.7deg); }
+  .sheet .typedtext { font-family: var(--f-typed); font-size: 14.5px; line-height: 1.85; color: #2b3329; }
+  .sheet mark { background: none; border-bottom: 2px solid rgba(168,88,46,.55); color: inherit; padding: 0; }
+  .sheet .note { position: absolute; right: 22px; width: clamp(140px, 13vw, 190px); font-size: 1.12rem; line-height: 1.28; transform: rotate(1.5deg); }
+  .sheet .sig { font-size: 1.9rem; color: var(--copper-deep); }
+  @media (max-width: 900px) { .returned { grid-template-columns: 1fr; } .sheet { padding-right: 28px; } .sheet .note { position: static; width: auto; margin-top: 12px; transform: none; } }
+
+  /* ---------- Register ---------- */
+  .register { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .ledger { width: 100%; border-collapse: collapse; font-size: 1.02rem; }
+  .ledger th { text-align: left; font-family: var(--f-typed); font-size: 10.5px; letter-spacing: .14em; color: var(--on-paper-faint); font-weight: 500; padding: 10px 12px; border-bottom: 2px solid var(--sepia); }
+  .ledger td { padding: 14px 12px; border-bottom: 1px solid var(--paper-rule); vertical-align: baseline; }
+  .ledger td.mono { font-family: var(--f-typed); font-size: 12.5px; }
+  .ledger tr.yours td { color: var(--on-paper-faint); font-style: italic; }
+  .stamp { position: absolute; right: 24px; top: 18px; border: 2px solid rgba(168,88,46,.7); color: rgba(168,88,46,.85); font-family: var(--f-typed); font-size: 12px; letter-spacing: .22em; padding: 6px 10px; transform: rotate(-6deg); }
+  .lookup { display: flex; gap: 10px; margin-top: 24px; flex-wrap: wrap; }
+  .lookup .input { flex: 1 1 220px; }
+
+  /* ---------- Letter + close ---------- */
+  .founder { max-width: 760px; margin-inline: auto; }
+  .founder .draft { position: absolute; right: 28px; top: 26px; }
+  .close { text-align: center; display: grid; justify-items: center; gap: 22px; }
+  .close .seal { color: var(--gold); }
+
+  .reveal-on { opacity: 0; transform: translateY(14px); transition: opacity 1.6s var(--ease), transform 1.6s var(--ease); }
+  .reveal-on.is-in { opacity: 1; transform: none; }
+  @media (prefers-reduced-motion: reduce) { .reveal-on { opacity: 1; transform: none; } }
+
+  @media (max-width: 900px) {
+    .heart, .register { grid-template-columns: 1fr; }
+    .hero { min-height: 0; display: block; }
+    .hero .site-head { position: absolute; inset: 0 0 auto 0; }
+    .hero-scene { position: relative; inset: auto; height: 50vh; min-height: 300px; z-index: 0; }
+    .hero::after { background: linear-gradient(180deg, rgba(8,14,11,.75) 0, rgba(8,14,11,0) 110px, rgba(8,14,11,0) calc(max(50vh, 300px) - 140px), var(--night) max(50vh, 300px)); }
+    .hero-copy { padding-top: 6px; position: relative; z-index: 1; }
+    .hero-hour { left: 16px; right: auto; bottom: auto; top: calc(max(50vh, 300px) - 52px); font-size: .95rem; }
+  }
+  @media (max-width: 560px) { .brand .est { display: none; } .brand .name { font-size: 1.1rem; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="hero">
+  <div class="hero-scene" aria-hidden="true" data-hinge="1 · Scene system (same garden as the Campus)"><div id="hero-scene"></div></div>
+
+  <header class="site-head">
+    <div class="wrap bar">
+      <a class="brand" href="index.html" id="brand"><span class="sr">Academy of Natural Wellness, home</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#schools">The Schools</a>
+        <a href="#method">How We Teach</a>
+        <a href="campus.html">The Garden</a>
+        <a href="#register">The Register</a>
+        <a href="study.html">Sign in</a>
+        <a class="btn btn--gold btn--small" href="#apply">Apply</a>
+      </nav>
+      <button class="menu-btn" type="button" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+
+  <section class="wrap hero-copy" aria-labelledby="hero-h">
+    <div class="typed eyebrow">A school of traditional medicine</div>
+    <h1 id="hero-h" class="display" style="margin:18px 0 22px">Learn to see<br><em>the whole person.</em></h1>
+    <p class="lede">Homeopathy, herbal medicine and the healing traditions, taught the way they always have been: patiently, in full, by people who have practiced for years.</p>
+    <div class="row" style="margin-top:30px">
+      <a class="btn btn--gold" href="lesson.html">Read the first lesson</a>
+      <a class="btn btn--ghost" href="#schools">The prospectus</a>
+    </div>
+    <p class="facts"><span>Six schools</span><span>Lectures given in full</span><span>A mentor who writes back</span><span>Diplomas in a public register</span></p>
+  </section>
+  <p class="hero-hour" id="hero-hour" aria-live="polite"></p>
+</div>
+
+<main id="main">
+
+  <!-- Homeopathy -->
+  <section class="section" aria-labelledby="homeo-h">
+    <div class="wrap heart">
+      <div class="reveal-on">
+        <div class="typed eyebrow">School III · The glasshouse</div>
+        <h2 id="homeo-h" class="h2" style="margin:16px 0 20px">Homeopathy, <em>taught properly.</em></h2>
+        <p class="lede">Most people come to us for homeopathy, so we teach it the way it deserves: from the sources. You read Hahnemann's Organon yourself, then Kent, Hering and the modern teachers, and you learn to take a case the careful way.</p>
+        <p class="muted" style="font-size:1.12rem">We are honest about it, too. You will learn what Hahnemann wrote, what his followers built, what the critics say and what the evidence shows. A good practitioner can hold all four.</p>
+        <a class="link-arrow" href="campus.html">Visit the glasshouse</a>
+      </div>
+
+      <article class="paper paper-pad fold reveal-on" aria-label="The course of study in Homeopathic Studies">
+        <div class="letter-head"><span>COURSE OF STUDY · SCHOOL III</span><span>EIGHT COURSES</span></div>
+        <div class="double-rule" style="margin:14px 0 18px"></div>
+        <h3 class="h3">Homeopathic Studies</h3>
+        <p class="muted" style="font-size:1.05rem;margin:8px 0 0">From the first proving to the modern debate, in the order a homeopath would want to learn it.</p>
+        <ol class="contents">
+          <li><span class="no">301.1</span><span class="t">History of Homeopathy</span><span class="lv">LEVEL 1</span></li>
+          <li><span class="no">301.2</span><span class="t">Core Homeopathic Philosophy</span><span class="lv">LEVEL 1</span></li>
+          <li><span class="no">301.3</span><span class="t">The Materia Medica Tradition</span><span class="lv">LEVEL 1</span></li>
+          <li><span class="no">301.4</span><span class="t">The Art of Case-Taking</span><span class="lv">LEVEL 2</span></li>
+          <li><span class="no">301.5</span><span class="t">Repertory &amp; Case Analysis</span><span class="lv">LEVEL 2</span></li>
+          <li><span class="no">301.6</span><span class="t">Constitutional Thinking &amp; the Whole Person</span><span class="lv">LEVEL 2</span></li>
+          <li><span class="no">301.7</span><span class="t">Homeopathy, Evidence &amp; the Modern Debate</span><span class="lv">LEVEL 3</span></li>
+          <li><span class="no">301.8</span><span class="t">The Homeopathic Tradition in Practice</span><span class="lv">LEVEL 3</span></li>
+        </ol>
+        <p class="hand" style="font-size:1.2rem;margin:22px 0 0;padding-left:18px;border-left:2px solid rgba(168,88,46,.45)">Start with the Organon, and read it slowly. The second time through, it starts to make sense.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- Schools -->
+  <section class="section rule-top" id="schools" aria-labelledby="schools-h">
+    <div class="wrap">
+      <div class="row between" style="align-items:end">
+        <div>
+          <div class="typed eyebrow">The prospectus</div>
+          <h2 id="schools-h" class="h2" style="margin-top:16px">Six schools, <em>one garden.</em></h2>
+        </div>
+        <p class="muted" style="max-width:26em;margin:0">Most students come for one tradition. Many find the others belong to the same understanding.</p>
+      </div>
+      <ol class="catalogue" id="catalogue"></ol>
+    </div>
+  </section>
+
+  <!-- Method -->
+  <section class="section rule-top" id="method" aria-labelledby="method-h">
+    <div class="wrap">
+      <div class="typed eyebrow">How we teach</div>
+      <h2 id="method-h" class="h2" style="margin:16px 0 18px;max-width:16em">The way it was taught <em>before everything got rushed.</em></h2>
+      <p class="lede">Nothing here is a ten-minute clip. Every course comes the same way, one lesson at a time.</p>
+      <ol class="post">
+        <li><span class="typed faint">01</span><h3>You apply</h3><p>Tell us who you are and why you've come. A person reads every application.</p></li>
+        <li><span class="typed faint">02</span><h3>Your lesson arrives</h3><p>A lesson letter with its readings, and the lecture in full.</p></li>
+        <li><span class="typed faint">03</span><h3>You write back</h3><p>Case notes, preparations and questions, in your own words.</p></li>
+        <li><span class="typed faint">04</span><h3>Your mentor replies</h3><p>Your work comes back with notes in the margin, not a score from a machine.</p></li>
+        <li><span class="typed faint">05</span><h3>The examination</h3><p>When the course is done, you sit a proper examination for your school.</p></li>
+        <li><span class="typed faint">06</span><h3>Into the register</h3><p>Your diploma is entered under its own number, for anyone to look up.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Returned work -->
+  <section class="section rule-top" aria-labelledby="mentor-h">
+    <div class="wrap returned">
+      <figure class="paper sheet reveal-on" style="margin:0" data-hinge="5 · Mentor correspondence">
+        <div class="letter-head" style="margin-bottom:18px"><span>COURSE 301.4 · LETTER 2</span><span>RETURNED</span></div>
+        <p class="typedtext">She told me about the headaches first, and I wanted to ask straight away whether they were worse in the morning. I didn't. I waited, and after a long pause she said that <mark>they come on the day after she has had to be cheerful for other people.</mark> I would never have thought to ask that.</p>
+        <p class="typedtext" style="margin-bottom:0">I've written it down in her own words, as you said. I still don't know what it means.</p>
+        <p class="hand note" style="top:92px">This is the case. You didn't need to know what it meant. You only needed not to get in its way.</p>
+        <p style="margin:26px 0 0;text-align:right"><span class="signed sig">your mentor</span></p>
+        <figcaption class="sr">An example of returned coursework: a student's typed letter with the mentor's handwritten note in the margin.</figcaption>
+      </figure>
+      <div class="reveal-on">
+        <div class="typed eyebrow">The mentor</div>
+        <h2 id="mentor-h" class="h2" style="margin:16px 0 20px">Someone reads your work <em>and writes back.</em></h2>
+        <p class="lede">Your mentor has practiced for years. They read what you send, mark the places that matter, and tell you plainly what to do next. That is how this knowledge has always been passed on.</p>
+        <p class="faint" style="font-size:1rem">The letter shown is an example written for this page.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Register -->
+  <section class="section rule-top" id="register" aria-labelledby="reg-h">
+    <div class="wrap register">
+      <div class="reveal-on">
+        <div class="typed eyebrow">The public register</div>
+        <h2 id="reg-h" class="h2" style="margin:16px 0 20px">Every diploma is <em>on the record.</em></h2>
+        <p class="lede">When you pass your examination, your diploma is entered in the Academy's register under its own number. A client, an employer or another school can look it up at any time.</p>
+        <form class="lookup on-night" action="#register" role="search" aria-label="Look up a diploma" data-hinge="4 · Verifiable credentials">
+          <label class="sr" for="cert">Certificate or student number</label>
+          <input class="input" id="cert" name="code" placeholder="e.g. ANW-2026-00000-01" autocomplete="off">
+          <button class="btn btn--ghost" type="submit">Look it up</button>
+        </form>
+      </div>
+      <div class="paper paper-pad reveal-on" style="position:relative">
+        <span class="stamp" aria-hidden="true">SPECIMEN</span>
+        <div class="letter-head"><span>REGISTER OF DIPLOMAS</span><span>VOL. I</span></div>
+        <div class="double-rule" style="margin:14px 0 6px"></div>
+        <div style="overflow-x:auto">
+        <table class="ledger">
+          <caption class="sr">Specimen entries from the register of diplomas</caption>
+          <thead><tr><th scope="col">ENTRY</th><th scope="col">GRADUATE</th><th scope="col">DIPLOMA</th><th scope="col">NUMBER</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">[No.]</td><td>[Graduate Name]</td><td>Homeopathic Studies</td><td class="mono">[Certificate No.]</td></tr>
+            <tr><td class="mono">[No.]</td><td>[Graduate Name]</td><td>Herbal Medicine</td><td class="mono">[Certificate No.]</td></tr>
+            <tr class="yours"><td class="mono">—</td><td>your name, one day</td><td>—</td><td class="mono">—</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Founder -->
+  <section class="section rule-top" aria-labelledby="letter-h">
+    <article class="paper paper-pad founder reveal-on" style="position:relative">
+      <span class="stamp draft" aria-hidden="true">DRAFT</span>
+      <div class="letter-head"><span>FROM THE FOUNDER</span><span>[DATE]</span></div>
+      <div class="double-rule" style="margin:14px 0 26px"></div>
+      <h2 id="letter-h" class="h3" style="margin-bottom:18px">Why this school exists</h2>
+      <p>I learned this work from a teacher who never hurried. She would read a case twice before she said a word, and she expected the same of me.</p>
+      <p>[PLACEHOLDER: the founder's own words. A few plain paragraphs about Michelle, what she taught, and why the Academy teaches the way it does.]</p>
+      <p style="margin-bottom:0">If that is the kind of education you have been looking for, you are welcome here.</p>
+      <p style="margin:24px 0 0"><span class="signed" style="font-size:2.2rem;color:var(--copper-deep)">[Founder's signature]</span></p>
+    </article>
+  </section>
+
+  <!-- Close -->
+  <section class="section rule-top" id="apply" aria-labelledby="apply-h">
+    <div class="wrap close">
+      <div id="close-seal"></div>
+      <h2 id="apply-h" class="h2">When you're ready, <em>begin.</em></h2>
+      <p class="lede" style="text-align:center">Applications are open for every school. A person reads each one and writes back.</p>
+      <div class="row" style="justify-content:center"><a class="btn btn--gold" href="#">Apply for admission</a><a class="btn btn--ghost" href="lesson.html">Read the first lesson</a></div>
+      <p class="faint" style="font-size:1rem">Tuition: [PLACEHOLDER: tuition and payment terms]</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="wrap" style="display:grid;gap:28px">
+    <div class="row between" style="align-items:start">
+      <div>
+        <p class="motto" style="margin:0 0 6px">Natura Sanat · Sapientia Docet</p>
+        <p class="faint" style="margin:0">Nature heals · Wisdom teaches</p>
+      </div>
+      <nav aria-label="Footer" class="row" style="gap:22px">
+        <a href="#schools" style="color:inherit">Schools</a><a href="#method" style="color:inherit">How we teach</a><a href="#register" style="color:inherit">The register</a><a href="campus.html" style="color:inherit">The garden</a>
+      </nav>
+      <label class="lang" data-hinge="8 · Languages"><span class="sr">Language</span><select aria-label="Language"><option>English</option><option disabled>Español (later)</option><option disabled>Français (later)</option></select></label>
+    </div>
+    <p class="faint" style="font-size:.95rem;max-width:58em;margin:0">The Academy of Natural Wellness teaches traditional and natural health practices. Its courses are education. They do not train or license anyone to diagnose or treat disease, and nothing here replaces care from a qualified medical professional.</p>
+  </div>
+</footer>
+
+<script src="scene.js"></script>
+<script>
+  document.getElementById("brand").insertAdjacentHTML("afterbegin", ANW.seal({ size: 46 }) + `<span><span class="name">Academy of Natural Wellness</span><span class="typed est">Est. MMXXVI</span></span>`);
+  document.getElementById("close-seal").innerHTML = ANW.seal({ size: 220, orbit: true });
+
+  const narrow = matchMedia("(max-width: 900px)").matches;
+  ANW.mount(document.getElementById("hero-scene"), "campus", { camera: narrow ? { x: 560, y: 260, w: 700, h: 560 } : { x: -300, y: 40, w: 1560, h: 878 }, interactive: false });
+
+  const HOUR = {
+    dawn: "Early morning at the Academy. The mist hasn't lifted yet.",
+    day: "Daytime at the Academy. The glasshouse doors are open.",
+    dusk: "Evening at the Academy. The lanterns are being lit.",
+    night: "Night at the Academy. The Reading Room is still open.",
+  };
+  const hourEl = document.getElementById("hero-hour");
+  const setHour = (t) => (hourEl.textContent = HOUR[t]);
+  setHour(ANW.currentTod());
+  document.addEventListener("anw:tod", (e) => setHour(e.detail));
+
+  /* Schools come from data (School table + presentation fields), never hard-coded markup. */
+  const SCHOOLS = [
+    { n: "III", name: "Homeopathic Studies", where: "The glasshouse", line: "The Organon, the repertory, and the art of taking a case: listening to a person until the remedy becomes clear.", heart: true },
+    { n: "I", name: "Herbal Medicine", where: "The walled herb garden", line: "Materia medica, preparation and dosage, and learning each plant the way the old herbalists did: one at a time." },
+    { n: "II", name: "Traditional Chinese Medicine", where: "The pond shelter", line: "The meridians, the five phases, and pattern diagnosis: reading the whole person before naming the problem." },
+    { n: "IV", name: "Functional Wellness", where: "The physic cottage", line: "Whole-body physiology and root causes, starting with the lymphatic Atlas, a living map of how the body clears and heals." },
+    { n: "V", name: "Practice Building", where: "The consulting cottage", line: "Intake, case notes, and follow-through: running a practice that clients trust and come back to." },
+    { n: "VI", name: "Wellness Entrepreneurship", where: "The orchard house", line: "Turning a calling into a livelihood: what you offer, how you teach, and building something that outlasts the trend." },
+  ];
+  document.getElementById("catalogue").innerHTML = SCHOOLS.map((s) => `<li class="${s.heart ? "heart-row" : ""}"><a href="campus.html"><span class="num">${s.n}</span><span><h3>${s.name}</h3><span class="typed where">${s.where}</span></span><p>${s.line}</p><span class="link-arrow go">Enter</span></a></li>`).join("");
+
+  /* Sections settle into place as you reach them; nothing moves twice. */
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); } }), { threshold: 0.15 });
+  document.querySelectorAll(".reveal-on").forEach((el) => io.observe(el));
+</script>
+<script src="review.js"></script>
+</body>
+</html>

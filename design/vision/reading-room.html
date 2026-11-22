@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Reading Room · Academy of Natural Wellness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Mono:wght@400;500&family=Pinyon+Script&display=swap">
+<link rel="stylesheet" href="anw.css">
+<link rel="stylesheet" href="scene.css">
+<style>
+  .rr-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px clamp(16px, 3vw, 32px); border-bottom: var(--rule); }
+  .rr-head .back { display: inline-grid; place-items: center; width: 44px; height: 44px; border: var(--rule); color: var(--gold); text-decoration: none; }
+  .rr-title { display: flex; align-items: center; gap: 16px; }
+  .rr-title h1 { font-size: clamp(1.6rem, 3vw, 2.2rem); }
+  .rr-layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; }
+  .rr-stage { border-right: var(--rule); }
+  .rr-stage .scene svg { aspect-ratio: 1440 / 800; }
+  .rr-cap { padding: 18px clamp(16px, 3vw, 32px) 28px; display: grid; gap: 6px; max-width: 60em; }
+  .rr-cap .scene-caption { margin: 0; }
+  .rr-side { padding: 28px 24px; display: grid; gap: 28px; align-content: start; }
+  .roster { list-style: none; margin: 0; padding: 0; }
+  .roster li { display: grid; grid-template-columns: 30px 1fr; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px solid rgba(217,181,101,.12); }
+  .roster .av { width: 30px; height: 30px; border-radius: 50%; position: relative; overflow: hidden; }
+  .roster .who { font-size: 1.02rem; line-height: 1.25; }
+  .roster .doing { display: block; font-family: var(--f-typed); font-size: 11.5px; letter-spacing: .02em; color: var(--on-night-faint); margin-top: 2px; }
+  .seat-card { border: 1px solid rgba(217,181,101,.45); padding: 20px; background: linear-gradient(180deg, rgba(217,181,101,.08), transparent); }
+  .seat-card h3 { font-size: 1.45rem; margin: 6px 0 8px; }
+  .notices { display: grid; gap: 14px; }
+  .notice { padding: 16px 18px 14px; transform: rotate(var(--r, 0deg)); }
+  .notice .typed { color: var(--copper-deep); }
+  .notice h4 { font-size: 1.2rem; margin: 6px 0 4px; }
+  .notice p { margin: 0; font-size: 1rem; color: var(--on-paper-muted); }
+  .pin { position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #e9a27a, #8a3a1c); box-shadow: 0 2px 3px rgba(0,0,0,.5); }
+  dialog::backdrop { background: rgba(5,10,8,.7); }
+  .scene .discovery { cursor: pointer; }
+  .illus { font-family: var(--f-typed); font-size: 10.5px; letter-spacing: .12em; color: var(--on-night-faint); border: 1px dashed rgba(217,181,101,.3); padding: 3px 7px; }
+  @media (max-width: 1000px) {
+    .rr-layout { grid-template-columns: minmax(0, 1fr); }
+    .rr-stage { border-right: 0; }
+    .rr-stage .scene { overflow-x: auto; }
+    .rr-stage .scene svg { min-width: 760px; }
+    .rr-side { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) { .rr-head .chip-text, .rr-head .eyebrow, .rr-head .btn { display: none; } .rr-head .live::before { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the room</a>
+
+<header class="rr-head">
+  <div class="rr-title">
+    <a class="back" href="study.html" aria-label="Back to your Study">←</a>
+    <div>
+      <div class="typed eyebrow">The library cottage · open at all hours</div>
+      <h1>The Reading Room</h1>
+    </div>
+  </div>
+  <div class="row" data-hinge="2 · Presence">
+    <span class="typed live"><span class="chip-text">Live presence opens soon</span></span>
+    <a class="btn btn--gold btn--small" href="#take-a-seat">Take your seat</a>
+  </div>
+</header>
+
+<main id="main" class="rr-layout">
+  <section class="rr-stage" aria-label="The Reading Room scene" data-hinge="1 · Scene system">
+    <div id="room"></div>
+    <div class="rr-cap">
+      <p class="scene-caption">Come in and sit down. Nobody here will hurry you.</p>
+      <p class="typed typed--plain faint" style="font-size:12.5px;margin:0">For now the people at the tables are drawn. Once live presence is switched on, each figure will be a student studying when you are.</p>
+    </div>
+  </section>
+
+  <aside class="rr-side">
+    <section aria-labelledby="tables-h" data-hinge="2 · Presence roster">
+      <div class="row between" style="margin-bottom:6px">
+        <h2 id="tables-h" class="h3" style="font-size:1.6rem">At the tables</h2>
+        <span class="illus">ILLUSTRATIVE</span>
+      </div>
+      <ul class="roster" id="roster"></ul>
+    </section>
+
+    <section class="seat-card" id="take-a-seat" aria-labelledby="seat-h">
+      <div class="typed eyebrow">Your seat</div>
+      <h3 id="seat-h">Table 2, by the window</h3>
+      <p class="muted" style="font-size:1.05rem;margin-bottom:14px">Your lesson letter is waiting on it: <em>The Unprejudiced Observer</em>. Take your time with it.</p>
+      <a class="btn btn--gold" href="lesson.html" style="width:100%">Sit down and study</a>
+    </section>
+
+    <section aria-labelledby="board-h" class="notices">
+      <h2 id="board-h" class="typed eyebrow" style="margin:0">On the noticeboard</h2>
+      <article class="paper notice" style="--r:-.6deg" data-hinge="7 · Lectures (live + archive)">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="typed">Evening lecture · Thursday</div>
+        <h4>On taking the case</h4>
+        <p>Given in full in the Lecture Hall at [time]. If you can't be there, it goes into the archive the next morning.</p>
+      </article>
+      <article class="paper notice" style="--r:.5deg" data-hinge="6 · Study circles">
+        <span class="pin" aria-hidden="true"></span>
+        <div class="typed">Study circle · Homeopathy, first year</div>
+        <h4>Reading the Organon together</h4>
+        <p>Tuesdays, a few aphorisms at a time. [N] places left.</p>
+      </article>
+    </section>
+  </aside>
+</main>
+<dialog id="found" class="paper" aria-labelledby="found-h" style="max-width:420px;border:0;padding:34px 34px 26px;transform:rotate(-1deg)">
+  <div class="typed faint">Tucked inside Kent's Lectures</div>
+  <h2 id="found-h" class="sr">A note in a book</h2>
+  <p style="font-size:1.6rem;line-height:1.35;margin:18px 0 8px;font-style:italic;color:#5b4a36">Read this one twice.</p>
+  <p style="text-align:right;font-style:italic;color:#5b4a36;margin:0">M.</p>
+  <form method="dialog" style="margin-top:22px"><button class="btn btn--ink btn--small" type="submit">Put it back</button></form>
+</dialog>
+
+<script src="scene.js"></script>
+<script>
+  const room = ANW.mount(document.getElementById("room"), "readingRoom", { label: "The Reading Room: long tables under green lamps, bookcases to the ceiling, a tall arched window, a cat asleep on the sill, and students reading and writing." });
+  document.querySelector(".discovery").addEventListener("click", (e) => { e.preventDefault(); document.getElementById("found").showModal(); });
+  const roster = document.getElementById("roster");
+  const rm = document.getElementById("room"); requestAnimationFrame(() => { rm.scrollLeft = (rm.scrollWidth - rm.clientWidth) / 2; });
+  const seatNames = { "t1": "Table 1", "t2": "Table 2" };
+  roster.innerHTML = room.presence.people.map((p) => {
+    const L = ANW.look(p.seed);
+    return `<li><span class="av" style="background:${L.coat}" aria-hidden="true"><svg viewBox="-15 -82 30 30" width="30" height="30"><circle cy="-62" r="11.5" fill="${L.skin}"/><path d="M-12 -62 C-13 -78 13 -78 12 -62 C9 -69 -9 -69 -12 -62Z" fill="${L.hair}"/></svg></span>
+      <span class="who">A student, ${seatNames[p.seat.slice(0, 2)]}<span class="doing">${p.doing}</span></span></li>`;
+  }).join("") + `<li><span class="av" style="background:transparent;border:1px solid rgba(217,181,101,.4)" aria-hidden="true"></span><span class="who">On the ladder<span class="doing">Looking up a remedy in Boericke</span></span></li>`;
+</script>
+<script src="review.js"></script>
+</body>
+</html>
