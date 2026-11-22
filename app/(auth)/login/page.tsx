@@ -48,6 +48,7 @@ export default function LoginPage() {
         const { role } = await res.json();
         if (role === "ADMIN") destination = "/admin";
         else if (role === "PRACTITIONER") destination = "/practitioner";
+        else if (role === "MENTOR") destination = "/mentor";
       }
     } catch {
       // Fall back to student dashboard
