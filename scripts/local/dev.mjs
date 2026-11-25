@@ -28,6 +28,21 @@ const usersFile = path.join(localDir, "auth-users.json");
 const mode = process.argv[2] || "dev";
 const DB_PORT = 54329, AUTH_PORT = 54330, APP_PORT = Number(process.env.PORT || 3000);
 
+/* ---------- refuse anything that isn't a deliberate local run ---------- */
+const MODES = ["dev", "seed", "reset", "serve", "build"];
+const refusals = [
+  [!MODES.includes(mode), `unknown mode "${mode}" (use one of ${MODES.join(", ")})`],
+  [!!process.env.VERCEL || !!process.env.VERCEL_ENV, "this looks like a Vercel environment"],
+  [process.env.NODE_ENV === "production", "NODE_ENV is production"],
+  [!!process.env.CI && process.env.ANW_ALLOW_LOCAL_IN_CI !== "1", "this looks like a CI/deploy machine (set ANW_ALLOW_LOCAL_IN_CI=1 only for local tests)"],
+  [!fs.existsSync(path.join(root, "package.json")) || !fs.existsSync(path.join(root, "prisma", "migrations")), "not run from the Academy repository"],
+];
+const why = refusals.filter(([bad]) => bad).map(([, msg]) => msg);
+if (why.length) {
+  console.error(`Refusing to start the local environment: ${why.join("; ")}.\nThe local database and sign-in stand-in are for a developer's own machine only.`);
+  process.exit(2);
+}
+
 if (mode === "reset") {
   fs.rmSync(dataDir, { recursive: true, force: true });
   fs.rmSync(usersFile, { force: true });
@@ -148,8 +163,9 @@ const env = {
   ANW_LOCAL_AUTH_USERS: usersFile,
   ANW_CREDENTIAL_SIGNING_KEY: localSigningKey(),
   ANW_PUBLIC_ORIGIN: `http://localhost:${APP_PORT}`,
-  VERCEL_ENV: "development",
+  ANW_LOCAL_MODE: "1",
 };
+delete env.VERCEL_ENV;
 function localSigningKey() {
   const f = path.join(localDir, "credential-key.pem");
   if (!fs.existsSync(f)) {

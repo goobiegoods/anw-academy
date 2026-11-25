@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { supabaseUrl } from "@/lib/supabase/auth-url";
 import { createClient as createSupabaseAdmin } from "@supabase/supabase-js";
 import { getAdminUser } from "@/lib/admin";
 
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
   }
 
   const supabase = createSupabaseAdmin(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    supabaseUrl(),
     process.env.SUPABASE_SERVICE_ROLE_KEY!
   );
 

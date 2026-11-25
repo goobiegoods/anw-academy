@@ -250,6 +250,7 @@ Object.assign(process.env, {
   ANW_DB_POOL_MAX: "1",
   DATABASE_URL: connectionString,
   NEXT_PUBLIC_SUPABASE_URL: authURL,
+  ANW_LOCAL_MODE: "1",
   NEXT_PUBLIC_SUPABASE_ANON_KEY: "fixture-anon",
   ANTHROPIC_API_KEY: "",
   STRIPE_WEBHOOK_SECRET: "whsec_local_fixture",
