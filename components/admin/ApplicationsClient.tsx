@@ -121,6 +121,7 @@ export default function ApplicationsClient({ applications: initial }: { applicat
                     </div>
                     <p className="text-xs text-[#6b6459] mt-0.5 truncate">{app.school} · {app.date}</p>
                     <p className="text-xs text-[#6b6459] truncate">{app.email}</p>
+                    <a href={`/admin/applications/${app.id}`} className="text-xs text-[#8a4422] underline" onClick={(e) => e.stopPropagation()}>Open · acceptance letter</a>
                   </div>
                 </div>
               </div>

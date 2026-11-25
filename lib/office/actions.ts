@@ -4,16 +4,25 @@
  * validates its input, writes, refreshes the site, and returns to the page
  * with ?saved=1. Nothing here is reachable by students.
  */
-import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
 import { getAdminUser } from "@/lib/admin";
 import { COPY, type CopyKey } from "@/lib/copy-registry";
 import { FLAG_DEFAULTS, type FlagKey } from "@/lib/flags-registry";
 import { PLOTS } from "@/lib/world/scene";
+import { PLANTS } from "@/lib/world/plants";
 import { issuePortable } from "@/lib/credentials";
 import type { LessonCard, QuizQuestion } from "@/lib/lesson-types";
+
+/** Send the person back to the page they were on, with a plain explanation. */
+async function bad(msg: string): Promise<never> {
+  const ref = (await headers()).get("referer");
+  let back = "/admin";
+  try { if (ref) { const u = new URL(ref); u.searchParams.delete("saved"); u.searchParams.delete("error"); back = u.pathname + (u.search ? u.search : ""); } } catch {}
+  redirect(`${back}${back.includes("?") ? "&" : "?"}error=${encodeURIComponent(msg)}`);
+}
 
 async function admin() {
   const u = await getAdminUser();
@@ -54,7 +63,7 @@ export async function resetCopy(f: FormData) {
 export async function saveFlag(f: FormData) {
   await admin();
   const key = s(f, "key") as FlagKey;
-  if (!FLAG_DEFAULTS[key]) throw new Error("Unknown switch.");
+  if (!FLAG_DEFAULTS[key]) return bad("Unknown switch.");
   const data = {
     enabled: on(f, "enabled"),
     rolloutPercent: Math.max(0, Math.min(100, int(f, "rolloutPercent", 100))),
@@ -70,12 +79,12 @@ export async function saveSchool(f: FormData) {
   await admin();
   const id = s(f, "id");
   const name = s(f, "name", 160);
-  if (!name) throw new Error("A school needs a name.");
+  if (!name) return bad("A school needs a name.");
   const placeKey = opt(f, "placeKey");
-  if (placeKey && !PLOTS[placeKey]) throw new Error("Unknown place in the garden.");
+  if (placeKey && !PLOTS[placeKey]) return bad("Unknown place in the garden.");
   if (placeKey) {
     const taken = await prisma.school.findFirst({ where: { placeKey, NOT: id ? { id } : undefined } });
-    if (taken) throw new Error(`${PLOTS[placeKey].name} already belongs to ${taken.name}.`);
+    if (taken) return bad(`${PLOTS[placeKey].name} already belongs to ${taken.name}.`);
   }
   const data = {
     name,
@@ -95,7 +104,7 @@ export async function saveSchool(f: FormData) {
     done(`/admin/schools/${id}`);
   }
   const slug = slugify(s(f, "slug") || name);
-  if (await prisma.school.findUnique({ where: { slug } })) throw new Error("A school with that web address already exists.");
+  if (await prisma.school.findUnique({ where: { slug } })) return bad("A school with that web address already exists.");
   const created = await prisma.school.create({ data: { ...data, slug, color: "#2d5240", accent: "#D9B565", icon: "Leaf" } });
   done(`/admin/schools/${created.id}`);
 }
@@ -103,7 +112,7 @@ export async function deleteSchool(f: FormData) {
   await admin();
   const id = s(f, "id");
   const courses = await prisma.course.count({ where: { schoolId: id } });
-  if (courses) throw new Error("Move or remove this school's courses first, or hide the school instead.");
+  if (courses) return bad("Move or remove this school's courses first, or hide the school instead.");
   await prisma.$transaction([prisma.department.deleteMany({ where: { schoolId: id } }), prisma.school.delete({ where: { id } })]);
   done("/admin/schools");
 }
@@ -113,9 +122,9 @@ export async function saveCourse(f: FormData) {
   await admin();
   const id = s(f, "id");
   const title = s(f, "title", 200);
-  if (!title) throw new Error("A course needs a title.");
+  if (!title) return bad("A course needs a title.");
   const price = opt(f, "stripePriceId", 120);
-  if (price && !/^price_[a-zA-Z0-9]+$/.test(price)) throw new Error("A Stripe price looks like price_123abc.");
+  if (price && !/^price_[a-zA-Z0-9]+$/.test(price)) return bad("A Stripe price looks like price_123abc.");
   const data = {
     title,
     description: s(f, "description", 4000) || title,
@@ -133,7 +142,7 @@ export async function saveCourse(f: FormData) {
     done(`/admin/courses/${id}`);
   }
   const slug = slugify(s(f, "slug") || title);
-  if (await prisma.course.findUnique({ where: { slug } })) throw new Error("A course with that web address already exists.");
+  if (await prisma.course.findUnique({ where: { slug } })) return bad("A course with that web address already exists.");
   const c = await prisma.course.create({ data: { ...data, slug } });
   done(`/admin/courses/${c.id}`);
 }
@@ -142,7 +151,7 @@ export async function addModule(f: FormData) {
   await admin();
   const courseId = s(f, "courseId");
   const title = s(f, "title", 200);
-  if (!title) throw new Error("A module needs a title.");
+  if (!title) return bad("A module needs a title.");
   const order = (await prisma.module.count({ where: { courseId } })) + 1;
   const m = await prisma.module.create({ data: { courseId, title, order, description: `Module ${order}.` } });
   await prisma.assignment.create({ data: { courseId, moduleId: m.id, title: `${title}: your letter back`, prompt: `Write to your mentor about ${title}. Tell them what you noticed, what you tried, and what you're still unsure of.`, wuValue: 5 } });
@@ -160,8 +169,8 @@ export async function deleteModule(f: FormData) {
   await admin();
   const id = s(f, "id");
   const m = await prisma.module.findUnique({ where: { id }, include: { _count: { select: { lessons: true } } } });
-  if (!m) throw new Error("Module not found.");
-  if (m._count.lessons) throw new Error("Remove the module's lessons first.");
+  if (!m) return bad("Module not found.");
+  if (m._count.lessons) return bad("Remove the module's lessons first.");
   await prisma.collectible.deleteMany({ where: { sourceType: "module", sourceId: id } });
   await prisma.assignment.deleteMany({ where: { moduleId: id, submissions: { none: {} } } });
   await prisma.module.delete({ where: { id } });
@@ -180,9 +189,9 @@ export async function addLesson(f: FormData) {
   await admin();
   const moduleId = s(f, "moduleId");
   const title = s(f, "title", 240);
-  if (!title) throw new Error("A lesson needs a title.");
+  if (!title) return bad("A lesson needs a title.");
   const mod = await prisma.module.findUnique({ where: { id: moduleId } });
-  if (!mod) throw new Error("Module not found.");
+  if (!mod) return bad("Module not found.");
   const order = (await prisma.lesson.count({ where: { moduleId } })) + 1;
   const content: { cards: LessonCard[] } = { cards: [
     { type: "objectives", title: "In this letter", items: ["[PLACEHOLDER: what the student will be able to do]"] },
@@ -199,8 +208,8 @@ export async function deleteLesson(f: FormData) {
   await admin();
   const id = s(f, "id");
   const l = await prisma.lesson.findUnique({ where: { id }, include: { module: true, _count: { select: { lessonProgress: true } } } });
-  if (!l) throw new Error("Lesson not found.");
-  if (l._count.lessonProgress) throw new Error("Students have already studied this lesson; it can't be removed. Edit it instead.");
+  if (!l) return bad("Lesson not found.");
+  if (l._count.lessonProgress) return bad("Students have already studied this lesson; it can't be removed. Edit it instead.");
   await prisma.$transaction([
     prisma.question.deleteMany({ where: { quiz: { lessonId: id } } }),
     prisma.quiz.deleteMany({ where: { lessonId: id } }),
@@ -230,7 +239,7 @@ export async function saveLesson(f: FormData) {
   await admin();
   const id = s(f, "id");
   const lesson = await prisma.lesson.findUnique({ where: { id } });
-  if (!lesson) throw new Error("Lesson not found.");
+  if (!lesson) return bad("Lesson not found.");
   const cards: LessonCard[] = [];
   for (let i = 0; i < 60; i++) {
     const p = `c${i}`;
@@ -252,7 +261,7 @@ export async function saveLesson(f: FormData) {
   if (add === "teaching") cards.splice(Math.max(cards.findIndex((c) => c.type === "reflection"), 0) || cards.length, 0, { type: "teaching", title: "[New section]", part: 1, body: "" });
   if (add === "question") { const r = cards.find((c) => c.type === "reflection"); if (r && r.type === "reflection") r.quizQuestions.push(PLACEHOLDER_Q(r.quizQuestions.length + 1)); }
   const reflection = cards.find((c) => c.type === "reflection");
-  if (!reflection || reflection.type !== "reflection" || reflection.quizQuestions.length < 3) throw new Error("Every letter needs its examination: keep at least three complete questions (four options each).");
+  if (!reflection || reflection.type !== "reflection" || reflection.quizQuestions.length < 3) return bad("Every letter needs its examination: keep at least three complete questions (four options each).");
   const video = opt(f, "videoUrl", 500);
   await prisma.lesson.update({
     where: { id },
@@ -266,8 +275,14 @@ export async function saveCollectible(f: FormData) {
   await admin();
   const key = s(f, "key");
   const art = s(f, "artKey", 60);
-  if (!/^[a-z]+:#[0-9a-fA-F]{6}$/.test(art)) throw new Error("Choose a drawing.");
-  await prisma.collectible.update({ where: { key }, data: { title: s(f, "title", 160), latinName: opt(f, "latinName", 160), artKey: art, note: opt(f, "note", 400) } });
+  if (!/^[a-z]+:#[0-9a-fA-F]{6}$/.test(art)) return bad("Choose a drawing.");
+  const old = await prisma.collectible.findUnique({ where: { key } });
+  if (!old) return bad("Plate not found.");
+  let title = s(f, "title", 160), latinName = opt(f, "latinName", 160);
+  const plant = PLANTS.find((p) => p.art === art);
+  /* Choosing another plant renames the plate, unless the name was changed by hand at the same time. */
+  if (plant && art !== old.artKey && title === old.title && latinName === old.latinName) { title = plant.common; latinName = plant.latin; }
+  await prisma.collectible.update({ where: { key }, data: { title, latinName, artKey: art, note: opt(f, "note", 400) } });
   done(`/admin/collection?course=${encodeURIComponent(s(f, "_course"))}#${key}`);
 }
 
@@ -278,13 +293,13 @@ export async function saveLecture(f: FormData) {
   const kind = s(f, "kind") === "live" ? "live" : "recorded";
   const when = opt(f, "scheduledAt");
   const scheduledAt = when ? new Date(when) : null;
-  if (kind === "live" && (!scheduledAt || isNaN(scheduledAt.getTime()))) throw new Error("A live lecture needs a date and time.");
+  if (kind === "live" && (!scheduledAt || isNaN(scheduledAt.getTime()))) return bad("A live lecture needs a date and time.");
   const data = {
     title: s(f, "title", 200), lecturer: opt(f, "lecturer", 160), schoolId: opt(f, "schoolId"), lessonId: opt(f, "lessonId"),
     kind, status: kind === "recorded" ? "archived" : (s(f, "status") || "scheduled"), scheduledAt,
     mediaUrl: opt(f, "mediaUrl", 500), streamUrl: opt(f, "streamUrl", 500), summary: opt(f, "summary", 2000), published: on(f, "published"),
   };
-  if (!data.title) throw new Error("A lecture needs a title.");
+  if (!data.title) return bad("A lecture needs a title.");
   const lecture = id ? await prisma.lecture.update({ where: { id }, data }) : await prisma.lecture.create({ data });
   if (kind === "live" && scheduledAt) {
     const ev = await prisma.event.findFirst({ where: { lectureId: lecture.id } });
@@ -310,9 +325,9 @@ export async function saveEvent(f: FormData) {
   await admin();
   const id = s(f, "id");
   const startsAt = new Date(s(f, "startsAt"));
-  if (isNaN(startsAt.getTime())) throw new Error("Choose a date and time.");
+  if (isNaN(startsAt.getTime())) return bad("Choose a date and time.");
   const data = { kind: ["lecture", "circle", "commons"].includes(s(f, "kind")) ? s(f, "kind") : "commons", title: s(f, "title", 200), description: opt(f, "description", 2000), startsAt, placeKey: opt(f, "placeKey") ?? "reading-room", circleId: opt(f, "circleId"), published: on(f, "published") };
-  if (!data.title) throw new Error("An event needs a title.");
+  if (!data.title) return bad("An event needs a title.");
   if (id) await prisma.event.update({ where: { id }, data }); else await prisma.event.create({ data });
   done("/admin/calendar");
 }
@@ -327,7 +342,7 @@ export async function saveCircle(f: FormData) {
   await admin();
   const id = s(f, "id");
   const data = { title: s(f, "title", 200), description: opt(f, "description", 2000), schoolId: opt(f, "schoolId"), schedule: s(f, "schedule", 200) || "[PLACEHOLDER: schedule]", capacity: Math.max(1, int(f, "capacity", 12)), open: on(f, "open") };
-  if (!data.title) throw new Error("A circle needs a name.");
+  if (!data.title) return bad("A circle needs a name.");
   if (id) await prisma.studyCircle.update({ where: { id }, data }); else await prisma.studyCircle.create({ data });
   done("/admin/circles");
 }
@@ -349,8 +364,8 @@ export async function makeMentor(f: FormData) {
   await admin();
   const email = s(f, "email").toLowerCase();
   const u = await prisma.user.findUnique({ where: { email } });
-  if (!u) throw new Error("No one with that email has an account yet. Ask them to create one first.");
-  if (u.role === "ADMIN") throw new Error("That account is an administrator.");
+  if (!u) return bad("No one with that email has an account yet. Ask them to create one first.");
+  if (u.role === "ADMIN") return bad("That account is an administrator.");
   await prisma.user.update({ where: { id: u.id }, data: { role: "MENTOR" } });
   done("/admin/mentors");
 }
@@ -359,7 +374,7 @@ export async function assignStudent(f: FormData) {
   const mentorId = s(f, "mentorId");
   const who = s(f, "student");
   const student = await prisma.user.findFirst({ where: { OR: [{ email: who.toLowerCase() }, { studentId: who.toUpperCase() }] } });
-  if (!student) throw new Error("No student with that email or student number.");
+  if (!student) return bad("No student with that email or student number.");
   await prisma.mentorAssignment.updateMany({ where: { studentId: student.id, NOT: { mentorId } }, data: { active: false } });
   await prisma.mentorAssignment.upsert({ where: { mentorId_studentId: { mentorId, studentId: student.id } }, update: { active: true }, create: { mentorId, studentId: student.id } });
   done("/admin/mentors");
@@ -382,7 +397,7 @@ export async function revokeDiploma(f: FormData) {
   await admin();
   const id = s(f, "id");
   const reason = s(f, "reason", 500);
-  if (!reason) throw new Error("Write down why, for the record.");
+  if (!reason) return bad("Write down why, for the record.");
   await prisma.studentCertification.update({ where: { id }, data: { revokedAt: new Date(), revokedReason: reason } });
   await prisma.issuedCredential.updateMany({ where: { studentCertificationId: id, revokedAt: null }, data: { revokedAt: new Date() } });
   done("/admin/register");
@@ -394,7 +409,7 @@ export async function restoreDiploma(f: FormData) {
 }
 export async function issuePortableCopy(f: FormData) {
   await admin();
-  await issuePortable(s(f, "id"), process.env.ANW_PUBLIC_ORIGIN);
+  try { await issuePortable(s(f, "id"), process.env.ANW_PUBLIC_ORIGIN); } catch (e) { return bad(e instanceof Error ? e.message : "Could not issue."); }
   done("/admin/register");
 }
 
@@ -406,4 +421,3 @@ export async function writeAcceptance(f: FormData) {
   done(`/admin/applications/${id}`);
 }
 
-export async function newId() { return randomUUID(); }

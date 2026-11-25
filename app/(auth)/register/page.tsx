@@ -2,13 +2,17 @@
 
 import Link from "next/link";
 import AcademySeal from "@/components/ui/academy-seal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
 export default function RegisterPage() {
   const router = useRouter();
   const [form, setForm] = useState({ name: "", email: "", password: "" });
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("email") || q.get("name")) setForm((f) => ({ ...f, name: q.get("name") ?? f.name, email: q.get("email") ?? f.email }));
+  }, []);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [confirmationSent, setConfirmationSent] = useState(false);

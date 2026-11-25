@@ -45,3 +45,10 @@
 .o-tree > li { border-top: 1px solid #e2d6b8; padding: 12px 0; }
 .o-muted { color: #6b6a5c; }
 .o-office-link { color: #8a4422; }
+.o-error { background: #fbece4; border: 1px solid #e0a874; color: #7a3a14; padding: 10px 14px; margin: 0 0 18px; font-size: 1.02rem; }
+.o-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 20px; }
+.o-tabs a { padding: 8px 14px; border: 1px solid #cdbf9d; text-decoration: none; color: #1d2a22; font-size: 1rem; min-height: 40px; display: inline-flex; align-items: center; }
+.o-tabs a[aria-current] { background: #122018; color: #f7f2e4; border-color: #122018; }
+.o-default { font-size: .92rem; color: #6b6a5c; margin: -6px 0 14px; white-space: pre-wrap; }
+.o-default summary { cursor: pointer; }
+.o-ph { background: rgba(231,163,90,.16); border-bottom: 1px dashed rgba(200,120,50,.8); }

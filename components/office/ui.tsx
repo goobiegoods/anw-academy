@@ -33,8 +33,8 @@ export function Card({ title, children, id, aside }: { title?: ReactNode; childr
   );
 }
 
-export function Field({ label, name, defaultValue, hint, type = "text", required, placeholder, mono, width }: { label: string; name: string; defaultValue?: string | number | null; hint?: ReactNode; type?: string; required?: boolean; placeholder?: string; mono?: boolean; width?: string }) {
-  const id = `f-${name}`;
+export function Field({ label, name, defaultValue, hint, type = "text", required, placeholder, mono, width, uid }: { label: string; name: string; defaultValue?: string | number | null; hint?: ReactNode; type?: string; required?: boolean; placeholder?: string; mono?: boolean; width?: string; uid?: string }) {
+  const id = `f-${name}${uid ? `-${uid}` : ""}`;
   return (
     <div className="o-field" style={width ? { maxWidth: width } : undefined}>
       <label htmlFor={id}>{label}</label>
@@ -44,8 +44,8 @@ export function Field({ label, name, defaultValue, hint, type = "text", required
   );
 }
 
-export function Area({ label, name, defaultValue, hint, rows = 4, required, mono }: { label: string; name: string; defaultValue?: string | null; hint?: ReactNode; rows?: number; required?: boolean; mono?: boolean }) {
-  const id = `f-${name}`;
+export function Area({ label, name, defaultValue, hint, rows = 4, required, mono, uid }: { label: string; name: string; defaultValue?: string | null; hint?: ReactNode; rows?: number; required?: boolean; mono?: boolean; uid?: string }) {
+  const id = `f-${name}${uid ? `-${uid}` : ""}`;
   return (
     <div className="o-field">
       <label htmlFor={id}>{label}</label>
@@ -55,8 +55,8 @@ export function Area({ label, name, defaultValue, hint, rows = 4, required, mono
   );
 }
 
-export function Select({ label, name, options, defaultValue, hint }: { label: string; name: string; options: { value: string; label: string; disabled?: boolean }[]; defaultValue?: string | null; hint?: ReactNode }) {
-  const id = `f-${name}`;
+export function Select({ label, name, options, defaultValue, hint, uid }: { label: string; name: string; options: { value: string; label: string; disabled?: boolean }[]; defaultValue?: string | null; hint?: ReactNode; uid?: string }) {
+  const id = `f-${name}${uid ? `-${uid}` : ""}`;
   return (
     <div className="o-field">
       <label htmlFor={id}>{label}</label>
@@ -106,4 +106,11 @@ export function Table({ head, children }: { head: string[]; children: ReactNode 
 
 export function Pill({ children, tone = "plain" }: { children: ReactNode; tone?: "plain" | "good" | "warn" | "off" }) {
   return <span className={`o-pill o-pill--${tone}`}>{children}</span>;
+}
+
+/** The line at the top of every Office page after saving, or when something needs fixing. */
+export function Flash({ sp }: { sp: { saved?: string; error?: string } }) {
+  if (sp.error) return <p className="o-error" role="alert">{sp.error}</p>;
+  if (sp.saved) return <p className="o-saved" role="status">Saved. The site shows the change straight away.</p>;
+  return null;
 }
