@@ -25,7 +25,6 @@ const earnGuide = [
 // Shared parchment card style
 const CARD_STYLE = { backgroundColor: "#0F1B14", border: "1px solid rgba(217,181,101,0.22)" } as const;
 
-export const dynamic = "force-dynamic";
 
 export default async function WellnessUnitsPage() {
   const user = await getCurrentUser();

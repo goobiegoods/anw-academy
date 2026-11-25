@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import DiscussionsModerator from "@/components/admin/DiscussionsModerator";
 
-export const dynamic = "force-dynamic";
 
 export default async function AdminDiscussionsPage({
   searchParams,

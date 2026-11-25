@@ -1,4 +1,5 @@
 import { prisma } from "@/lib/prisma";
+import { connection } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import { Prisma } from "@prisma/client";
 import { levelForWU } from "@/lib/academy-2.0/academic-progress";
@@ -11,6 +12,9 @@ import { levelForWU } from "@/lib/academy-2.0/academic-progress";
  * student's identity or academic data.
  */
 export async function getCurrentUser() {
+  /* Who is asking is a per-request fact: never let a page that depends on it be prerendered.
+     (The try/catch below would otherwise swallow the request-time signal.) */
+  await connection();
   try {
     const supabase = await createClient();
     const {

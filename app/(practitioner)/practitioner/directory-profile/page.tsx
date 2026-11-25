@@ -1,6 +1,5 @@
 import { requirePractitioner } from "@/lib/practitioner";
 import DirectoryProfileForm from "@/components/practitioner/DirectoryProfileForm";
-export const dynamic = "force-dynamic";
 export default async function DirectoryProfilePage() {
   const { profile: p } = await requirePractitioner();
   return (

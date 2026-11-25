@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import ReviewDecision from "@/components/admin/ReviewDecision";
-export const dynamic = "force-dynamic";
 export default async function FacultyReviews() {
   await requireAdmin();
   const [assignments, cases, capstones] = await Promise.all([

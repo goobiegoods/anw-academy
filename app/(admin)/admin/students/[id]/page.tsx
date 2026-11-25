@@ -15,7 +15,6 @@ import {
   GraduationCap,
 } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 function WUIcon({ type }: { type: string }) {
   const size = 14;

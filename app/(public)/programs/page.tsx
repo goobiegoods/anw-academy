@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import AcademySeal from "@/components/ui/academy-seal";
 import { ButtonLink, PageHero, RuledGrid, toRoman } from "@/components/anw";
 
-export const dynamic = "force-dynamic";
 
 const LEVEL_LABELS: Record<number, string> = {
   1: "Foundation",

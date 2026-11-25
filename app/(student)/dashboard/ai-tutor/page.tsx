@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import AITutor from "@/components/dashboard/AITutor";
 
-export const dynamic = "force-dynamic";
 
 export default async function AITutorPage({
   searchParams,

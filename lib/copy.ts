@@ -1,13 +1,23 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { TAGS, SHARED_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import { prisma } from "@/lib/prisma";
 import { COPY, type CopyKey } from "@/lib/copy-registry";
 
 /** All edited copy, read once per request. Unedited keys fall back to defaults. */
+const readCopy = unstable_cache(
+  async (): Promise<Record<string, string>> => {
+    const rows = await prisma.siteCopy.findMany({ select: { key: true, value: true } });
+    return Object.fromEntries(rows.map((r) => [r.key, r.value]));
+  },
+  ["site-copy"],
+  { tags: [TAGS.copy], revalidate: SHARED_REVALIDATE_SECONDS },
+);
+
 export const loadCopy = cache(async (): Promise<Record<string, string>> => {
   if (!process.env.DATABASE_URL) return {};
   try {
-    const rows = await prisma.siteCopy.findMany();
-    return Object.fromEntries(rows.map((r) => [r.key, r.value]));
+    return await readCopy();
   } catch {
     return {};
   }

@@ -7,7 +7,6 @@ import ProgressBar from "@/components/shared/ProgressBar";
 import StudyHeader from "@/components/study/StudyHeader";
 import { TextLink, toRoman } from "@/components/anw";
 
-export const dynamic = "force-dynamic";
 
 
 export default async function CertificationsPage() {

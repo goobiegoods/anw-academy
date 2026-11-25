@@ -2,7 +2,6 @@ import Link from "next/link";
 import { requireAdmin } from "@/lib/admin";
 import { prisma } from "@/lib/prisma";
 import PersistedForm from "@/components/shared/PersistedForm";
-export const dynamic = "force-dynamic";
 export default async function TeachingMedia({
   searchParams,
 }: {

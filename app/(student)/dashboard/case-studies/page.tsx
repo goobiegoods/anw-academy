@@ -4,7 +4,6 @@ import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import StatusBadge from "@/components/shared/StatusBadge";
 
-export const dynamic = "force-dynamic";
 
 export default async function CaseStudiesPage() {
   const user = await getCurrentUser();

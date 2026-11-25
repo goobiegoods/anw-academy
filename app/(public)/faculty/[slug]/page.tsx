@@ -6,7 +6,6 @@ import { prisma } from "@/lib/prisma";
 import { getInitials } from "@/lib/utils";
 import { Eyebrow, SchoolSigil, schoolPresentation } from "@/components/anw";
 
-export const dynamic = "force-dynamic";
 
 
 export default async function FacultyProfilePage({

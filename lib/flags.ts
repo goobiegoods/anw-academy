@@ -1,4 +1,6 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { TAGS, SHARED_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import { createHash } from "node:crypto";
 import { prisma } from "@/lib/prisma";
 import { FLAG_DEFAULTS, FLAG_KEYS, type FlagKey } from "@/lib/flags-registry";
@@ -6,11 +8,19 @@ import { FLAG_DEFAULTS, FLAG_KEYS, type FlagKey } from "@/lib/flags-registry";
 type FlagRow = { enabled: boolean; rolloutPercent: number; roles: string[]; allowlist: string[] };
 
 /** Switch values from the database, read once per request. */
+const readFlags = unstable_cache(
+  async (): Promise<Record<string, FlagRow>> => {
+    const rows = await prisma.featureFlag.findMany({ select: { key: true, enabled: true, rolloutPercent: true, roles: true, allowlist: true } });
+    return Object.fromEntries(rows.map(({ key, ...r }) => [key, r]));
+  },
+  ["switches"],
+  { tags: [TAGS.flags], revalidate: SHARED_REVALIDATE_SECONDS },
+);
+
 export const loadFlags = cache(async (): Promise<Record<string, FlagRow>> => {
   if (!process.env.DATABASE_URL) return {};
   try {
-    const rows = await prisma.featureFlag.findMany();
-    return Object.fromEntries(rows.map((r) => [r.key, r]));
+    return await readFlags();
   } catch {
     return {};
   }

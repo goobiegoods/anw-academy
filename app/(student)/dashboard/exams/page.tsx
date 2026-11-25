@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { getAcademicAccessContext } from "@/lib/academic-access";
 
-export const dynamic = "force-dynamic";
 
 export default async function ExamsPage() {
   const user = await getCurrentUser();

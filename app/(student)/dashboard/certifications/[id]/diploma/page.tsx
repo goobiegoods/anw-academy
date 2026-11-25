@@ -8,7 +8,6 @@ import DocumentActions from "@/components/dashboard/DocumentActions";
 import PortableDiploma from "@/components/dashboard/PortableDiploma";
 import { isOn } from "@/lib/flags";
 
-export const dynamic = "force-dynamic";
 
 const GOLD = "#9C7C36";
 

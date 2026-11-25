@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import { FileText } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 const STATUS_STYLES: Record<
   string,

@@ -1,6 +1,5 @@
 import AcademySeal from "@/components/ui/academy-seal";
 import { ButtonLink, Eyebrow } from "@/components/anw";
-export const dynamic = "force-dynamic";
 export default function Readiness() {
   const db = !!process.env.DATABASE_URL,
     auth = !!(

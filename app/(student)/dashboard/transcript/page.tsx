@@ -6,7 +6,6 @@ import AcademySeal from "@/components/ui/academy-seal";
 import StudyHeader from "@/components/study/StudyHeader";
 import DocumentActions from "@/components/dashboard/DocumentActions";
 
-export const dynamic = "force-dynamic";
 
 const FOREST = "#122018";
 const GOLD = "#9C7C36";

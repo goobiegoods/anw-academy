@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import { requirePractitioner } from "@/lib/practitioner";
 import ClientCard from "@/components/practitioner/ClientCard";
 import PersistedForm from "@/components/shared/PersistedForm";
-export const dynamic = "force-dynamic";
 export default async function ClientsPage() {
   const { profile } = await requirePractitioner();
   const clients = await prisma.client.findMany({

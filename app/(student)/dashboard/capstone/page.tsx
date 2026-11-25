@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import CapstoneForm from "@/components/dashboard/CapstoneForm";
 
-export const dynamic = "force-dynamic";
 
 export default async function CapstonePage() {
   const user = await getCurrentUser();

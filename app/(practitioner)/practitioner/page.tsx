@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { requirePractitioner } from "@/lib/practitioner";
 import { formatDate } from "@/lib/utils";
 import AcademySeal from "@/components/ui/academy-seal";
-export const dynamic = "force-dynamic";
 export default async function PractitionerDashboard() {
   const { user, profile } = await requirePractitioner();
   const [clients, followups, credentials] = await Promise.all([

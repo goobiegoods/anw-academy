@@ -2,7 +2,6 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import ExamRunner from "@/components/dashboard/ExamRunner";
 
-export const dynamic = "force-dynamic";
 
 export default async function ExamPage({
   params,

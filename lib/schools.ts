@@ -1,7 +1,15 @@
 import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { TAGS, SHARED_REVALIDATE_SECONDS } from "@/lib/cache-tags";
 import { prisma } from "@/lib/prisma";
 import { schoolPresentation } from "@/components/anw/schools";
 import { catalogSchools } from "@/lib/catalog";
+
+const readSchools = unstable_cache(
+  (includeHidden: boolean) => prisma.school.findMany({ where: includeHidden ? {} : { published: true }, orderBy: { order: "asc" }, include: { _count: { select: { courses: { where: { status: "published" } } } } } }),
+  ["schools"],
+  { tags: [TAGS.catalog], revalidate: SHARED_REVALIDATE_SECONDS },
+);
 
 export type SchoolView = {
   id: string; slug: string; name: string; shortName: string; description: string;
@@ -13,7 +21,7 @@ export type SchoolView = {
  *  the original six fall back to their approved lines until edited. */
 export const getSchools = cache(async (opts: { includeHidden?: boolean } = {}): Promise<SchoolView[]> => {
   const rows = process.env.DATABASE_URL
-    ? await prisma.school.findMany({ where: opts.includeHidden ? {} : { published: true }, orderBy: { order: "asc" }, include: { _count: { select: { courses: { where: { status: "published" } } } } } })
+    ? await readSchools(!!opts.includeHidden)
     : catalogSchools.map((s, i) => ({ ...s, id: s.slug, order: i + 1, numeral: null, catalogueNo: null, sigil: null, placeKey: null, placeName: null, tagline: null, isHeart: false, published: true, _count: { courses: 0 } }));
   return rows.map((s) => {
     const p = schoolPresentation(s.slug, s.order);

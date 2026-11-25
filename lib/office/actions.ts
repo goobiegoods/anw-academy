@@ -4,7 +4,8 @@
  * validates its input, writes, refreshes the site, and returns to the page
  * with ?saved=1. Nothing here is reachable by students.
  */
-import { revalidatePath } from "next/cache";
+import { revalidatePath, revalidateTag } from "next/cache";
+import { TAGS } from "@/lib/cache-tags";
 import { redirect } from "next/navigation";
 import { headers } from "next/headers";
 import { prisma } from "@/lib/prisma";
@@ -36,6 +37,8 @@ const on = (f: FormData, k: string) => f.get(k) === "on";
 const lines = (v: string) => v.split("\n").map((x) => x.trim()).filter(Boolean);
 const slugify = (t: string) => t.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "").slice(0, 80);
 function done(path: string, extra = ""): never {
+  /* Expire the shared cached reads at once, so the site shows the change on the next visit. */
+  for (const t of Object.values(TAGS)) revalidateTag(t, { expire: 0 });
   revalidatePath("/", "layout");
   redirect(`${path}${path.includes("?") ? "&" : "?"}saved=1${extra}`);
 }

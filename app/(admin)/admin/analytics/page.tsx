@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import { Users, GraduationCap, Coins, TrendingUp, BookOpen, Award } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function AdminAnalyticsPage() {
   await requireAdmin();

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { CalendarDays, MessageSquare, Users, LifeBuoy } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 export default async function StudentLifePage() {
   const announcements = await prisma.announcement.findMany({ where: { audience: { in: ["all", "students"] } }, orderBy: { createdAt: "desc" }, take: 20 });

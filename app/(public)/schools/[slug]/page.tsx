@@ -39,7 +39,7 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
             <p className="muted" style={{ maxWidth: "40em", fontSize: "1.1rem" }}>{school.description}</p>
             <div className="row" style={{ marginTop: 26 }}>
               <ButtonLink href={`/admissions?school=${encodeURIComponent(school.name)}`}>Apply to this school</ButtonLink>
-              <ButtonLink href={`/first-letter?school=${school.slug}`} variant="ghost">Read the first letter</ButtonLink>
+              {courses.length ? <ButtonLink href={`/first-letter?school=${school.slug}`} variant="ghost">Read the first letter</ButtonLink> : null}
             </div>
           </div>
           <div aria-hidden="true" style={{ fontSize: "clamp(5rem, 12vw, 9rem)", fontStyle: "italic", color: "var(--gold)", lineHeight: 1, opacity: 0.85 }}>{school.numeral}</div>

@@ -4,7 +4,6 @@ import { ArrowRight, BookOpen, CheckCircle2, Circle, GraduationCap, Network, Shi
 import { getCurrentUser } from "@/lib/auth";
 import { buildStudentSnapshot } from "@/lib/academics/student-snapshot";
 
-export const dynamic = "force-dynamic";
 
 export default async function AcademicPlanPage() {
   const user = await getCurrentUser();

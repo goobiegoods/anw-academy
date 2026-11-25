@@ -6,7 +6,6 @@ import { ChevronRight } from "lucide-react";
 import StudentsSearchBar from "@/components/admin/StudentsSearchBar";
 import { Suspense } from "react";
 
-export const dynamic = "force-dynamic";
 
 function timeAgo(date: Date | null): string {
   if (!date) return "Never";

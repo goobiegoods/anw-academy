@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import SupportInbox from "@/components/admin/SupportInbox";
 
-export const dynamic = "force-dynamic";
 
 export default async function AdminSupportPage() {
   await requireAdmin();

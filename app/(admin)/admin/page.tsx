@@ -14,7 +14,6 @@ import {
   FileText,
 } from "lucide-react";
 
-export const dynamic = "force-dynamic";
 
 function timeAgo(date: Date): string {
   const seconds = Math.floor((Date.now() - date.getTime()) / 1000);

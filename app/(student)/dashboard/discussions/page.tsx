@@ -9,7 +9,6 @@ function hexToRgb(hex: string): [number, number, number] {
   return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }
 
-export const dynamic = "force-dynamic";
 
 export default async function DiscussionsPage() {
   const user = await getCurrentUser();

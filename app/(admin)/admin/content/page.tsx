@@ -1,7 +1,6 @@
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 
-export const dynamic = "force-dynamic";
 
 export default async function ContentInsightsPage() {
   await requireAdmin();

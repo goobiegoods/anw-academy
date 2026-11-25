@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import PractitionerDirectory from "@/components/practitioner/PractitionerDirectory";
 import { PageHero } from "@/components/anw";
 
-export const dynamic = "force-dynamic";
 
 export default async function PractitionerNetworkPage() {
   const practitioners = process.env.DATABASE_URL

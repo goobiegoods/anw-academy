@@ -18,8 +18,17 @@ export default async function FirstLetter({ searchParams }: { searchParams: Prom
   const course = await prisma.course.findFirst({ where: { schoolId: school.id, status: "published" }, orderBy: { order: "asc" } });
   const lesson = course ? await prisma.lesson.findFirst({ where: { module: { courseId: course.id } }, orderBy: [{ module: { order: "asc" } }, { order: "asc" }] }) : null;
   const content = lesson ? parseLessonContent(lesson.content) : null;
-  if (!course || !lesson || !content) notFound();
   const c = await getCopy();
+  if (!course || !lesson || !content) {
+    return (
+      <div className="section"><div className="wrap" style={{ maxWidth: 720 }}>
+        <Eyebrow>{school.name}</Eyebrow>
+        <h1 className="h2" style={{ margin: "14px 0" }}>The first letter is being written.</h1>
+        <p className="lede">This school&apos;s course of study isn&apos;t published yet. You can still apply, and we&apos;ll write when it opens.</p>
+        <div className="row" style={{ marginTop: 22 }}><ButtonLink href={`/admissions?school=${encodeURIComponent(school.name)}`}>Apply</ButtonLink><ButtonLink href="/schools" variant="ghost">All schools</ButtonLink></div>
+      </div></div>
+    );
+  }
   return (
     <div style={{ padding: "40px clamp(16px, 3vw, 40px) 100px", background: "radial-gradient(120% 60% at 50% 0%, #1a2b22 0%, var(--night) 60%)" }}>
       <div style={{ maxWidth: 900, margin: "0 auto" }}>

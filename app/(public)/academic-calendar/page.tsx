@@ -3,7 +3,6 @@ import { prisma } from "@/lib/prisma";
 import { getInitials } from "@/lib/utils";
 import { Eyebrow, PageHero, toRoman } from "@/components/anw";
 
-export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Academic Calendar — Academy of Natural Wellness",

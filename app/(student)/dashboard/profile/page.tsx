@@ -5,7 +5,6 @@ import { getLevelTitle, formatDate } from "@/lib/utils";
 import AcademySeal from "@/components/ui/academy-seal";
 import ProfileForms from "@/components/dashboard/ProfileForms";
 
-export const dynamic = "force-dynamic";
 
 const FOREST = "#1C3327";
 const GOLD = "#D4A94A";

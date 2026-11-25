@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requirePractitioner } from "@/lib/practitioner";
-export const dynamic = "force-dynamic";
 export default async function ContinuingEducation() {
   const { user } = await requirePractitioner();
   const enrollments = await prisma.enrollment.findMany({

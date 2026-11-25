@@ -2,7 +2,6 @@ import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import FacultyManager from "@/components/admin/FacultyManager";
 
-export const dynamic = "force-dynamic";
 
 export default async function AdminFacultyPage() {
   await requireAdmin();

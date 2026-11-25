@@ -5,7 +5,6 @@ import { getInitials } from "@/lib/utils";
 import AcademySeal from "@/components/ui/academy-seal";
 import { PageHero } from "@/components/anw";
 
-export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Our Faculty — Academy of Natural Wellness",
