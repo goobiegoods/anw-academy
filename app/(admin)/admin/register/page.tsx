@@ -22,7 +22,7 @@ export default async function RegisterOffice({ searchParams }: { searchParams: P
     <div>
       <PageHead eyebrow="Records" title="The register" lede={<>Every diploma conferred, under its own number. Diplomas are conferred in <Link className="o-office-link" href="/admin/certifications">Certifications</Link> once a student has met the requirements. Here you can revoke one, restore it, or issue a signed portable copy.</>} actions={<GhostLink href="/verify">The public register</GhostLink>} />
       <Flash sp={sp} />
-      {!signing ? <p className="o-error">Portable copies can't be issued until the signing key (ANW_CREDENTIAL_SIGNING_KEY) is set on the live site.</p> : null}
+      {!signing ? <p className="o-error">Portable copies can&apos;t be issued until the signing key (ANW_CREDENTIAL_SIGNING_KEY) is set on the live site.</p> : null}
       <form method="get" style={{ display: "flex", gap: 10, alignItems: "end", marginBottom: 10 }}>
         <div style={{ flex: 1, maxWidth: 420 }}><Field label="Find" name="q" defaultValue={q} placeholder="Name, email or certificate number" /></div>
         <div style={{ marginBottom: 16 }}><button className="o-btn o-btn--ghost" type="submit">Find</button></div>

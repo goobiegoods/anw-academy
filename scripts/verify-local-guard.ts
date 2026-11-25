@@ -21,7 +21,7 @@ ok("a browser on the real domain refuses", () => assert.equal(localAuthAllowed({
 ok("a browser on localhost allows", () => assert.equal(localAuthAllowed({}, "localhost"), true));
 
 function launcher(env: Record<string, string>) {
-  return spawnSync(process.execPath, ["scripts/local/dev.mjs", "serve"], { env: { PATH: process.env.PATH ?? "", SystemRoot: process.env.SystemRoot ?? "", ...env }, encoding: "utf8", timeout: 20000 });
+  return spawnSync(process.execPath, ["scripts/local/dev.mjs", "serve"], { env: { PATH: process.env.PATH ?? "", SystemRoot: process.env.SystemRoot ?? "", ...env } as unknown as NodeJS.ProcessEnv, encoding: "utf8", timeout: 20000 });
 }
 ok("the launcher refuses on Vercel", () => { const r = launcher({ VERCEL: "1", VERCEL_ENV: "production" }); assert.equal(r.status, 2); assert.match(r.stderr, /Refusing/); });
 ok("the launcher refuses with NODE_ENV=production", () => { const r = launcher({ NODE_ENV: "production" }); assert.equal(r.status, 2); assert.match(r.stderr, /Refusing/); });

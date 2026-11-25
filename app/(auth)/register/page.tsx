@@ -11,6 +11,8 @@ export default function RegisterPage() {
   const [form, setForm] = useState({ name: "", email: "", password: "" });
   useEffect(() => {
     const q = new URLSearchParams(window.location.search);
+    // Prefill from the acceptance-letter link once the page is in the browser (the page itself is static).
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (q.get("email") || q.get("name")) setForm((f) => ({ ...f, name: q.get("name") ?? f.name, email: q.get("email") ?? f.email }));
   }, []);
   const [loading, setLoading] = useState(false);

@@ -38,7 +38,7 @@ async function crawl(who) {
   const cookie = await cookieFor(email);
   const seen = new Set(), queue = [...start], problems = [];
   let count = 0;
-  while (queue.length && count < 400) {
+  while (queue.length && count < Number(process.env.CRAWL_MAX || 400)) {
     const p = queue.shift();
     if (seen.has(p)) continue;
     seen.add(p);

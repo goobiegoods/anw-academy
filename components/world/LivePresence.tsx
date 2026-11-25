@@ -29,7 +29,7 @@ export default function LivePresence({ room, me }: { room: string; me: { name: s
           if (status === "CHANNEL_ERROR" || status === "TIMED_OUT") setFailed(true);
         });
     } catch {
-      setFailed(true);
+      /* The timer below reports the failure. */
     }
     return () => { clearTimeout(timer); if (channel) sb.removeChannel(channel); };
     // eslint-disable-next-line react-hooks/exhaustive-deps

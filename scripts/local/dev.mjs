@@ -43,13 +43,19 @@ if (why.length) {
   process.exit(2);
 }
 
+/* A fresh database means fresh ids: drop Next's cached shared reads too (site copy, switches, schools). */
+function clearDataCache() {
+  for (const d of [path.join(root, ".next", "cache", "fetch-cache"), path.join(root, ".next", "dev", "cache", "fetch-cache")]) fs.rmSync(d, { recursive: true, force: true });
+}
 if (mode === "reset") {
+  clearDataCache();
   fs.rmSync(dataDir, { recursive: true, force: true });
   fs.rmSync(usersFile, { force: true });
   console.log("Local database and accounts removed.");
   process.exit(0);
 }
 if (mode === "seed") {
+  clearDataCache();
   fs.rmSync(dataDir, { recursive: true, force: true });
   fs.rmSync(usersFile, { force: true });
 }

@@ -23,12 +23,13 @@ export default function LetterBody({
   limit?: number;
 }) {
   const cards = content.cards.filter((c) => c.type !== "quiz" && c.type !== "reflection").slice(0, limit ?? 99);
-  const notes = [...printedNotes];
-  let mentorPlaced = false;
+  /* Printed notes sit beside every other section; the mentor's note beside the third. */
+  const mentorAt = mentorNote ? (cards.length > 2 ? 2 : -1) : -1;
   const marginFor = (i: number) => {
     const out: React.ReactNode[] = [];
-    if (i % 2 === 0 && notes.length) out.push(<p key={`p${i}`} className="mnote printed"><span className="who">In the margin</span>{notes.shift()}</p>);
-    if (i === 2 && mentorNote && !mentorPlaced) { mentorPlaced = true; out.push(<p key={`m${i}`} className="mnote mentor hand"><span className="who">{mentorNote.who}</span>{mentorNote.body}</p>); }
+    const printed = i % 2 === 0 ? printedNotes[i / 2] : undefined;
+    if (printed) out.push(<p key={`p${i}`} className="mnote printed"><span className="who">In the margin</span>{printed}</p>);
+    if (i === mentorAt && mentorNote) out.push(<p key={`m${i}`} className="mnote mentor hand"><span className="who">{mentorNote.who}</span>{mentorNote.body}</p>);
     return out;
   };
   return (
@@ -36,7 +37,7 @@ export default function LetterBody({
       {salutation ? <p className="salute">{salutation}</p> : null}
       {intro ? paragraphs(intro).map((p, i) => <p key={`i${i}`}>{p}</p>) : null}
       {cards.map((card, i) => <Section key={i} card={card} margin={marginFor(i)} />)}
-      {mentorNote && !mentorPlaced ? <p className="mnote mentor hand"><span className="who">{mentorNote.who}</span>{mentorNote.body}</p> : null}
+      {mentorNote && mentorAt === -1 ? <p className="mnote mentor hand"><span className="who">{mentorNote.who}</span>{mentorNote.body}</p> : null}
     </div>
   );
 }

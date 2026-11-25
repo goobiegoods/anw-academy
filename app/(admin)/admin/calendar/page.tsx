@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
+import { daysAgo } from "@/lib/utils-time";
 import { saveEvent, deleteEvent } from "@/lib/office/actions";
 import { PageHead, Card, Flash, Field, Area, Select, Check, Row, Save, Table, Pill, GhostLink } from "@/components/office/ui";
 
@@ -11,10 +12,11 @@ const local = (d: Date) => new Date(d.getTime() - d.getTimezoneOffset() * 60000)
 export default async function CalendarOffice({ searchParams }: { searchParams: Promise<{ saved?: string; error?: string; edit?: string }> }) {
   await requireAdmin();
   const sp = await searchParams;
+  const weekAgo = daysAgo(7);
   const [upcoming, archive, events, circles] = await Promise.all([
     prisma.lecture.findMany({ where: { kind: "live", status: { not: "archived" } }, orderBy: { scheduledAt: "asc" }, include: { school: { select: { name: true } } } }),
     prisma.lecture.findMany({ where: { status: "archived" }, orderBy: { createdAt: "desc" }, take: 60, include: { school: { select: { name: true } }, lesson: { select: { title: true } } } }),
-    prisma.event.findMany({ orderBy: { startsAt: "asc" }, where: { startsAt: { gte: new Date(Date.now() - 7 * 86400000) } } }),
+    prisma.event.findMany({ orderBy: { startsAt: "asc" }, where: { startsAt: { gte: weekAgo } } }),
     prisma.studyCircle.findMany({ select: { id: true, title: true } }),
   ]);
   const editing = sp.edit ? events.find((e) => e.id === sp.edit) : null;

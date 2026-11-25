@@ -16,7 +16,11 @@
     "local:reset": "node scripts/local/dev.mjs reset",
     "local:serve": "node scripts/local/dev.mjs serve",
     "local:build": "node scripts/local/dev.mjs build",
-    "test:local-guard": "ts-node --transpile-only --project tsconfig.verify.json scripts/verify-local-guard.ts"
+    "test:local-guard": "ts-node --transpile-only --project tsconfig.verify.json scripts/verify-local-guard.ts",
+    "local:crawl": "node scripts/local/crawl.mjs",
+    "local:journeys": "node scripts/local/journeys.mjs",
+    "test:upgrade": "node scripts/verify-upgrade.mjs",
+    "backfill:hinges": "ts-node --transpile-only --project tsconfig.verify.json scripts/backfill-hinges.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.102.0",

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { headers } from "next/headers";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -40,7 +41,7 @@ export default async function ApplicationPage({ params, searchParams }: { params
           </div>
         </Card>
       </form>
-      <p className="o-muted">To waitlist or decline, use the status buttons on the <a className="o-office-link" href="/admin/applications">admissions list</a>.</p>
+      <p className="o-muted">To waitlist or decline, use the status buttons on the <Link className="o-office-link" href="/admin/applications">admissions list</Link>.</p>
     </div>
   );
 }

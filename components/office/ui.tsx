@@ -97,7 +97,7 @@ export function Table({ head, children }: { head: string[]; children: ReactNode 
   return (
     <div className="o-table-wrap">
       <table className="o-table">
-        <thead><tr>{head.map((h) => <th key={h} scope="col">{h}</th>)}</tr></thead>
+        <thead><tr>{head.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr></thead>
         <tbody>{children}</tbody>
       </table>
     </div>

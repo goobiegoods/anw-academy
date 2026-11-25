@@ -15,7 +15,7 @@ export default function PortableDiploma({ id }: { id: string }) {
   return (
     <div>
       <button type="button" className="btn btn--ghost btn--small" disabled={busy} onClick={go}>{busy ? "Preparing…" : "Download the portable diploma"}</button>
-      <p className="faint" style={{ fontSize: ".92rem", marginTop: 6 }}>A signed copy other systems can check against the Academy's public key.</p>
+      <p className="faint" style={{ fontSize: ".92rem", marginTop: 6 }}>A signed copy other systems can check against the Academy&apos;s public key.</p>
       {msg ? <p role="alert" style={{ fontSize: ".95rem" }}>{msg}</p> : null}
     </div>
   );
