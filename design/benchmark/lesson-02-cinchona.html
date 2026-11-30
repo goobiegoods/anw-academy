@@ -1282,7 +1282,7 @@ function go(id, opts={}) {
   renderNav(); renderPrinted(); renderMargin(); renderPager(); syncBookmark();
   document.body.classList.remove("m-nav"); syncMobile();
   if (!opts.keepScroll) { window.scrollTo({top:0}); $("#main").focus({preventScroll:true}); }
-  if (!opts.noHash) history.replaceState(null, "", "#"+id);
+  if (!opts.noHash) { try { history.replaceState(null, "", "#"+id); } catch {} }
   observeSentinel();
 }
 function renderPager() {
@@ -1717,7 +1717,7 @@ window.addEventListener("hashchange", () => { const id = location.hash.slice(1);
 function boot() {
   fillImages(); renderTimeline(); renderPlate(); renderVocab(); renderRefs();
   Object.keys(EXERCISES).forEach(k => renderDeck(k)); setLab(S().ui.lab || "plate"); renderCase2(); renderReaders();
-  $("[data-reflect]").forEach(t => t.value = S().reflect[t.dataset.reflect] || "");
+  $$("[data-reflect]").forEach(t => t.value = S().reflect[t.dataset.reflect] || "");
   if (isMobile()) { S().ui.reading = false; }
   applyUI(); setTab(S().ui.tab || "margin");
   const h = location.hash.slice(1);
