@@ -79,6 +79,7 @@ body.nav-closed .nav,body.comp-closed .comp,body.reading .nav,body.reading .comp
 .dot{flex:none;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--brass2);display:inline-block}
 .dot.seen{background:linear-gradient(90deg,var(--brass2) 50%,transparent 50%)}
 .dot.done{background:var(--brass)}
+.dot.nb{border-radius:2px;border-style:dotted}
 .navfoot{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);font-size:15px;color:var(--muted)}
 .navfoot p{margin:0 0 8px}
 .keys{font:11.5px/1.7 var(--mono);color:var(--muted)}
@@ -121,6 +122,7 @@ body.compact .titlerow .sub,body.compact .miniplate{display:none}
 .histplate figcaption b{display:block;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass);margin-bottom:6px}
 .portrait img{width:100%;height:auto;display:block;border:1px solid var(--rule2)}
 .complete img{width:100%;height:auto;display:block;background:#fff;padding:4px}
+.complete > div:first-child{max-width:140px}
 @media (max-width:960px){.histplate{grid-template-columns:1fr}.histplate img{max-width:320px}}
 
 /* Sections */
@@ -146,6 +148,7 @@ blockquote cite{display:block;font:normal 11.5px/1.4 var(--mono);letter-spacing:
 .ev[data-ev="D"]{color:#5a4a26;border-color:#b5a072;background:#f1e8cf}
 .ev[data-ev="T"]{color:#6c4d36;border-color:#c5a184;background:#f4e6da;font-style:italic}
 .ev[data-ev="I"]{color:#3f4d5a;border-color:#9fb0bf;background:#e8edf0}
+.ev[data-ev="R"]{color:#2c4a33;border-color:#8fb394;background:#e5efe3}
 .ev[data-ev="C"]{color:#7d2f22;border-color:#c99183;background:#f6e4de}
 .term{background:none;border:0;padding:0;border-bottom:1px dotted var(--brass);color:inherit;font:inherit;font-style:inherit;cursor:help}
 .term:hover{background:rgba(143,111,51,.1)}
@@ -493,6 +496,27 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
 .rv.no .ya > span:last-child{color:#7d2f22}
 @media (max-width:560px){.casecard{padding:20px 18px}.exfacts{grid-template-columns:repeat(2,1fr)}.exresult{grid-template-columns:1fr;justify-items:start}.rv .rb{padding:0 16px 16px}.exq{padding:22px 18px}.exq h3.qq{font-size:21px}.exhero{padding:22px 18px}}
 
+/* final round */
+.req{margin:40px 0 0;padding:16px 20px;border:1px solid var(--rule);border-radius:10px;background:var(--paper)}
+.req[hidden]{display:none}
+.req ul{list-style:none;margin:6px 0 0;padding:0;font-size:17px}
+.req li{display:flex;gap:10px;padding:3px 0;color:var(--ink2)}
+.req li span:first-child{width:18px;color:var(--faint)}
+.req li.ok{color:var(--ok)}.req li.ok span:first-child{color:var(--ok)}
+.standing{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:6px 24px;margin:18px 0}
+.standing .srow{display:grid;grid-template-columns:200px 1fr;gap:16px;padding:16px 0;border-bottom:1px solid var(--rule);align-items:start}
+.standing .srow:last-child{border-bottom:0}
+.standing .sl{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.standing .sv{font-size:17.5px}
+.standing .sv.ok{color:var(--ok)}
+.standing textarea{min-height:150px;margin-top:8px}
+.rubwrap{overflow-x:auto;margin-top:10px}
+.rubric.levels{min-width:640px;font-size:15.5px}
+.rubric.levels td:first-child{font-weight:600;width:130px}
+@media (min-width:961px){body.focus .shell{grid-template-columns:0 minmax(0,1fr) 0}body.focus .nav,body.focus .comp{visibility:hidden;overflow:hidden}}
+body.focus .req,body.focus .tl,body.focus .titlerow,body.focus .kick,body.focus .bar,body.focus #tlCard,body.focus .protobar{display:none}
+@media (max-width:560px){.standing{padding:4px 16px}.standing .srow{grid-template-columns:1fr;gap:4px}}
+
 /* Mobile */
 .mbar{display:none}
 .scrim{display:none}
@@ -584,7 +608,7 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
   <p class="lead">Every medical tradition has a beginning. Homeopathy's begins not with the discovery of a remedy, but with a physician's growing dissatisfaction with the medicine of his time. To understand Samuel Hahnemann, we must first enter the world in which he practised — a world in which medical authority was considerable, yet the means of treating disease were often limited and dangerous. It is here, at the intersection of observation, conscience and intellectual curiosity, that our study begins.</p>
   <p>Hahnemann was born in 1755 in Meissen, in Saxony, the son of a painter at the porcelain manufactory <button class="ev" data-ev="D" data-ref="7">D</button>. He studied medicine at Leipzig and Vienna and took his degree at Erlangen in 1779. Over the following decade he practised in a succession of small towns, and supported himself increasingly by translating chemical and medical books from English, French and Italian. By the late 1780s he had come to doubt that the treatments he had been taught (bloodletting, purging, and compound prescriptions of uncertain action) did his patients more good than harm. He withdrew from practice and lived by his pen.</p>
   <p>In this lesson we follow that decision. We shall look at the medicine he rejected and the reasons he gave for rejecting it, and we shall find that some of the most respected physicians of his day shared his doubts. The death of the Emperor Leopold II in 1792, after repeated bleeding, will serve as our case: it shows the treatment Hahnemann criticised, and the public argument he entered when he said so in print.</p>
-  <p class="ed">Prototype note: this is the refined opening of Lesson I only, in the approved voice. The rest of Lesson I will be rebuilt to the Lesson II standard after the benchmark is approved.</p>
+  <p class="ed">The opening of Lesson I in the approved voice. The full lesson is produced to the Lesson II standard once the benchmark is approved.</p>
   <div class="row"><button class="btn" data-go="letter">Go to Lesson II</button></div>
 </section>
 
@@ -593,11 +617,11 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
   <div class="sechead"><span class="typed">The Professor's Letter</span></div>
   <h2 class="sr" id="h-letter">The Professor's Letter</h2>
   <p class="salute">Dear Student,</p>
-  <p class="lead">In the first lesson we left Samuel Hahnemann at the close of the 1780s. He had withdrawn from practice, and was supporting his family by translating the medical and chemical literature of England, France and Italy into German. This lesson begins at that work. In 1790, while translating a textbook by the Edinburgh physician William Cullen, he reached a passage on Peruvian bark, the remedy we now call cinchona, whose explanation he could not accept. He recorded his objection in a footnote, and with it an account of an experiment on himself.</p>
-  <p>That footnote is regarded as the first written trace of the idea on which homeopathy rests: that a substance may cure, in the sick, the kind of symptoms it can produce in the healthy. Six years later Hahnemann set out the idea as a general principle. Twenty years later he had built a method of medicine upon it.</p>
-  <p>We shall read the footnote closely, in Hahnemann's German and in translation. We shall also ask what kind of evidence it is: what he observed, what he inferred, and what later investigators were, and were not, able to confirm. These are the questions a serious student asks of any founding event. They are also the questions Hahnemann himself put to Cullen. And they are the habit you will use most outside these pages: every time someone tells you what worked for them, you will be reading a footnote of 1790.</p>
-  <p>Work through the lesson in order the first time. The Lecture tells the history. The Archives hold the documents themselves, and the Study Laboratory asks you to work with them. The Case Seminar asks you to reason as a practitioner and a historian, and the Examination comes last. Your notes, bookmarks and answers are kept as you go, and gathered in your Notebook.</p>
-  <p class="sign">With good wishes for your study,<span>The Faculty · School of Homeopathic Studies</span></p>
+  <p class="lead">By the close of the 1780s, Samuel Hahnemann had exchanged the physician's consulting room for the translator's desk. Translation brought him into close acquaintance with the work of the leading medical writers of Europe, among them the Edinburgh professor William Cullen. It was in Cullen's writings, in a seemingly ordinary passage on Peruvian bark, that Hahnemann met the question that would occupy him for the rest of his life.</p>
+  <p>His answer began as a footnote. In 1790, translating Cullen's <i>Treatise of the Materia Medica</i>, he disputed Cullen's explanation of how the bark cured intermittent fever, and recorded an experiment he had made on himself. The note is regarded as the first written trace of the idea on which homeopathy rests: that a substance may cure, in the sick, symptoms like those it can produce in the healthy. Six years later he set the idea out as a general principle. Twenty years later he had built a method of medicine upon it.</p>
+  <p>Our study now turns to that question, to the experiment it inspired, and to the medical philosophy that gradually emerged from it. We shall read the footnote in Hahnemann's own words, and ask of it what a careful reader asks of any founding event: what was observed, what was inferred, and what was later confirmed. They are the questions Hahnemann put to Cullen. You will find them equally useful whenever someone tells you what has worked for them.</p>
+  <p>Work through the parts in order. Your notes, answers and written work are kept as you go, and gathered in your Notebook.</p>
+  <p class="sign">With every good wish for your studies,<span>The Faculty · School of Homeopathic Studies</span></p>
   <div class="sentinel" data-for="letter"></div>
 </section>
 
@@ -621,10 +645,10 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
       <tr><td>Academy Archives: the documents</td><td>30 min</td></tr>
       <tr><td>Study Laboratory: practice exercises, not graded</td><td>30 min</td></tr>
       <tr><td>Case Seminar</td><td>20 min</td></tr>
-      <tr><td>The Examination: nine questions and a written response</td><td>25 min</td></tr>
+      <tr><td>The Examination: nine questions, and a written answer for your mentor</td><td>40 min</td></tr>
     </tbody></table>
   </div>
-  <p>The marks <button class="ev" data-ev="D" data-ref="">D</button>, <button class="ev" data-ev="T" data-ref="">T</button>, <button class="ev" data-ev="I" data-ref="">I</button> and <button class="ev" data-ev="C" data-ref="">C</button> beside a statement tell you what kind of claim it is: documented, held by tradition, an interpretation, or contested. Select a mark to see its source in the companion. Words with a dotted underline open a short definition.</p>
+  <p>Five marks beside a statement tell you what kind of claim it is. <button class="ev" data-ev="D" data-ref="">D</button> <b>Documented</b>: a primary source records it, which shows that it was said, not that it was true. <button class="ev" data-ev="R" data-ref="">R</button> <b>Research</b>: supported by identifiable scientific research. <button class="ev" data-ev="T" data-ref="">T</button> <b>Tradition</b>: handed down, not recorded at the time. <button class="ev" data-ev="I" data-ref="">I</button> <b>Interpretation</b>: a historian's or practitioner's reading. <button class="ev" data-ev="C" data-ref="">C</button> <b>Contested</b>: the evidence is disputed or incomplete. Select a mark to see its source. Words with a dotted underline open a short definition.</p>
   <div class="sentinel" data-for="objectives"></div>
 </section>
 
@@ -634,24 +658,20 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
   <h2 class="st" id="h-lec">From a footnote to a principle</h2>
   <div class="video" role="img" aria-label="Placeholder for the filmed lecture">
     <div><div class="play" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 22 24"><path d="M3 2l17 10L3 22z" fill="none" stroke="#d8bd84" stroke-width="1.6"/></svg></div>
-    <p>The filmed lecture, given by the Founder, will appear here.</p>
-    <small>Not yet recorded · about 20 minutes · transcript and captions to follow</small></div>
+    <p>The filmed lecture is in production.</p>
+    <small>About 20 minutes · with captions and transcript · the written lecture below is complete</small></div>
   </div>
-  <p class="ed">The written lecture below is the authoritative text. The film will follow its structure, and will not repeat the letter.</p>
+  <p class="ed">The written lecture is the authoritative text. The film follows its structure.</p>
 
   <h3 id="p1"><span class="num">I</span>The bark</h3>
   <p>By the time Hahnemann sat down to translate Cullen, Peruvian bark had been part of European medicine for about a century and a half. Jesuit missionaries in the Viceroyalty of Peru learned of the bark of a highland tree and sent it to Europe, where it was in use against intermittent fevers by the 1630s and 1640s <button class="ev" data-ev="D" data-ref="11">D</button>. It was known as Jesuits' bark, Peruvian bark, or simply "the bark".</p>
   <p>A well-known story holds that the Countess of Chinchón, wife of the Viceroy, was cured of a fever by it in Lima, and carried it back to Spain <button class="ev" data-ev="T" data-ref="10">T</button>. The story was first printed some thirty years after the events it describes, and historians who have examined the Viceroy's own records have found it difficult to sustain <button class="ev" data-ev="C" data-ref="10">C</button>. It survives in the plant's name. When Linnaeus named the genus in 1742 he called it <i>Cinchona</i> after the Countess, misspelling her title <button class="ev" data-ev="D" data-ref="11">D</button>.</p>
   <p><span class="term" role="button" tabindex="0" data-term="intermittent">Intermittent fever</span> (in German, <i>Wechselfieber</i>) was the period's name for illnesses marked by recurring <span class="term" role="button" tabindex="0" data-term="paroxysm">paroxysms</span> of chill, heat and sweating at regular intervals. Most of what physicians described under that name we would now call malaria, though the old category was broader than the modern diagnosis <button class="ev" data-ev="I" data-ref="14">I</button>. In 1712 Francesco Torti of Modena set out which fevers yielded to the bark and which did not. Through such work cinchona became one of the few eighteenth-century remedies whose usefulness against a particular kind of illness was widely accepted <button class="ev" data-ev="D" data-ref="11">D</button>. What was not agreed was why it worked.</p>
 
-  <p class="now"><span>Now</span>A remedy can work for generations before anyone knows why. Using something and understanding it are separate achievements, and most of medicine's history happens in the gap between them.</p>
-
   <h3 id="p2"><span class="num">II</span>Cullen's explanation</h3>
   <p>William Cullen (1710–1790) was among the most influential teachers of medicine in Europe. His <i>Treatise of the Materia Medica</i> was published in Edinburgh in 1789, and Hahnemann's German translation appeared in Leipzig the following year <button class="ev" data-ev="D" data-ref="1">D</button> <button class="ev" data-ev="D" data-ref="2">D</button>. Cullen accounted for the action of the bark by its bitter and <span class="term" role="button" tabindex="0" data-term="astringent">astringent</span> qualities. These, he held, strengthened the stomach and, through it, the <span class="term" role="button" tabindex="0" data-term="tone">tone</span> of the whole body, so that the body could resist the returning fever <button class="ev" data-ev="D" data-ref="1">D</button>.</p>
-  <p>Hahnemann did not accept this. In a note to his translation he objected that there were substances more bitter and more astringent than the bark, and that these did not cure intermittent fever <button class="ev" data-ev="D" data-ref="2">D</button>. If bitterness and astringency were the cause, the stronger agents should have been the better remedies, and they were not. Cullen's explanation therefore failed to account for what physicians actually saw.</p>
+  <p>Hahnemann did not accept this. In a note to his translation he objected that one could combine the strongest bitters and the strongest astringents into a compound with far more of both qualities than the bark, “and yet never in eternity” would a remedy for fever come of it <button class="ev" data-ev="D" data-ref="2">D</button>. If bitterness and astringency were the cause, the stronger compound should have been the better remedy. Cullen's explanation therefore failed to account for what physicians actually saw.</p>
   <p>Notice the form of the objection. Hahnemann did not dispute that the bark cured fevers; he disputed the reason offered for it, and so a better explanation was needed. He then did something unusual for a translator: he tested the substance on himself.</p>
-
-  <p class="now"><span>Now</span>A confident explanation that fits a whole system is the hardest kind to question. Hahnemann's move was to test what the explanation predicts rather than admire how well it fits. That move works on any theory you meet.</p>
 
   <h3 id="p3"><span class="num">III</span>The experiment</h3>
   <p>His account, in the same note, is brief <button class="ev" data-ev="D" data-ref="2">D</button>. He took good bark, four drams twice a day, for several days. He then describes a sequence of effects. His feet and fingertips grew cold; he became languid and drowsy. His heart began to pound, and his pulse became hard and quick. He felt an intolerable anxiety and a trembling, and a prostration through all his limbs; then a throbbing in the head, redness of the cheeks, and thirst.</p>
@@ -661,28 +681,27 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
   <p><b>The phrase "usual to me".</b> The words <i>mir … gewöhnlichen</i> have been read as a sign that Hahnemann had himself suffered intermittent fever, perhaps during his time in Transylvania between 1777 and 1779, where it was common <button class="ev" data-ev="I" data-ref="9">I</button>. If so, he was comparing his sensations with the memory of his own illness. That helps explain his confidence in the comparison, and it also complicates it.</p>
   <p><b>The design.</b> One person, who knew what he had taken and what he expected, recorded his own sensations. There was no comparison, no concealment of the substance, and no independent observer. These are not faults peculiar to Hahnemann: few experiments of the period met such standards. But they bear directly on how much this one can show.</p>
 
-  <p class="now"><span>Now</span>Every “I tried it for a week” post is a footnote of 1790: one person, knowing what they took, reporting what they felt. Worth reading. Not yet worth believing.</p>
+  <p class="now"><span>In our time</span>The structure of Hahnemann's record, one person who knows what was taken and what might follow, reporting their own sensations, is the structure of most personal health testimony today. It deserves attention as a starting point, and caution as a conclusion.</p>
 
   <h3 id="p4"><span class="num">IV</span>From observation to principle</h3>
-  <p>From his experience Hahnemann drew an inference: that the bark cures intermittent fever because it can produce, in a healthy person, a state similar to it <button class="ev" data-ev="I" data-ref="8">I</button>. The inference went well beyond the observation, and he knew it would need more than one case. Over the following years he tested other substances in the same way, and gathered reports of poisonings and overdoses from the medical literature.</p>
+  <p>The idea was already forming as he wrote. In the same note, just before describing his experiment, he remarks that substances which excite a kind of fever (very strong coffee, pepper, arnica, the St Ignatius bean, arsenic) “extinguish the types of intermittent fever” <button class="ev" data-ev="D" data-ref="2">D</button>. From the bark experiment he drew the inference that the bark cures intermittent fever because it can produce, in a healthy person, a state similar to it <button class="ev" data-ev="I" data-ref="8">I</button>. The inference went well beyond the observation, and he knew it would need more than one case. Over the following years he tested other substances in the same way, and gathered reports of poisonings and overdoses from the medical literature.</p>
   <p>In 1796 he published the result as a general proposal in Christoph Wilhelm Hufeland's <i>Journal der practischen Arzneykunde</i>, the "Essay on a New Principle for Ascertaining the Curative Powers of Drugs" <button class="ev" data-ev="D" data-ref="3">D</button>. Its central sentence advises the physician to give, in the disease to be cured, the medicine able to excite another, artificial disease as similar to it as possible: <i>similia similibus</i>, likes by likes. The fuller formula, <span class="term" role="button" tabindex="0" data-term="similia"><i>similia similibus curentur</i></span>, "let likes be cured by likes", became the motto of the method.</p>
-  <p>Hahnemann was not the first to suggest that like might cure like. A treatise in the Hippocratic collection, <i>Places in Man</i>, observes that disease may be produced through the like, and cured through the application of the like <button class="ev" data-ev="D" data-ref="15">D</button>. Paracelsus wrote in a similar vein in the sixteenth century. What Hahnemann added was a method: the systematic testing of single substances on healthy people, and the use of the resulting records to choose a remedy <button class="ev" data-ev="I" data-ref="9">I</button>.</p>
+  <p>Hahnemann was not the first to suggest that like might cure like. A treatise in the Hippocratic collection, <i>Places in Man</i>, observes that disease may be produced through the like, and cured through the application of the like <button class="ev" data-ev="D" data-ref="16">D</button>. Paracelsus wrote in a similar vein in the sixteenth century. What Hahnemann added was a method: the systematic testing of single substances on healthy people, and the use of the resulting records to choose a remedy <button class="ev" data-ev="I" data-ref="9">I</button>.</p>
   <p>The method received its first full statement in the <span class="term" role="button" tabindex="0" data-term="organon"><i>Organon der rationellen Heilkunde</i></span>, published at Dresden in 1810 <button class="ev" data-ev="D" data-ref="4">D</button>. Hahnemann revised it through five editions in his lifetime. A sixth, completed in 1842, was not published until 1921. Between 1811 and 1821 he published the <i>Reine Arzneimittellehre</i>, or <i>Materia Medica Pura</i>: six volumes of symptoms recorded in such tests, which came to be called <span class="term" role="button" tabindex="0" data-term="proving">provings</span> <button class="ev" data-ev="D" data-ref="5">D</button>. The note of 1790 stands at the beginning of thirty years of work.</p>
-
-  <p class="now"><span>Now</span>The leap from one striking experience to a rule is where most good ideas begin, and most mistakes too. What separates them is what you do next. Hahnemann's answer was to test more substances, systematically.</p>
 
   <h3 id="p5"><span class="num">V</span>Proving and controlled trial</h3>
   <p>A proving, as Hahnemann conceived it, is the administration of a substance to healthy persons, who record in detail every change they notice. The records of many provers together form the substance's picture in the <span class="term" role="button" tabindex="0" data-term="materia">materia medica</span> <button class="ev" data-ev="D" data-ref="4">D</button>. For its time it was a deliberate attempt to put observation in the place of speculation, and Hahnemann insisted on careful and repeated recording.</p>
   <p>A modern <span class="term" role="button" tabindex="0" data-term="rct">controlled trial</span> asks a different question in a different way. It compares a group receiving a substance with a group receiving an indistinguishable <span class="term" role="button" tabindex="0" data-term="placebo">placebo</span>, assigns people to the groups at random, and keeps participants and observers unaware of who received what. These features exist to separate the effect of the substance from expectation, suggestion, chance, and the ordinary variation in how people feel from day to day. A proving records what follows the taking of a substance; a controlled trial is designed to test whether the substance caused it <button class="ev" data-ev="I" data-ref="">I</button>. The Study Laboratory asks you to work through these differences in detail.</p>
 
-  <p class="now"><span>Now</span>A proving asks “what happens?”. A trial asks “did this cause it?”. Keep the two questions apart, and much of today's health news sorts itself out.</p>
+  <p class="now"><span>In our time</span>The distinction between recording what follows a substance and testing whether the substance caused it remains the most useful question a reader can bring to a modern health claim.</p>
 
   <h3 id="p6"><span class="num">VI</span>What later investigation showed</h3>
-  <p>Others soon tried Hahnemann's experiment. In the 1820s the Leipzig physician J. C. G. Jörg and his students took cinchona and other substances themselves, and did not observe the fever-like effects Hahnemann described. Later attempts, including a self-experiment published in 1997, have not reproduced them either <button class="ev" data-ev="C" data-ref="8">C</button>. Some writers have suggested that Hahnemann was hypersensitive to the bark, which would account for a reaction others did not share <button class="ev" data-ev="I" data-ref="">I</button>. We cannot now know. We can say that the experiment has not been successfully repeated.</p>
-  <p>Meanwhile, chemistry and medicine answered the question that had started the matter: why the bark worked. In 1820 the Paris pharmacists Pierre-Joseph Pelletier and Joseph-Bienaimé Caventou isolated <span class="term" role="button" tabindex="0" data-term="quinine">quinine</span> from cinchona bark <button class="ev" data-ev="D" data-ref="12">D</button>. In 1880 Alphonse Laveran, an army physician at Constantine in Algeria, saw the malaria parasite in the blood of his patients <button class="ev" data-ev="D" data-ref="13">D</button>. Later work showed that quinine acts against the parasite in the blood <button class="ev" data-ev="D" data-ref="14">D</button>. The bark's effect in malaria comes from a specific substance acting on the cause of the disease. This is a different explanation both from Cullen's tonic and from Hahnemann's similarity.</p>
+  <p>Hahnemann's method soon met informed criticism, some of it from physicians who adopted his idea of testing medicines on the healthy. In 1825 the Leipzig professor Johann Christian Gottfried Jörg published the first volume of trials he and his students had made on themselves. He objected that Hahnemann merged the symptoms of many provers into “a general disease that never exists in nature”, and he reported each person's results separately, including doses that produced no effect <button class="ev" data-ev="D" data-ref="15">D</button>. His records show the same preparation acting quite differently on different people <button class="ev" data-ev="D" data-ref="15">D</button>.</p>
+  <p>As for the cinchona experiment itself, we have found no documented repetition that confirmed Hahnemann's account. Secondary sources report attempts that failed; the original reports are still to be traced <button class="ev" data-ev="C" data-ref="8">C</button>. Some writers suggest that Hahnemann was unusually sensitive to the bark, which would explain a reaction others did not share <button class="ev" data-ev="I" data-ref="">I</button>. We cannot now know.</p>
+  <p>Meanwhile, chemistry and medicine answered the question that had started the matter: why the bark worked. In 1820 the Paris pharmacists Pierre-Joseph Pelletier and Joseph-Bienaimé Caventou isolated <span class="term" role="button" tabindex="0" data-term="quinine">quinine</span> from cinchona bark <button class="ev" data-ev="D" data-ref="12">D</button>. In 1880 Alphonse Laveran, an army physician at Constantine in Algeria, saw the malaria parasite in the blood of his patients <button class="ev" data-ev="D" data-ref="13">D</button>. Later work showed that quinine acts against the parasite in the blood <button class="ev" data-ev="R" data-ref="14">R</button>. The bark's effect in malaria comes from a specific substance acting on the cause of the disease. This is a different explanation both from Cullen's tonic and from Hahnemann's similarity.</p>
   <p>This does not settle every question about homeopathy; later lessons take those up on their own terms. It does show, within the history itself, the difference between an observation, a theory offered to explain it, and a mechanism established by later evidence.</p>
 
-  <p class="now"><span>Now</span>The bark worked, and both explanations of it were wrong. Being right about what works and being right about why are separate achievements, and the second usually takes longer.</p>
+  <p class="now"><span>In our time</span>The bark worked long before anyone could say why, and both early explanations proved mistaken. Knowing that a remedy works and knowing how it works are separate achievements; the second usually takes longer.</p>
 
   <h3 id="p7"><span class="num">VII</span>What the experiment did and did not establish</h3>
   <div class="twocol">
@@ -722,31 +741,32 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
 
   <div class="doc" data-doc="footnote"><button aria-expanded="false"><span class="yr">1790</span><span class="dt">Hahnemann's footnote<small>Note to his translation of Cullen, <i>Abhandlung über die Materia medica</i>, Leipzig, vol. 2</small></span><span class="chev" aria-hidden="true">›</span></button>
     <div class="body" hidden>
-      <dl class="prov"><dt>Source</dt><dd>Cullen 1790, trans. Hahnemann, vol. 2, p. 108 ff. [2]; discussed in Bayr 1989 [8]</dd><dt>Form here</dt><dd>German transcription; translation by the Academy</dd><dt>Status</dt><dd>Checked against the 1790 print: Bavarian State Library copy (M.med. 226-2), vol. 2, pp. 108–109. <a href="https://www.digitale-sammlungen.de/en/view/bsb10286181?page=123" target="_blank" rel="noopener">See the page in the library's viewer</a>. Text public domain; the library's scan is for non-commercial use only, so it is linked, not reproduced.</dd></dl>
+      <dl class="prov"><dt>Source</dt><dd>Cullen 1790, trans. Hahnemann, vol. 2, p. 108 ff. [2]; discussed in Bayr 1989 [8]</dd><dt>Form here</dt><dd>German transcription; translation by the Academy</dd><dt>Status</dt><dd>Checked against the 1790 print: Bavarian State Library copy (M.med. 226-2), vol. 2, pp. 108–109. <a href="https://www.digitale-sammlungen.de/en/view/bsb10286181?page=123" target="_blank" rel="noopener">See the page in the library's viewer</a>. Text public domain; the library's scan is for non-commercial use only, so it is linked, not reproduced. The print reads “Fieberschander”, evidently a misprint; given here as “Fieberschauder”.</dd></dl>
       <p><b>What to look for</b></p>
-      <ul class="look"><li>The dose and the duration, and how exactly they are stated.</li><li>The order in which the symptoms are said to appear.</li><li>Any word that limits or qualifies the claim.</li><li>Any word that tells you about the writer's own past.</li></ul>
+      <ul class="look"><li>The argument against Cullen that opens the note.</li><li>The dose and the duration, and how exactly they are stated.</li><li>The order in which the symptoms are said to appear.</li><li>Any word that limits or qualifies the claim.</li><li>Any word that tells you about the writer's own past.</li></ul>
       <p style="font-size:16px;color:var(--muted)">Select a highlighted phrase for a note on it.</p>
       <div class="de" lang="de" id="fnDE">
-        <span class="ann" role="button" tabindex="0" data-ann="dose" aria-expanded="false">Ich nahm des Versuchs halber etliche Tage zweimahl täglich jedesmahl vier Quentchen gute China ein;</span> die Füse, die Fingerspitzen u.s.w. wurden mir erst kalt, ich ward matt und schläfrig, dann fing mir das Herz an zu klopfen, mein Puls ward hart und geschwind; eine unleidliche Aengstlichkeit, ein Zittern (aber ohne Schauder), eine Abgeschlagenheit durch alle Glieder; dann Klopfen im Kopfe, Röthe der Wangen, Durst, kurz <span class="ann" role="button" tabindex="0" data-ann="usual" aria-expanded="false">alle mir sonst beim Wechselfieber gewöhnlichen Symptomen</span> erschienen nach einander, <span class="ann" role="button" tabindex="0" data-ann="without" aria-expanded="false">doch ohne eigentlichen Fieberschauder.</span> … <span class="ann" role="button" tabindex="0" data-ann="repeat" aria-expanded="false">Dieser Paroxysm dauerte zwei bis drei Stunden jedesmahl, und erneuerte sich, wenn ich diese Gabe wiederholte, sonst nicht.</span> <span class="ann" role="button" tabindex="0" data-ann="stop" aria-expanded="false">Ich hörte auf, und ich war gesund.</span>
+        <span class="ann" role="button" tabindex="0" data-ann="compound" aria-expanded="false">Man kann durch Vereinigung der stärksten bittern und der stärksten adstringirenden Substanzen eine Zusammensetzung bekommen, welche in kleinerer Gabe weit mehr von beiden Eigenschaften besitzt, als die Rinde hat, und doch wird in Ewigkeit kein Fieberspecifikum aus einer solchen Zusammensetzung.</span> Dies hätte der Verf. beantworten sollen. Dies uns zur Erklärung ihrer Wirkung noch fehlende Principium der Rinde wird wohl so leicht nicht ausfindig gemacht werden. Man bedenke jedoch folgendes. <span class="ann" role="button" tabindex="0" data-ann="fevers" aria-expanded="false">Substanzen, welche eine Art von Fieber erregen (sehr starker Kaffee, Pfeffer, Wolferlei, Ignazbohne, Arsenik) löschen die Typen des Wechselfiebers aus.</span> — <span class="ann" role="button" tabindex="0" data-ann="dose" aria-expanded="false">Ich nahm des Versuchs halber etliche Tage zweimahl täglich jedesmahl vier Quentchen gute China ein;</span> die Füse, die Fingerspitzen u. s. w. wurden mir erst kalt, ich ward matt und schläfrig, dann fing mir das Herz an zu klopfen, mein Puls ward hart und geschwind; eine unleidliche Aengstlichkeit, ein Zittern (aber ohne Schauder), eine Abgeschlagenheit durch alle Glieder; dann Klopfen im Kopfe, Röthe der Wangen, Durst, kurz <span class="ann" role="button" tabindex="0" data-ann="usual" aria-expanded="false">alle mir sonst beim Wechselfieber gewöhnlichen Symptomen</span> erschienen nach einander, <span class="ann" role="button" tabindex="0" data-ann="without" aria-expanded="false">doch ohne eigentlichen Fieberschauder.</span> Mit kurzem: auch die mir bei Wechselfiebern gewöhnlichen besonders charakterischen Symptomen, die Stumpfheit der Sinne, die Art von Steifigkeit in allen Gelenken, besonders aber die taube widrige Empfindung, welche in dem Periostium über allen Knochen des ganzen Körpers ihren Sitz zu haben scheint — alle erschienen. <span class="ann" role="button" tabindex="0" data-ann="repeat" aria-expanded="false">Dieser Paroxysm dauerte zwei bis drei Stunden jedesmahl, und erneuerte sich, wenn ich diese Gabe wiederholte, sonst nicht.</span> <span class="ann" role="button" tabindex="0" data-ann="stop" aria-expanded="false">Ich hörte auf, und ich war gesund.</span> <span class="ann" role="button" tabindex="0" data-ann="sig" aria-expanded="false">Anm. d. Ueb.</span>
       </div>
       <div id="annNote" class="annnote" hidden aria-live="polite"></div>
       <p><b>Translation</b></p>
-      <div class="en"><p>For the sake of the experiment I took, for several days, four drams of good bark twice daily. First my feet and fingertips grew cold; I became languid and drowsy; then my heart began to pound, and my pulse became hard and quick. There followed an intolerable anxiety, a trembling (but without shivering), and a prostration through all my limbs; then a throbbing in the head, redness of the cheeks, thirst. In short, all the symptoms otherwise usual to me in intermittent fever appeared one after another, yet without the true febrile shivering. … This paroxysm lasted two to three hours each time, and returned when I repeated the dose, and not otherwise. I stopped, and was well.</p></div>
-      <p><b>Commentary.</b> The passage is a careful record by the standards of its time: dose, frequency, sequence, duration, and the relation between dose and effect are all stated. It is also a record by one person, of his own sensations, with expectations already formed. Notice that Hahnemann's own qualifications ("but without shivering", "without the true febrile shivering") are stronger than the way the experiment is often retold.</p>
+      <div class="en"><p>One can obtain, by combining the strongest bitter and the strongest astringent substances, a compound which in a smaller dose has far more of both qualities than the bark; and yet never in eternity will a specific for fever come of such a compound. This the author ought to have answered. The principle of the bark that we still lack to explain its action will not easily be found. But consider the following. Substances which excite a kind of fever (very strong coffee, pepper, arnica, St Ignatius bean, arsenic) extinguish the types of intermittent fever. — For the sake of the experiment I took, for several days, twice daily, four drams of good bark each time. First my feet, fingertips and so on grew cold; I became languid and drowsy; then my heart began to pound, and my pulse became hard and quick; an intolerable anxiety, a trembling (but without shivering), a prostration through all my limbs; then a throbbing in the head, redness of the cheeks, thirst: in short, all the symptoms otherwise usual to me in intermittent fever appeared one after another, yet without the true febrile shivering. Briefly: even the symptoms especially characteristic of intermittent fevers for me, the dullness of the senses, a kind of stiffness in all the joints, but above all the numb, disagreeable sensation that seems to sit in the periosteum over every bone of the body, all appeared. This paroxysm lasted two to three hours each time, and returned when I repeated the dose, and not otherwise. I stopped, and was well. <i>(Translator's note.)</i></p></div>
+      <p><b>Commentary.</b> The passage is a careful record by the standards of its time: dose, frequency, sequence, duration, and the relation between dose and effect are all stated. It is also a record by one person, of his own sensations, with expectations already formed. Notice that Hahnemann's own qualifications ("but without shivering", "without the true febrile shivering") are stronger than the way the experiment is often retold. Two pages later, in a further note, he goes a step further: had Cullen suspected in the bark "a power to excite an artificial antagonistic fever", he would not have held so firmly to his explanation (vol. 2, p. 110).</p>
     </div></div>
 
   <div class="doc" data-doc="essay"><button aria-expanded="false"><span class="yr">1796</span><span class="dt">The essay on a new principle<small>Hufeland's <i>Journal der practischen Arzneykunde</i>, vol. 2</small></span><span class="chev" aria-hidden="true">›</span></button>
     <div class="body" hidden>
-      <dl class="prov"><dt>Source</dt><dd>Hahnemann 1796 [3]; English in Dudgeon 1851 [6]</dd><dt>Form here</dt><dd>The central proposition, in the Academy's translation</dd><dt>Status</dt><dd>Title confirmed; sentence to be collated with the 1796 print. Public domain.</dd></dl>
+      <dl class="prov"><dt>Source</dt><dd>Hahnemann 1796 [3], vol. 2, p. 433. <a href="https://www.digitale-sammlungen.de/en/view/bsb10087140?page=449" target="_blank" rel="noopener">See the page</a>. English also in Dudgeon 1851 [6]</dd><dt>Form here</dt><dd>German text and the Academy's translation</dd><dt>Status</dt><dd>Checked against the 1796 print (Bavarian State Library, Med.g. 602 v-2). Public domain.</dd></dl>
       <p><b>What to look for</b></p>
-      <ul class="look"><li>How the observation of 1790 has become a rule.</li><li>The word "artificial", and what it implies about medicines.</li></ul>
-      <blockquote>Every effective medicine excites in the human body a kind of disease of its own … One should apply, in the disease to be cured, the medicine that is able to excite another artificial disease, as similar as possible, and the former will be cured: <i>similia similibus</i>.<cite>Hahnemann, "Versuch über ein neues Princip …", 1796. ANW translation; to be collated.</cite></blockquote>
-      <p><b>Commentary.</b> Six years after the footnote, a single experience has become a general proposal. Hahnemann presents it as a principle for discovering the powers of medicines, to be tested on many substances. This is the point at which a historian can say the homeopathic programme begins. Hahnemann is careful here, too: his early essay often speaks of chronic diseases and of what experience must still decide.</p>
+      <ul class="look"><li>How the observation of 1790 has become a rule.</li><li>The word “artificial”, and what it implies about medicines.</li><li>Which kind of disease the rule is first proposed for.</li></ul>
+      <p class="de" lang="de" style="margin-bottom:6px">Jedes wirksame Arzneimittel erregt im menschlichen Körper eine Art von eigner Krankheit, eine desto eigenthümlichere, ausgezeichnetere und heftigere Krankheit, je wirksamer die Arznei ist. Man ahme der Natur nach, welche zuweilen eine chronische Krankheit durch eine andre hinzukommende heilt, und wende in der zu heilenden (vorzüglich chronischen) Krankheit dasjenige Arzneimittel an, welches eine andre, möglichst ähnliche, künstliche Krankheit zu erregen im Stande ist, und jene wird geheilet werden; Similia similibus.</p>
+      <blockquote>Every effective medicine excites in the human body a kind of disease of its own, a disease the more peculiar, marked and violent, the more effective the medicine. Let us imitate nature, which sometimes cures a chronic disease by another that supervenes, and apply in the disease to be cured (above all a chronic one) the medicine able to excite another artificial disease, as similar as possible; and the former will be cured. <i>Similia similibus.</i><cite>Hahnemann, “Versuch über ein neues Princip …”, 1796, p. 433. ANW translation.</cite></blockquote>
+      <p><b>Commentary.</b> Six years after the footnote, a single experience has become a general proposal. Hahnemann presents it as a principle for discovering the powers of medicines, to be tested on many substances. This is the point at which a historian can say the homeopathic programme begins. Notice the qualification in brackets: the rule is proposed first for chronic disease. In a footnote on the previous page Hahnemann says he is setting aside remedies for acute illness altogether.</p>
     </div></div>
 
   <div class="doc" data-doc="hippocrates"><button aria-expanded="false"><span class="yr">c. 400 BC</span><span class="dt">A precedent in the Hippocratic collection<small><i>Places in Man</i>, chapter 42</small></span><span class="chev" aria-hidden="true">›</span></button>
     <div class="body" hidden>
-      <dl class="prov"><dt>Source</dt><dd>Hippocrates, <i>Places in Man</i> 42, Loeb vol. VIII [15]</dd><dt>Form here</dt><dd>Paraphrase (the Loeb translation is in copyright)</dd><dt>Status</dt><dd>Wording to be checked against the Greek and a licensed translation</dd></dl>
+      <dl class="prov"><dt>Source</dt><dd>Hippocrates, <i>Places in Man</i> 42, Loeb vol. VIII [16]</dd><dt>Form here</dt><dd>Paraphrase (the Loeb translation is in copyright)</dd><dt>Status</dt><dd>Paraphrase; to be checked by a classicist against the Greek (Littré's edition is in the public domain)</dd></dl>
       <p>The author observes that disease can be produced through the like, and that through the application of the like it can be cured. As an example, he notes that the same thing can both cause and relieve a strangury (painful, difficult urination).</p>
       <p><b>Commentary.</b> Homeopathic writers often cite this passage as an ancestor of the principle. It is a genuine precedent, but a brief one. The same text also recommends cure by opposites, and it contains nothing like a proving. Compare the Hippocratic remark with the essay of 1796 and ask what is new in the later text.</p>
     </div></div>
@@ -763,7 +783,7 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
       <div class="portrait" style="margin-top:16px"><img data-img="hahnemann" alt="Woodcut portrait of Samuel Hahnemann in old age: bald crown, curled white hair at the sides, high collar and dark coat; captioned in black-letter type “Samuel Christian Friedrich Hahnemann”." width="623" height="692" loading="lazy">
       <div><dl class="prov" style="margin-top:0"><dt>Source</dt><dd><i>Světozor</i> (Prague), 1835, no. 45, digitised by the Czech Academy of Sciences; via Wikimedia Commons, “Samuel Hahnemann 1835.jpg”</dd><dt>Artist</dt><dd>Unknown</dd><dt>Licence</dt><dd>Public domain</dd><dt>File</dt><dd>623 × 692 px, unaltered; show-through from the reverse page is visible</dd></dl>
       <p style="font-size:17px;margin:0">Made when Hahnemann was about eighty and about to move to Paris, two years after the fifth edition of the <i>Organon</i>. Popular magazines across Europe printed such portraits: by the 1830s homeopathy was a subject of general interest, well beyond medical circles. This is how the public of the time saw him, not how he looked in 1790, when he was thirty-five.</p></div></div>
-      <p class="ed">The title page of Hahnemann&#39;s 1790 translation of Cullen has not yet been found in a public-domain digitisation. It will be added, with its provenance, when a scan is located (the Bavarian State Library&#39;s digital collections are the next place to look).</p>
+      <p class="ed">The 1790 translation itself can be read at the Bavarian State Library: <a href="https://www.digitale-sammlungen.de/en/view/bsb10286180" target="_blank" rel="noopener">volume 1</a> and <a href="https://www.digitale-sammlungen.de/en/view/bsb10286181" target="_blank" rel="noopener">volume 2</a>.</p>
     </div></div>
   <div class="sentinel" data-for="archives"></div>
 </section>
@@ -810,7 +830,7 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
   <div class="casecard">
     <p class="kicker">Case 1 · about 10 minutes</p>
     <h3>Three readers of one footnote</h3>
-    <div class="remind"><b>Quick reminder</b>The footnote is Hahnemann's note of 1790. He took cinchona bark for several days and recorded fever-like symptoms, “yet without the true febrile shivering”. Later investigators could not reproduce the effect. <button class="linkbtn" data-go="archives">Reread it in the Archives</button></div>
+    <div class="remind"><b>Quick reminder</b>The footnote is Hahnemann's note of 1790. He took cinchona bark for several days and recorded fever-like symptoms, “yet without the true febrile shivering”. No documented repetition has confirmed it. <button class="linkbtn" data-go="archives">Reread it in the Archives</button></div>
     <ol class="steps">
       <li><b>Match.</b> Three people read the same footnote. Under each, tap the evidence that person leans on, then check.</li>
       <li><b>Write.</b> Add your own reading in a sentence or two.</li>
@@ -866,6 +886,7 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
   <div id="exam"></div>
 </section>
 
+      <div class="req" id="req" hidden aria-live="polite"></div>
       <nav class="pager" aria-label="Previous and next section" id="pager"></nav>
     </div>
   </main>
@@ -896,10 +917,11 @@ details.rv summary:hover{background:rgba(143,111,51,.05)}
     <div class="tp" role="tabpanel" id="tp-sources" aria-labelledby="tab-sources" hidden>
       <h3>Evidence marks</h3>
       <div class="legend">
-        <div><span class="ev" data-ev="D">D</span><span><b>Documented.</b> Stated in a primary source we can cite.</span></div>
+        <div><span class="ev" data-ev="D">D</span><span><b>Documented.</b> A primary source records it. That shows it was said, not that it was true.</span></div>
+        <div><span class="ev" data-ev="R">R</span><span><b>Research.</b> Supported by identifiable scientific research.</span></div>
         <div><span class="ev" data-ev="T">T</span><span><b>Tradition holds.</b> Handed down, but not recorded at the time.</span></div>
         <div><span class="ev" data-ev="I">I</span><span><b>Interpretation.</b> A historian's or practitioner's reading.</span></div>
-        <div><span class="ev" data-ev="C">C</span><span><b>Contested.</b> The evidence is disputed.</span></div>
+        <div><span class="ev" data-ev="C">C</span><span><b>Contested.</b> The evidence is disputed or incomplete.</span></div>
       </div>
       <h3>References</h3>
       <ol class="refs" id="refs"></ol>
@@ -973,8 +995,8 @@ const LESSONS = [
 const REFS = [
   null,
   {t:"Cullen, W. <i>A Treatise of the Materia Medica</i>. 2 vols. Edinburgh, 1789.", s:"Primary · public domain"},
-  {t:"Cullen, W. <i>Abhandlung über die Materia medica</i>. Trans. and annotated by S. Hahnemann. 2 vols. Leipzig, 1790.", s:"Primary · footnote to be collated"},
-  {t:"Hahnemann, S. “Versuch über ein neues Princip zur Auffindung der Heilkräfte der Arzneysubstanzen, nebst einigen Blicken auf die bisherigen.” <i>Journal der practischen Arzneykunde</i> 2 (1796).", s:"Primary · title confirmed"},
+  {t:"Cullen, W. <i>Abhandlung über die Materia medika</i>. Trans. and annotated by S. Hahnemann. 2 vols. Leipzig: Schwickert, 1790. Bavarian State Library, M.med. 226.", s:"Primary · verified, vol. 2, pp. 108–110"},
+  {t:"Hahnemann, S. “Versuch über ein neues Princip zur Auffindung der Heilkräfte der Arzneysubstanzen, nebst einigen Blicken auf die bisherigen.” <i>Journal der practischen Arzneykunde</i> 2 (1796): 391–439, 465–561.", s:"Primary · verified, p. 433"},
   {t:"Hahnemann, S. <i>Organon der rationellen Heilkunde</i>. Dresden, 1810.", s:"Primary"},
   {t:"Hahnemann, S. <i>Reine Arzneimittellehre</i>. 6 vols. Dresden, 1811–1821.", s:"Primary"},
   {t:"Dudgeon, R. E., trans. <i>The Lesser Writings of Samuel Hahnemann</i>. London, 1851.", s:"Translation · public domain"},
@@ -986,6 +1008,7 @@ const REFS = [
   {t:"Pelletier, P. J., and J. B. Caventou. “Recherches chimiques sur les quinquinas.” <i>Annales de chimie et de physique</i> 15 (1820).", s:"Primary"},
   {t:"Laveran, A. “Note sur un nouveau parasite trouvé dans le sang de plusieurs malades atteints de fièvre palustre.” <i>Bull. Mém. Soc. Méd. Hôp. Paris</i> 17 (1880).", s:"Primary"},
   {t:"Achan, J., et al. “Quinine, an old anti-malarial drug in a modern world.” <i>Malaria Journal</i> 10 (2011): 144.", s:"Modern review"},
+  {t:"Jörg, J. C. G. <i>Materialien zu einer künftigen Heilmittellehre durch Versuche der Arzneyen an gesunden Menschen gewonnen</i>, vol. 1. Leipzig: Cnobloch, 1825.", s:"Primary · verified, pp. IV–V"},
   {t:"Hippocrates. <i>Places in Man</i> 42. In <i>Hippocrates</i> VIII, trans. P. Potter. Loeb, 1995.", s:"Primary (translation in copyright)"},
 ];
 
@@ -1007,11 +1030,11 @@ const VOCAB = {
 const PRINTED = {
   letter:["The Professor's Letter sets the question for the lesson. Read it again after the Examination."],
   objectives:["Objectives II and V are the heart of the lesson."],
-  lecture:["The experiment is studied here as history, not repeated.","Torti's book of 1712 is the first careful study of which fevers the bark cured.","Hahnemann was 35 in 1790.","Hufeland, the journal's editor, was among the most respected physicians in Germany, though not a homeopath."],
+  lecture:["The experiment is studied here as history, not to be repeated.","Torti's book of 1712 is the first careful study of which fevers the bark cured.","Hahnemann was 35 in 1790.","Hufeland, the journal's editor, was among the most respected physicians in Germany, though not a homeopath."],
   archives:["Read the German aloud, even if you have no German. The rhythm of the list is part of the record."],
   laboratory:["Getting a practice answer wrong costs nothing. Read the explanation."],
   seminar:["A good seminar answer names the evidence each position uses."],
-  examination:["The examination draws nine questions from a larger pool. A retake gives you a different paper."],
+  examination:["Every paper covers all five objectives. A retake gives you a different paper."],
 };
 
 const TIMELINE = [
@@ -1030,6 +1053,9 @@ const TIMELINE = [
 ];
 
 const ANNOT = {
+  compound:"Hahnemann's argument against Cullen. A compound with more bitterness and astringency than the bark would still not cure fever, so those qualities cannot be the explanation. He adds that Cullen “ought to have answered” this.",
+  fevers:"Written before the experiment is described: the idea that fever-exciting substances extinguish intermittent fever is already here. The experiment then tries it on the bark. (Wolferlei is arnica; the Ignazbohne is the St Ignatius bean.)",
+  sig:"Anm. d. Ueb.: Anmerkung des Uebersetzers, “translator's note”. Hahnemann signs his notes this way throughout the translation.",
   dose:"“For the sake of the experiment I took, for several days, twice daily, each time four drams of good bark.” A Quentchen was an apothecary's dram, roughly 3.6–3.9 g; local standards varied. On this reading each dose was about 15 g of powdered bark. That is a large quantity, and relevant to any explanation of his reaction.",
   usual:"“All the symptoms otherwise usual to me in intermittent fever.” The word mir (to me) has been read as evidence that Hahnemann had suffered intermittent fever himself, perhaps in Transylvania (1777–79). Marked as interpretation: the text implies it, but does not state it.",
   without:"“Yet without the true febrile shivering.” Hahnemann's own qualification. The rigor was the defining sign of the malarial cold stage, and its absence matters for any claim that he reproduced the disease.",
@@ -1054,7 +1080,7 @@ const EXERCISES = {
     {s:"Substances more bitter and astringent than cinchona do not cure intermittent fever.", a:2, w:"Hahnemann used this fact against Cullen's hypothesis. It is evidence because it is brought to bear on an explanation."},
     {s:"The bark works by strengthening the stomach and the tone of the body.", a:1, w:"Cullen's explanation, a hypothesis within his theory of medicine."},
     {s:"The episodes returned when he repeated the dose, and not otherwise.", a:0, w:"Part of Hahnemann's record of his own experience."},
-    {s:"Investigators in the 1820s who took cinchona did not report fever-like symptoms.", a:2, w:"Findings from attempts to repeat the experiment, which bear against the generality of Hahnemann's claim."},
+    {s:"In Jörg's trials (1825), the same preparation affected different volunteers quite differently.", a:2, w:"A finding from deliberate trials, which Jörg used against Hahnemann's practice of merging many provers into one picture."},
     {s:"Hahnemann was hypersensitive to cinchona.", a:1, w:"A proposed explanation of his reaction. It cannot now be tested directly."},
     {s:"In clinical and laboratory studies, quinine acts against the malaria parasite.", a:2, w:"Findings from tests designed to answer the question, which support a mechanism for the bark's action."},
   ]},
@@ -1070,7 +1096,7 @@ const EXERCISES = {
   ]},
   est:{n:4, title:"What did the experiment of 1790 establish?", lede:"Did the record of 1790 <b>establish</b> it, or not?", cats:["Established","Not established"], items:[
     {s:"Hahnemann reported fever-like symptoms after repeated doses of cinchona.", a:0, w:"His printed account establishes that he reported them, though not their cause."},
-    {s:"Cinchona produces intermittent fever in healthy people.", a:1, w:"He did not claim this himself (“without the true febrile shivering”), and others did not reproduce even the symptoms."},
+    {s:"Cinchona produces intermittent fever in healthy people.", a:1, w:"He did not claim this himself (“without the true febrile shivering”), and one person's experience cannot show what happens in people generally."},
     {s:"The true febrile shivering was absent.", a:0, w:"Hahnemann says so, in the same sentence."},
     {s:"The bark cures malaria because it produces similar symptoms.", a:1, w:"This was his inference. The later mechanism, quinine acting on the parasite, points elsewhere."},
     {s:"Cullen's explanation of the bark was weak.", a:1, w:"A trick question: Hahnemann's case against Cullen rested on a separate argument (stronger bitters do not cure), not on the experiment."},
@@ -1083,29 +1109,34 @@ const POOL = [
   {id:"q1", kind:"Recall", q:"Which work was Hahnemann translating when he made his experiment with cinchona?", o:["William Cullen's Treatise of the Materia Medica","William Cullen's First Lines of the Practice of Physic","John Brown's Elements of Medicine","Francesco Torti's Therapeutice specialis"], w:"Hahnemann translated Cullen's Treatise of the Materia Medica (Edinburgh 1789) in 1790. He had also translated other works, and Cullen's First Lines is a plausible confusion."},
   {id:"q2", kind:"Recall", q:"In which year did Hahnemann publish, in Hufeland's Journal, the essay proposing a new principle for finding the curative powers of medicines?", o:["1796","1790","1805","1810"], w:"The essay appeared in 1796. 1790 is the footnote; 1810 is the Organon."},
   {id:"q3", kind:"Conceptual", q:"To what did Cullen chiefly attribute the bark's effect in intermittent fever?", o:["Its bitter and astringent qualities, strengthening the stomach and the tone of the body","Its power to produce a fever similar to the one being treated","A specific action on the cause of the fever","Its power to provoke sweating and so expel the fever"], w:"Cullen's explanation rested on bitterness and astringency acting on the stomach and the body's tone. The second option is Hahnemann's later view; the third is closest to the modern mechanism."},
-  {id:"q4", kind:"Conceptual", q:"On what did Hahnemann's objection to Cullen's explanation chiefly rest?", o:["Substances more bitter and astringent than the bark did not cure intermittent fever","Cullen had never prescribed the bark himself","The bark is neither bitter nor astringent","Cullen had confused two species of cinchona"], w:"If bitterness and astringency explained the cure, stronger bitters and astringents should have cured better. They did not."},
-  {id:"q5", kind:"Interpretation of a source", src:"“… kurz alle mir sonst beim Wechselfieber gewöhnlichen Symptomen erschienen nach einander, doch ohne eigentlichen Fieberschauder.”", q:"Which reading of this sentence is best supported by the text?", o:["He reported symptoms resembling intermittent fever, but noted that the true febrile shivering was absent","He reported a complete attack of intermittent fever","He reported that the bark produced no symptoms at all","He stated that he had never had intermittent fever"], w:"The sentence lists symptoms “usual to me in intermittent fever” and then qualifies them: “yet without the true febrile shivering”."},
-  {id:"q6", kind:"Interpretation of a source", src:"“… alle mir sonst beim Wechselfieber gewöhnlichen Symptomen …”", q:"Historians have read the words “usual to me” as suggesting that Hahnemann:", o:["had probably suffered intermittent fever himself","had treated many patients with intermittent fever","was immune to intermittent fever","had imagined the symptoms"], w:"“Usual to me” implies personal experience of the illness, perhaps in Transylvania. It is an interpretation, not a stated fact."},
-  {id:"q7", kind:"Comparative reasoning", q:"What chiefly distinguishes a proving, as Hahnemann conceived it, from a modern controlled trial?", o:["A trial compares outcomes with a control group under randomisation and blinding; a proving records the symptoms of healthy volunteers without such controls","A proving uses patients, while a trial uses only healthy volunteers","A trial records symptoms in more detail than a proving","There is no essential difference; they are the same method under different names"], w:"Controls, randomisation and blinding exist to separate a substance's effects from expectation and chance. Hahnemann's provings did not use them."},
+  {id:"q4", kind:"Conceptual", q:"On what did Hahnemann's objection to Cullen's explanation chiefly rest?", o:["A compound of the strongest bitters and astringents, stronger in both than the bark, would still not cure intermittent fever","The bark's aromatic quality, which Cullen set aside, was its true active principle","Bitter substances were known to make intermittent fevers worse","Cullen had confused two species of cinchona with different properties"], w:"Hahnemann's note: such a compound would have more of both qualities than the bark, “and yet never in eternity” a specific for fever. Cullen himself mentions the aroma, and sets it aside as slight."},
+  {id:"q5", kind:"Interpretation of a source", src:"“… kurz alle mir sonst beim Wechselfieber gewöhnlichen Symptomen erschienen nach einander, doch ohne eigentlichen Fieberschauder.”", q:"Which reading of this sentence is best supported by the text?", o:["He reported symptoms resembling intermittent fever, but noted that the true febrile shivering was absent","He reported a full paroxysm, shivering fit included, though in a milder form","He reported that the symptoms continued for some days after he stopped the bark","He reported symptoms of a different illness, which he distinguished from intermittent fever"], w:"The sentence lists symptoms “usual to me in intermittent fever” and then qualifies them: “yet without the true febrile shivering”. Later in the note he says the episodes ended when he stopped."},
+  {id:"q6", kind:"Interpretation of a source", src:"“… alle mir sonst beim Wechselfieber gewöhnlichen Symptomen …”", q:"Historians have read the words “usual to me” as suggesting that Hahnemann:", o:["had probably suffered intermittent fever himself","was comparing his symptoms with the descriptions in Cullen's textbook","was describing what his patients usually reported","expected the bark to produce the disease, and so imagined its symptoms"], w:"“Usual to me” implies personal experience of the illness, perhaps in Transylvania. It is an interpretation, not a stated fact. The last option is a possible criticism of the experiment, but it is not what the words say."},
+  {id:"q7", kind:"Comparative reasoning", q:"What chiefly distinguishes a proving, as Hahnemann conceived it, from a modern controlled trial?", o:["A trial compares outcomes with a control group under randomisation and blinding; a proving records the symptoms of healthy volunteers without such controls","A proving uses patients, while a trial uses only healthy volunteers","A trial records symptoms in more detail than a proving","A proving uses larger doses than a trial, so its effects are easier to observe"], w:"Controls, randomisation and blinding exist to separate a substance's effects from expectation and chance. Hahnemann's provings did not use them."},
   {id:"q8", kind:"Comparative reasoning", q:"Which statement best describes Hahnemann's relation to earlier ideas of “like curing like”?", o:["The idea had precedents, as in the Hippocratic Places in Man, but Hahnemann made it the basis of a systematic method tested by provings","Hahnemann invented the idea, which had no precedent","The Hippocratic writers had already conducted provings","Paracelsus set out the method in a work Hahnemann translated"], w:"Precedents exist, but they are brief remarks. Hahnemann's contribution was a method: provings, single remedies and selection by similarity."},
   {id:"q9", kind:"Historical judgement", q:"Which statement about the experiment of 1790 is most defensible?", o:["It establishes that Hahnemann reported fever-like symptoms after repeated doses: a single uncontrolled observation","It establishes that cinchona causes intermittent fever in healthy people","It proves the principle of similars","It shows that quinine acts on the malaria parasite"], w:"The record establishes the report. The other statements go beyond what one uncontrolled self-observation can show."},
-  {id:"q10", kind:"Science as history", q:"What did the isolation of quinine (1820) and the identification of the malaria parasite (1880) eventually show about the bark?", o:["Its effect in malaria comes from quinine acting against the parasite, an explanation different from Cullen's and from Hahnemann's","They confirmed Hahnemann's explanation of the bark's action","They confirmed Cullen's explanation of the bark's action","They showed that the bark has no effect in malaria"], w:"The mechanism is the specific action of an alkaloid on the cause of the disease. It is neither tonic nor similarity."},
+  {id:"q10", kind:"Science as history", q:"What did the isolation of quinine (1820) and the identification of the malaria parasite (1880) eventually show about the bark?", o:["Its effect in malaria comes from quinine acting against the parasite, an explanation different from Cullen's and from Hahnemann's","They confirmed Hahnemann's explanation of the bark's action","They confirmed Cullen's explanation of the bark's action","They showed that quinine lowers the fever but does not alter the course of malaria"], w:"The mechanism is the specific action of an alkaloid on the cause of the disease. It is neither tonic nor similarity."},
   {id:"q11", kind:"Case analysis", q:"A widely shared post reports that the writer took a supplement for ten days and noticed sharper focus and better sleep. Applying this lesson, which assessment is most accurate?", o:["It is an observation like Hahnemann's footnote: it can prompt a question, but without controls it cannot show that the supplement caused the change","It is worthless, because personal accounts can never contribute to knowledge","It is strong evidence, because the writer gives specific details and a timeline","It is reliable if many readers report the same experience in reply"], w:"The footnote of 1790 was careful and specific, yet it could not separate the bark's effect from expectation and chance. Observations start inquiries; deliberate tests settle them. A crowd of unblinded replies shares the same biases."},
   {id:"q12", kind:"Sequence", type:"order", q:"Put these events in chronological order, earliest first.", o:["Cullen's Treatise published in Edinburgh","Hahnemann's footnote on the bark","The essay in Hufeland's Journal","The first edition of the Organon"], w:"1789, 1790, 1796, 1810."},
-  {id:"q13", kind:"Evidence and tradition", q:"How is the story that the Countess of Chinchón was cured by the bark best described?", o:["A tradition first printed decades later, which historians have found difficult to sustain","An event documented in her physician's diary","An invention of Hahnemann's","An event Linnaeus recorded as an eyewitness"], w:"The story was first printed in 1663. Haggis (1941) and others found it inconsistent with the Viceroy's records. It is a tradition, and contested."},
+  {id:"q13", kind:"Evidence and tradition", q:"How is the story that the Countess of Chinchón was cured by the bark best described?", o:["A tradition first printed decades later, which historians have found difficult to sustain","An event documented in her physician's diary","A story invented by Linnaeus when he named the genus","A legend that recent archival research has confirmed"], w:"The story was first printed in 1663. Haggis (1941) and others found it inconsistent with the Viceroy's records. It is a tradition, and contested."},
   {id:"q14", kind:"Recall", q:"In which year was the first edition of the Organon published?", o:["1810","1796","1819","1833"], w:"1810, at Dresden. 1819 is the second edition and 1833 the fifth."},
-  {id:"q15", kind:"Vocabulary", q:"In Hahnemann's usage, a “proving” is:", o:["The systematic giving of a substance to healthy persons to record the symptoms it produces","A trial of a remedy in sick patients","A chemical analysis of a medicinal substance","A test of a remedy's strength by dilution"], w:"A proving (Prüfung) tests a substance on the healthy, to learn what it can produce."},
+  {id:"q15", kind:"Vocabulary", q:"In Hahnemann's usage, a “proving” is:", o:["The systematic giving of a substance to healthy persons to record the symptoms it produces","A trial of a remedy in sick patients","The careful recording of patients' symptoms during treatment","A test of a remedy's strength by dilution"], w:"A proving (Prüfung) tests a substance on the healthy, to learn what it can produce."},
   {id:"q16", kind:"Conceptual", q:"What does “similia similibus curentur” mean?", o:["Let likes be cured by likes","Let opposites be cured by opposites","Like attracts like","The smallest dose cures best"], w:"Similia similibus curentur: let likes be cured by likes. The principle of opposites (contraria contrariis) was the older rule."},
 ];
 const WRITTEN = {
   q:"In 150 to 250 words, explain what Hahnemann observed in 1790, what he inferred from it, and what a modern investigator would need to do to test his inference.",
+  levels:["Distinction","Secure","Developing","Not yet"],
   rubric:[
-    ["Accuracy","States the dose, the reported symptoms and the qualification (no true rigor) correctly."],
-    ["Observation and inference","Distinguishes clearly what was observed from what was inferred."],
-    ["Method","Names controls, randomisation, blinding and repetition with many participants, and says why each matters."],
-    ["Judgement","Reaches a balanced conclusion about the experiment's historical and evidential weight."],
+    ["Accuracy", ["Dose, sequence of symptoms and the absent rigor all stated correctly, with the source.","The main facts correct; one detail missing.","Partly correct; the dose or the qualification is wrong or missing.","The facts are largely missing or wrong."]],
+    ["Observation and inference", ["Separates them precisely, and shows where the inference goes beyond the evidence.","Separates them clearly.","Mentions both, but blurs them.","Treats the inference as something observed."]],
+    ["Method", ["Names control, randomisation, blinding and repetition, and says what each rules out.","Names most of them and explains some.","Names one or two, without explanation.","No workable test proposed."]],
+    ["Judgement", ["Weighs historical significance against evidential weight in a well-argued conclusion.","Reaches a balanced conclusion.","The conclusion is one-sided or simply asserted.","No conclusion."]],
   ],
+  standard:"Mastery is “Secure” or better on all four criteria.",
 };
+const MINW = 120;
+const WORDS = (t) => (t || "").trim() ? t.trim().split(/\s+/).length : 0;
+function rubricHTML() { return `<div class="rubwrap"><table class="rubric levels"><thead><tr><th>Criterion</th>${WRITTEN.levels.map(l => `<th>${l}</th>`).join("")}</tr></thead><tbody>${WRITTEN.rubric.map(([c,d]) => `<tr><td>${c}</td>${d.map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="hintline" style="margin-top:8px">${WRITTEN.standard}</p>`; }
 const QUIZ_ME = [
   {q:"Who isolated quinine, and when?", a:"Pelletier and Caventou, in Paris, in 1820."},
   {q:"What qualification does Hahnemann himself attach to his symptoms?", a:"That they appeared “without the true febrile shivering”: the rigor was absent."},
@@ -1122,10 +1153,10 @@ const SCHOLAR_KB = [
   {k:["organon","edition","1810","1842","1921"], a:"The Organon der rationellen Heilkunde appeared at Dresden in 1810. Hahnemann revised it through five editions (the fifth in 1833); a sixth, finished in 1842, was published in 1921.", c:[4]},
   {k:["proving","prüfung","materia medica pura","provers"], a:"A proving gives a substance to healthy people, who record every change they notice; the records build the substance's picture in the materia medica. Hahnemann's Materia Medica Pura (1811–1821) gathered such records. A proving records what follows a substance; a controlled trial tests whether the substance caused it.", c:[4,5]},
   {k:["trial","control","placebo","blind","random"], a:"A controlled trial compares a treated group with a control group given placebo, assigns people at random, and keeps participants and observers blind. These features separate a substance's effect from expectation, chance and natural variation. Hahnemann's experiment of 1790 had none of them. Few experiments of his time did.", c:[]},
-  {k:["replicat","repeat","jörg","jorg","reproduce","1997"], a:"Later investigators did not reproduce Hahnemann's effects: J. C. G. Jörg and his students in Leipzig in the 1820s, and a self-experiment published in 1997. Some writers suggest Hahnemann was hypersensitive to the bark. This is marked Contested and Interpretation in the lesson.", c:[8]},
+  {k:["replicat","repeat","jörg","jorg","reproduce","1825","critic","confirm","anyone","again","tried it","others try"], a:"In 1825 J. C. G. Jörg published trials of medicines on healthy volunteers and objected that Hahnemann merged many provers' symptoms into “a general disease that never exists in nature”. On the cinchona experiment itself: no documented repetition confirmed it, and the reported failures are still to be traced to their original publications. The lesson marks this Contested.", c:[15,8]},
   {k:["quinine","pelletier","caventou","laveran","parasite","mechanism","plasmodium"], a:"Quinine was isolated from the bark in 1820 by Pelletier and Caventou. Laveran saw the malaria parasite in 1880. Quinine acts against the parasite in the blood. That is a different explanation from Cullen's tonic and from Hahnemann's similarity, and the lesson uses it to show how observation, theory and mechanism differ.", c:[12,13,14]},
   {k:["chinchón","chinchon","countess","legend","jesuit"], a:"The tradition that the Countess of Chinchón was cured by the bark in Lima was first printed in 1663, decades after the event. Haggis (1941) found it inconsistent with the Viceroy's own records. The lesson marks it Tradition holds and Contested. Linnaeus still named the genus after her in 1742.", c:[10,11]},
-  {k:["hippocrat","paracelsus","precedent","before hahnemann"], a:"The Hippocratic Places in Man remarks that disease may be produced and cured through the like; Paracelsus wrote similarly. These are genuine precedents, but brief ones. Hahnemann's addition was a method: provings, single remedies, and choice by similarity. See the Hippocrates item in the Archives.", c:[15]},
+  {k:["hippocrat","paracelsus","precedent","before hahnemann"], a:"The Hippocratic Places in Man remarks that disease may be produced and cured through the like; Paracelsus wrote similarly. These are genuine precedents, but brief ones. Hahnemann's addition was a method: provings, single remedies, and choice by similarity. See the Hippocrates item in the Archives.", c:[16]},
   {k:["transylvania","malaria himself","usual to me","had malaria","hermannstadt"], a:"The phrase “usual to me in intermittent fever” suggests Hahnemann had had the illness himself, perhaps in Transylvania between 1777 and 1779, where it was common. The text implies this but does not state it, so the lesson marks it as Interpretation.", c:[9]},
 ];
 const SCHOLAR_EXPLAIN = {
@@ -1139,7 +1170,7 @@ const SCHOLAR_EXPLAIN = {
   notebook:"Your notebook gathers your notes, bookmarks and responses. Review it before the examination.",
   examination:"I can explain the lesson's ideas, but not the examination's questions. Ask me about any topic in the lecture instead.",
 };
-const SCHOLAR_DOCTRINE = "A useful way to read this lesson is to sort its claims into three kinds. <b>Doctrine:</b> the principle of similars and the use of provings, which are the tenets of homeopathy as Hahnemann formulated them. <b>Historical record:</b> what Hahnemann wrote and did, documented in his footnote, essay and Organon. <b>Evidence about effects:</b> whether the bark produces fever-like symptoms in the healthy (not reproduced), and why it works in malaria (quinine against the parasite). The evidence marks D, T, I and C in the text help you keep them apart.";
+const SCHOLAR_DOCTRINE = "A useful way to read this lesson is to sort its claims into three kinds. <b>Doctrine:</b> the principle of similars and the use of provings, which are the tenets of homeopathy as Hahnemann formulated them. <b>Historical record:</b> what Hahnemann wrote and did, documented in his footnote, essay and Organon. <b>Evidence about effects:</b> whether the bark produces fever-like symptoms in the healthy (no documented repetition confirms it), and why it works in malaria (quinine against the parasite). The evidence marks D, T, I and C in the text help you keep them apart.";
 const SCHOLAR_COMPARE = "<b>Cullen</b> explained the bark by its qualities (bitter, astringent), acting through the stomach on the body's tone. His explanation fitted a general theory of disease. <b>Hahnemann</b> tested that explanation against a fact (stronger bitters do not cure) and against his own experience, and proposed instead that the bark cures by producing a similar state. Both reasoned from the knowledge of their time; neither had the mechanism that later research supplied. Compare: Lecture, parts II and IV.";
 
 const Scholar = {
@@ -1167,7 +1198,7 @@ function similar(a, b) { const w = b.toLowerCase().split(/\W+/).filter(x => x.le
 
 /* ---------- Store (local persistence; the prototype stand-in for the progress API) ---------- */
 const KEY = "anw.prototype.lesson2.v1";
-const fresh = () => ({v:1, sec:"letter", seen:{}, done:{}, bookmarks:[], notes:[], reflect:{}, lab:{}, plate:[], docs:[], case2:null, exam:{attempts:[], current:null}, ui:{nav:true, comp:true, reading:false, tab:"margin"}, completedAt:null});
+const fresh = () => ({v:2, sec:"letter", seen:{}, reached:{}, written:null, done:{}, bookmarks:[], notes:[], reflect:{}, lab:{}, plate:[], docs:[], case2:null, exam:{attempts:[], current:null}, ui:{nav:true, comp:true, reading:false, tab:"margin"}, completedAt:null});
 const Store = {
   s: null,
   load() { try { this.s = Object.assign(fresh(), JSON.parse(localStorage.getItem(KEY) || "{}")); } catch { this.s = fresh(); } this.ok = true; try { localStorage.setItem(KEY+".t","1"); localStorage.removeItem(KEY+".t"); } catch { this.ok = false; } },
@@ -1220,11 +1251,11 @@ function plateSVG(mini) {
 /* ---------- Rendering: navigation, timeline, companion ---------- */
 function renderNav() {
   const s = S();
-  $("#lessonList").innerHTML = LESSONS.map(l => `<li><button ${l.soon ? "disabled" : `data-go="${l.go}"`} ${(l.go === "l1" && s.sec === "l1") || (l.n === "II" && s.sec !== "l1") ? 'aria-current="page"' : ""}><span class="n">${l.n}</span><span>${esc(l.t)}${l.soon ? '<span class="soon">Not in this prototype</span>' : l.note ? `<span class="soon">${l.note}</span>` : ""}</span></button></li>`).join("");
-  $("#secList").innerHTML = SECTIONS.map(x => `<li><button data-go="${x.id}" ${s.sec === x.id ? 'aria-current="step"' : ""}><span class="dot ${s.done[x.id] ? "done" : s.seen[x.id] ? "seen" : ""}" aria-hidden="true"></span><span>${x.title}</span><span class="sr">${s.done[x.id] ? "(complete)" : s.seen[x.id] ? "(started)" : ""}</span></button></li>`).join("");
-  const n = PROGRESS_SECS.filter(id => s.done[id]).length, pct = Math.round(n / PROGRESS_SECS.length * 100);
+  $("#lessonList").innerHTML = LESSONS.map(l => `<li><button ${l.soon ? "disabled" : `data-go="${l.go}"`} ${(l.go === "l1" && s.sec === "l1") || (l.n === "II" && s.sec !== "l1") ? 'aria-current="page"' : ""}><span class="n">${l.n}</span><span>${esc(l.t)}${l.soon ? '<span class="soon">Forthcoming</span>' : l.note ? `<span class="soon">${l.note}</span>` : ""}</span></button></li>`).join("");
+  $("#secList").innerHTML = SECTIONS.map(x => `<li><button data-go="${x.id}" ${s.sec === x.id ? 'aria-current="step"' : ""}><span class="dot ${x.noProgress ? "nb" : studied(x.id) ? "done" : s.seen[x.id] ? "seen" : ""}" aria-hidden="true"></span><span>${x.title}</span><span class="sr">${studied(x.id) ? "(complete)" : s.seen[x.id] ? "(visited)" : ""}</span></button></li>`).join("");
+  const n = PROGRESS_SECS.filter(studied).length, pct = Math.round(n / PROGRESS_SECS.length * 100);
   $("#lessonBar i").style.width = pct + "%"; $("#lessonBar").setAttribute("aria-valuenow", pct);
-  $("#navProgress").innerHTML = s.completedAt ? `<b>Lesson complete.</b> ${when(s.completedAt)}` : `${n} of ${PROGRESS_SECS.length} parts complete. The lesson is complete when every part is read and the Examination is passed.`;
+  $("#navProgress").innerHTML = s.completedAt ? `<b>Lesson complete.</b> ${when(s.completedAt)}` : `${n} of ${PROGRESS_SECS.length} parts complete. Half-filled dots are parts you have visited; filled dots are parts you have completed.`;
 }
 function renderTimeline() {
   $("#tl").innerHTML = TIMELINE.map((e,i) => `<li><button data-tl="${i}" class="${e.key ? "key" : ""}" aria-expanded="false" aria-controls="tlCard"><span class="pin" aria-hidden="true"></span><span>${e.y}</span><span class="sr">${e.t}</span></button></li>`).join("");
@@ -1279,7 +1310,7 @@ function go(id, opts={}) {
   $("#tlWrap").hidden = isL1; if (isL1) $("#tlCard").hidden = true;
   if (id === "notebook") renderNotebook();
   if (id === "examination") renderExam();
-  renderNav(); renderPrinted(); renderMargin(); renderPager(); syncBookmark();
+  renderNav(); renderPrinted(); renderMargin(); renderPager(); renderReq(); syncBookmark(); syncFocus();
   document.body.classList.remove("m-nav"); syncMobile();
   if (!opts.keepScroll) { window.scrollTo({top:0}); $("#main").focus({preventScroll:true}); }
   if (!opts.noHash) { try { history.replaceState(null, "", "#"+id); } catch {} }
@@ -1294,13 +1325,32 @@ function renderPager() {
 function step(d) {
   const id = S().sec; if (id === "l1") { if (d > 0) go("letter"); return; }
   const i = SECTIONS.findIndex(x => x.id === id), t = SECTIONS[i+d];
-  if (d > 0) markDone(id);
   if (t) go(t.id);
 }
-function markDone(id) {
-  if (id === "examination" || !PROGRESS_SECS.includes(id) || S().done[id]) return;
-  S().done[id] = true; Store.save(); renderNav(); checkComplete();
+/* A part is "visited" when opened, "studied" when its requirements are met, and the lesson is complete
+   when every part is studied, the Examination is passed and the written answer has been sent. */
+function examPassed() { return S().exam.attempts.some(a => a.submitted && a.score >= PASS); }
+function deckDone(k) { const st = S().lab[k]; return !!(st && st.rounds); }
+const REQS = {
+  letter: () => [["Read to the end", !!S().reached.letter]],
+  objectives: () => [["Read to the end", !!S().reached.objectives]],
+  lecture: () => [["Read to the end", !!S().reached.lecture], [`Write your reflection, 25 words or more (${Math.min(WORDS(S().reflect.lecture), 25)} so far)`, WORDS(S().reflect.lecture) >= 25]],
+  archives: () => [["Open Hahnemann's 1790 footnote", S().docs.includes("footnote")], [`Open at least three documents (${Math.min(S().docs.length, 3)} of 3)`, S().docs.length >= 3]],
+  laboratory: () => [[`Read all five plate annotations (${S().plate.length} of 5)`, S().plate.length >= 5], ...["ohe","pvt","est"].map(k => [`Finish a round of “${EXERCISES[k].title}”`, deckDone(k)])],
+  seminar: () => [["Case 1: check your matches", !!(S().sem && S().sem.checked)], ["Case 2: answer the question", S().case2 !== null && S().case2 !== undefined]],
+  examination: () => [[`Pass the paper (${PASS} of ${NQ})`, examPassed()], [`Send your written answer to your mentor (${MINW}+ words)`, !!S().written]],
+};
+function studied(id) { const r = REQS[id]; return r ? r().every(x => x[1]) : false; }
+function renderReq() {
+  const el = $("#req"), r = REQS[S().sec]; if (!el) return;
+  if (!r) { el.hidden = true; return; }
+  const items = r(), ok = items.every(x => x[1]); el.hidden = false;
+  el.innerHTML = `<p class="kicker">${ok ? "This part is complete" : "To complete this part"}</p><ul>${items.map(([t,v]) => `<li class="${v ? "ok" : ""}"><span aria-hidden="true">${v ? "✓" : "○"}</span><span>${t}<span class="sr">${v ? ", done" : ", not yet"}</span></span></li>`).join("")}</ul>`;
 }
+let refreshT;
+function refresh() { renderNav(); renderReq(); checkComplete(); }
+function refreshSoon() { clearTimeout(refreshT); refreshT = setTimeout(refresh, 250); }
+function markDone(id) { if (S().reached[id]) return; S().reached[id] = true; Store.save(); refresh(); }
 let sentObs;
 function observeSentinel() {
   sentObs?.disconnect();
@@ -1309,9 +1359,11 @@ function observeSentinel() {
   setTimeout(() => sentObs.observe(el), 600);
 }
 function checkComplete() {
-  const s = S();
-  if (!s.completedAt && PROGRESS_SECS.every(id => s.done[id])) { s.completedAt = Date.now(); Store.save(); renderNav(); toast("Lesson II complete. The cinchona plate has been pressed."); if (s.sec === "examination") renderExam(); }
+  const s = S(), all = PROGRESS_SECS.every(studied);
+  if (all && !s.completedAt) { s.completedAt = Date.now(); Store.save(); renderNav(); toast("Lesson II complete. The cinchona plate has been added to your collection."); if (s.sec === "examination") renderExam(); }
+  else if (!all && s.completedAt) { s.completedAt = null; Store.save(); }
 }
+function syncFocus() { const c = S().exam.current; document.body.classList.toggle("focus", S().sec === "examination" && !!c && !c.submitted); }
 
 /* ---------- Bookmarks ---------- */
 function syncBookmark() {
@@ -1350,7 +1402,7 @@ function renderDeck(key, dir=0) {
   const pips = st.deck.map((it,j) => `<i class="${st.ans[it] !== undefined ? (st.ans[it] == ex.items[it].a ? "ok" : "no") : j === st.i ? "on" : ""}"></i>`).join("");
   let h = `<p class="lab">Exercise ${ex.n} · Practice</p><h3>${ex.title}</h3><p class="lede">${ex.lede}</p><div class="deck" data-deckkey="${key}">`;
   if (st.i >= n) {
-    const sc = deckScore(key, st); st.best = Math.max(st.best || 0, sc); Store.save();
+    const sc = deckScore(key, st); st.best = Math.max(st.best || 0, sc); if (!st.counted) { st.counted = true; st.rounds = (st.rounds || 0) + 1; setTimeout(refresh); } Store.save();
     h += `<div class="deckbar"><span>Round complete</span><span class="pips">${pips}</span></div>
     <article class="card summary enter" tabindex="-1"><p class="big">${sc} <small>of ${n}</small></p><p style="color:var(--ink2)">${sc === n ? "Clean round." : sc >= n - 1 ? "Nearly all. Read the one you missed." : "Read the explanations for the ones you missed, then try five more."}</p>
     <div>${st.deck.map(it => { const ok = st.ans[it] == ex.items[it].a; return `<div class="rrow"><span class="${ok ? "okc" : "noc"}" aria-label="${ok ? "correct" : "incorrect"}">${ok ? "✓" : "✕"}</span><span>${ex.items[it].s}</span></div>`; }).join("")}</div>
@@ -1384,7 +1436,7 @@ function deckPick(key, k) {
 function newRound(key, same) {
   const ex = EXERCISES[key], st = deckState(key);
   const deck = same ? st.deck : shuffle(ex.items.map((_,i) => i).filter(i => !st.deck.includes(i))).concat(shuffle(st.deck)).slice(0, DECK);
-  S().lab[key] = {deck, i:0, ans:{}, best:st.best}; Store.save(); renderDeck(key, 1);
+  S().lab[key] = {deck, i:0, ans:{}, best:st.best, rounds:st.rounds || 0}; Store.save(); renderDeck(key, 1);
 }
 function attachSwipe(card, key) {
   let x0 = null, dx = 0, id = null;
@@ -1408,15 +1460,15 @@ function renderPlate() {
 }
 function openHot(n) {
   $$(".hot").forEach(h => h.setAttribute("aria-pressed", h.dataset.hot == n));
-  const p = PLATE_NOTES[n], s = S(); if (!s.plate.includes(n)) { s.plate.push(n); Store.save(); }
+  const p = PLATE_NOTES[n], s = S(); if (!s.plate.includes(n)) { s.plate.push(n); Store.save(); refresh(); }
   $("#plateNote").innerHTML = `<p class="typed" style="color:var(--brass);margin:0 0 4px">Annotation ${n}</p><h4>${p.h}</h4><p style="font-size:17.5px">${p.t}</p><p class="seen">${s.plate.length} of 5 annotations read${s.plate.length === 5 ? " · plate studied" : ""}</p>`;
 }
 
 /* ---------- Seminar case 1: who leans on what ---------- */
-const EVID = ["The symptoms he recorded", "His caveat: “without the true shivering”", "One person, no control, no witness", "Others couldn't repeat it", "What it led to: the 1796 essay and the provings"];
+const EVID = ["The symptoms he recorded", "His caveat: “without the true shivering”", "One person, no control, no witness", "No confirmed repetition", "What it led to: the 1796 essay and the provings"];
 const READERS = [
-  {who:"A homeopath, about 1830", says:"The experiment is the foundation stone. Hahnemann observed in his own person what the bark does, and the principle followed from what he saw.", uses:[0,4], note:"Leans on the symptoms and on what followed. Leaves aside the missing controls, the failed repetitions, and Hahnemann's own caveat."},
-  {who:"A sceptical physician, about 1825", says:"One man, one substance, no witness. Others have taken the bark without effect. Nothing can be built on it.", uses:[2,3], note:"Leans on the weak design and the failed repetitions. Leaves aside what the footnote started."},
+  {who:"A homeopath, about 1830", says:"The experiment is the foundation stone. Hahnemann observed in his own person what the bark does, and the principle followed from what he saw.", uses:[0,4], note:"Leans on the symptoms and on what followed. Leaves aside the missing controls, the lack of any confirmation, and Hahnemann's own caveat."},
+  {who:"A sceptical physician, about 1825", says:"One man, one substance, no witness, and no one has confirmed it. Nothing can be built on it.", uses:[2,3], note:"Leans on the weak design and the lack of confirmation. Leaves aside what the footnote started."},
   {who:"A historian of medicine, today", says:"The footnote matters as the beginning of a research programme. Its weight as evidence is slight; its weight as history is great.", uses:[2,4], note:"Uses both sides: the weak design explains why its weight as evidence is slight, and what it led to explains why its weight as history is great."},
 ];
 function renderReaders() {
@@ -1449,13 +1501,13 @@ function renderNotebook() {
     ...s.bookmarks.map(b => ({t:"marks", sec:b.sec, at:b.at, ic:"⚑", kind:"Bookmark", text:""})),
     ...Object.entries(s.reflect).filter(([,v]) => v && v.trim()).map(([k,v]) => ({t:"writing", sec:(RS[k] || ["examination"])[0], ic:"¶", kind:(RS[k] || [0,"Writing"])[1], text:v})),
   ];
-  const pct = Math.round(PROGRESS_SECS.filter(id => s.done[id]).length / PROGRESS_SECS.length * 100);
+  const pct = Math.round(PROGRESS_SECS.filter(studied).length / PROGRESS_SECS.length * 100);
   const count = (t) => entries.filter(e => e.t === t).length;
   let h = `<div class="nbstats">
     <div class="nbstat"><b>${count("notes")}</b><span>Notes</span></div>
     <div class="nbstat"><b>${count("marks")}</b><span>Bookmarks</span></div>
     <div class="nbstat"><b>${count("writing")}</b><span>Written</span></div>
-    <div class="nbstat"><b>${pct}%</b><span>Lesson read</span></div></div>
+    <div class="nbstat"><b>${pct}%</b><span>Lesson complete</span></div></div>
   <div class="seg" role="group" aria-label="Show">${[["all","Everything"],["notes","Notes"],["marks","Bookmarks"],["writing","Writing"],["practice","Practice & exam"]].map(([k,l]) => `<button data-nbf="${k}" aria-selected="${f === k}">${l}</button>`).join("")}</div>`;
   if (f !== "practice") {
     const shown = entries.filter(e => f === "all" || e.t === f);
@@ -1484,10 +1536,16 @@ function exportNotebook() {
 
 /* ---------- Examination ---------- */
 const PASS = 7, NQ = 9;
+/* The blueprint: one question of each type, and every paper covers all five objectives. */
+const SLOTS = [["q12"], ["q5","q6"], ["q11"], ["q7","q8"], ["q9","q13"], ["q10"], ["q3","q4","q16"], ["q1","q2","q14"], ["q15"]];
+const OBJ = {q1:[1], q2:[3], q3:[1], q4:[1,2], q5:[2], q6:[2], q7:[4], q8:[3,4], q9:[2,5], q10:[5], q11:[5], q12:[1], q13:[1,2], q14:[3], q15:[4], q16:[3]};
 function drawPaper() {
-  const interp = shuffle(["q5","q6"])[0];
-  const others = shuffle(POOL.map(p => p.id).filter(id => !["q11","q12","q5","q6"].includes(id))).slice(0, NQ - 3);
-  const ids = shuffle(["q12","q11",interp,...others]);
+  let picked;
+  for (let tries = 0; tries < 100; tries++) {
+    picked = SLOTS.map(g => g[Math.floor(Math.random() * g.length)]);
+    const cov = new Set(picked.flatMap(id => OBJ[id])); if ([1,2,3,4,5].every(o => cov.has(o))) break;
+  }
+  const ids = shuffle(picked);
   /* Balanced answer positions: each of A–D is correct equally often across the paper, in a shuffled (not cyclic) order. */
   const nmc = ids.filter(id => POOL.find(p => p.id === id).type !== "order").length;
   const slots = shuffle(Array.from({length:nmc}, (_,i) => i % 4)); let k = 0;
@@ -1504,22 +1562,32 @@ function renderExam() {
   const s = S(), el = $("#exam"), cur = s.exam.current, done = s.exam.attempts.filter(a => a.submitted), last = done[done.length - 1];
   if (cur && !cur.submitted) return renderPaper(cur);
   let h = "";
-  if (s.completedAt) h += `<div class="complete"><div><img data-img="koehler" alt="The Köhler cinchona plate" width="642" height="900"></div><div><h3>Lesson II is complete</h3><p>Every part read and the Examination passed, ${when(s.completedAt)}. The cinchona plate has been pressed into your collection. In the Academy, your written answer now goes to your mentor, who writes back.</p></div></div>`;
+  if (s.completedAt) h += `<div class="complete"><div><img data-img="koehler" alt="The Köhler cinchona plate" width="642" height="900"></div><div><h3>Lesson II is complete</h3><p>Every part completed, the paper passed and your written answer sent, ${when(s.completedAt)}. Köhler's cinchona plate has been added to your collection. Your mentor's reply will follow.</p></div></div>`;
   if (last && s.exam.view === "result") { el.innerHTML = h + renderResult(last); fillImages(el); return; }
   const best = done.length ? Math.max(...done.map(a => a.score)) : null;
   h += `<div class="exhero"><p class="kicker">${done.length ? `Best so far: ${best} of ${NQ}${best >= PASS ? " · passed" : ""}` : "When you're ready"}</p>
     <h3>Nine questions, one at a time</h3>
     <div class="exfacts"><div><b>${NQ}</b><span>questions</span></div><div><b>~20</b><span>minutes</span></div><div><b>${PASS}</b><span>to pass</span></div><div><b>1</b><span>short written answer</span></div></div>
-    <ul class="exnotes"><li>Answers save as you go, and you can step back to change them.</li><li>Every answer is explained once you submit.</li><li>Retake whenever you like; each paper is new.</li></ul>
+    <ul class="exnotes"><li>Every paper covers all five of the lesson's objectives.</li><li>Answers save as you go, and you can step back to change them. Side panels are hidden until you submit.</li><li>Every answer is explained once you submit. Retake whenever you like; each paper is new.</li><li>The written answer goes to your mentor. The lesson is complete once you have passed the paper and sent it.</li></ul>
     <div class="row" style="margin:0"><button class="btn brass big" id="examStart">${done.length ? "Take a new paper" : "Begin"}</button>${last ? `<button class="btn ghost" id="examLast">My last result</button>` : ""}</div></div>
+  ${done.length ? standingHTML() : ""}
   <details class="beyond"><summary>Beyond this lesson</summary><p>A cumulative module examination (Lessons I–VI) and a 1,500-word course assignment marked by a mentor are part of the lesson standard. They are not in this prototype. The Study Laboratory's practice cards don't count toward any of them.</p></details>`;
   el.innerHTML = h; fillImages(el);
+}
+function standingHTML() {
+  const s = S(), done = s.exam.attempts.filter(a => a.submitted), best = done.length ? Math.max(...done.map(a => a.score)) : null;
+  const draft = s.written ? "" : (s.reflect.written || "");
+  return `<div class="standing" aria-label="Your standing in this lesson">
+    <div class="srow"><span class="sl">Examination</span><span class="sv ${best !== null && best >= PASS ? "ok" : ""}">${best === null ? "Not yet taken." : best >= PASS ? `Passed · best paper ${best} of ${NQ}` : `Best paper ${best} of ${NQ} · ${PASS} needed to pass`}</span></div>
+    <div class="srow"><span class="sl">Written answer</span><div class="sv ${s.written ? "ok" : ""}">${s.written ? `Sent to your mentor · ${when(s.written.at)} · ${WORDS(s.written.text)} words` : `Not sent yet. ${WRITTEN.q}<label for="wr2" class="sr">Your written answer</label><textarea id="wr2">${esc(draft)}</textarea><div class="row" style="justify-content:space-between"><span class="saved" id="wr2Count">${WORDS(draft)} words</span><button class="btn" id="sendWritten" ${WORDS(draft) < MINW ? "disabled" : ""}>Send to my mentor</button></div>`}</div></div>
+    <div class="srow"><span class="sl">Mentor's assessment</span><span class="sv">${s.written ? "Awaiting your mentor." : "After you send your written answer."} <span class="hintline" style="display:block;margin:4px 0 0">In the Academy, your mentor marks the answer against the rubric below and replies with notes in the margin. This prototype has no mentor connected.</span></span></div>
+  </div>`;
 }
 function examAnswered(cur, qq) { const p = POOL.find(x => x.id === qq.id); return p.type === "order" ? !!cur.order[qq.id] : cur.ans[qq.id] !== undefined; }
 function renderPaper(cur) {
   const n = cur.qs.length, pos = Math.min(cur.pos || 0, n + 1);
   const dots = cur.qs.map((qq,i) => `<button type="button" data-qgo="${i}" data-qid="${qq.id}" class="${i === pos ? "cur" : ""} ${examAnswered(cur, qq) ? "ans" : ""}" aria-label="Question ${i+1}${examAnswered(cur, qq) ? ", answered" : ""}">${i+1}</button>`).join("")
-    + `<button type="button" data-qgo="${n}" class="${pos === n ? "cur" : ""} ${cur.written.trim() ? "ans" : ""}" aria-label="Written answer">W</button><button type="button" data-qgo="${n+1}" class="${pos === n+1 ? "cur" : ""}" aria-label="Review and submit">✓</button>`;
+    + `<button type="button" data-qgo="${n}" class="${pos === n ? "cur" : ""} ${WORDS(cur.written) >= MINW ? "ans" : ""}" aria-label="Written answer">W</button><button type="button" data-qgo="${n+1}" class="${pos === n+1 ? "cur" : ""}" aria-label="Review and submit">✓</button>`;
   let body;
   if (pos < n) {
     const qq = cur.qs[pos], p = POOL.find(x => x.id === qq.id); let inner;
@@ -1528,10 +1596,10 @@ function renderPaper(cur) {
     else inner = `${p.src ? `<p class="qsrc" lang="de">${p.src}</p>` : ""}<div class="opts" role="radiogroup" aria-label="Answers">${qq.perm.map((oi,k) => `<label><input type="radio" name="${qq.id}" value="${oi}" ${cur.ans[qq.id] == oi ? "checked" : ""}><span class="l">${LET[k]}</span><span>${p.o[oi]}</span></label>`).join("")}</div>`;
     body = `<div class="exq"><p class="kicker">Question ${pos+1} of ${n} · ${p.kind}</p><h3 class="qq">${p.q}</h3>${inner}</div>`;
   } else if (pos === n) {
-    body = `<div class="exq"><p class="kicker">Written answer · read by your mentor</p><h3 class="qq">${WRITTEN.q}</h3><label for="wr" class="sr">Your written answer</label><textarea id="wr" style="min-height:220px">${esc(cur.written)}</textarea><span class="saved" id="wrCount"></span><p class="hintline" style="margin-top:10px">Your mentor looks for: ${WRITTEN.rubric.map(r => r[0].toLowerCase()).join(" · ")}.</p></div>`;
+    body = `<div class="exq"><p class="kicker">Written answer · read by your mentor</p><h3 class="qq">${WRITTEN.q}</h3><label for="wr" class="sr">Your written answer</label><textarea id="wr" style="min-height:220px">${esc(cur.written)}</textarea><span class="saved" id="wrCount"></span><p class="hintline" style="margin-top:10px">At least ${MINW} words; aim for 150 to 250. It goes to your mentor when you submit the paper. If you are not ready, you can submit the paper now and send this afterwards, but the lesson is complete only once it is sent.</p><details class="beyond" style="margin-top:6px"><summary>How your mentor will mark it</summary>${rubricHTML()}</details></div>`;
   } else {
     const un = cur.qs.filter(q => !examAnswered(cur, q)).length;
-    body = `<div class="exq"><p class="kicker">Review</p><h3 class="qq">${un ? `${un} question${un > 1 ? "s" : ""} still open` : "Everything answered"}</h3><p class="hintline">Tap a number to revisit it. Feedback comes after you submit.</p><div class="revgrid">${cur.qs.map((q,i) => `<button type="button" data-qgo="${i}" class="${examAnswered(cur, q) ? "ans" : "no"}">${i+1}</button>`).join("")}<button type="button" data-qgo="${n}" class="${cur.written.trim() ? "ans" : "no"}">W</button></div><button class="btn brass big" type="submit">Submit the paper</button></div>`;
+    body = `<div class="exq"><p class="kicker">Review</p><h3 class="qq">${un ? `${un} question${un > 1 ? "s" : ""} still open` : "Everything answered"}</h3><p class="hintline">Tap a number to revisit it. Feedback comes after you submit.</p><div class="revgrid">${cur.qs.map((q,i) => `<button type="button" data-qgo="${i}" class="${examAnswered(cur, q) ? "ans" : "no"}">${i+1}</button>`).join("")}<button type="button" data-qgo="${n}" class="${WORDS(cur.written) >= MINW ? "ans" : "no"}">W</button></div><button class="btn brass big" type="submit">Submit the paper</button></div>`;
   }
   const nav = `<div class="exnav">${pos > 0 ? `<button type="button" class="btn ghost" data-qnav="-1">← Back</button>` : `<button type="button" class="linkbtn aside" id="examAbandon">Set this paper aside</button>`}${pos < n+1 ? `<button type="button" class="btn" data-qnav="1">${pos === n ? "Review" : "Next"} →</button>` : ""}</div>`;
   $("#exam").innerHTML = `<form id="paper" novalidate><div class="exprog"><div class="exbar"><i style="width:${Math.round(pos/(n+1)*100)}%"></i></div><div class="exdots" role="group" aria-label="Questions">${dots}</div></div>${body}${nav}</form>`;
@@ -1543,7 +1611,7 @@ function examGo(i) {
   const top = $("#exam").getBoundingClientRect().top; if (top < 60) window.scrollBy({top: top - 80});
   ($("#exam .exq input:checked") || $("#exam .exq input") || $("#exam .exq textarea") || $("#exam [data-qnav='1']"))?.focus({preventScroll:true});
 }
-function wordCount() { const v = $("#wr")?.value || ""; const n = v.trim() ? v.trim().split(/\s+/).length : 0; if ($("#wrCount")) $("#wrCount").textContent = `${n} words`; }
+function wordCount() { const n = WORDS($("#wr")?.value); if ($("#wrCount")) $("#wrCount").textContent = `${n} words${n < MINW ? ` · ${MINW - n} more to send` : " · ready to send"}`; }
 function submitPaper() {
   const s = S(), cur = s.exam.current;
   const unanswered = cur.qs.filter(q => POOL.find(p => p.id === q.id).type !== "order" && cur.ans[q.id] === undefined).length;
@@ -1553,9 +1621,9 @@ function submitPaper() {
     const ok = p.type === "order" ? (cur.order[q.id] || q.perm).join() === "0,1,2,3" : cur.ans[q.id] == 0;
     cur.results[q.id] = ok; if (ok) score++; });
   cur.score = score; cur.submitted = true; cur.at = Date.now(); s.reflect.written = cur.written;
+  if (!s.written && WORDS(cur.written) >= MINW) s.written = {text:cur.written, at:Date.now()};
   s.exam.attempts.push(cur); s.exam.current = null; s.exam.view = "result";
-  if (score >= PASS) { s.done.examination = true; }
-  Store.save(); renderNav(); checkComplete(); renderExam(); window.scrollTo({top:0}); $("#main").focus({preventScroll:true});
+  Store.save(); refresh(); syncFocus(); renderExam(); window.scrollTo({top:0}); $("#main").focus({preventScroll:true});
 }
 function renderResult(a) {
   const n = a.qs.length, passed = a.score >= PASS, wrong = n - a.score, f = S().exam.rvf || "all";
@@ -1564,13 +1632,14 @@ function renderResult(a) {
   let h = `<div class="exresult">${ring}<div><p class="kicker" style="color:${passed ? "var(--ok)" : "var(--brass)"}">${passed ? "Passed" : "Not yet passed"}</p><h3>${passed ? (wrong ? "You've met the standard." : "A clean paper.") : `${PASS} of ${n} needed to pass.`}</h3>
     <p style="color:var(--ink2);margin:0 0 16px">${passed ? (wrong ? `Look over the ${wrong} you missed below; each explanation is short.` : "The explanations below are still worth a glance.") : "Open the ones you missed below, reread those parts of the lecture, then take a fresh paper."}</p>
     <div class="row" style="margin:0"><button class="btn" id="examStart">New paper</button><button class="btn ghost" id="examBack">Done</button></div></div></div>
+  ${standingHTML()}
   <div class="seg" style="margin-top:26px" role="group" aria-label="Show">${[["all","All answers"],["no",`Mistakes (${wrong})`]].map(([k,l]) => `<button data-rvf="${k}" aria-selected="${f === k}">${l}</button>`).join("")}</div><div class="rvlist">`;
   h += a.qs.map((qq,i) => { const p = POOL.find(x => x.id === qq.id), ok = a.results[qq.id]; if (f === "no" && ok) return "";
     let your, corr;
     if (p.type === "order") { your = (a.order[qq.id] || qq.perm).map(oi => p.o[oi]).join(" → "); corr = p.o.join(" → "); }
     else { const m = a.ans[qq.id]; your = m === undefined ? "Not answered" : p.o[m]; corr = p.o[0]; }
     return `<details class="rv ${ok ? "ok" : "no"}" ${ok ? "" : "open"}><summary><span class="mk" aria-label="${ok ? "correct" : "incorrect"}">${ok ? "✓" : "✕"}</span><span>${p.q}</span><span class="rk">Q${i+1}</span></summary><div class="rb">${p.src ? `<p class="qsrc" lang="de">${p.src}</p>` : ""}${ok ? `<div class="ca"><span>Your answer</span><span>${your}</span></div>` : `<div class="ya"><span>Your answer</span><span>${your}</span></div><div class="ca"><span>Correct</span><span>${corr}</span></div>`}<div class="why ${ok ? "ok" : "no"}">${p.w}</div></div></details>`; }).join("");
-  if (f === "all") h += `<details class="rv"><summary><span class="mk" style="background:var(--brass)">¶</span><span>Your written answer, for your mentor</span><span class="rk">W</span></summary><div class="rb"><div class="nbitem">${a.written ? esc(a.written).replace(/\n/g,"<br>") : '<span class="empty">No answer written.</span>'}</div><p style="font-size:16px">Your mentor marks this against four criteria and writes back. Until then, check your answer against them:</p><table class="rubric"><tbody>${WRITTEN.rubric.map(([c,d]) => `<tr><td><b>${c}</b></td><td>${d}</td></tr>`).join("")}</tbody></table></div></details>`;
+  if (f === "all") h += `<details class="rv"><summary><span class="mk" style="background:var(--brass)">¶</span><span>Your written answer, for your mentor</span><span class="rk">W</span></summary><div class="rb"><div class="nbitem">${a.written ? esc(a.written).replace(/\n/g,"<br>") : '<span class="empty">No answer written.</span>'}</div><p style="font-size:16px">Your mentor marks this against four criteria and writes back. Until then, check your own answer against them:</p>${rubricHTML()}</div></details>`;
   return h + "</div>";
 }
 
@@ -1584,7 +1653,7 @@ function showPop(anchor, html) {
   pop._anchor = anchor;
 }
 function hidePop() { const p = $("#pop"); if (!p.hidden) { p.hidden = true; p._anchor?.focus?.(); } }
-const EVNAME = {D:"Documented", T:"Tradition holds", I:"Interpretation", C:"Contested"};
+const EVNAME = {D:"Documented", R:"Research", T:"Tradition holds", I:"Interpretation", C:"Contested"};
 
 /* ---------- UI state (panels, reading mode, mobile) ---------- */
 function applyUI() {
@@ -1605,19 +1674,19 @@ function togglePanel(which) {
 /* ---------- Events ---------- */
 document.addEventListener("click", (e) => {
   const t = e.target.closest("button, .hot, .ann, .term, [data-go]"); if (!t) { if (!e.target.closest("#pop")) hidePop(); return; }
-  if (t.dataset.go) { e.preventDefault(); if (t.dataset.pager === "next") markDone(S().sec); go(t.dataset.go); return; }
+  if (t.dataset.go) { e.preventDefault(); go(t.dataset.go); return; }
   if (t.dataset.tl !== undefined) return openTimeline(+t.dataset.tl);
   if (t.classList.contains("x") && t.closest("#tlCard")) { $("#tlCard").hidden = true; $$("#tl button").forEach(b => b.setAttribute("aria-expanded","false")); return; }
   if (t.dataset.jump) { go("lecture"); setTimeout(() => document.getElementById(t.dataset.jump)?.scrollIntoView({behavior:"smooth"}), 50); return; }
   if (t.classList.contains("ev")) { const ref = t.dataset.ref, ev = t.dataset.ev;
-    showPop(t, `<b>${EVNAME[ev]}</b>${ref ? `${REFS[ref].t}<div class="more"><button class="linkbtn" data-openref="${ref}">See in Sources</button></div>` : `<span style="color:var(--muted)">${{D:"Stated in a primary source.",T:"Handed down, not recorded at the time.",I:"A reading of the evidence; see the lecture's discussion.",C:"The evidence is disputed."}[ev]}</span>`}`); return; }
+    showPop(t, `<b>${EVNAME[ev]}</b>${ref ? `${REFS[ref].t}<div class="more"><button class="linkbtn" data-openref="${ref}">See in Sources</button></div>` : `<span style="color:var(--muted)">${{D:"A primary source records it. That shows it was said, not that it was true.",R:"Supported by identifiable scientific research.",T:"Handed down, not recorded at the time.",I:"A reading of the evidence; see the lecture's discussion.",C:"The evidence is disputed or incomplete."}[ev]}</span>`}`); return; }
   if (t.dataset.openref) { hidePop(); renderRefs(t.dataset.openref); openComp("sources"); return; }
   if (t.classList.contains("term")) { const k = t.dataset.term, [n,d] = VOCAB[k]; showPop(t, `<b>${n}</b>${d}<div class="more"><button class="linkbtn" data-openterm="${k}">All words in this lesson</button></div>`); return; }
   if (t.dataset.openterm) { hidePop(); renderVocab(t.dataset.openterm); openComp("words"); return; }
   if (t.classList.contains("hot")) return openHot(+t.dataset.hot);
   if (t.closest(".doc") && t.parentElement.classList.contains("doc")) { const d = t.parentElement, open = !d.hasAttribute("data-open");
     d.toggleAttribute("data-open", open); t.setAttribute("aria-expanded", open); d.querySelector(".body").hidden = !open;
-    if (open && !S().docs.includes(d.dataset.doc)) { S().docs.push(d.dataset.doc); Store.save(); } return; }
+    if (open && !S().docs.includes(d.dataset.doc)) { S().docs.push(d.dataset.doc); Store.save(); refresh(); } return; }
   if (t.dataset.ann) { const was = t.getAttribute("aria-expanded") === "true"; $$(".ann").forEach(a => a.setAttribute("aria-expanded","false"));
     const n = $("#annNote"); if (was) { n.hidden = true; return; } t.setAttribute("aria-expanded","true"); n.textContent = ANNOT[t.dataset.ann]; n.hidden = false; return; }
   if (t.dataset.lab) return setLab(t.dataset.lab);
@@ -1627,19 +1696,20 @@ document.addEventListener("click", (e) => {
   if (t.dataset.nbf) { S().ui.nbf = t.dataset.nbf; Store.save(); return renderNotebook(); }
   if (t.dataset.check) { const k = t.dataset.check, st = S().lab[k] = S().lab[k] || {ans:{}}; st.checked = true; Store.save(); renderExercise(k); return; }
   if (t.dataset.reset) { S().lab[t.dataset.reset] = {ans:{}, checked:false}; Store.save(); renderExercise(t.dataset.reset); return; }
-  if (t.id === "case2check") { const v = $('input[name="case2"]:checked'); if (!v) return toast("Choose an answer first"); S().case2 = +v.value; Store.save(); renderCase2(); return; }
+  if (t.id === "case2check") { const v = $('input[name="case2"]:checked'); if (!v) return toast("Choose an answer first"); S().case2 = +v.value; Store.save(); renderCase2(); refresh(); return; }
   if (t.id === "case2reset") { S().case2 = null; Store.save(); renderCase2(); return; }
   if (t.dataset.chip) { const [i,k] = t.dataset.chip.split(":").map(Number), p = S().sem.picks[i], j = p.indexOf(k); if (j >= 0) p.splice(j,1); else p.push(k); Store.save(); t.setAttribute("aria-pressed", j < 0); return; }
-  if (t.id === "readersCheck") { if (!S().sem.picks.some(p => p.length)) return toast("Tap the evidence each reader leans on first"); S().sem.checked = true; Store.save(); renderReaders(); return; }
+  if (t.id === "readersCheck") { if (!S().sem.picks.some(p => p.length)) return toast("Tap the evidence each reader leans on first"); S().sem.checked = true; Store.save(); renderReaders(); refresh(); return; }
   if (t.id === "readersReset") { S().sem = {picks:[[],[],[]], checked:false}; Store.save(); renderReaders(); return; }
   if (t.dataset.qnav) { const c = S().exam.current; return examGo((c.pos || 0) + +t.dataset.qnav); }
   if (t.dataset.qgo) return examGo(+t.dataset.qgo);
   if (t.dataset.rvf) { S().exam.rvf = t.dataset.rvf; Store.save(); return renderExam(); }
   if (t.id === "sem1show") { const n = $("#sem1notes"), o = n.hidden; n.hidden = !o; t.setAttribute("aria-expanded", o); t.textContent = o ? "Hide the seminar notes" : "Compare with the seminar notes"; return; }
-  if (t.id === "examStart") { S().exam.current = drawPaper(); S().exam.view = null; Store.save(); renderExam(); window.scrollTo({top:0}); return; }
+  if (t.id === "examStart") { S().exam.current = drawPaper(); S().exam.view = null; Store.save(); syncFocus(); renderExam(); window.scrollTo({top:0}); return; }
+  if (t.id === "sendWritten") { const v = $("#wr2").value; if (WORDS(v) < MINW) return toast(`At least ${MINW} words, please`); S().written = {text:v, at:Date.now()}; S().reflect.written = v; Store.save(); refresh(); renderExam(); toast("Sent to your mentor"); return; }
   if (t.id === "examLast") { S().exam.view = "result"; Store.save(); renderExam(); return; }
   if (t.id === "examBack") { S().exam.view = null; Store.save(); renderExam(); return; }
-  if (t.id === "examAbandon") { if (confirm("Set this paper aside? It will not be submitted or scored, and a new paper will be drawn next time.")) { S().exam.current = null; Store.save(); renderExam(); } return; }
+  if (t.id === "examAbandon") { if (confirm("Set this paper aside? It will not be submitted or scored, and a new paper will be drawn next time.")) { S().exam.current = null; Store.save(); syncFocus(); renderExam(); } return; }
   if (t.dataset.mv) { const [id,pos,d] = t.dataset.mv.split(":"), cur = S().exam.current, q = cur.qs.find(x => x.id === id), ord = (cur.order[id] || q.perm).slice(), i = +pos, j = i + +d;
     [ord[i],ord[j]] = [ord[j],ord[i]]; cur.order[id] = ord; Store.save(); renderPaper(cur); $(`[data-mv="${id}:${j}:${d}"]`)?.focus() || $(`[data-mv="${id}:${j}:${-d}"]`)?.focus(); return; }
   if (t.dataset.del) { if (confirm("Delete this note?")) { S().notes = S().notes.filter(n => n.id !== t.dataset.del); Store.save(); renderMargin(); } return; }
@@ -1655,8 +1725,9 @@ document.addEventListener("change", (e) => {
 });
 document.addEventListener("input", (e) => {
   const t = e.target;
-  if (t.dataset.reflect) { S().reflect[t.dataset.reflect] = t.value; Store.save(); const sv = $(`[data-saved="${t.dataset.reflect}"]`); if (sv) sv.textContent = "Saved in this browser"; }
+  if (t.dataset.reflect) { S().reflect[t.dataset.reflect] = t.value; Store.save(); refreshSoon(); const sv = $(`[data-saved="${t.dataset.reflect}"]`); if (sv) sv.textContent = "Saved in this browser"; }
   if (t.id === "wr" && S().exam.current) { S().exam.current.written = t.value; Store.save(); wordCount(); }
+  if (t.id === "wr2") { S().reflect.written = t.value; Store.save(); const n = WORDS(t.value); $("#wr2Count").textContent = `${n} words${n < MINW ? ` · ${MINW - n} more to send` : ""}`; $("#sendWritten").disabled = n < MINW; }
 });
 document.addEventListener("submit", (e) => {
   if (e.target.id === "paper") { e.preventDefault(); submitPaper(); }
@@ -1695,7 +1766,7 @@ document.addEventListener("keydown", (e) => {
     if (e.key === "ArrowLeft") { e.preventDefault(); return deckMove(key, -1); }
     if (/^[1-3]$/.test(e.key) && +e.key <= EXERCISES[key].cats.length) { e.preventDefault(); return deckPick(key, +e.key - 1); } }
   if (e.key === "Escape") { hidePop(); $("#selbtn").style.display = "none"; document.body.classList.remove("m-nav","m-comp"); syncMobile(); return; }
-  if (e.target.closest("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.target.closest?.("input, textarea, select, [contenteditable]") || e.metaKey || e.ctrlKey || e.altKey) return;
   const k = e.key;
   if (k === "[") togglePanel("nav"); else if (k === "]") togglePanel("comp");
   else if (k === "r" || k === "R") $("#tRead").click();
@@ -1719,9 +1790,12 @@ function boot() {
   Object.keys(EXERCISES).forEach(k => renderDeck(k)); setLab(S().ui.lab || "plate"); renderCase2(); renderReaders();
   $$("[data-reflect]").forEach(t => t.value = S().reflect[t.dataset.reflect] || "");
   if (isMobile()) { S().ui.reading = false; }
+  if (window.self !== window.top) $("#nbExport").hidden = true;
+  if (!S().reached) S().reached = {};
   applyUI(); setTab(S().ui.tab || "margin");
   const h = location.hash.slice(1);
   go($(`section[data-sec="${h}"]`) ? h : (S().sec || "letter"), {keepScroll:false});
+  checkComplete();
   { const w = $("#tlWrap"), k = $("#tl .key"); if (w && k) w.scrollLeft = k.offsetLeft - w.clientWidth/2; }
   if (!Store.ok) toast("This browser is not allowing local storage; your work will not be kept.");
 }
