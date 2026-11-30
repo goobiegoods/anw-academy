@@ -1,30 +1,37 @@
 # The ANW Lesson Standard
 
-**Benchmark:** Course 301.1, Lesson II, *Cinchona and the Principle of Similars*.
-**Prototype:** `design/benchmark/lesson-02-cinchona.html` (self-contained; open it in any browser).
-**Research behind it:** `design/benchmark/lesson-02-dossier.md`.
+*Final approval candidate, 30 November 2026.*
 
-This document turns the benchmark into a standard that every ANW lesson can follow, across all six schools. It describes what the benchmark shows, what is real in the prototype and what is still proposed, and how the work was critiqued and revised.
+**Benchmark:** Course 301.1, Lesson II, *Cinchona and the Principle of Similars*, in `lesson-02-cinchona.html`. The lesson's research is in `lesson-02-dossier.md`. How the standard becomes software is in `ANW-LESSON-ARCHITECTURE.md`. What has been tested, and what still blocks publication, is in `TEST-REPORT.md` and `PUBLICATION-BLOCKERS.md`.
+
+This is the standard every ANW lesson meets, across all of the Academy's schools. It describes what a lesson is, how it is written, how it is assessed, how it looks, and how it is approved.
 
 ---
 
-## 1. The lesson as one experience
+## 1. What a lesson is
 
-A lesson is a single piece of study, not nine widgets. The same question runs through every part. For Lesson II it is: *what did Hahnemann observe, what did he infer, and what was later confirmed?*
+A lesson is one course of study built around one question. In Lesson II the question is: *what did Hahnemann observe, what did he infer, and what was later confirmed?* Every part of the lesson serves that question.
 
-| Component | What it does | How it connects to the rest |
+| Part | Purpose | It is complete when |
 |---|---|---|
-| **The Professor's Letter** | Sets the lesson's question in the approved "Dear Student" voice. | Names the question the Examination tests. |
-| **Learning Objectives** | Five statements of what the student will be able to do, plus the lesson's plan and timings. | Each objective maps to examination questions (§4). |
-| **The Lecture** | The history in numbered parts, with a slot for the Founder's filmed lecture. The written text is authoritative; the film follows its structure. | Its parts are linked from the timeline and from Scholar. |
-| **Academy Archives** | The primary documents, each with provenance, "What to look for", a transcription and translation, and commentary. | The footnote's annotated phrases are the evidence the Laboratory and Examination ask about. |
-| **Study Laboratory** | Practice exercises with explanations. Not graded. | Practises the skills the Examination tests, without using its questions. |
-| **Case Seminar** | A historian's case (three readers of one source) and a practitioner's case (a safety-first decision). | Its written response is saved to the Notebook. |
-| **Student's Notebook** | Bookmarks, margin notes, quotations, reflections, practice scores and examination record, with export. | Draws together everything the student wrote. |
-| **Scholar** | A mentor on the lesson's material. It explains, compares, quizzes, and separates doctrine from evidence. It refuses examination answers and dosing advice. | Answers from the lesson's own sources and cites them. |
-| **The Examination** | Nine marked questions drawn from a pool of sixteen, plus a written response for the mentor. | Passing it, with every part read, completes the lesson and presses the plate. |
+| **The Professor's Letter** | Sets the question in the "Dear Student" voice. | Read to the end. |
+| **Learning Objectives** | Five things the student will be able to do; the plan and timings; how to read the evidence marks. | Read to the end. |
+| **The Lecture** | The history in numbered parts, plus a filmed lecture that follows the same structure. Two or three "In our time" notes, placed only where the history bears on today. A reflection at the end. | Read to the end, and the reflection written (25 words or more). |
+| **Academy Archives** | Primary documents. Each has its provenance, "What to look for", the original text, our translation, annotations on key phrases, and commentary. | The key document opened, and at least three in all. |
+| **Study Laboratory** | Practice, never graded. One exercise at a time; decks of five cards; instant explanations; a botanical plate with annotations. | Every deck finished once, and every plate annotation read. |
+| **Case Seminar** | Reasoning with the material. A historian's case: who leans on which evidence. A modern case: the same structure today. Each begins by saying why it matters, and with a reminder of the source. | Both cases attempted. |
+| **Student's Notebook** | Everything the student wrote or marked, grouped by part, with practice and exam standing. | (not part of completion) |
+| **Scholar** | A tutor on the lesson's own material. It explains, compares, quizzes, and separates doctrine from evidence. It refuses examination answers and advice on taking anything. | (not part of completion) |
+| **The Examination** | Nine marked questions drawn to the blueprint, in focus mode, plus a written answer for the mentor. | The paper passed (7 of 9) and the written answer sent. |
 
-**The margin is the binding element.** On desktop the right-hand companion holds printed notes in the margin, the student's own notes, the vocabulary, the sources and Scholar. It changes with the section being read, much as a scholar's margin travels with the page.
+**Three levels of standing.**
+- *Visited:* a part has been opened.
+- *Studied:* its requirements are met, as listed above.
+- *Assessed:* the paper is passed and the written answer sent.
+
+The **lesson is complete** when every part is studied and the lesson is assessed. The student then receives the lesson's plate for their collection. **Mastery** is a further standing, given by the mentor's rubric mark. Each part shows its own requirements ("To complete this part") at the end of the part.
+
+**The margin travels with the page.** The companion panel holds the printed margin notes, the student's own notes (they can quote any selected passage), the vocabulary, the sources and Scholar.
 
 ---
 
@@ -32,268 +39,215 @@ A lesson is a single piece of study, not nine widgets. The same question runs th
 
 ### Voice
 
-- A professor writing to an enrolled student: calm, exact and plain. Use the approved Lesson I opening as the touchstone.
-- Avoid:
-  - motivational language;
+- A professor writing to an enrolled student: calm, exact, warm and plain. The touchstone is the approved opening of Lesson I.
+- Intellectual, but down to earth. Speak to a reader of today without lowering the register.
+- Never:
+  - motivational or self-help language;
   - drama;
   - telling the student what to feel;
   - unsupported superlatives;
-  - repeated "not X but Y" contrasts (one per letter at most);
-  - repeated disclaimers;
-  - blog or self-help tone.
+  - slogans, or short punchy fragments;
+  - repeated "not X but Y" constructions (one per piece at most, and only when the distinction is the point);
+  - repeated disclaimers.
 - Never use these phrases: "Hold both at once", "That is not nothing", "Here is the part this school will not hide".
-- The honest stance is stated once, in the right place. In Lesson II that is Lecture part VII and the safety note. It is not repeated in every paragraph.
-- One plainly stated idea per lesson, earned by the material. In Lesson II it is the last paragraph of part VII.
+- **"In our time" notes:** at most three per lecture. Each makes one plain point in one or two sentences, in the same register as the lecture.
 
 ### Evidence marks
 
-Every claim of fact that a reasonable reader might question carries one of four marks. Each opens its source.
+| Mark | Meaning |
+|---|---|
+| **D** Documented | A primary source records it. That shows it was said, not that it was true. |
+| **R** Research | Supported by identifiable scientific research. |
+| **T** Tradition | Handed down, not recorded at the time. |
+| **I** Interpretation | A historian's or practitioner's reading. |
+| **C** Contested | The evidence is disputed or incomplete. |
 
-- **D Documented:** stated in a primary source we can cite.
-- **T Tradition holds:** handed down, not recorded at the time.
-- **I Interpretation:** a historian's or practitioner's reading.
-- **C Contested:** the evidence is disputed.
+Each mark opens its reference. The marks replace repeated disclaimers.
 
-The marks replace repeated disclaimers. A student learns to read them the way a scholar reads a critical apparatus.
+### Claims about evidence
 
-### Sources and quotations
+- Say exactly what the record supports. "No documented repetition confirmed it" is acceptable. "It has never been reproduced" is not, unless every attempt is cited.
+- Distinguish **documentation** (someone wrote it) from **confirmation** (it is true).
 
-- Every lesson has a dossier: a table of claim, mark, source and status. A lesson cannot be published while any claim's status is "Collate" or "Expert".
-- Quotations from historical sources are given in the original language where it matters, with the Academy's own translation, and are collated against a scan of the original print.
+### Sources
+
+- Every lesson has a dossier: each claim, its mark, its source, and its status (Verified / Scholarly / Reference / Expert).
+- A lesson is not published while any claim rests only on a **Reference** source, or awaits **Expert** sign-off.
+- Primary quotations are given in the original language where it matters, with the Academy's translation. They are checked against a scan of the original, with page references and a link.
 - A paraphrase is never set in quotation marks.
-- Modern authors (Greene, Hay and others) are used, if at all, as inspiration and are labelled as such. They are never used as evidence, and they never replace the foundational literature.
-- Further reading lists the standard scholarly works first.
+- Modern popular authors are never cited as evidence.
 
 ### Images
 
-- Each image carries its provenance: what it is, where it comes from, and its licence.
-- A drawing made by the Academy is labelled "ANW drawing, not a historical document".
-- Historical images are used only when they are public domain or licensed. No image is downloaded without the Founder's approval.
+- Every image carries its provenance and licence.
+- Academy drawings are labelled "ANW drawing, not a historical document".
+- Scans licensed for non-commercial use only are **linked, not reproduced**.
+- Images are downloaded only with the Founder's approval.
 
-### Safety (revised in v2)
+### Safety
 
-Safety language appears only where the lesson itself describes taking a substance, and then as one quiet line. It is not repeated in cases, exercises, vocabulary or the examination. Scholar declines dosing questions in one sentence, only when asked.
-
-_Earlier rule, superseded:_
-
-- No lesson encourages a student to take a substance, or to repeat a historical experiment.
-- Safety notes are written once by a qualified clinician, kept as shared blocks, and shown where they apply.
-- Every practitioner case resolves toward sound referral where referral is right.
+- Safety language appears only where meaningful clinical risk is in view: where the lesson describes taking a substance, or where a practice case involves possible harm.
+- It is concise (one line where one line will do), written or approved by a qualified clinician, and not repeated elsewhere in the lesson.
+- No lesson encourages a student to take a substance or to repeat a historical experiment.
+- Scholar declines dosing and treatment questions in one sentence, and only when asked.
 
 ---
 
-## 3. The editorial pipeline
+## 3. Assessment standard
 
-1. **Dossier:** research with sources in hand, and every claim listed with its mark.
-2. **Draft:** the letter, lecture, archive items, exercises, seminar and question pool are written against the dossier.
-3. **Fact-check:** every "Collate" item is checked against the primary source, and every quotation is collated.
-4. **Expert sign-off:** a historian of medicine for history courses; a qualified practitioner for practice and safety.
-5. **Founder's approval.**
-6. **Publication**, entered in the Office, with the review log kept.
+**Practice and graded work are kept apart.** Laboratory cards and the seminar's practice questions never count, and never appear in the Examination.
 
-AI may draft and check. A named human expert signs off before a lesson carries ANW's name.
+### Lesson examination
 
----
+- Nine marked questions, drawn to a blueprint. **Every paper has one question of each type and covers all five objectives.**
+- The types are:
+  1. Sequence
+  2. Interpretation of a source (an excerpt is quoted)
+  3. Case analysis
+  4. Comparative reasoning
+  5. Historical judgement
+  6. Science as history
+  7. Conceptual
+  8. Recall
+  9. Vocabulary
+- Pass mark: 7 of 9.
+- **Distractors are plausible misunderstandings:** real works, real dates, positions people actually held, and misreadings a careful student might make. Never obviously absurd options.
+- The correct answer appears in each position A–D equally often on every paper, in shuffled order.
+- **Feedback only after submission.** Results show:
+  - a score ring;
+  - each question as ✓ or ✕;
+  - for mistakes: your answer, the correct one, and the reason;
+  - a "Mistakes" filter.
+- Retakes draw a new paper. Every attempt is kept.
+- **Focus mode:** while a paper is open, the side panels, timeline and requirements are hidden, and Scholar will not discuss its questions.
 
-## 4. Assessment standard
+### Written answer
 
-**Practice and graded work are kept apart.**
-- The Laboratory and the seminar's practice question never count, and their questions never appear in the Examination.
-- Practice questions are as hard as examination questions. They are not easier versions.
+- A prompt of 150–250 words; at least 120 to send. It goes to the student's mentor.
+- It can be sent with the paper or afterwards. **The lesson is complete only once it is sent.**
+- The rubric has four criteria (accuracy; observation and inference; method; judgement) at four levels: Distinction, Secure, Developing, Not yet. Each level has its own descriptor.
+- **Mastery** means "Secure" or better on all four.
 
-**Lesson examination blueprint.** Nine marked questions, with pass mark 7/9, drawn from a pool of at least sixteen:
+### Beyond the lesson (specified; not in the benchmark)
 
-| Type | Per paper | Lesson II pool |
-|---|---|---|
-| Recall | 1–2 | q1, q2, q14 |
-| Conceptual | 1–2 | q3, q4, q16 |
-| Interpretation of a source (an excerpt is quoted) | 1 (always) | q5, q6 |
-| Comparative reasoning | 1–2 | q7, q8 |
-| Historical judgement, evidence and tradition | 1–2 | q9, q13 |
-| Science as history | 0–1 | q10 |
-| Case analysis (practice and safety) | 1 (always) | q11 |
-| Sequence | 1 (always) | q12 |
-| Vocabulary | 0–1 | q15 |
-| Written response (mentor-marked, with a rubric) | 1 (always) | WRITTEN |
-
-**How the objectives are covered:**
-- I: q1, q12, q13
-- II: q5, q6, q9
-- III: q2, q8, q14, q16
-- IV: q7, q15
-- V: q9, q10, q11
-
-**Rules.**
-- Distractors are plausible: real works, real dates, and positions people actually held.
-- The correct answer appears in each position (A–D) equally often on every paper, in shuffled order.
-- Explanations are shown only after submission.
-- Results show the correct answer and the reasoning for every question, with a "show only my mistakes" view.
-- Each retake draws a new paper. Every attempt is kept.
-
-**Beyond the lesson.** These are specified here, not built in the prototype:
-- **Module examination:** cumulative across Lessons I–VI, 25 questions. Questions missed in lesson papers come back as recall items.
-- **Course assignment:** a 1,500-word essay on a primary source, marked by a mentor against a published four-part rubric (accuracy, use of sources, argument, judgement), with written feedback.
-- **The write-back:** the written response in each lesson goes to the student's mentor, who returns notes in the margin. This is ANW's distinctive assessment, and the multiple-choice paper supports it.
+- **Module examination:** 25 questions, cumulative across the module. Missed objectives come back as recall items.
+- **Course assignment:** a 1,500-word essay on a primary source, marked by a mentor against a published rubric.
 
 ---
 
-## 5. Visual and interaction system
+## 4. Visual and interaction system
 
-### Palette
-
-The workspace uses warm ivory and parchment, with charcoal type and aged brass. The Academy's green is kept for the world beyond the lesson (garden, entrance, seal), not the reading surface.
+**Identity.** The workspace uses warm ivory and parchment, charcoal type and aged brass. The Academy's green belongs to the world outside the lesson. EB Garamond is used for reading; IBM Plex Mono only for small labels.
 
 | Token | Value | Use |
 |---|---|---|
 | ivory | #f7f2e7 | Reading surface |
-| paper | #fcf9f2 | Cards, documents |
+| paper | #fcf9f2 | Cards and documents |
 | parch | #efe6d2 | Course navigation |
 | ink | #27241f | Text |
 | muted | #6a6255 | Secondary text |
 | rule | #d8ccb1 | Rules and borders |
 | brass | #8f6f33 | Accents, progress, labels |
 | char | #23211e | Header and primary buttons |
+| ok / bad | #3d6646 / #9a3d2c | Feedback only |
 
-### Type
+**Workspace modes.**
 
-- EB Garamond for reading (19px, line height 1.62, a measure of about 70 characters).
-- IBM Plex Mono for small typed labels only.
-- Use a drop cap on the first paragraph of a letter only.
+| Mode | What it does |
+|---|---|
+| Reading | Both side panels hidden; a narrower column. Key R. |
+| Laboratory | One exercise at a time, five cards per round; swipe, arrow keys, or 1–3. |
+| Examination | Focus mode, entered automatically while a paper is open. |
 
-### Layout
+**Layout.**
+- **Desktop:** course navigation, the text (measure ≤ 760px), and the companion. Both side panels collapse.
+- **Tablet and phone (≤ 960px):** one column. The panels become sheets, with a bottom bar (Contents, Previous, Next, Companion).
+- The masthead (title and plate) is full size on the letter and compact elsewhere.
 
-- **Desktop:** course navigation (268px), the academic text (measure ≤ 760px), and the companion (340px). Both side panels collapse. Reading mode removes both.
-- **Under 960px:** one column. The panels become sheets with a bottom bar (Contents, Previous, Next, Companion). The timeline scrolls horizontally, centred on the lesson's key year.
-- **Masthead:** full size (title and plate) on the letter only; compact on later sections, so the text starts high on the page.
-
-### Components
-
-Each is defined in the prototype's CSS and can be reused:
+**Components** (all defined in the benchmark's CSS):
 - evidence mark;
-- term (opens a definition);
+- term popover;
 - timeline strip and card;
-- archive document (provenance, What to look for, transcription with annotated phrases, translation, commentary);
-- botanical plate with numbered annotations;
-- practice exercise (categorise, check, explain);
-- seminar voices with notes revealed on request;
-- examination question (multiple choice, source excerpt, ordering);
-- result and rubric;
+- archive document (with provenance, "What to look for", annotated original, translation, commentary);
+- plate with hotspots;
+- card deck;
+- pill tabs;
+- seminar reader with evidence chips and an insight box;
+- "In our time" note;
+- requirement panel;
+- exam progress dots and question card;
+- review grid;
+- score ring;
+- answer review row;
+- standing panel;
+- levelled rubric;
+- notebook tiles and filters;
 - margin note;
 - Scholar message;
 - completion panel.
 
-### Accessibility
-
-- Every interaction works from the keyboard: Tab, Enter and Space, and shortcuts for panels, reading mode, next and previous, bookmarks and Scholar.
-- Annotations, terms and plate marks are focusable buttons.
-- The exam uses fieldsets and legends.
-- Live regions announce feedback.
-- Touch targets are at least 36–44px.
-- Reduced motion is respected.
-- Print shows the text only.
+**Accessibility.**
+- Everything works from the keyboard.
+- Every control has an accessible name, and every image has alt text.
+- Fields are labelled, IDs are unique, and the page has one h1, a language attribute and a skip link.
+- Live regions announce feedback, and reduced motion is respected.
 
 ---
 
-## 6. Technical standard: what is implemented and what is proposed
+## 5. Approval pipeline
 
-### Implemented in the prototype (works now, in one HTML file)
+1. **Dossier:** sources in hand, and every claim marked.
+2. **Draft:** written against the dossier; voice checked against §2.
+3. **Verification:** primary quotations checked against scans, and Reference sources replaced.
+4. **Expert sign-off:**
+   - a historian of medicine for history courses;
+   - a qualified practitioner for practice content;
+   - a clinician for any safety line.
+5. **Assessment review:** blueprint coverage, distractor quality, rubric.
+6. **Founder approval.**
+7. **Publication** through the Office, with the review log kept.
 
-- Lesson navigation: sections, previous and next, a deep link per section (`#lecture`), and resume where you left off.
-- Progress: a section is marked read when its end is reached. Lesson completion requires every part plus a passed Examination. Completion presses the plate.
-- Timeline: twelve events, each with a mark, a source and a link into the lecture.
-- Vocabulary popovers, and a full word list in the companion.
-- Evidence marks, each opening its reference.
-- Expandable archive documents, with annotated phrases in the German footnote.
-- An interactive botanical plate with five annotations, and progress through them.
-- Three categorising exercises with per-item explanations, scores and retry, plus the plate exercise.
-- Seminar responses (saved), seminar notes revealed on request, and a practice case with feedback.
-- Bookmarks, margin notes (add, quote a selection, edit, delete), reflections, and the written response.
-- A Notebook gathering everything, with export to a .txt file and a clear-all.
-- The Examination: a random draw from the pool following the blueprint, balanced answer positions, order questions, answers saved as you go, submission with a warning about unanswered questions, results with explanations, a mistakes-only view, retakes and an attempt record.
-- Scholar demonstration: four modes and free questions matched by keywords. It refuses dosing and self-treatment questions, and refuses examination questions while a paper is open. Answers cite references. It is labelled as not AI.
-- A reorganised mobile layout, reading mode, collapsible panels and keyboard shortcuts.
-- **Persistence:** browser `localStorage`, under one key (`anw.prototype.lesson2.v1`), labelled in the interface as prototype-only.
+AI may draft and check. A named human expert signs off before a lesson carries ANW's name.
 
-### Proposed for integration into the Academy app
+---
 
-These are not built.
+## 6. Prototype and production
 
-| Area | Proposal |
+The benchmark is a **prototype**. Its behaviour is the specification; its storage, marking and tutor are stand-ins.
+
+| In the prototype | In production |
 |---|---|
-| Lesson content | Add card types to `lib/lesson-types.ts`: `letter`, `lectureSection` (with `videoUrl`), `archiveItem` (provenance, lookFor, transcription, annotations, translation, commentary), `timelineEvent`, `exercise` (categorise), `seminar`, `plate` (hotspots). Inline evidence marks and terms as lightweight markup in the text (`[[D:3]]`, `{{term:proving}}`), rendered by `LetterBody`. All of these editable in the Office. |
-| Progress and notes | Tables: `LessonSectionProgress`, `Bookmark`, `MarginNote` (section and quote), `Reflection`. The prototype's `Store` maps onto them one for one. |
-| Examination | A new `ExamAttempt` table (draw, answers, score). Drawing, ordering and marking happen on the server, extending `selectFinalQuizQuestions` and `gradeLessonFinal`, so answers never reach the browser before submission. Question pool and blueprint per lesson are kept in the Office. |
-| Write-back | The written response goes to the existing mentor letter flow (`app/(mentor)`, `MentorLetter`), with the rubric shown to the mentor. |
-| Scholar | `POST /api/scholar {lessonId, sectionId, question, mode}`. The server retrieves from the lesson's own content and dossier and calls a model with fixed rules: cite sources, separate doctrine from evidence, never give exam answers (the server knows if an attempt is open), and never give dosing or treatment advice. Every answer is logged for review. The prototype's `Scholar.ask` has the same shape. |
-| Images | Public-domain plates and portraits added only with the Founder's approval, each with a provenance record. |
-| Video | `lectureSection.videoUrl`, with captions and transcript required before publishing. |
+| Progress, notes and answers saved in this browser | Saved to the student's account |
+| The paper drawn and marked in the browser (the answer key ships with the page) | Drawn and marked on the server; answers never reach the browser before submission |
+| Written answer marked "sent" | Delivered to the assigned mentor, marked against the rubric, and the reply returned |
+| Scholar: pre-written answers matched by keywords | A model restricted to the lesson's sources, with the same refusals, citations and logging |
+| Filmed lecture: a labelled slot | The Founder's lecture, captioned, with a transcript |
+| Notebook export as a text file (outside the artifact viewer) | Export from the account |
 
 ---
 
-## 7. Critique and revision
+## 7. Revision history
 
-The benchmark was read from six perspectives. Problems marked **Fixed** were corrected in this round; the rest are open.
+| Version | Changes |
+|---|---|
+| v1 | First benchmark. |
+| v2 (Founder) | Card-deck laboratory; safety language cut back; modern seminar case; Notebook redesign. |
+| v3 (Founder) | Seminar given a clear purpose, a reminder and evidence matching; examination one question at a time. |
+| Final (ChatGPT review and own judgement) | See the next section. |
 
-**Academic director**
-- Objectives must map to assessment. A blueprint table was added (§4). **Fixed.**
-- The footnote's transcription, and Hahnemann's argument about stronger bitters, rest on secondary sources. Both are marked "Collate" in the dossier, and two examination questions depend on them. **Open: collate before publication.**
-- The Hippocratic precedent is given as a paraphrase, and the lecture notes that the same text also recommends cure by opposites. That keeps the precedent honest.
+### What the final round changed
 
-**Editor**
-- Removed a colon that had replaced the approved em dash in the Lesson I opening. The approved text is now verbatim. **Fixed.**
-- Scanned for the banned phrases and for motivational vocabulary; none found.
-- "Not X but Y" constructions are kept only where the distinction is the lesson's point: Hahnemann disputed Cullen's reason, not the cure; he claimed resemblance, not the disease. Each appears once. The closing paragraph was rewritten without one. **Fixed.**
-- The letter's signature ("The Faculty") is a placeholder. **Open: Orel to decide who signs.**
-
-**Senior product designer**
-- The masthead with title and plate repeated on every section and pushed the text down. It is now compact after the letter. **Fixed.**
-- The timeline overflowed in the three-panel layout, and its empty card showed when closed. Fixed, and on phones it is centred on 1790. **Fixed.**
-- Annotated phrases in the German footnote rendered as centred blocks on phones. They now flow as text. **Fixed.**
-- The prototype notice was three lines on phones; it is now one. **Fixed.**
-
-**Software engineer**
-- Correct answers cycled A, B, C, D in display order, which a student could exploit. Positions are now balanced but shuffled. **Fixed.**
-- In the prototype, marking happens in the browser and the answer key ships with the page. That is acceptable for a prototype; in production, marking must be server-side (§6). **Open by design.**
-- One storage key with a version number, debounced saves, and a warning if storage is blocked.
-
-**Paying student**
-- The work is saved, the lesson resumes where it was left, the time plan is shown up front, the exam explains every answer, and retakes are possible. That earns trust.
-- The video is not yet recorded. **Open: the Founder's lecture.**
-- Lessons III–VI are visibly unavailable. That is honest, but it would be frustrating in a live course. **Open: by agreement.**
-
-**Founder**
-- Homeopathy is treated with respect and scholarly honesty: Hahnemann's reasoning against Cullen is presented as sound, and his method as a real contribution, while the evidence is stated plainly.
-- The plate, the letter and the mentor's write-back carry the correspondence-school identity.
-- **Open decisions are listed below.**
-
----
-
-## 8. Decisions for Orel
-
-1. **Who signs the Professor's Letter.** Options: the Founder by name, "The Dean", or the faculty.
-2. **Images.** Done (approved 30 Nov 2026): the Köhler cinchona plate and the 1835 portrait are in the lesson, with provenance. Still open: the 1790 title page, for which no public-domain scan has been found yet.
-3. **Fact-check.** Arrange a historian of medicine to collate the footnote and the 1796 sentence, or approve that I attempt it from digitised scans.
-4. **The student's name in the salutation.** "Dear Student" is approved; the app could use "Dear [name]" for enrolled students.
-5. **Next step after approval:** move the benchmark into the app (the card types and tables in §6), then rebuild Lesson I to this standard.
-
----
-
-## Appendix: Lesson I opening (refined)
-
-> Dear Student,
->
-> Every medical tradition has a beginning. Homeopathy's begins not with the discovery of a remedy, but with a physician's growing dissatisfaction with the medicine of his time. To understand Samuel Hahnemann, we must first enter the world in which he practised — a world in which medical authority was considerable, yet the means of treating disease were often limited and dangerous. It is here, at the intersection of observation, conscience and intellectual curiosity, that our study begins.
->
-> Hahnemann was born in 1755 in Meissen, in Saxony, the son of a painter at the porcelain manufactory. He studied medicine at Leipzig and Vienna and took his degree at Erlangen in 1779. Over the following decade he practised in a succession of small towns, and supported himself increasingly by translating chemical and medical books from English, French and Italian. By the late 1780s he had come to doubt that the treatments he had been taught (bloodletting, purging, and compound prescriptions of uncertain action) did his patients more good than harm. He withdrew from practice and lived by his pen.
->
-> In this lesson we follow that decision. We shall look at the medicine he rejected and the reasons he gave for rejecting it, and we shall find that some of the most respected physicians of his day shared his doubts. The death of the Emperor Leopold II in 1792, after repeated bleeding, will serve as our case: it shows the treatment Hahnemann criticised, and the public argument he entered when he said so in print.
-
----
-
-## v2 revisions (from the Founder's review, 30 Nov 2026)
-
-- **Study Laboratory:** one exercise at a time (pill tabs), and each exercise is a deck of five cards. You answer, the explanation appears on the card, then you swipe (or use the arrow keys, or 1–3) to go on. A round ends with a score and the option of "Five more", drawn from the cards not yet seen.
-- **Medical-referral messaging** is cut to the one place it is needed: a single margin line beside the experiment. The fever-after-travel case and its exam question are replaced by a modern case, "The footnote, in 2026": a viral "I tried it for ten days" post, read with the lesson's tools.
-- **Notebook:** summary tiles, filters (Everything, Notes, Bookmarks, Writing, Practice & exam), entries grouped by lesson section, and progress bars for practice and the examination.
-- **Voice:** each lecture part ends with a short "Now" line that carries the idea into the present. The letter gains one sentence connecting the footnote to the reports students meet every day.
-- **Fix:** on phones, the hidden side panels could make the page scroll sideways. That is fixed.
+- Exam papers now follow the blueprint.
+- Distractors were sharpened.
+- The rubric gained levels.
+- Standing is split into visited, studied and assessed.
+- The written answer is required to complete the lesson.
+- An R mark was added, and D was redefined.
+- Contemporary notes were cut to three and rewritten.
+- The letter opening now builds on ChatGPT's draft, corrected: Hahnemann knew Cullen's *work*, not Cullen himself.
+- **Primary verification.**
+  - The 1790 footnote, Cullen's passage and the 1796 essay were checked against the originals in the Bavarian State Library.
+  - Jörg 1825 was added.
+  - An unsupported claim about Jörg repeating the cinchona experiment was removed.
+- The exam now runs in focus mode.
+- A tablet layout bug was fixed.
