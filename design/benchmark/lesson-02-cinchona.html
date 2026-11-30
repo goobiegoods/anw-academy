@@ -419,6 +419,80 @@ dialog td:first-child{font:12px var(--mono);width:110px}
 .nbactions{display:flex;gap:22px;flex-wrap:wrap;margin-top:32px;padding-top:14px;border-top:1px solid var(--rule);font-size:15.5px}
 @media (max-width:560px){.nbstats{grid-template-columns:repeat(2,1fr)}.card{padding:22px 20px 18px;min-height:280px}.card .stmt{font-size:20.5px}.prow{grid-template-columns:1fr 80px 44px}}
 
+/* v3: seminar and examination */
+.intro{font-size:20px;line-height:1.55;color:var(--ink2);margin:0 0 6px}
+.casecard{background:var(--paper);border:1px solid var(--rule);border-radius:12px;padding:26px 28px;margin:24px 0}
+.casecard > h3{margin:4px 0 14px}
+.kicker{font:500 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);margin:0 0 4px}
+.remind{background:#f3ead6;border-radius:8px;padding:12px 16px;font-size:17px;line-height:1.5;margin:0 0 18px}
+.remind b{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--brass);display:block;margin-bottom:3px}
+.steps{padding-left:1.3em;margin:0 0 6px;font-size:18px}
+.steps li{margin-bottom:6px}
+.reader{border-top:1px solid var(--rule);padding:16px 0 14px}
+.reader .who{font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
+.reader blockquote{margin:6px 0 12px;border:0;padding:0;font-size:19.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--rule2);background:var(--ivory);border-radius:999px;padding:6px 13px;font-size:15.5px;line-height:1.3;min-height:36px;transition:background .15s,color .15s,border-color .15s}
+.chip:hover:not([disabled]){border-color:var(--brass2)}
+.chip[aria-pressed="true"]{background:var(--char);color:#f3ead6;border-color:var(--char)}
+.chip.right{background:#e3eedf;border-color:var(--ok);color:#2c4a33}
+.chip.missed{border-style:dashed;border-color:var(--ok);color:var(--ok);background:none}
+.chip.extra{background:#f6e2dc;border-color:var(--bad);color:#7d2f22;text-decoration:line-through}
+.chip[disabled]{cursor:default}
+.rnote{font-size:16.5px;color:var(--ink2);margin:10px 0 0;animation:rise .3s ease}
+.insight{background:var(--char);color:#efe6d2;border-radius:10px;padding:16px 20px;margin:18px 0 0;font-size:18px;line-height:1.5;animation:rise .3s ease}
+.insight b{color:#f3d99c;font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;display:block;margin-bottom:4px}
+.why-here{font-size:17.5px;color:var(--ink2);margin:0 0 12px}
+.exhero{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:30px}
+.exhero h3{margin:0 0 20px;font-size:30px;font-weight:400;line-height:1.15}
+.exfacts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 20px}
+.exfacts div{background:var(--ivory);border-radius:10px;padding:14px 8px;text-align:center}
+.exfacts b{display:block;font:400 32px/1.1 var(--serif);color:var(--ink)}
+.exfacts span{font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.exnotes{list-style:none;padding:0;margin:0 0 24px;font-size:17.5px;color:var(--ink2)}
+.exnotes li{padding:5px 0 5px 24px;position:relative}
+.exnotes li::before{content:"";position:absolute;left:4px;top:15px;width:8px;height:8px;border-radius:50%;background:var(--brass2)}
+.btn.big{min-height:52px;padding:0 30px;font-size:13px;border-radius:4px}
+.beyond{margin-top:22px;font-size:16.5px;color:var(--muted)}
+.beyond summary{cursor:pointer;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;min-height:36px;display:flex;align-items:center}
+.exprog{margin:0 0 18px}
+.exbar{height:4px;background:var(--parch2);border-radius:2px;overflow:hidden;margin-bottom:12px}
+.exbar i{display:block;height:100%;background:var(--brass);transition:width .3s}
+.exdots{display:flex;gap:6px;flex-wrap:wrap}
+.exdots button{width:34px;height:34px;border-radius:50%;border:1px solid var(--rule2);background:var(--paper);font:500 12px var(--mono);color:var(--muted);padding:0}
+.exdots button.ans{background:var(--brassl);border-color:var(--brass2);color:var(--ink)}
+.exdots button.cur{background:var(--char);color:#f3ead6;border-color:var(--char)}
+.exq{background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:30px;box-shadow:0 20px 44px -30px rgba(40,30,10,.5);animation:rise .25s ease}
+.exq h3.qq{font-weight:400;font-size:25px;line-height:1.35;margin:6px 0 20px}
+.exq .opts{gap:8px}
+.exq .opts label{grid-template-columns:34px 1fr;border-radius:10px;padding:14px 16px;font-size:18px;line-height:1.45;align-items:center}
+.exq .opts label .l{width:28px;height:28px;border-radius:50%;border:1px solid var(--brass2);display:grid;place-items:center;padding:0;font-size:11.5px}
+.exq .opts label:has(input:checked) .l{background:var(--brass);color:#fff;border-color:var(--brass)}
+.hintline{font-size:16px;color:var(--muted);margin:0 0 12px}
+.exnav{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px}
+.exnav .aside{font-size:14.5px;color:var(--muted)}
+.revgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:8px;margin:14px 0 22px}
+.revgrid button{height:56px;border-radius:10px;border:1px solid var(--rule2);background:var(--paper);font:500 14px var(--mono)}
+.revgrid button.ans{background:#e9f0e5;border-color:var(--ok);color:#2c4a33}
+.revgrid button.no{background:#f8ece7;border-color:#d9a596;color:#7d2f22}
+.exresult{display:grid;grid-template-columns:130px 1fr;gap:26px;align-items:center;background:var(--paper);border:1px solid var(--rule);border-radius:14px;padding:28px}
+.exresult h3{margin:0 0 6px;font-size:28px;font-weight:400}
+.ring text{font:400 28px var(--serif);fill:var(--ink)}
+.rvlist{margin-top:14px}
+details.rv{background:var(--paper);border:1px solid var(--rule);border-radius:12px;margin:0 0 8px;overflow:hidden}
+details.rv summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;gap:14px;align-items:center;padding:14px 18px;font-size:17px;line-height:1.4}
+details.rv summary::-webkit-details-marker{display:none}
+details.rv summary:hover{background:rgba(143,111,51,.05)}
+.rv .mk{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;color:#fff}
+.rv.ok .mk{background:var(--ok)}.rv.no .mk{background:var(--bad)}
+.rv .rk{font:11px var(--mono);letter-spacing:.08em;color:var(--faint)}
+.rv .rb{padding:0 18px 18px 60px;font-size:17px}
+.rv .ya,.rv .ca{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:8px 0;border-top:1px solid var(--rule)}
+.rv .ya > span:first-child,.rv .ca > span:first-child{font:500 10.5px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.rv .ca > span:last-child{color:#2c4a33}
+.rv.no .ya > span:last-child{color:#7d2f22}
+@media (max-width:560px){.casecard{padding:20px 18px}.exfacts{grid-template-columns:repeat(2,1fr)}.exresult{grid-template-columns:1fr;justify-items:start}.rv .rb{padding:0 16px 16px}.exq{padding:22px 18px}.exq h3.qq{font-size:21px}.exhero{padding:22px 18px}}
+
 /* Mobile */
 .mbar{display:none}
 .scrim{display:none}
@@ -731,29 +805,40 @@ dialog td:first-child{font:12px var(--mono);width:110px}
 <section class="sec prose" data-sec="seminar" hidden aria-labelledby="h-sem">
   <div class="sechead"><span class="typed">Case Seminar</span></div>
   <h2 class="st" id="h-sem">Two cases</h2>
+  <p class="intro">The same record can lead sensible people to opposite conclusions. These two cases train one skill: noticing what a reader chooses to see. It is the skill that lets you read a historical source, a study or a headline without being carried along by it.</p>
 
-  <h3><span class="num">Case 1 · The historian's case</span>Three readers of one footnote</h3>
-  <p>The voices below are composites written for this seminar, not quotations. Each reads the same record differently.</p>
-  <div class="voices">
-    <div class="voice"><b>A homeopath, about 1830</b><p>The experiment is the foundation stone. Hahnemann observed in his own person what the bark does, and the principle followed from what he saw.</p></div>
-    <div class="voice"><b>A sceptical physician, about 1825</b><p>One man, one substance, no witness. Others have taken the bark without effect. Nothing can be built on it.</p></div>
-    <div class="voice"><b>A historian of medicine, today</b><p>The footnote matters as the beginning of a research programme. Its weight as evidence is slight; its weight as history is great.</p></div>
-  </div>
-  <p><b>For discussion.</b> Which parts of the record does each reader rely on, and which does each leave aside? Then write the paragraph you would add as a fourth reader.</p>
-  <label for="sem1" class="sr">Your response to Case 1</label>
-  <textarea id="sem1" data-reflect="seminar1" placeholder="Write your response here. It is saved as you type."></textarea><span class="saved" data-saved="seminar1"></span>
-  <div class="row"><button class="btn ghost" id="sem1show" aria-expanded="false" aria-controls="sem1notes">Compare with the seminar notes</button></div>
-  <div class="notes-reveal" id="sem1notes" hidden>
-    <b>Points a strong response will notice</b>
-    <ul>
-      <li>The homeopath relies on the reported symptoms and on what followed (the 1796 essay and the provings), but leaves aside Hahnemann's own qualification ("without the true febrile shivering") and the failure of others to reproduce the effect.</li>
-      <li>The sceptic is right about the design, but treats the footnote as a claim of proof, which Hahnemann himself did not quite make. The sceptic also leaves aside its role in starting systematic testing.</li>
-      <li>The historian separates evidential weight from historical significance, which is the distinction this lesson is built on.</li>
-      <li>A fourth reader might add Cullen's side (a coherent theory that failed one test), or the pharmacologist's (the later mechanism), or the patient's (what physicians of 1790 could actually offer).</li>
-    </ul>
+  <div class="casecard">
+    <p class="kicker">Case 1 · about 10 minutes</p>
+    <h3>Three readers of one footnote</h3>
+    <div class="remind"><b>Quick reminder</b>The footnote is Hahnemann's note of 1790. He took cinchona bark for several days and recorded fever-like symptoms, “yet without the true febrile shivering”. Later investigators could not reproduce the effect. <button class="linkbtn" data-go="archives">Reread it in the Archives</button></div>
+    <ol class="steps">
+      <li><b>Match.</b> Three people read the same footnote. Under each, tap the evidence that person leans on, then check.</li>
+      <li><b>Write.</b> Add your own reading in a sentence or two.</li>
+    </ol>
+    <p class="hintline" style="margin-top:8px">The three voices are composites written for this seminar, not quotations.</p>
+    <div id="readers"></div>
+    <div style="margin-top:22px">
+      <p class="kicker">Step 2</p>
+      <p style="margin:0 0 8px">Now you are the fourth reader. What would you point out that none of them does?</p>
+      <label for="sem1" class="sr">Your reading</label>
+      <textarea id="sem1" data-reflect="seminar1" placeholder="As a fourth reader, I would point out that…"></textarea><span class="saved" data-saved="seminar1"></span>
+      <div class="row"><button class="btn ghost" id="sem1show" aria-expanded="false" aria-controls="sem1notes">Compare with the seminar notes</button></div>
+      <div class="notes-reveal" id="sem1notes" hidden>
+        <b>Strong fourth readings often take one of these angles</b>
+        <ul>
+          <li><b>Hahnemann's own caveat.</b> The footnote claims resemblance, not the disease itself; all three readers pass over this.</li>
+          <li><b>Cullen's side.</b> A coherent theory that failed one plain test.</li>
+          <li><b>The pharmacologist's.</b> The later mechanism (quinine acting on the parasite) explains the cure and not the symptoms.</li>
+          <li><b>The patient's.</b> What a physician of 1790 could actually offer, and why a new idea was welcome.</li>
+        </ul>
+      </div>
+    </div>
   </div>
 
-  <h3><span class="num">Case 2 · The modern case</span>The footnote, in 2026</h3>
+  <div class="casecard">
+  <p class="kicker">Case 2 · about 5 minutes</p>
+  <h3>The footnote, in 2026</h3>
+  <p class="why-here">Why it's here: a viral post and Hahnemann's footnote have the same structure. Spotting that is the whole point.</p>
   <div class="panel" style="margin-top:8px">
     <p style="margin:0">A wellness creator with a large following posts: <i>“Took a new adaptogen blend every morning for ten days. By day three my focus was razor-sharp; by day seven, the best sleep of my life. This stuff works.”</i> The post has 400,000 views and thousands of comments saying “same for me”.</p>
   </div>
@@ -761,6 +846,7 @@ dialog td:first-child{font:12px var(--mono);width:110px}
   <label for="sem2" class="sr">Your response to Case 2</label>
   <p style="margin:18px 0 8px"><b>In your own words.</b> What would you need to see before you believed the post? Two or three sentences.</p>
   <textarea id="sem2" data-reflect="seminar2" placeholder="Saved as you type."></textarea><span class="saved" data-saved="seminar2"></span>
+  </div>
   <div class="sentinel" data-for="seminar"></div>
 </section>
 
@@ -1326,6 +1412,25 @@ function openHot(n) {
   $("#plateNote").innerHTML = `<p class="typed" style="color:var(--brass);margin:0 0 4px">Annotation ${n}</p><h4>${p.h}</h4><p style="font-size:17.5px">${p.t}</p><p class="seen">${s.plate.length} of 5 annotations read${s.plate.length === 5 ? " · plate studied" : ""}</p>`;
 }
 
+/* ---------- Seminar case 1: who leans on what ---------- */
+const EVID = ["The symptoms he recorded", "His caveat: “without the true shivering”", "One person, no control, no witness", "Others couldn't repeat it", "What it led to: the 1796 essay and the provings"];
+const READERS = [
+  {who:"A homeopath, about 1830", says:"The experiment is the foundation stone. Hahnemann observed in his own person what the bark does, and the principle followed from what he saw.", uses:[0,4], note:"Leans on the symptoms and on what followed. Leaves aside the missing controls, the failed repetitions, and Hahnemann's own caveat."},
+  {who:"A sceptical physician, about 1825", says:"One man, one substance, no witness. Others have taken the bark without effect. Nothing can be built on it.", uses:[2,3], note:"Leans on the weak design and the failed repetitions. Leaves aside what the footnote started."},
+  {who:"A historian of medicine, today", says:"The footnote matters as the beginning of a research programme. Its weight as evidence is slight; its weight as history is great.", uses:[2,4], note:"Uses both sides: the weak design explains why its weight as evidence is slight, and what it led to explains why its weight as history is great."},
+];
+function renderReaders() {
+  const st = S().sem || (S().sem = {picks:[[],[],[]], checked:false}), ck = st.checked;
+  $("#readers").innerHTML = READERS.map((r,i) => `<div class="reader"><div class="who">${r.who}</div><blockquote>${r.says}</blockquote>
+    <div class="chips" role="group" aria-label="Evidence ${r.who} leans on">${EVID.map((e,k) => { const on = st.picks[i].includes(k), should = r.uses.includes(k);
+      const cls = ck ? (on && should ? "right" : !on && should ? "missed" : on && !should ? "extra" : "") : "";
+      return `<button class="chip ${cls}" data-chip="${i}:${k}" aria-pressed="${on}" ${ck ? "disabled" : ""}>${e}</button>`; }).join("")}</div>
+    ${ck ? `<p class="rnote">${r.note}</p>` : ""}</div>`).join("")
+  + (ck ? `<div class="insight"><b>Notice</b>Nobody used Hahnemann's own caveat, “without the true shivering”. The detail that most limits the claim is the one every reading skips, then and in most retellings today. Good reading starts with what is left out.</div>
+     <div class="row"><button class="btn ghost" id="readersReset">Try again</button></div>`
+     : `<div class="row"><button class="btn" id="readersCheck">Check my matches</button></div>`);
+}
+
 /* ---------- Seminar case 2 (practice) ---------- */
 const CASE2 = {o:["Treat it as an observation worth noting: one person, expecting a result, reporting how they felt. It raises a question; it doesn't answer it.","Dismiss it: personal experience is worthless as evidence.","Accept it: a detailed first-hand account is strong evidence.","Accept it, because thousands of people in the comments report the same thing."], a:0,
   w:"This is Hahnemann's footnote with a ring light. Like his record, it is specific and sincere, and it cannot separate the substance from expectation, timing and chance. Dismissing it is also a mistake: the footnote of 1790 was worth taking seriously as the start of an inquiry. The comments don't settle it either. Many self-selected, unblinded reports share the same biases; what settled the cinchona question was deliberate testing."};
@@ -1393,33 +1498,50 @@ function drawPaper() {
     for (let i = 0; i < 4; i++) perm.push(i === pos ? 0 : wrong[w++]);
     return {id, perm};
   });
-  return {qs, ans:{}, order:{}, written:"", submitted:false, at:Date.now()};
+  return {qs, ans:{}, order:{}, written:"", submitted:false, at:Date.now(), pos:0};
 }
 function renderExam() {
-  const s = S(), el = $("#exam"), cur = s.exam.current, last = [...s.exam.attempts].reverse().find(a => a.submitted);
+  const s = S(), el = $("#exam"), cur = s.exam.current, done = s.exam.attempts.filter(a => a.submitted), last = done[done.length - 1];
   if (cur && !cur.submitted) return renderPaper(cur);
   let h = "";
-  if (s.completedAt) h += `<div class="complete"><div><img data-img="koehler" alt="The Köhler cinchona plate" width="642" height="900"></div><div><h3>Lesson II is complete</h3><p>Every part has been read and the Examination passed, on ${when(s.completedAt)}. The cinchona plate has been pressed into your collection. In the Academy your written response would now go to your mentor, who replies with notes in the margin.</p></div></div>`;
+  if (s.completedAt) h += `<div class="complete"><div><img data-img="koehler" alt="The Köhler cinchona plate" width="642" height="900"></div><div><h3>Lesson II is complete</h3><p>Every part read and the Examination passed, ${when(s.completedAt)}. The cinchona plate has been pressed into your collection. In the Academy, your written answer now goes to your mentor, who writes back.</p></div></div>`;
   if (last && s.exam.view === "result") { el.innerHTML = h + renderResult(last); fillImages(el); return; }
-  h += `<p>The Examination draws ${NQ} questions from a larger pool, mixing recall, interpretation of sources, comparative reasoning, sequence and a practical case. A written response follows. The order of answers changes with every paper. Explanations are shown only after you submit.</p>
-  <div class="exrules"><div><b>${NQ}</b>marked questions</div><div><b>${PASS} of ${NQ}</b>to pass</div><div><b>1</b>written response, for your mentor</div></div>
-  <p style="font-size:17px;color:var(--muted)">Practice exercises in the Study Laboratory do not count here. You may take the Examination again; each attempt draws a new paper and is kept in your record. While a paper is open, Scholar will not discuss its questions.</p>
-  <div class="row"><button class="btn brass" id="examStart">${last ? "Take a new paper" : "Begin the Examination"}</button>${last ? `<button class="btn ghost" id="examLast">See my last result</button>` : ""}</div>`;
-  if (s.exam.attempts.some(a => a.submitted)) h += `<p class="hist" style="margin-top:18px">Record: ${s.exam.attempts.filter(a => a.submitted).map((a,i) => `attempt ${i+1}, ${a.score}/${a.qs.length}${a.score >= PASS ? " (passed)" : ""}`).join(" · ")}</p>`;
-  h += `<div class="panel" style="margin-top:28px"><h4>Beyond this lesson</h4><p style="font-size:17px">The <b>module examination</b> (Lessons I–VI, cumulative, with questions on earlier lessons returning) and the <b>course assignment</b> (an essay of 1,500 words on a primary source, marked by a mentor against a published rubric) are specified in the lesson standard, and are not part of this prototype.</p></div>`;
+  const best = done.length ? Math.max(...done.map(a => a.score)) : null;
+  h += `<div class="exhero"><p class="kicker">${done.length ? `Best so far: ${best} of ${NQ}${best >= PASS ? " · passed" : ""}` : "When you're ready"}</p>
+    <h3>Nine questions, one at a time</h3>
+    <div class="exfacts"><div><b>${NQ}</b><span>questions</span></div><div><b>~20</b><span>minutes</span></div><div><b>${PASS}</b><span>to pass</span></div><div><b>1</b><span>short written answer</span></div></div>
+    <ul class="exnotes"><li>Answers save as you go, and you can step back to change them.</li><li>Every answer is explained once you submit.</li><li>Retake whenever you like; each paper is new.</li></ul>
+    <div class="row" style="margin:0"><button class="btn brass big" id="examStart">${done.length ? "Take a new paper" : "Begin"}</button>${last ? `<button class="btn ghost" id="examLast">My last result</button>` : ""}</div></div>
+  <details class="beyond"><summary>Beyond this lesson</summary><p>A cumulative module examination (Lessons I–VI) and a 1,500-word course assignment marked by a mentor are part of the lesson standard. They are not in this prototype. The Study Laboratory's practice cards don't count toward any of them.</p></details>`;
   el.innerHTML = h; fillImages(el);
 }
+function examAnswered(cur, qq) { const p = POOL.find(x => x.id === qq.id); return p.type === "order" ? !!cur.order[qq.id] : cur.ans[qq.id] !== undefined; }
 function renderPaper(cur) {
-  $("#exam").innerHTML = `<p class="typed" style="color:var(--brass)">Paper in progress · answers are saved as you go</p>
-  <form id="paper" novalidate>${cur.qs.map((qq, n) => {
-    const p = POOL.find(x => x.id === qq.id);
+  const n = cur.qs.length, pos = Math.min(cur.pos || 0, n + 1);
+  const dots = cur.qs.map((qq,i) => `<button type="button" data-qgo="${i}" data-qid="${qq.id}" class="${i === pos ? "cur" : ""} ${examAnswered(cur, qq) ? "ans" : ""}" aria-label="Question ${i+1}${examAnswered(cur, qq) ? ", answered" : ""}">${i+1}</button>`).join("")
+    + `<button type="button" data-qgo="${n}" class="${pos === n ? "cur" : ""} ${cur.written.trim() ? "ans" : ""}" aria-label="Written answer">W</button><button type="button" data-qgo="${n+1}" class="${pos === n+1 ? "cur" : ""}" aria-label="Review and submit">✓</button>`;
+  let body;
+  if (pos < n) {
+    const qq = cur.qs[pos], p = POOL.find(x => x.id === qq.id); let inner;
     if (p.type === "order") { const ord = cur.order[qq.id] || qq.perm;
-      return `<fieldset class="q"><legend><span class="qn">Question ${n+1} · ${p.kind}</span>${p.q}</legend><ol class="order" data-order="${qq.id}">${ord.map((oi,pos) => `<li><span class="l">${pos+1}</span><span>${p.o[oi]}</span><span class="mv"><button type="button" data-mv="${qq.id}:${pos}:-1" aria-label="Move “${esc(p.o[oi])}” up" ${pos === 0 ? "disabled" : ""}>↑</button><button type="button" data-mv="${qq.id}:${pos}:1" aria-label="Move “${esc(p.o[oi])}” down" ${pos === 3 ? "disabled" : ""}>↓</button></span></li>`).join("")}</ol></fieldset>`; }
-    return `<fieldset class="q"><legend><span class="qn">Question ${n+1} · ${p.kind}</span>${p.q}</legend>${p.src ? `<p class="qsrc" lang="de">${p.src}</p>` : ""}<div class="opts">${qq.perm.map((oi,pos) => `<label><input type="radio" name="${qq.id}" value="${oi}" ${cur.ans[qq.id] == oi ? "checked" : ""}><span class="l">${LET[pos]}</span><span>${p.o[oi]}</span></label>`).join("")}</div></fieldset>`;
-  }).join("")}
-  <fieldset class="q"><legend><span class="qn">Written response · read by your mentor</span>${WRITTEN.q}</legend><label for="wr" class="sr">Your written response</label><textarea id="wr" style="min-height:200px">${esc(cur.written)}</textarea><span class="saved" id="wrCount"></span></fieldset>
-  <div class="row"><button class="btn brass" type="submit">Submit the paper</button><button class="btn ghost" type="button" id="examAbandon">Set this paper aside</button></div></form>`;
+      inner = `<p class="hintline">Use the arrows to reorder. Earliest at the top.</p><ol class="order" data-order="${qq.id}">${ord.map((oi,k) => `<li><span class="l">${k+1}</span><span>${p.o[oi]}</span><span class="mv"><button type="button" data-mv="${qq.id}:${k}:-1" aria-label="Move “${esc(p.o[oi])}” up" ${k === 0 ? "disabled" : ""}>↑</button><button type="button" data-mv="${qq.id}:${k}:1" aria-label="Move “${esc(p.o[oi])}” down" ${k === 3 ? "disabled" : ""}>↓</button></span></li>`).join("")}</ol>`; }
+    else inner = `${p.src ? `<p class="qsrc" lang="de">${p.src}</p>` : ""}<div class="opts" role="radiogroup" aria-label="Answers">${qq.perm.map((oi,k) => `<label><input type="radio" name="${qq.id}" value="${oi}" ${cur.ans[qq.id] == oi ? "checked" : ""}><span class="l">${LET[k]}</span><span>${p.o[oi]}</span></label>`).join("")}</div>`;
+    body = `<div class="exq"><p class="kicker">Question ${pos+1} of ${n} · ${p.kind}</p><h3 class="qq">${p.q}</h3>${inner}</div>`;
+  } else if (pos === n) {
+    body = `<div class="exq"><p class="kicker">Written answer · read by your mentor</p><h3 class="qq">${WRITTEN.q}</h3><label for="wr" class="sr">Your written answer</label><textarea id="wr" style="min-height:220px">${esc(cur.written)}</textarea><span class="saved" id="wrCount"></span><p class="hintline" style="margin-top:10px">Your mentor looks for: ${WRITTEN.rubric.map(r => r[0].toLowerCase()).join(" · ")}.</p></div>`;
+  } else {
+    const un = cur.qs.filter(q => !examAnswered(cur, q)).length;
+    body = `<div class="exq"><p class="kicker">Review</p><h3 class="qq">${un ? `${un} question${un > 1 ? "s" : ""} still open` : "Everything answered"}</h3><p class="hintline">Tap a number to revisit it. Feedback comes after you submit.</p><div class="revgrid">${cur.qs.map((q,i) => `<button type="button" data-qgo="${i}" class="${examAnswered(cur, q) ? "ans" : "no"}">${i+1}</button>`).join("")}<button type="button" data-qgo="${n}" class="${cur.written.trim() ? "ans" : "no"}">W</button></div><button class="btn brass big" type="submit">Submit the paper</button></div>`;
+  }
+  const nav = `<div class="exnav">${pos > 0 ? `<button type="button" class="btn ghost" data-qnav="-1">← Back</button>` : `<button type="button" class="linkbtn aside" id="examAbandon">Set this paper aside</button>`}${pos < n+1 ? `<button type="button" class="btn" data-qnav="1">${pos === n ? "Review" : "Next"} →</button>` : ""}</div>`;
+  $("#exam").innerHTML = `<form id="paper" novalidate><div class="exprog"><div class="exbar"><i style="width:${Math.round(pos/(n+1)*100)}%"></i></div><div class="exdots" role="group" aria-label="Questions">${dots}</div></div>${body}${nav}</form>`;
   wordCount();
+}
+function examGo(i) {
+  const cur = S().exam.current; if (!cur) return;
+  cur.pos = Math.max(0, Math.min(cur.qs.length + 1, i)); Store.save(); renderPaper(cur);
+  const top = $("#exam").getBoundingClientRect().top; if (top < 60) window.scrollBy({top: top - 80});
+  ($("#exam .exq input:checked") || $("#exam .exq input") || $("#exam .exq textarea") || $("#exam [data-qnav='1']"))?.focus({preventScroll:true});
 }
 function wordCount() { const v = $("#wr")?.value || ""; const n = v.trim() ? v.trim().split(/\s+/).length : 0; if ($("#wrCount")) $("#wrCount").textContent = `${n} words`; }
 function submitPaper() {
@@ -1436,18 +1558,20 @@ function submitPaper() {
   Store.save(); renderNav(); checkComplete(); renderExam(); window.scrollTo({top:0}); $("#main").focus({preventScroll:true});
 }
 function renderResult(a) {
-  const passed = a.score >= PASS, onlyWrong = S().exam.onlyWrong;
-  return `<div class="result"><span class="big">${a.score}/${a.qs.length}</span><h3>${passed ? "Passed" : "Not yet passed"}</h3><p>${passed ? "You have met the standard for this lesson. Read the explanations below, including for the questions you answered correctly." : `The pass mark is ${PASS} of ${NQ}. Review the explanations, return to the parts of the lecture they name, and take a new paper when you are ready.`}</p></div>
-  <div class="row" style="margin-bottom:8px"><span class="choices" style="margin:0"><label><input type="checkbox" id="onlyWrong" ${onlyWrong ? "checked" : ""}> Show only my mistakes</label></span><button class="btn ghost" id="examBack">Back to the Examination</button><button class="btn" id="examStart">Take a new paper</button></div>
-  ${a.qs.map((qq,n) => { const p = POOL.find(x => x.id === qq.id), ok = a.results[qq.id]; if (onlyWrong && ok) return "";
-    if (p.type === "order") { const ord = a.order[qq.id] || qq.perm;
-      return `<fieldset class="q"><legend><span class="qn">Question ${n+1} · ${p.kind} · ${ok ? "correct" : "incorrect"}</span>${p.q}</legend><ol class="order res">${ord.map((oi,pos) => `<li class="${oi === pos ? "right" : "wrong"}"><span class="l">${pos+1}</span><span>${p.o[oi]}</span><span></span></li>`).join("")}</ol><div class="why ${ok ? "ok" : "no"}">Correct order: ${p.o.join(" → ")}. ${p.w}</div></fieldset>`; }
-    const mine = a.ans[qq.id];
-    return `<fieldset class="q"><legend><span class="qn">Question ${n+1} · ${p.kind} · ${ok ? "correct" : mine === undefined ? "not answered" : "incorrect"}</span>${p.q}</legend>${p.src ? `<p class="qsrc" lang="de">${p.src}</p>` : ""}<div class="opts res">${qq.perm.map((oi,pos) => `<label class="${oi === 0 ? "right" : mine == oi ? "wrong" : ""}"><span class="l">${LET[pos]}</span><span>${p.o[oi]}${oi === 0 ? " <b style='font:500 11px var(--mono);color:var(--ok)'>· CORRECT</b>" : mine == oi ? " <b style='font:500 11px var(--mono);color:var(--bad)'>· YOUR ANSWER</b>" : ""}</span></label>`).join("")}</div><div class="why ${ok ? "ok" : "no"}">${p.w}</div></fieldset>`; }).join("")}
-  <fieldset class="q"><legend><span class="qn">Written response · not marked in this prototype</span>${WRITTEN.q}</legend>
-  <div class="nbitem">${a.written ? esc(a.written).replace(/\n/g,"<br>") : '<span class="empty">No response written.</span>'}</div>
-  <p style="font-size:16.5px;margin-top:12px">In the Academy your mentor marks this response against the rubric below and writes back. For now, use it to assess your own answer.</p>
-  <table class="rubric"><thead><tr><th>Criterion</th><th>A strong response</th></tr></thead><tbody>${WRITTEN.rubric.map(([c,d]) => `<tr><td>${c}</td><td>${d}</td></tr>`).join("")}</tbody></table></fieldset>`;
+  const n = a.qs.length, passed = a.score >= PASS, wrong = n - a.score, f = S().exam.rvf || "all";
+  const C = 2 * Math.PI * 52;
+  const ring = `<svg class="ring" viewBox="0 0 120 120" width="120" height="120" aria-hidden="true"><circle cx="60" cy="60" r="52" fill="none" stroke="#e4d8bd" stroke-width="8"/><circle cx="60" cy="60" r="52" fill="none" stroke="${passed ? "#3d6646" : "#8f6f33"}" stroke-width="8" stroke-linecap="round" stroke-dasharray="${(C * a.score / n).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)"/><text x="60" y="70" text-anchor="middle">${a.score}/${n}</text></svg>`;
+  let h = `<div class="exresult">${ring}<div><p class="kicker" style="color:${passed ? "var(--ok)" : "var(--brass)"}">${passed ? "Passed" : "Not yet passed"}</p><h3>${passed ? (wrong ? "You've met the standard." : "A clean paper.") : `${PASS} of ${n} needed to pass.`}</h3>
+    <p style="color:var(--ink2);margin:0 0 16px">${passed ? (wrong ? `Look over the ${wrong} you missed below; each explanation is short.` : "The explanations below are still worth a glance.") : "Open the ones you missed below, reread those parts of the lecture, then take a fresh paper."}</p>
+    <div class="row" style="margin:0"><button class="btn" id="examStart">New paper</button><button class="btn ghost" id="examBack">Done</button></div></div></div>
+  <div class="seg" style="margin-top:26px" role="group" aria-label="Show">${[["all","All answers"],["no",`Mistakes (${wrong})`]].map(([k,l]) => `<button data-rvf="${k}" aria-selected="${f === k}">${l}</button>`).join("")}</div><div class="rvlist">`;
+  h += a.qs.map((qq,i) => { const p = POOL.find(x => x.id === qq.id), ok = a.results[qq.id]; if (f === "no" && ok) return "";
+    let your, corr;
+    if (p.type === "order") { your = (a.order[qq.id] || qq.perm).map(oi => p.o[oi]).join(" → "); corr = p.o.join(" → "); }
+    else { const m = a.ans[qq.id]; your = m === undefined ? "Not answered" : p.o[m]; corr = p.o[0]; }
+    return `<details class="rv ${ok ? "ok" : "no"}" ${ok ? "" : "open"}><summary><span class="mk" aria-label="${ok ? "correct" : "incorrect"}">${ok ? "✓" : "✕"}</span><span>${p.q}</span><span class="rk">Q${i+1}</span></summary><div class="rb">${p.src ? `<p class="qsrc" lang="de">${p.src}</p>` : ""}${ok ? `<div class="ca"><span>Your answer</span><span>${your}</span></div>` : `<div class="ya"><span>Your answer</span><span>${your}</span></div><div class="ca"><span>Correct</span><span>${corr}</span></div>`}<div class="why ${ok ? "ok" : "no"}">${p.w}</div></div></details>`; }).join("");
+  if (f === "all") h += `<details class="rv"><summary><span class="mk" style="background:var(--brass)">¶</span><span>Your written answer, for your mentor</span><span class="rk">W</span></summary><div class="rb"><div class="nbitem">${a.written ? esc(a.written).replace(/\n/g,"<br>") : '<span class="empty">No answer written.</span>'}</div><p style="font-size:16px">Your mentor marks this against four criteria and writes back. Until then, check your answer against them:</p><table class="rubric"><tbody>${WRITTEN.rubric.map(([c,d]) => `<tr><td><b>${c}</b></td><td>${d}</td></tr>`).join("")}</tbody></table></div></details>`;
+  return h + "</div>";
 }
 
 /* ---------- Popover for vocabulary and evidence marks ---------- */
@@ -1505,6 +1629,12 @@ document.addEventListener("click", (e) => {
   if (t.dataset.reset) { S().lab[t.dataset.reset] = {ans:{}, checked:false}; Store.save(); renderExercise(t.dataset.reset); return; }
   if (t.id === "case2check") { const v = $('input[name="case2"]:checked'); if (!v) return toast("Choose an answer first"); S().case2 = +v.value; Store.save(); renderCase2(); return; }
   if (t.id === "case2reset") { S().case2 = null; Store.save(); renderCase2(); return; }
+  if (t.dataset.chip) { const [i,k] = t.dataset.chip.split(":").map(Number), p = S().sem.picks[i], j = p.indexOf(k); if (j >= 0) p.splice(j,1); else p.push(k); Store.save(); t.setAttribute("aria-pressed", j < 0); return; }
+  if (t.id === "readersCheck") { if (!S().sem.picks.some(p => p.length)) return toast("Tap the evidence each reader leans on first"); S().sem.checked = true; Store.save(); renderReaders(); return; }
+  if (t.id === "readersReset") { S().sem = {picks:[[],[],[]], checked:false}; Store.save(); renderReaders(); return; }
+  if (t.dataset.qnav) { const c = S().exam.current; return examGo((c.pos || 0) + +t.dataset.qnav); }
+  if (t.dataset.qgo) return examGo(+t.dataset.qgo);
+  if (t.dataset.rvf) { S().exam.rvf = t.dataset.rvf; Store.save(); return renderExam(); }
   if (t.id === "sem1show") { const n = $("#sem1notes"), o = n.hidden; n.hidden = !o; t.setAttribute("aria-expanded", o); t.textContent = o ? "Hide the seminar notes" : "Compare with the seminar notes"; return; }
   if (t.id === "examStart") { S().exam.current = drawPaper(); S().exam.view = null; Store.save(); renderExam(); window.scrollTo({top:0}); return; }
   if (t.id === "examLast") { S().exam.view = "result"; Store.save(); renderExam(); return; }
@@ -1520,7 +1650,7 @@ document.addEventListener("click", (e) => {
 document.addEventListener("change", (e) => {
   const t = e.target;
   if (t.type === "radio" && t.name.includes("-") && EXERCISES[t.name.split("-")[0]]) { const [k,i] = t.name.split("-"); const st = S().lab[k] = S().lab[k] || {ans:{}, checked:false}; st.ans[i] = +t.value; Store.save(); return; }
-  if (t.type === "radio" && S().exam.current && POOL.some(p => p.id === t.name)) { S().exam.current.ans[t.name] = +t.value; Store.save(); return; }
+  if (t.type === "radio" && S().exam.current && POOL.some(p => p.id === t.name)) { S().exam.current.ans[t.name] = +t.value; Store.save(); $(`[data-qid="${t.name}"]`)?.classList.add("ans"); return; }
   if (t.id === "onlyWrong") { S().exam.onlyWrong = t.checked; Store.save(); renderExam(); }
 });
 document.addEventListener("input", (e) => {
@@ -1586,8 +1716,8 @@ window.addEventListener("hashchange", () => { const id = location.hash.slice(1);
 
 function boot() {
   fillImages(); renderTimeline(); renderPlate(); renderVocab(); renderRefs();
-  Object.keys(EXERCISES).forEach(k => renderDeck(k)); setLab(S().ui.lab || "plate"); renderCase2();
-  $$("[data-reflect]").forEach(t => t.value = S().reflect[t.dataset.reflect] || "");
+  Object.keys(EXERCISES).forEach(k => renderDeck(k)); setLab(S().ui.lab || "plate"); renderCase2(); renderReaders();
+  $("[data-reflect]").forEach(t => t.value = S().reflect[t.dataset.reflect] || "");
   if (isMobile()) { S().ui.reading = false; }
   applyUI(); setTab(S().ui.tab || "margin");
   const h = location.hash.slice(1);
