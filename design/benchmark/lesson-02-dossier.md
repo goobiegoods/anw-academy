@@ -49,7 +49,7 @@ Course 301.1, History of Homeopathy. This is the research dossier behind the ben
 ## What was not used, and why
 
 - **Robert Greene, Louise Hay and Barbara O'Neill** do not appear in Lesson II. They are not sources for the history of medicine. If quoted elsewhere in the Academy, they are presented as modern inspiration, never as evidence. O'Neill's 2019 prohibition by the NSW Health Care Complaints Commission makes her unsuitable as an authority in an academic context. Orel decides.
-- **A portrait of Hahnemann and a plate of the 1790 title page** are left as labelled placeholders. Public-domain scans exist (for example in the Wellcome Collection and on Wikimedia Commons). Downloading them needs Orel's permission, and each must carry its provenance.
+- **Images (approved by Orel, 30 Nov 2026):** the Köhler plate of *Cinchona calisaya* (plate 179) and the 1835 *Světozor* woodcut portrait of Hahnemann, both public domain, from Wikimedia Commons. Both are kept unaltered in `design/benchmark/img/` and embedded in the lesson with their provenance. The 1790 title page has not been found in a public-domain scan; the Bavarian State Library (MDZ) is the next place to look.
 
 ## References
 

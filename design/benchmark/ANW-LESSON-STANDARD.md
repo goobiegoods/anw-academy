@@ -267,12 +267,7 @@ The benchmark was read from six perspectives. Problems marked **Fixed** were cor
 ## 8. Decisions for Orel
 
 1. **Who signs the Professor's Letter.** Options: the Founder by name, "The Dean", or the faculty.
-2. **Images.** May I download public-domain images, with provenance recorded? Proposed:
-   - a Köhler (1887) cinchona plate;
-   - a portrait of Hahnemann;
-   - the 1790 title page.
-
-   I will list each file, its source and its size first.
+2. **Images.** Done (approved 30 Nov 2026): the Köhler cinchona plate and the 1835 portrait are in the lesson, with provenance. Still open: the 1790 title page, for which no public-domain scan has been found yet.
 3. **Fact-check.** Arrange a historian of medicine to collate the footnote and the 1796 sentence, or approve that I attempt it from digitised scans.
 4. **The student's name in the salutation.** "Dear Student" is approved; the app could use "Dear [name]" for enrolled students.
 5. **Next step after approval:** move the benchmark into the app (the card types and tables in §6), then rebuild Lesson I to this standard.
