@@ -37,6 +37,7 @@ function CardFields({ card, i }: { card: LessonCard; i: number }) {
     case "quote": return <><Field label="Heading" name={`${p}.title`} defaultValue={card.title} /><Area label="The passage" name={`${p}.quote`} defaultValue={card.quote} rows={3} /><Field label="Source" name={`${p}.source`} defaultValue={card.source} /><Area label="About the passage" name={`${p}.context`} defaultValue={card.context} rows={6} /></>;
     case "vocabulary": return <><Field label="Heading" name={`${p}.title`} defaultValue={card.title} /><Area label="Words, one per line as Word: meaning" name={`${p}.terms`} defaultValue={card.terms.map((x) => `${x.name}: ${x.definition}`).join("\n")} rows={8} /></>;
     case "clinical": return <><Field label="Heading" name={`${p}.title`} defaultValue={card.title} /><Area label="The case" name={`${p}.scenario`} defaultValue={card.scenario} rows={4} /><Area label="Thinking it through" name={`${p}.body`} defaultValue={card.body} rows={10} /></>;
+    case "principle": return <Area label="The one line the letter turns on" name={`${p}.text`} defaultValue={card.text} rows={2} />;
     case "quiz": return <><Field label="Heading" name={`${p}.title`} defaultValue={t("title")} /><Questions p={p} qs={card.questions} /></>;
     case "reflection": return <><Area label="Something to reflect on" name={`${p}.prompt`} defaultValue={card.prompt} rows={3} /><p className="o-muted">Students answer three questions at a time, taken in turn from this list. Keep at least three.</p><Questions p={p} qs={card.quizQuestions} /></>;
   }

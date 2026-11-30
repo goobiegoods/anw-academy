@@ -256,6 +256,7 @@ export async function saveLesson(f: FormData) {
       case "quote": cards.push({ type, title: s(f, `${p}.title`), quote: s(f, `${p}.quote`), source: s(f, `${p}.source`), context: s(f, `${p}.context`) }); break;
       case "vocabulary": cards.push({ type, title: s(f, `${p}.title`) || "Words to know", terms: lines(s(f, `${p}.terms`)).map((l) => { const k = l.indexOf(":"); return { name: (k > 0 ? l.slice(0, k) : l).trim(), definition: (k > 0 ? l.slice(k + 1) : "").trim() }; }) }); break;
       case "clinical": cards.push({ type, title: s(f, `${p}.title`), scenario: s(f, `${p}.scenario`), body: s(f, `${p}.body`) }); break;
+      case "principle": cards.push({ type, text: s(f, `${p}.text`, 600) }); break;
       case "quiz": cards.push({ type, title: s(f, `${p}.title`), questions: readQuestions(f, p) }); break;
       case "reflection": cards.push({ type, prompt: s(f, `${p}.prompt`), quizQuestions: readQuestions(f, p) }); break;
     }

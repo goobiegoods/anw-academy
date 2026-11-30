@@ -61,6 +61,12 @@ export type ClinicalCard = {
   body: string; // 300+ words
 };
 
+/** One line the whole letter turns on, set apart from the text (Robert Greene's "laws" in spirit). */
+export type PrincipleCard = {
+  type: "principle";
+  text: string;
+};
+
 export type ReflectionCard = {
   type: "reflection";
   prompt: string;
@@ -76,6 +82,7 @@ export type LessonCard =
   | DeeperCard
   | VocabularyCard
   | ClinicalCard
+  | PrincipleCard
   | ReflectionCard;
 
 export type LessonContent = {
@@ -91,6 +98,7 @@ export const CARD_TYPE_LABELS: Record<LessonCard["type"], string> = {
   deeper: "Going Deeper",
   vocabulary: "Key Vocabulary",
   clinical: "Clinical Relevance",
+  principle: "The Principle",
   reflection: "Reflection & Final Quiz",
 };
 
