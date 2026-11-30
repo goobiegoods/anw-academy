@@ -70,7 +70,11 @@ The marks replace repeated disclaimers. A student learns to read them the way a 
 - A drawing made by the Academy is labelled "ANW drawing, not a historical document".
 - Historical images are used only when they are public domain or licensed. No image is downloaded without the Founder's approval.
 
-### Safety
+### Safety (revised in v2)
+
+Safety language appears only where the lesson itself describes taking a substance, and then as one quiet line. It is not repeated in cases, exercises, vocabulary or the examination. Scholar declines dosing questions in one sentence, only when asked.
+
+_Earlier rule, superseded:_
 
 - No lesson encourages a student to take a substance, or to repeat a historical experiment.
 - Safety notes are written once by a qualified clinician, kept as shared blocks, and shown where they apply.
@@ -283,3 +287,13 @@ The benchmark was read from six perspectives. Problems marked **Fixed** were cor
 > Hahnemann was born in 1755 in Meissen, in Saxony, the son of a painter at the porcelain manufactory. He studied medicine at Leipzig and Vienna and took his degree at Erlangen in 1779. Over the following decade he practised in a succession of small towns, and supported himself increasingly by translating chemical and medical books from English, French and Italian. By the late 1780s he had come to doubt that the treatments he had been taught (bloodletting, purging, and compound prescriptions of uncertain action) did his patients more good than harm. He withdrew from practice and lived by his pen.
 >
 > In this lesson we follow that decision. We shall look at the medicine he rejected and the reasons he gave for rejecting it, and we shall find that some of the most respected physicians of his day shared his doubts. The death of the Emperor Leopold II in 1792, after repeated bleeding, will serve as our case: it shows the treatment Hahnemann criticised, and the public argument he entered when he said so in print.
+
+---
+
+## v2 revisions (from the Founder's review, 30 Nov 2026)
+
+- **Study Laboratory:** one exercise at a time (pill tabs), and each exercise is a deck of five cards. You answer, the explanation appears on the card, then you swipe (or use the arrow keys, or 1–3) to go on. A round ends with a score and the option of "Five more", drawn from the cards not yet seen.
+- **Medical-referral messaging** is cut to the one place it is needed: a single margin line beside the experiment. The fever-after-travel case and its exam question are replaced by a modern case, "The footnote, in 2026": a viral "I tried it for ten days" post, read with the lesson's tools.
+- **Notebook:** summary tiles, filters (Everything, Notes, Bookmarks, Writing, Practice & exam), entries grouped by lesson section, and progress bars for practice and the examination.
+- **Voice:** each lecture part ends with a short "Now" line that carries the idea into the present. The letter gains one sentence connecting the footnote to the reports students meet every day.
+- **Fix:** on phones, the hidden side panels could make the page scroll sideways. That is fixed.
