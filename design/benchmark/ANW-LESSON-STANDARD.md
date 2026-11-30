@@ -1,6 +1,6 @@
 # The ANW Lesson Standard
 
-*Final approval candidate, 30 November 2026.*
+*Approved by the Founder as the ANW standard, 30 November 2026.* Changes to this standard need the Founder's approval.
 
 **Benchmark:** Course 301.1, Lesson II, *Cinchona and the Principle of Similars*, in `lesson-02-cinchona.html`. The lesson's research is in `lesson-02-dossier.md`. How the standard becomes software is in `ANW-LESSON-ARCHITECTURE.md`. What has been tested, and what still blocks publication, is in `TEST-REPORT.md` and `PUBLICATION-BLOCKERS.md`.
 
