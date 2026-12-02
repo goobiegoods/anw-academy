@@ -8,7 +8,7 @@
  */
 
 const TAGS = new Set(["p", "i", "b", "em", "strong", "br", "blockquote", "cite", "ul", "ol", "li", "div", "span", "h2", "h3", "h4", "dl", "dt", "dd",
-  "table", "thead", "tbody", "tr", "th", "td", "figure", "figcaption", "img", "a", "label", "textarea", "button", "small", "svg", "path", "kbd"]);
+  "table", "thead", "tbody", "tr", "th", "td", "figure", "figcaption", "img", "a", "label", "textarea", "button", "small", "sup", "sub", "svg", "path", "kbd"]);
 const ATTRS = new Set(["class", "id", "role", "tabindex", "hidden", "lang", "for", "placeholder", "type", "alt", "width", "height", "loading", "title",
   "href", "target", "rel", "src", "style", "viewbox", "d", "fill", "stroke", "stroke-width", "aria-hidden"]);
 
