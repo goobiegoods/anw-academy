@@ -42,7 +42,7 @@ Every lesson has all of the following:
    - "The Minimum Dose — Less Is More, and Here Is Why"
    - "The Day Homeopathy Was Born"
 
-   I recommend replacing each with the lesson's own title (e.g. "Potency", "The Minimum Dose"). Shall I?
+   **Done (2 Dec, on your go-ahead):** all 12 now carry the lesson's own title, in the curriculum source (`prisma/curriculum/homeopathy.ts`) and in the local database. The loader now sets the lesson, exam and written-answer titles from each document, so a future production load will rename them too.
 3. **Banned phrase in a course not yet rebuilt.** Homeopathy & Evidence has a lesson titled "The Placebo Is Not Nothing". It should be renamed when that course is rebuilt.
 4. **Expert sign-off.**
    - A clinician should review the warning-sign list in Philosophy Lesson V and the safety lines in Lessons IV–VI: low potencies, worsening, and suppression.

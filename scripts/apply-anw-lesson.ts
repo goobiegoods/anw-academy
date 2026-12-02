@@ -2,7 +2,7 @@
  * Puts an ANW-format lesson document into a database, by course slug and
  * module/lesson position, and makes sure the lesson has its examination
  * (a Quiz) and its written answer (an Assignment for the mentor queue).
- * Title, id, progress and the lesson's plate are kept.
+ * The title is set from the document (meta.title); id, progress and the plate are kept.
  *
  * Dry run by default. Local:
  *   DATABASE_URL=postgresql://postgres:postgres@127.0.0.1:54329/postgres npx ts-node --transpile-only --project tsconfig.verify.json scripts/apply-anw-lesson.ts --apply
@@ -48,12 +48,17 @@ async function main() {
     if (!lesson) { console.log(`SKIPPED: no lesson at module ${spec.module}, position ${spec.order} (${spec.file}).`); skipped.push(spec.file); continue; }
     const quiz = await prisma.quiz.findUnique({ where: { lessonId: lesson.id } });
     const assignment = await prisma.assignment.findFirst({ where: { lessonId: lesson.id } });
-    console.log(`${apply ? "Writing" : "Would write"}: ${course.title} › ${lesson.title} (${lesson.id})`);
+    console.log(`${apply ? "Writing" : "Would write"}: ${course.title} › ${lesson.title}${lesson.title !== doc.meta.title ? ` → ${doc.meta.title}` : ""} (${lesson.id})`);
     console.log(`  examination quiz: ${quiz ? "exists" : apply ? "creating" : "would create"}; written-answer assignment: ${assignment ? "exists" : apply ? "creating" : "would create"}`);
     if (!apply) continue;
-    await prisma.lesson.update({ where: { id: lesson.id }, data: { content: raw } });
+    await prisma.lesson.update({ where: { id: lesson.id }, data: { content: raw, title: doc.meta.title } });
     if (!quiz) {
       await prisma.quiz.create({ data: { lessonId: lesson.id, courseId: course.id, title: `${doc.meta.title}: examination`, type: "lesson", passingScore: Math.round((doc.data.PASS / doc.data.NQ) * 100), questionCount: doc.data.NQ, cooldownHours: 0, wuValue: 0 } });
+    } else if (quiz.title !== `${doc.meta.title}: examination`) {
+      await prisma.quiz.update({ where: { id: quiz.id }, data: { title: `${doc.meta.title}: examination` } });
+    }
+    if (assignment && assignment.lessonId === lesson.id && assignment.title !== `${doc.meta.title}: written answer`) {
+      await prisma.assignment.update({ where: { id: assignment.id }, data: { title: `${doc.meta.title}: written answer` } });
     }
     const plate = doc.meta.plate;
     if (plate) {
