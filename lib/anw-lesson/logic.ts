@@ -49,6 +49,18 @@ export const words = (t?: string | null) => ((t || "").trim() ? t!.trim().split(
 
 export type Standing = { examPassed: boolean; writtenSent: boolean };
 
+/** Per-lesson completion settings (data.REQUIRE); the defaults are Lesson II's. */
+export type RequireSettings = { keyDoc: { id: string; label: string }; minDocs: number; plateNotes: number; reflectionMin: number };
+export function requirementSettings(doc: Pick<AnwLessonDoc, "data">): RequireSettings {
+  const r = (doc.data as { REQUIRE?: Partial<RequireSettings> }).REQUIRE ?? {};
+  return {
+    keyDoc: r.keyDoc ?? { id: "footnote", label: "Open Hahnemann's 1790 footnote" },
+    minDocs: r.minDocs ?? 3,
+    plateNotes: r.plateNotes ?? 5,
+    reflectionMin: r.reflectionMin ?? 25,
+  };
+}
+
 /** Requirements per part: [label, met]. Same rules in the browser and on the server. */
 export function requirements(doc: Pick<AnwLessonDoc, "data">, s: StudyState, st: Standing): Record<string, [string, boolean][]> {
   const ex = doc.data.EXERCISES;
@@ -56,12 +68,13 @@ export function requirements(doc: Pick<AnwLessonDoc, "data">, s: StudyState, st:
   const docs = s.docs ?? [];
   const plate = s.plate ?? [];
   const refl = words(s.reflect?.lecture);
+  const R = requirementSettings(doc);
   return {
     letter: [["Read to the end", !!s.reached?.letter]],
     objectives: [["Read to the end", !!s.reached?.objectives]],
-    lecture: [["Read to the end", !!s.reached?.lecture], [`Write your reflection, 25 words or more (${Math.min(refl, 25)} so far)`, refl >= 25]],
-    archives: [["Open Hahnemann's 1790 footnote", docs.includes("footnote")], [`Open at least three documents (${Math.min(docs.length, 3)} of 3)`, docs.length >= 3]],
-    laboratory: [[`Read all five plate annotations (${plate.length} of 5)`, plate.length >= 5], ...Object.keys(ex).map((k) => [`Finish a round of “${ex[k].title}”`, deckDone(k)] as [string, boolean])],
+    lecture: [["Read to the end", !!s.reached?.lecture], [`Write your reflection, ${R.reflectionMin} words or more (${Math.min(refl, R.reflectionMin)} so far)`, refl >= R.reflectionMin]],
+    archives: [[R.keyDoc.label, docs.includes(R.keyDoc.id)], [`Open at least ${R.minDocs} documents (${Math.min(docs.length, R.minDocs)} of ${R.minDocs})`, docs.length >= R.minDocs]],
+    laboratory: [...(R.plateNotes ? [[`Read all ${R.plateNotes} plate annotations (${plate.length} of ${R.plateNotes})`, plate.length >= R.plateNotes] as [string, boolean]] : []), ...Object.keys(ex).map((k) => [`Finish a round of “${ex[k].title}”`, deckDone(k)] as [string, boolean])],
     seminar: [["Case 1: check your matches", !!s.sem?.checked], ["Case 2: answer the question", s.case2 !== null && s.case2 !== undefined]],
     examination: [[`Pass the paper (${doc.data.PASS} of ${doc.data.NQ})`, st.examPassed], [`Send your written answer to your mentor (${doc.data.MINW}+ words)`, st.writtenSent]],
   };

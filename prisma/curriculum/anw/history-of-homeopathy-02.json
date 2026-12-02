@@ -11,11 +11,14 @@
    "title": "Cinchona",
    "latinName": "Cinchona calisaya",
    "artKey": "umbel:#e2a7b4"
-  }
+  },
+  "mastheadAlt": "Cinchona calisaya, hand-coloured plate from Köhler's Medizinal-Pflanzen (public domain)"
  },
  "assets": {
   "koehler": "/lessons/history-of-homeopathy/koehler-cinchona-calisaya-179.jpg",
-  "hahnemann": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg"
+  "hahnemann": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg",
+  "masthead": "/lessons/history-of-homeopathy/koehler-cinchona-calisaya-179.jpg",
+  "plate": "/lessons/history-of-homeopathy/koehler-cinchona-calisaya-179.jpg"
  },
  "sections": {
   "letter": "<div class=\"sechead\"><span class=\"typed\">The Professor's Letter</span></div>\n  <h2 class=\"sr\" id=\"h-letter\">The Professor's Letter</h2>\n  <p class=\"salute\">Dear Student,</p>\n  <p class=\"lead\">By the close of the 1780s, Samuel Hahnemann had exchanged the physician's consulting room for the translator's desk. Translation brought him into close acquaintance with the work of the leading medical writers of Europe, among them the Edinburgh professor William Cullen. It was in Cullen's writings, in a seemingly ordinary passage on Peruvian bark, that Hahnemann met the question that would occupy him for the rest of his life.</p>\n  <p>His answer began as a footnote. In 1790, translating Cullen's <i>Treatise of the Materia Medica</i>, he disputed Cullen's explanation of how the bark cured intermittent fever, and recorded an experiment he had made on himself. The note is regarded as the first written trace of the idea on which homeopathy rests: that a substance may cure, in the sick, symptoms like those it can produce in the healthy. Six years later he set the idea out as a general principle. Twenty years later he had built a method of medicine upon it.</p>\n  <p>Our study now turns to that question, to the experiment it inspired, and to the medical philosophy that gradually emerged from it. We shall read the footnote in Hahnemann's own words, and ask of it what a careful reader asks of any founding event: what was observed, what was inferred, and what was later confirmed. They are the questions Hahnemann put to Cullen. You will find them equally useful whenever someone tells you what has worked for them.</p>\n  <p>Work through the parts in order. Your notes, answers and written work are kept as you go, and gathered in your Notebook.</p>\n  <p class=\"sign\">With every good wish for your studies,<span>Orel · Founder, Academy of Natural Wellness</span></p>\n  <div class=\"sentinel\" data-for=\"letter\"></div>",
@@ -780,11 +783,14 @@
     "Accept it, because thousands of people in the comments report the same thing."
    ],
    "a": 0,
-   "w": "This is Hahnemann's footnote with a ring light. Like his record, it is specific and sincere, and it cannot separate the substance from expectation, timing and chance. Dismissing it is also a mistake: the footnote of 1790 was worth taking seriously as the start of an inquiry. The comments don't settle it either. Many self-selected, unblinded reports share the same biases; what settled the cinchona question was deliberate testing."
+   "w": "This is Hahnemann's footnote with a ring light. Like his record, it is specific and sincere, and it cannot separate the substance from expectation, timing and chance. Dismissing it is also a mistake: the footnote of 1790 was worth taking seriously as the start of an inquiry. The comments don't settle it either. Many self-selected, unblinded reports share the same biases; what settled the cinchona question was deliberate testing.",
+   "q": "Which response best applies the lesson of 1790?"
   },
   "MINW": 120,
   "PASS": 7,
-  "NQ": 9
+  "NQ": 9,
+  "SCHOLAR_FALLBACK": "I don't have a prepared answer to that in this demonstration. Try asking about Cullen, the footnote, the 1796 essay, the Organon, provings, controlled trials, quinine, the Countess of Chinchón, or the Hippocratic precedent.",
+  "SEMINAR_INSIGHT": "Nobody used Hahnemann's own caveat, “without the true shivering”. The detail that most limits the claim is the one every reading skips, then and in most retellings today. Good reading starts with what is left out."
  },
  "exam": {
   "pool": [

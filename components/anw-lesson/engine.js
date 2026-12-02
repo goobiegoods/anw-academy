@@ -19,6 +19,7 @@ export function mountAnwLesson(root, ctx) {
     .split("%%KICK_RIGHT%%").join(escText(ctx.meta.kickRight))
     .split("%%TITLE%%").join(escText(ctx.doc.meta.title))
     .split("%%SUBTITLE%%").join(escText(ctx.doc.meta.subtitle))
+    .split("%%MASTHEAD_ALT%%").join(escText(ctx.doc.meta.mastheadAlt || ctx.doc.meta.title))
     .split("%%SECTIONS%%").join(sections);
 
 
@@ -76,7 +77,7 @@ const Scholar = {
     let best = null, bestScore = 0;
     for (const e of SCHOLAR_KB) { const s = e.k.reduce((n,k) => n + (q.includes(k) ? 1 : 0), 0); if (s > bestScore) { best = e; bestScore = s; } }
     if (best) return {html:best.a, cites:best.c};
-    return {kind:"none", html:"I don't have a prepared answer to that in this demonstration. Try asking about Cullen, the footnote, the 1796 essay, the Organon, provings, controlled trials, quinine, the Countess of Chinchón, or the Hippocratic precedent.", cites:[]};
+    return {kind:"none", html: D.SCHOLAR_FALLBACK || "I don't have a prepared answer to that in this demonstration. Try asking about one of the people, documents or ideas in this lesson.", cites:[]};
   },
 };
 function similar(a, b) { const w = b.toLowerCase().split(/\W+/).filter(x => x.length > 5); return w.filter(x => a.includes(x)).length >= 3; }
@@ -127,7 +128,7 @@ function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("o
 
 /* ---------- Historical images: public domain, embedded so the file stays self-contained ---------- */
 const IMAGES = ctx.doc.assets;
-function fillImages(root=document) { root.querySelectorAll("img[data-img]").forEach(i => { if (!i.src) i.src = IMAGES[i.dataset.img]; }); }
+function fillImages(root=document) { root.querySelectorAll("img[data-img]").forEach(i => { if (!i.src) i.src = IMAGES[i.dataset.img] || IMAGES.masthead || IMAGES.koehler; }); }
 
 /* ---------- Plate (ANW drawing) ---------- */
 function plateSVG(mini) {
@@ -230,12 +231,14 @@ function step(d) {
    when every part is studied, the Examination is passed and the written answer has been sent. */
 function examPassed() { return !!S().standing.examPassed || S().exam.attempts.some(a => a.score >= PASS); }
 function deckDone(k) { const st = S().lab[k]; return !!(st && st.rounds); }
+/* Per-lesson completion settings (data.REQUIRE); the defaults are Lesson II's. Mirrors lib/anw-lesson/logic.ts. */
+const RQ = Object.assign({keyDoc:{id:"footnote", label:"Open Hahnemann's 1790 footnote"}, minDocs:3, plateNotes:5, reflectionMin:25}, D.REQUIRE || {});
 const REQS = {
   letter: () => [["Read to the end", !!S().reached.letter]],
   objectives: () => [["Read to the end", !!S().reached.objectives]],
-  lecture: () => [["Read to the end", !!S().reached.lecture], [`Write your reflection, 25 words or more (${Math.min(WORDS(S().reflect.lecture), 25)} so far)`, WORDS(S().reflect.lecture) >= 25]],
-  archives: () => [["Open Hahnemann's 1790 footnote", S().docs.includes("footnote")], [`Open at least three documents (${Math.min(S().docs.length, 3)} of 3)`, S().docs.length >= 3]],
-  laboratory: () => [[`Read all five plate annotations (${S().plate.length} of 5)`, S().plate.length >= 5], ...["ohe","pvt","est"].map(k => [`Finish a round of “${EXERCISES[k].title}”`, deckDone(k)])],
+  lecture: () => [["Read to the end", !!S().reached.lecture], [`Write your reflection, ${RQ.reflectionMin} words or more (${Math.min(WORDS(S().reflect.lecture), RQ.reflectionMin)} so far)`, WORDS(S().reflect.lecture) >= RQ.reflectionMin]],
+  archives: () => [[RQ.keyDoc.label, S().docs.includes(RQ.keyDoc.id)], [`Open at least ${RQ.minDocs} documents (${Math.min(S().docs.length, RQ.minDocs)} of ${RQ.minDocs})`, S().docs.length >= RQ.minDocs]],
+  laboratory: () => [...(RQ.plateNotes ? [[`Read all ${RQ.plateNotes} plate annotations (${S().plate.length} of ${RQ.plateNotes})`, S().plate.length >= RQ.plateNotes]] : []), ...Object.keys(EXERCISES).map(k => [`Finish a round of “${EXERCISES[k].title}”`, deckDone(k)])],
   seminar: () => [["Case 1: check your matches", !!(S().sem && S().sem.checked)], ["Case 2: answer the question", S().case2 !== null && S().case2 !== undefined]],
   examination: () => [[`Pass the paper (${PASS} of ${NQ})`, examPassed()], [`Send your written answer to your mentor (${MINW}+ words)`, !!S().written]],
 };
@@ -350,7 +353,8 @@ function setLab(name) {
   $$(".labpane").forEach(p => p.hidden = p.id !== "lab-"+name);
 }
 function renderPlate() {
-  $("#plate").innerHTML = plateSVG(false); 
+  if (!$("#plate") || !RQ.plateNotes) return;
+  $("#plate").innerHTML = plateSVG(false);
   const seen = S().plate; $("#plateSeen").textContent = seen.length ? `${seen.length} of 5 annotations read` : "";
 }
 function openHot(n) {
@@ -369,7 +373,7 @@ function renderReaders() {
       const cls = ck ? (on && should ? "right" : !on && should ? "missed" : on && !should ? "extra" : "") : "";
       return `<button class="chip ${cls}" data-chip="${i}:${k}" aria-pressed="${on}" ${ck ? "disabled" : ""}>${e}</button>`; }).join("")}</div>
     ${ck ? `<p class="rnote">${r.note}</p>` : ""}</div>`).join("")
-  + (ck ? `<div class="insight"><b>Notice</b>Nobody used Hahnemann's own caveat, “without the true shivering”. The detail that most limits the claim is the one every reading skips, then and in most retellings today. Good reading starts with what is left out.</div>
+  + (ck ? `<div class="insight"><b>Notice</b>${D.SEMINAR_INSIGHT || ""}</div>
      <div class="row"><button class="btn ghost" id="readersReset">Try again</button></div>`
      : `<div class="row"><button class="btn" id="readersCheck">Check my matches</button></div>`);
 }
@@ -378,7 +382,7 @@ function renderReaders() {
 const CASE2 = D.CASE2;
 function renderCase2() {
   const a = S().case2;
-  $("#case2").innerHTML = `<fieldset class="q" style="border-top:0;padding-top:6px"><legend><span class="qn">Practice · not graded</span>Which response best applies the lesson of 1790?</legend><div class="opts ${a !== null ? "res" : ""}">${CASE2.o.map((o,k) => `<label class="${a !== null ? (k === CASE2.a ? "right" : k === a ? "wrong" : "") : ""}"><input type="radio" name="case2" value="${k}" ${a === k ? "checked" : ""} ${a !== null ? "disabled" : ""}><span class="l">${LET[k]}</span><span>${o}</span></label>`).join("")}</div>
+  $("#case2").innerHTML = `<fieldset class="q" style="border-top:0;padding-top:6px"><legend><span class="qn">Practice · not graded</span>${CASE2.q || "Which response best applies this lesson?"}</legend><div class="opts ${a !== null ? "res" : ""}">${CASE2.o.map((o,k) => `<label class="${a !== null ? (k === CASE2.a ? "right" : k === a ? "wrong" : "") : ""}"><input type="radio" name="case2" value="${k}" ${a === k ? "checked" : ""} ${a !== null ? "disabled" : ""}><span class="l">${LET[k]}</span><span>${o}</span></label>`).join("")}</div>
   ${a !== null ? `<div class="why ${a === CASE2.a ? "ok" : "no"}">${a === CASE2.a ? "Correct. " : "The right response is A. "}${CASE2.w}</div><div class="row"><button class="btn ghost" id="case2reset">Try again</button></div>` : `<div class="row"><button class="btn" id="case2check">Submit answer</button></div>`}</fieldset>`;
 }
 
@@ -410,7 +414,7 @@ function renderNotebook() {
     const rows = Object.entries(EXERCISES).map(([k,ex]) => { const b = (s.lab[k] && s.lab[k].best) || 0; return `<div class="prow"><span>${ex.title}</span><span class="bar2"><i style="width:${b/5*100}%"></i></span><span class="v">${b ? b+"/5" : "—"}</span></div>`; }).join("");
     const att = s.exam.attempts.filter(a => a.submitted), best = att.length ? Math.max(...att.map(a => a.score)) : 0;
     h += `<div class="nbsec"><h3><span>Practice and examination</span><button class="linkbtn" data-go="laboratory">Open the laboratory</button></h3>
-      ${rows}<div class="prow"><span>Botanical plate</span><span class="bar2"><i style="width:${s.plate.length/5*100}%"></i></span><span class="v">${s.plate.length}/5</span></div>
+      ${rows}${RQ.plateNotes ? `<div class="prow"><span>Botanical plate</span><span class="bar2"><i style="width:${s.plate.length/5*100}%"></i></span><span class="v">${s.plate.length}/5</span></div>` : ""}
       <div class="prow"><span>Examination (best of ${att.length} attempt${att.length === 1 ? "" : "s"})</span><span class="bar2"><i style="width:${best/NQ*100}%;background:${best >= PASS ? "var(--ok)" : "var(--brass)"}"></i></span><span class="v">${att.length ? best+"/"+NQ : "—"}</span></div></div>`;
   }
   $("#nb").innerHTML = h;
@@ -434,7 +438,7 @@ function renderExam() {
   const s = S(), el = $("#exam"), cur = s.exam.current, done = s.exam.attempts, last = done[done.length - 1];
   if (cur) return renderPaper(cur);
   let h = "";
-  if (s.completedAt) h += `<div class="complete"><div><img data-img="koehler" alt="${esc(ctx.doc.meta.plateCaption || "")}" width="642" height="900"></div><div><h3>This lesson is complete</h3><p>Every part completed, the paper passed and your written answer sent. ${esc(ctx.doc.meta.plateCaption || "The lesson's plate")} has been added to your collection.</p></div></div>`;
+  if (s.completedAt) h += `<div class="complete"><div><img data-img="plate" alt="${esc(ctx.doc.meta.plateCaption || "")}" width="642" height="900"></div><div><h3>This lesson is complete</h3><p>${s.written || s.exam.attempts.length ? `Every part completed, the paper passed and your written answer sent. ${esc(ctx.doc.meta.plateCaption || "The lesson's plate")} has been added to your collection.` : "You completed this lesson in its earlier form. It has since been rewritten: the new letter, lecture and documents are open to you, and you may take the new examination if you wish."}</p></div></div>`;
   if (last && s.exam.view === "result") { el.innerHTML = h + renderResult(last); fillImages(el); return; }
   const best = done.length ? Math.max(...done.map(a => a.score)) : null;
   h += `<div class="exhero"><p class="kicker">${done.length ? `Best so far: ${best} of ${NQ}${best >= PASS ? " · passed" : ""}` : "When you're ready"}</p>
@@ -688,7 +692,7 @@ on(window, "hashchange", () => { const id = location.hash.slice(1); if (id && id
 
 function boot() {
   fillImages(); renderTimeline(); renderPlate(); renderVocab(); renderRefs();
-  Object.keys(EXERCISES).forEach(k => renderDeck(k)); setLab(S().ui.lab || "plate"); renderCase2(); renderReaders();
+  Object.keys(EXERCISES).forEach(k => renderDeck(k)); setLab(S().ui.lab && $("#lab-" + S().ui.lab) ? S().ui.lab : ($("#labTabs [data-lab]") ? $("#labTabs [data-lab]").dataset.lab : "plate")); renderCase2(); renderReaders();
   /* Enrolled students are addressed by first name. */
   if (ctx.studentFirstName) $$(".salute").forEach(el => { if (/^Dear Student,?$/.test(el.textContent.trim())) el.textContent = `Dear ${ctx.studentFirstName},`; });
   /* Saved text goes in as the box's own content: a value set while its part is hidden may not be painted until touched. */
