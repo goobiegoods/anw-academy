@@ -16,6 +16,8 @@ import { PLOTS } from "@/lib/world/scene";
 import { PLANTS } from "@/lib/world/plants";
 import { issuePortable } from "@/lib/credentials";
 import type { LessonCard, QuizQuestion } from "@/lib/lesson-types";
+import { PART_IDS } from "@/lib/anw-lesson/logic";
+import { validateAnwLesson } from "@/lib/anw-lesson/validate";
 
 /** Send the person back to the page they were on, with a plain explanation. */
 async function bad(msg: string): Promise<never> {
@@ -425,3 +427,24 @@ export async function writeAcceptance(f: FormData) {
   done(`/admin/applications/${id}`);
 }
 
+
+/* ---------- Lessons written to the ANW lesson standard ---------- */
+export async function saveAnwLesson(f: FormData) {
+  await admin();
+  const id = s(f, "id");
+  const lesson = await prisma.lesson.findUnique({ where: { id } });
+  if (!lesson) return bad("Lesson not found.");
+  let doc: Record<string, unknown>;
+  try { doc = JSON.parse(lesson.content); } catch { return bad("This lesson's stored document could not be read."); }
+  const meta = { ...(doc.meta as Record<string, unknown>), title: s(f, "meta.title", 240), subtitle: s(f, "meta.subtitle", 400) };
+  const sections: Record<string, string> = { ...(doc.sections as Record<string, string>) };
+  for (const part of PART_IDS) { const v = String(f.get(`section.${part}`) ?? ""); if (v.trim()) sections[part] = v.slice(0, 200_000); }
+  let data: unknown, exam: unknown;
+  try { data = JSON.parse(String(f.get("data") ?? "")); } catch { return bad("The lesson data is not valid JSON."); }
+  try { exam = JSON.parse(String(f.get("exam") ?? "")); } catch { return bad("The examination is not valid JSON."); }
+  const next = { ...doc, meta, sections, data, exam };
+  const problems = validateAnwLesson(next);
+  if (problems.length) return bad(problems.slice(0, 4).join(" "));
+  await prisma.lesson.update({ where: { id }, data: { title: s(f, "title", 240) || lesson.title, content: JSON.stringify(next) } });
+  done(`/admin/lessons/${id}`);
+}

@@ -51,6 +51,7 @@ model User {
   claimedLetters     AssignmentSubmission[]   @relation("ClaimedLetters")
   lectureProgress    LectureProgress[]
   circleMemberships  CircleMembership[]
+  lessonStudies      LessonStudy[]
 }
 
 model StudentProfile {
@@ -174,6 +175,7 @@ model Lesson {
   /// Printed margin notes, one per entry.
   printedNotes       String[]         @default([])
   lessonProgress     LessonProgress[]
+  lessonStudies      LessonStudy[]
   lectures           Lecture[]
   translations       LessonTranslation[]
 }
@@ -189,6 +191,21 @@ model LessonProgress {
 
   @@unique([userId, lessonId])
   @@index([userId, completedAt])
+}
+
+/// A student's working state in an ANW-format lesson: parts reached, notes,
+/// bookmarks, practice and seminar work. Exam attempts and written answers
+/// are kept in QuizAttempt and AssignmentSubmission.
+model LessonStudy {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lessonId  String
+  lesson    Lesson   @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  state     Json
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, lessonId])
 }
 
 model Enrollment {

@@ -15,6 +15,9 @@ import WriteBack from "@/components/letters/WriteBack";
 import LessonExam from "@/components/letters/LessonExam";
 import { Paper, Placeholderish } from "@/components/ds";
 import "@/components/letters/letter.css";
+import { parseAnwLesson } from "@/lib/anw-lesson/server";
+import { anwLessonContext } from "@/lib/anw-lesson/context";
+import AnwLessonWorkspace from "@/components/anw-lesson/Workspace";
 
 export default async function LessonLetterPage({ params }: { params: Promise<{ slug: string; lessonId: string }> }) {
   const { slug, lessonId } = await params;
@@ -35,6 +38,19 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
   if (idx > reachable) redirect(`/dashboard/courses/${slug}/lessons/${ordered[reachable].id}`);
 
   const lesson = await prisma.lesson.findUnique({ where: { id: lessonId } });
+
+  /* Lessons written to the ANW lesson standard open in the lesson workspace. */
+  const anwDoc = lesson ? parseAnwLesson(lesson.content) : null;
+  if (lesson && anwDoc) {
+    const school = (await getSchools()).find((s) => s.id === course.schoolId);
+    const ctx = await anwLessonContext({
+      userId: user.id, lessonId, doc: anwDoc, slug,
+      courseTitle: course.title, courseLabel: `Course ${school?.catalogueNo ?? ""}.${course.order}`,
+      ordered, doneIds, reachable,
+    });
+    return <AnwLessonWorkspace ctx={ctx} />;
+  }
+
   const content = lesson ? parseLessonContent(lesson.content) : null;
   if (!lesson || !content) notFound();
   const mod = course.modules.find((m) => m.id === lesson.moduleId)!;

@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import { parseLessonContent, CARD_TYPE_LABELS, type LessonCard, type QuizQuestion } from "@/lib/lesson-types";
-import { saveLesson, deleteLesson } from "@/lib/office/actions";
+import { saveLesson, deleteLesson, saveAnwLesson } from "@/lib/office/actions";
+import { parseAnwLesson } from "@/lib/anw-lesson/server";
+import { PART_IDS } from "@/lib/anw-lesson/logic";
 import { PageHead, Card, Flash, Field, Area, Select, Check, Save, Danger, GhostLink } from "@/components/office/ui";
 
 const LABEL: Record<string, string> = { ...CARD_TYPE_LABELS, objectives: "In this letter", hook: "Opening", teaching: "Teaching", deeper: "Going further", quote: "A passage quoted", vocabulary: "Words to know", clinical: "A case to think about", quiz: "Questions along the way", reflection: "The examination" };
@@ -49,9 +51,40 @@ export default async function LessonEdit({ params, searchParams }: { params: Pro
   const sp = await searchParams;
   const lesson = await prisma.lesson.findUnique({ where: { id }, include: { module: { include: { course: { include: { school: true } } } }, lectures: { select: { id: true, title: true } }, _count: { select: { lessonProgress: true } } } });
   if (!lesson) notFound();
+  const anw = parseAnwLesson(lesson.content);
   const content = parseLessonContent(lesson.content) ?? { cards: [] };
   const plate = await prisma.collectible.findFirst({ where: { sourceType: "lesson", sourceId: id } });
   const course = lesson.module.course;
+  if (anw) {
+    const PART_LABEL: Record<string, string> = { letter: "The Professor's Letter", objectives: "Learning Objectives", lecture: "The Lecture", archives: "Academy Archives", laboratory: "Study Laboratory", seminar: "Case Seminar", notebook: "Student's Notebook", examination: "The Examination (frame)" };
+    return (
+      <div>
+        <PageHead eyebrow={`${course.school.name} · ${course.title} · ${lesson.module.title}`} title={lesson.title} actions={<GhostLink href={`/admin/courses/${course.id}#modules`}>The course</GhostLink>}
+          lede={`A lesson written to the ANW lesson standard.${lesson._count.lessonProgress ? ` ${lesson._count.lessonProgress} students have studied it; changes reach everyone at once.` : ""}`} />
+        <Flash sp={sp} />
+        <form action={saveAnwLesson}>
+          <input type="hidden" name="id" value={lesson.id} />
+          <Card title="The lesson" aside={<Save />}>
+            <Field label="Title in the course list" name="title" defaultValue={lesson.title} />
+            <Field label="Title on the lesson page" name="meta.title" defaultValue={anw.meta.title} />
+            <Field label="Subtitle" name="meta.subtitle" defaultValue={anw.meta.subtitle} />
+            <p className="o-muted">In the text below, <code>[[D:2]]</code> places an evidence mark (D, R, T, I or C) that opens reference 2; <code>{"{{proving|provings}}"}</code> places a vocabulary term; <code>«dose|text»</code> marks an annotated phrase. Every claim needs its mark and its line in the lesson&apos;s dossier. See the ANW Lesson Standard.</p>
+          </Card>
+          {PART_IDS.map((part) => (
+            <Card key={part} title={PART_LABEL[part]} aside={<Save />}>
+              <Area label="Text (HTML with marks)" name={`section.${part}`} defaultValue={anw.sections[part]} rows={part === "lecture" || part === "archives" ? 28 : 12} mono />
+            </Card>
+          ))}
+          <Card title="Lesson data: timeline, vocabulary, references, exercises, seminar, Scholar notes, written answer" aside={<Save />}>
+            <Area label="JSON" name="data" defaultValue={JSON.stringify(anw.data, null, 2)} rows={30} mono hint="Checked before saving: the pass mark, question count and minimum words must agree with the examination." />
+          </Card>
+          <Card title="The examination: question pool, blueprint and objectives (never sent to students)" aside={<Save />}>
+            <Area label="JSON" name="exam" defaultValue={JSON.stringify(anw.exam, null, 2)} rows={30} mono hint="Each question lists its correct option first; the order is shuffled for every paper. Every blueprint slot must name questions in the pool, and every question must list its objectives." />
+          </Card>
+        </form>
+      </div>
+    );
+  }
   return (
     <div>
       <PageHead eyebrow={`${course.school.name} · ${course.title} · ${lesson.module.title}`} title={lesson.title} actions={<><GhostLink href={`/admin/courses/${course.id}#modules`}>The course</GhostLink></>} lede={lesson._count.lessonProgress ? `${lesson._count.lessonProgress} students have studied this letter. Changes reach everyone at once.` : undefined} />
