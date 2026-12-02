@@ -29,9 +29,9 @@
 
 | # | Decision |
 |---|---|
-| F1 | Who signs the Professor's Letter (currently "The Faculty · School of Homeopathic Studies"). |
-| F2 | How many schools the Academy has: six in the app today; five in earlier briefs. |
-| F3 | "Dear Student" or the student's own name in the salutation. |
+| F1 | ~~Who signs the Professor's Letter.~~ **Decided 2 Dec 2026: the Founder, by name.** |
+| F2 | ~~How many schools.~~ **Decided 2 Dec 2026: six, as in the app.** |
+| F3 | ~~Salutation.~~ **Decided 2 Dec 2026: the student's first name in the app; "Dear Student" in public samples and print.** |
 | F4 | ~~Final approval of this benchmark as the standard.~~ **Approved, 30 November 2026.** |
 
 ## Needs filming

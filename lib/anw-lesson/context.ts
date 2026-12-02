@@ -9,7 +9,7 @@ export type LessonNavItem = { n: string; t: string; state: string; href: string 
 
 /** Everything the lesson page needs, serialisable for the client. The exam pool is never included. */
 export async function anwLessonContext(opts: {
-  userId: string; lessonId: string; doc: AnwLessonDoc; slug: string;
+  userId: string; lessonId: string; doc: AnwLessonDoc; slug: string; studentName?: string;
   courseTitle: string; courseLabel: string; ordered: { id: string; title: string }[]; doneIds: Set<string>; reachable: number;
 }) {
   const { userId, lessonId, doc, slug, ordered, doneIds, reachable } = opts;
@@ -45,6 +45,7 @@ export async function anwLessonContext(opts: {
 
   return {
     lessonId,
+    studentFirstName: (opts.studentName || "").trim().split(/\s+/)[0] || null,
     doc: toClientDoc(doc),
     lessons,
     state,

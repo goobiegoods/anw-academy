@@ -44,7 +44,7 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
   if (lesson && anwDoc) {
     const school = (await getSchools()).find((s) => s.id === course.schoolId);
     const ctx = await anwLessonContext({
-      userId: user.id, lessonId, doc: anwDoc, slug,
+      userId: user.id, lessonId, doc: anwDoc, slug, studentName: user.name,
       courseTitle: course.title, courseLabel: `Course ${school?.catalogueNo ?? ""}.${course.order}`,
       ordered, doneIds, reachable,
     });
