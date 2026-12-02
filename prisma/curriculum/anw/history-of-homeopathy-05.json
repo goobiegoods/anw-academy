@@ -1,0 +1,857 @@
+{
+ "format": "anw-lesson/1",
+ "meta": {
+  "courseLabel": "Course 301.1",
+  "lessonNo": "V",
+  "school": "School of Homeopathic Studies",
+  "title": "James Tyler Kent",
+  "subtitle": "The systematiser, his tools, and the sources of his philosophy",
+  "plateCaption": "This lesson's plate",
+  "mastheadAlt": "Woodcut portrait of Samuel Hahnemann, Světozor, 1835 (public domain)"
+ },
+ "assets": {
+  "masthead": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg",
+  "hahnemann": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg",
+  "plate": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg"
+ },
+ "sections": {
+  "letter": "<div class=\"sechead\"><span class=\"typed\">The Professor's Letter</span></div>\n  <h2 class=\"sr\" id=\"h-letter\">The Professor's Letter</h2>\n  <p class=\"salute\">Dear Student,</p>\n  <p class=\"lead\">If you train in classical homeopathy today, much of what you learn will come not directly from Hahnemann but from an American physician born six years after Hahnemann's death. James Tyler Kent's <i>Repertory</i> and his <i>Lectures on Homoeopathic Philosophy</i> shaped how the method has been taught for more than a century, in Britain and India as well as in America.</p>\n  <p>Kent was a systematiser of genius and a teacher of great force. He was also a man of strong religious convictions, and historians have shown how those convictions entered his account of disease and cure. To study Kent well is to learn to tell a founder's text from a later teacher's reading of it, and a practical tool from the philosophy that surrounds it.</p>\n  <p>This lesson asks what Kent added, where his ideas came from, and why they proved so durable.</p>\n  <p class=\"sign\">With every good wish for your studies,<span>Orel · Founder, Academy of Natural Wellness</span></p>\n  <div class=\"sentinel\" data-for=\"letter\"></div>",
+  "objectives": "<div class=\"sechead\"><span class=\"typed\">Learning Objectives</span></div>\n  <h2 class=\"st\" id=\"h-obj\">What you will be able to do</h2>\n  <p>By the end of this lesson you should be able to:</p>\n  <ol class=\"obj\">\n    <li>Outline Kent's career and his principal works: the <i>Repertory</i> (1897) and the <i>Lectures on Homoeopathic Philosophy</i> (1900).</li>\n    <li>Explain Kent's main teachings: the ranking of symptoms with the mental first, the single remedy, high potencies and the constitutional approach.</li>\n    <li>Explain what is known of Swedenborg's influence on Kent, and what it shows about the sources of a doctrine.</li>\n    <li>Compare Kent's school with the approach of Richard Hughes, and with Hahnemann's own texts.</li>\n    <li>Distinguish a practical tool, the repertory, from the philosophy around it, and assess Kent's legacy.</li>\n  </ol>\n  <div class=\"panel\">\n    <h4>How the lesson is arranged</h4>\n    <table class=\"plan\"><tbody>\n      <tr><td>The Professor's Letter and these objectives</td><td>10 min</td></tr>\n      <tr><td>The Lecture, in seven parts (and the filmed lecture, when available)</td><td>40 min</td></tr>\n      <tr><td>Academy Archives: the documents</td><td>25 min</td></tr>\n      <tr><td>Study Laboratory: practice exercises, not graded</td><td>25 min</td></tr>\n      <tr><td>Case Seminar</td><td>20 min</td></tr>\n      <tr><td>The Examination: nine questions, and a written answer for your mentor</td><td>40 min</td></tr>\n    </tbody></table>\n  </div>\n  <p>Five marks beside a statement tell you what kind of claim it is. [[D:]] <b>Documented</b>: a primary source records it, which shows that it was said, not that it was true. [[R:]] <b>Research</b>: supported by identifiable research. [[T:]] <b>Tradition</b>: handed down, not recorded at the time. [[I:]] <b>Interpretation</b>: a historian's reading. [[C:]] <b>Contested</b>: the evidence is disputed or incomplete. Select a mark to see its source. Words with a dotted underline open a short definition.</p>\n  <div class=\"sentinel\" data-for=\"objectives\"></div>",
+  "lecture": "<div class=\"sechead\"><span class=\"typed\">The Lecture</span></div>\n  <h2 class=\"st\" id=\"h-lec\">The systematiser</h2>\n  <div class=\"video\" role=\"img\" aria-label=\"Placeholder for the filmed lecture\">\n    <div><div class=\"play\" aria-hidden=\"true\"><svg width=\"22\" height=\"24\" viewBox=\"0 0 22 24\"><path d=\"M3 2l17 10L3 22z\" fill=\"none\" stroke=\"#d8bd84\" stroke-width=\"1.6\"/></svg></div>\n    <p>The filmed lecture is in production.</p>\n    <small>About 20 minutes · with captions and transcript · the written lecture below is complete</small></div>\n  </div>\n  <p class=\"ed\">The written lecture is the authoritative text. The film follows its structure.</p>\n\n  <h3 id=\"p1\"><span class=\"num\">I</span>From eclectic to homeopath</h3>\n  <p>James Tyler Kent was born in 1849 at Woodhull, New York [[D:5]]. He trained first in eclectic medicine, the American botanical school, and practised it in St Louis [[D:5]].</p>\n  <p>The story of his conversion is told in homeopathic tradition: his wife Lucy fell seriously ill, orthodox and eclectic treatment failed, and she recovered under a homeopathic physician, Richard Phelan; Kent then studied the method thoroughly and adopted it [[T:5]]. As with Hering's story in Lesson IV, the pattern is familiar, and a record from the time would strengthen it [[C:]].</p>\n\n  <h3 id=\"p2\"><span class=\"num\">II</span>A teacher's career</h3>\n  <p>Kent taught at homeopathic colleges in St Louis, Philadelphia and Chicago [[D:5]]. In Philadelphia, in the 1890s, he led a post-graduate school of homeopathics for qualified physicians, where much of his philosophy took the form later printed in his lectures [[D:6]]. He died in 1916 at Stevensville, Montana [[D:5]].</p>\n  <p>His teaching was intense and demanding, and his students carried it abroad: to Britain, where Margaret Tyler and John Weir made the London Homoeopathic Hospital a centre of Kentian practice, and to India [[I:7]].</p>\n\n  <h3 id=\"p3\"><span class=\"num\">III</span>The Repertory</h3>\n  <p>Kent's most lasting work is a tool. His <i>Repertory of the Homoeopathic Materia Medica</i>, published from 1897, is an index of symptoms arranged by region of the body and by kind, each followed by the remedies in which that symptom had been recorded, graded by how strongly [[D:1]].</p>\n  <p>A repertory turns a vast materia medica into something a practitioner can search. Kent's was more complete and more carefully organised than its predecessors, and it remained the standard work for a century; its structure underlies the computer repertories used today [[I:4]]. Even writers critical of Kent's philosophy have praised the scholarship of the <i>Repertory</i> [[I:4]].</p>\n  <p class=\"now\"><span>In our time</span>A well-made index can outlast the ideas of the person who made it. Judging a tool and judging its maker's philosophy are separate tasks.</p>\n\n  <h3 id=\"p4\"><span class=\"num\">IV</span>The Lectures, and Kent's method</h3>\n  <p>The <i>Lectures on Homoeopathic Philosophy</i> (1900) set out Kent's account of the method [[D:2]]. Several of its teachings became the core of what is called classical homeopathy:</p>\n  <ul>\n    <li><b>A ranking of symptoms.</b> The patient's mental and emotional state, and symptoms affecting the whole person, ranked above local complaints [[D:2]].</li>\n    <li><b>The single remedy.</b> One remedy at a time, chosen for the whole picture [[D:2]].</li>\n    <li><b>High potencies.</b> Kent used and taught very high dilutions, far beyond the range most of Hahnemann's early followers used [[D:2]].</li>\n    <li><b>The constitutional approach.</b> Treating the person's whole constitution, not the named disease [[I:2]].</li>\n  </ul>\n  <p>Kent also gave the “law of cure”, met in Lesson IV, a central place in his teaching [[D:2]].</p>\n\n  <h3 id=\"p5\"><span class=\"num\">V</span>Where the ideas came from</h3>\n  <p>Kent was a member of the New Church, which follows the religious writings of the eighteenth-century Swedish scientist and mystic Emanuel Swedenborg [[D:4]]. Historians have shown how Swedenborg's ideas, among them a hierarchy running from the will and the understanding down to the body, and an “influx” of life from a spiritual source, appear in Kent's account of disease, which he held to begin in the will and understanding before it reaches the tissues [[I:4]].</p>\n  <p>This matters for a student in two ways. Historically, it shows that a doctrine taught as “homeopathic philosophy” drew on a particular theology, not only on Hahnemann [[I:4]]. And practically, it lets a practitioner see which parts of Kent's teaching rest on observation, which on Hahnemann's texts, and which on Kent's religious convictions [[I:]].</p>\n  <p class=\"now\"><span>In our time</span>When a teaching is presented as “the philosophy” of a field, it is worth asking whose philosophy, and where it came from.</p>\n\n  <h3 id=\"p6\"><span class=\"num\">VI</span>Rival schools</h3>\n  <p>Kent's was not the only homeopathy. In Britain the leading figure of the later nineteenth century, Richard Hughes, taught a very different practice: low potencies, close attention to the physiological action of remedies, and prescribing closely tied to the diagnosed disease [[D:3]]. Hughes sought to bring homeopathy closer to the medical science of his day; Kent sought to purify it [[I:3]].</p>\n  <p>The two camps argued for decades. In the twentieth century the Kentian school largely prevailed in teaching, especially through its influence in Britain and India [[I:7]]. Students today inherit that outcome, often without knowing that it was an outcome of a debate.</p>\n\n  <h3 id=\"p7\"><span class=\"num\">VII</span>Kent's legacy</h3>\n  <p>Kent gave homeopathy its most used tool, its most influential textbook of philosophy, and a generation of devoted pupils. He also gave it doctrines, notably on the spiritual origin of disease and the use of very high potencies, that rest more on his convictions than on Hahnemann's texts or on tested evidence [[I:]].</p>\n  <div class=\"twocol\">\n    <div class=\"yes\"><h4>Kent's lasting contributions</h4><ul><li>The <i>Repertory</i> (1897): a meticulous index still at the base of practice.</li><li>A clear, teachable system: ranking of symptoms, single remedy, constitutional approach.</li><li>Pupils who carried classical homeopathy to Britain and India.</li></ul></div>\n    <div class=\"no\"><h4>What his authority does not settle</h4><ul><li>Whether the order of cure or the ranking of symptoms holds when tested.</li><li>Whether very high potencies act as he taught.</li><li>Whether disease begins in the will and understanding; that is a theological claim.</li></ul></div>\n  </div>\n  <div class=\"panel\">\n    <h4>Your reflection</h4>\n    <label for=\"refl-lecture\" class=\"sr\">Your reflection on the lecture</label>\n    <p style=\"font-size:17px;margin:0 0 8px\">In a few sentences: which part of Kent's teaching would you keep, and which would you want to examine more closely? Give a reason for each.</p>\n    <textarea id=\"refl-lecture\" data-reflect=\"lecture\"></textarea><span class=\"saved\" data-saved=\"lecture\"></span>\n  </div>\n  <div class=\"sentinel\" data-for=\"lecture\"></div>",
+  "archives": "<div class=\"sechead\"><span class=\"typed\">Academy Archives</span></div>\n  <h2 class=\"st\" id=\"h-arc\">The documents</h2>\n  <p>Each item carries its provenance: where it comes from, its status, and what you may do with it. Open each in turn. \"What to look for\" tells you what the document can teach you; the commentary follows the text, so read the text first.</p>\n\n  <div class=\"doc\" data-doc=\"lectures\"><button aria-expanded=\"false\"><span class=\"yr\">1900</span><span class=\"dt\">Kent's Lectures on Homoeopathic Philosophy<small>Lancaster, Pa., 1900</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Kent 1900 [2]</dd><dt>Form here</dt><dd>Summary of the main teachings, by the Academy</dd><dt>Status</dt><dd>The work is in the public domain; quotations are to be taken from the 1900 print</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>Which teachings rest on observation.</li><li>Which rest on Hahnemann's texts.</li><li>Which rest on other convictions.</li></ul>\n      <p>In lectures given to post-graduate students, Kent sets out homeopathy as a complete philosophy: the vital force, the ranking of symptoms with the mental and general above the particular, the single remedy, the use of high potencies, the law of cure, and an account of disease as beginning in the will and understanding.</p>\n      <p><b>Commentary.</b> The <i>Lectures</i> are clear, forceful and systematic, which is why they became a textbook. Read them as one teacher's synthesis, written a century after Hahnemann, and with his own commitments.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"repertory\"><button aria-expanded=\"false\"><span class=\"yr\">1897</span><span class=\"dt\">The Repertory<small><i>Repertory of the Homoeopathic Materia Medica</i></small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Kent 1897 [1]</dd><dt>Form here</dt><dd>Description by the Academy</dd><dt>Status</dt><dd>Public domain; publication dates confirmed (it appeared in parts, 1897–99)</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>How the book is organised.</li><li>What the grading of remedies records.</li></ul>\n      <p>The <i>Repertory</i> lists symptoms by region and kind, from the mind to the generalities, each followed by the remedies in whose provings or cures it was recorded, printed in three grades of type according to how strongly the symptom was associated with the remedy.</p>\n      <p><b>Commentary.</b> The grades record the strength of an association in the sources Kent used; they are not measurements of effect. The <i>Repertory</i> is an index of a literature, and its value depends on the quality of that literature.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"swedenborg\"><button aria-expanded=\"false\"><span class=\"yr\">1688–1772</span><span class=\"dt\">Swedenborg and Kent<small>The New Church and Kent's account of disease</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Treuherz, “The origins of Kent's homeopathy” [4]</dd><dt>Form here</dt><dd>Summary of a historian's argument</dd><dt>Status</dt><dd>Scholarly argument; to be read in full</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>The parallels the historian draws.</li><li>What kind of evidence each parallel is.</li></ul>\n      <p>Emanuel Swedenborg, a Swedish scientist who turned to theology, taught that life flows into the human being from a spiritual source, and described an order running from the will and understanding to the body. Kent belonged to the church founded on Swedenborg's writings. Historians have traced parallels between this theology and Kent's account of disease beginning in the will and understanding.</p>\n      <p><b>Commentary.</b> Membership of the church is documented. Parallels of vocabulary and structure are suggestive, and strongest where Kent's wording echoes Swedenborg's closely. Together they show a likely source; they do not, of course, decide whether either is right.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"hughes\"><button aria-expanded=\"false\"><span class=\"yr\">1867 · 1902</span><span class=\"dt\">Richard Hughes: another homeopathy<small><i>A Manual of Pharmacodynamics</i>; <i>The Principles and Practice of Homoeopathy</i></small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Hughes [3]</dd><dt>Form here</dt><dd>Summary by the Academy</dd><dt>Status</dt><dd>Reference; dates to verify</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>How Hughes's practice differed from Kent's.</li><li>What each was trying to achieve.</li></ul>\n      <p>Richard Hughes (1836–1902), the leading British homeopath of his generation, favoured low potencies, studied the physiological action of remedies, and prescribed in close relation to diagnosed disease. He hoped to make homeopathy acceptable to scientific medicine.</p>\n      <p><b>Commentary.</b> Hughes and Kent show that “homeopathy” was never one thing. Which version a student learns today is the result of a historical contest, not of a final proof.</p>\n    </div></div>\n  <div class=\"sentinel\" data-for=\"archives\"></div>",
+  "laboratory": "<div class=\"sechead\"><span class=\"typed\">Study Laboratory</span></div>\n  <h2 class=\"st\" id=\"h-lab\">Working with the evidence</h2>\n  <p>Practice, not graded. Five cards at a time; each answer explains itself.</p>\n  <div class=\"seg\" role=\"tablist\" aria-label=\"Exercises\" id=\"labTabs\">\n    <button role=\"tab\" data-lab=\"who\" aria-selected=\"true\"><span class=\"n\">1</span>Whose idea?<span class=\"sc\" data-sc=\"who\"></span></button>\n    <button role=\"tab\" data-lab=\"kind\" aria-selected=\"false\"><span class=\"n\">2</span>Tool or doctrine?<span class=\"sc\" data-sc=\"kind\"></span></button>\n    <button role=\"tab\" data-lab=\"infl\" aria-selected=\"false\"><span class=\"n\">3</span>Evidence of influence<span class=\"sc\" data-sc=\"infl\"></span></button>\n  </div>\n  <div class=\"labpane\" id=\"lab-who\" role=\"tabpanel\"></div>\n  <div class=\"labpane\" id=\"lab-kind\" role=\"tabpanel\" hidden></div>\n  <div class=\"labpane\" id=\"lab-infl\" role=\"tabpanel\" hidden></div>\n  <div class=\"sentinel\" data-for=\"laboratory\"></div>",
+  "seminar": "<div class=\"sechead\"><span class=\"typed\">Case Seminar</span></div>\n  <h2 class=\"st\" id=\"h-sem\">Two cases</h2>\n  <p class=\"intro\">A strong teacher leaves a body of work that students inherit whole. These cases train one skill: taking such a body of work apart, to see what each piece rests on.</p>\n\n  <div class=\"casecard\">\n    <p class=\"kicker\">Case 1 · about 10 minutes</p>\n    <h3>Three readers of Kent's account of disease</h3>\n    <div class=\"remind\"><b>Quick reminder</b>Kent taught that disease begins in the will and the understanding before it reaches the body. He was a member of the New Church, founded on Swedenborg's writings. <button class=\"linkbtn\" data-go=\"archives\">Reread it in the Archives</button></div>\n    <ol class=\"steps\">\n      <li><b>Match.</b> Three people read the same evidence. Under each, tap the evidence that person leans on, then check.</li>\n      <li><b>Write.</b> Add your own reading in a sentence or two.</li>\n    </ol>\n    <p class=\"hintline\" style=\"margin-top:8px\">The three voices are composites written for this seminar, not quotations.</p>\n    <div id=\"readers\"></div>\n    <div style=\"margin-top:22px\">\n      <p class=\"kicker\">Step 2</p>\n      <p style=\"margin:0 0 8px\">Now you are the fourth reader. What would you point out that none of them does?</p>\n      <label for=\"sem1\" class=\"sr\">Your reading</label>\n      <textarea id=\"sem1\" data-reflect=\"seminar1\" placeholder=\"As a fourth reader, I would point out that…\"></textarea><span class=\"saved\" data-saved=\"seminar1\"></span>\n      <div class=\"row\"><button class=\"btn ghost\" id=\"sem1show\" aria-expanded=\"false\" aria-controls=\"sem1notes\">Compare with the seminar notes</button></div>\n      <div class=\"notes-reveal\" id=\"sem1notes\" hidden>\n        <b>Strong fourth readings often take one of these angles</b>\n        <ul><li><b>The Repertory.</b> Kent's most lasting work is a meticulous tool, used by practitioners who reject his metaphysics. All three readers pass over it.</li><li><b>What stands apart from the theology.</b> His ranking of symptoms has roots in Hahnemann as well as Swedenborg.</li><li><b>What would test it.</b> Claims about the order of cure or the ranking of symptoms can be examined in patients; theological claims cannot.</li><li><b>The students.</b> Why a demanding, systematic teacher attracts followers in a contested field.</li></ul>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"casecard\">\n  <p class=\"kicker\">Case 2 · about 5 minutes</p>\n  <h3>The founder's framework, in 2026</h3>\n  <p class=\"why-here\">Why it's here: modern wellness programmes are often built around one teacher's complete system, as classical homeopathy was built around Kent's.</p>\n  <div class=\"panel\" style=\"margin-top:8px\"><p style=\"margin:0\">A well-known wellness programme teaches its founder's “complete philosophy”: a set of practical tools, a method of assessment, and the founder's beliefs about the spiritual causes of illness, presented together as one system.</p></div>\n  <div id=\"case2\"></div>\n  <label for=\"sem2\" class=\"sr\">Your response to Case 2</label>\n  <p style=\"margin:18px 0 8px\"><b>In your own words.</b> How would you take such a system apart? Two or three sentences.</p>\n  <textarea id=\"sem2\" data-reflect=\"seminar2\" placeholder=\"Saved as you type.\"></textarea><span class=\"saved\" data-saved=\"seminar2\"></span>\n  </div>\n  <div class=\"sentinel\" data-for=\"seminar\"></div>",
+  "notebook": "<div class=\"sechead\"><span class=\"typed\">Student's Notebook</span></div>\n  <h2 class=\"st\" id=\"h-nb\">Your notebook for Lesson V</h2>\n  <p>Everything you've written and marked in this lesson.</p>\n  <div id=\"nb\"></div>\n  <div class=\"nbactions\"><button class=\"linkbtn\" id=\"nbExport\">Download as text</button><button class=\"linkbtn\" id=\"nbClear\" style=\"color:var(--muted)\">Clear my data for this lesson</button></div>",
+  "examination": "<div class=\"sechead\"><span class=\"typed\">The Examination</span></div>\n  <h2 class=\"st\" id=\"h-exam\">Lesson V examination</h2>\n  <div id=\"exam\"></div>"
+ },
+ "data": {
+  "SECTIONS": [
+   {
+    "id": "letter",
+    "title": "The Professor's Letter"
+   },
+   {
+    "id": "objectives",
+    "title": "Learning Objectives"
+   },
+   {
+    "id": "lecture",
+    "title": "The Lecture"
+   },
+   {
+    "id": "archives",
+    "title": "Academy Archives"
+   },
+   {
+    "id": "laboratory",
+    "title": "Study Laboratory"
+   },
+   {
+    "id": "seminar",
+    "title": "Case Seminar"
+   },
+   {
+    "id": "notebook",
+    "title": "Student's Notebook",
+    "noProgress": true
+   },
+   {
+    "id": "examination",
+    "title": "The Examination"
+   }
+  ],
+  "REFS": [
+   null,
+   {
+    "t": "Kent, J. T. <i>Repertory of the Homoeopathic Materia Medica</i>. Lancaster, Pa., 1897–99.",
+    "s": "Primary · public domain"
+   },
+   {
+    "t": "Kent, J. T. <i>Lectures on Homoeopathic Philosophy</i>. Lancaster, Pa., 1900.",
+    "s": "Primary · public domain"
+   },
+   {
+    "t": "Hughes, R. <i>A Manual of Pharmacodynamics</i> (1867); <i>The Principles and Practice of Homoeopathy</i> (1902).",
+    "s": "Primary · dates to verify"
+   },
+   {
+    "t": "Treuherz, F. “The origins of Kent's homeopathy.” <i>Journal of the American Institute of Homeopathy</i> 77 (1984); repr. <i>Arcana</i> (2001).",
+    "s": "Historical study · to read in full"
+   },
+   {
+    "t": "Biographical accounts of Kent (see Winston, <i>The Faces of Homoeopathy</i>, 1999).",
+    "s": "Reference"
+   },
+   {
+    "t": "Winston, J. “The Post Graduate School of Homeopathics.” <i>The American Homeopath</i> (1995).",
+    "s": "History · to read"
+   },
+   {
+    "t": "Nicholls, P. A. <i>Homoeopathy and the Medical Profession</i>. London: Croom Helm, 1988.",
+    "s": "Scholarly history"
+   }
+  ],
+  "VOCAB": {
+   "repertory": [
+    "Repertory",
+    "An index of symptoms, each listing the remedies associated with it."
+   ],
+   "constitutional": [
+    "Constitutional prescribing",
+    "Choosing a remedy for the whole person, including temperament and general state, not only the disease."
+   ],
+   "potency": [
+    "Potency",
+    "In homeopathy, the degree of dilution and succussion of a remedy; “high” potencies are the most dilute."
+   ],
+   "newchurch": [
+    "New Church",
+    "The church founded on the religious writings of Emanuel Swedenborg (1688–1772)."
+   ],
+   "eclectic": [
+    "Eclectic medicine",
+    "An American school of the nineteenth century using mainly botanical remedies."
+   ]
+  },
+  "TIMELINE": [
+   {
+    "y": "1849",
+    "t": "Kent born",
+    "d": "At Woodhull, New York.",
+    "ev": "D",
+    "ref": 5,
+    "at": "p1"
+   },
+   {
+    "y": "1870s",
+    "t": "Eclectic practice",
+    "d": "In St Louis.",
+    "ev": "D",
+    "ref": 5,
+    "at": "p1"
+   },
+   {
+    "y": "c. 1878",
+    "t": "Conversion",
+    "d": "By tradition, after his wife's recovery under a homeopath.",
+    "ev": "T",
+    "ref": 5,
+    "at": "p1"
+   },
+   {
+    "y": "1890s",
+    "t": "Philadelphia",
+    "d": "The post-graduate school of homeopathics.",
+    "ev": "D",
+    "ref": 6,
+    "at": "p2"
+   },
+   {
+    "y": "1897",
+    "t": "The Repertory",
+    "d": "Kent's index begins to appear.",
+    "ev": "D",
+    "ref": 1,
+    "at": "p3",
+    "key": true
+   },
+   {
+    "y": "1900",
+    "t": "The Lectures",
+    "d": "<i>Lectures on Homoeopathic Philosophy</i>.",
+    "ev": "D",
+    "ref": 2,
+    "at": "p4"
+   },
+   {
+    "y": "1902",
+    "t": "Hughes",
+    "d": "Richard Hughes dies; his school wanes.",
+    "ev": "D",
+    "ref": 3,
+    "at": "p6"
+   },
+   {
+    "y": "1916",
+    "t": "Kent dies",
+    "d": "At Stevensville, Montana.",
+    "ev": "D",
+    "ref": 5,
+    "at": "p2"
+   }
+  ],
+  "ANNOT": {},
+  "PLATE_NOTES": [],
+  "EXERCISES": {
+   "who": {
+    "n": 1,
+    "tab": "Whose idea?",
+    "title": "Hahnemann, Kent or Hughes?",
+    "lede": "Whose teaching is each item most associated with: <b>Hahnemann</b>, <b>Kent</b> or <b>Hughes</b>?",
+    "cats": [
+     "Hahnemann",
+     "Kent",
+     "Hughes"
+    ],
+    "items": [
+     {
+      "s": "Similia similibus: likes cured by likes.",
+      "a": 0,
+      "w": "The founding principle, set out in 1796."
+     },
+     {
+      "s": "Disease begins in the will and understanding before it reaches the tissues.",
+      "a": 1,
+      "w": "Kent's account, with Swedenborgian roots."
+     },
+     {
+      "s": "Low potencies, and attention to the physiological action of remedies.",
+      "a": 2,
+      "w": "Hughes's approach, closer to the medicine of his day."
+     },
+     {
+      "s": "Testing single medicines on healthy people (provings).",
+      "a": 0,
+      "w": "Hahnemann's method, from the 1790s."
+     },
+     {
+      "s": "Mental and general symptoms ranked above local ones.",
+      "a": 1,
+      "w": "Central to Kent's teaching and his <i>Repertory</i>."
+     },
+     {
+      "s": "Bringing homeopathy closer to scientific medicine.",
+      "a": 2,
+      "w": "Hughes's aim."
+     },
+     {
+      "s": "Very high potencies used as standard.",
+      "a": 1,
+      "w": "Kent taught and used them."
+     },
+     {
+      "s": "The <i>Organon</i>, first published in 1810.",
+      "a": 0,
+      "w": "Hahnemann's statement of the method."
+     }
+    ]
+   },
+   "kind": {
+    "n": 2,
+    "tab": "Tool or doctrine?",
+    "title": "Observation, tool or doctrine?",
+    "lede": "Is each item an <b>observation</b>, a practical <b>tool</b>, or a <b>doctrine</b>?",
+    "cats": [
+     "Observation",
+     "Tool",
+     "Doctrine"
+    ],
+    "items": [
+     {
+      "s": "An index of symptoms with the remedies associated with each.",
+      "a": 1,
+      "w": "The repertory: a tool for searching a literature."
+     },
+     {
+      "s": "A record of the symptoms a prover reported after taking a substance.",
+      "a": 0,
+      "w": "An observation, the raw material of the materia medica."
+     },
+     {
+      "s": "Life flows into the body from a spiritual source.",
+      "a": 2,
+      "w": "A theological doctrine."
+     },
+     {
+      "s": "Grading a remedy in bold type for a symptom.",
+      "a": 1,
+      "w": "A feature of the tool; it records the strength of an association in the sources."
+     },
+     {
+      "s": "The mental state is the most important part of the case.",
+      "a": 2,
+      "w": "A doctrine of ranking, taught by Kent."
+     },
+     {
+      "s": "A note that a patient's headache eased after a remedy.",
+      "a": 0,
+      "w": "A clinical observation; one case, not a test."
+     },
+     {
+      "s": "A computer program that searches symptoms across remedies.",
+      "a": 1,
+      "w": "A modern tool built on the repertory's structure."
+     }
+    ]
+   },
+   "infl": {
+    "n": 3,
+    "tab": "Evidence of influence",
+    "title": "How strong is the evidence of influence?",
+    "lede": "Is each item a <b>documented connection</b>, a <b>suggestive parallel</b>, or <b>not evidence</b> of Swedenborg's influence on Kent?",
+    "cats": [
+     "Documented connection",
+     "Suggestive parallel",
+     "Not evidence"
+    ],
+    "items": [
+     {
+      "s": "Kent was a member of the New Church, founded on Swedenborg's writings.",
+      "a": 0,
+      "w": "Documented membership is a direct connection."
+     },
+     {
+      "s": "Kent and Swedenborg both describe an order from the will and understanding to the body.",
+      "a": 1,
+      "w": "A structural parallel: suggestive, especially if the wording is close."
+     },
+     {
+      "s": "Kent and Swedenborg both wrote about life.",
+      "a": 2,
+      "w": "Too general; almost every writer on medicine does."
+     },
+     {
+      "s": "Kent's language of “influx” echoes Swedenborg's technical term.",
+      "a": 1,
+      "w": "A close verbal parallel: stronger than a general one, still not proof on its own."
+     },
+     {
+      "s": "Kent's students praised his religious devotion.",
+      "a": 2,
+      "w": "It says nothing about the source of particular ideas."
+     },
+     {
+      "s": "A passage in Kent's own writings naming Swedenborg as a source.",
+      "a": 0,
+      "w": "Such a citation would be a documented connection. Whether Kent wrote one is a question to check in his texts."
+     }
+    ]
+   }
+  },
+  "READERS": [
+   {
+    "who": "A Kentian homeopath, 1920s",
+    "says": "Kent saw deeper than Hahnemann into the nature of disease, and his cures prove it.",
+    "uses": [
+     0,
+     3
+    ],
+    "note": "Leans on the Lectures and on clinical success. Leaves aside where the ideas came from."
+   },
+   {
+    "who": "A historian of ideas, today",
+    "says": "Kent's account of disease is Swedenborg's theology in medical dress.",
+    "uses": [
+     0,
+     1
+    ],
+    "note": "Leans on the text and on his church. Leaves aside what in Kent stands apart from the theology."
+   },
+   {
+    "who": "A follower of Hughes, 1900",
+    "says": "This is metaphysics, not medicine. Hahnemann asked us to observe; Kent asks us to believe.",
+    "uses": [
+     2
+    ],
+    "note": "Leans on Hahnemann's insistence on observation. Leaves aside the practical value of Kent's tools."
+   }
+  ],
+  "EVID": [
+   "The text of Kent's Lectures",
+   "His membership of the Swedenborgian church",
+   "Hahnemann's own insistence on observation",
+   "Kent's reported clinical successes",
+   "The meticulous organisation of his Repertory"
+  ],
+  "CASE2": {
+   "q": "How should a student approach the teacher's framework?",
+   "o": [
+    "Separate the useful tools and observations from the teacher's philosophy, and ask what supports each",
+    "Accept it all, since the teacher is the recognised authority",
+    "Reject it all, since it contains a personal philosophy",
+    "Accept whatever most graduates of the programme believe"
+   ],
+   "a": 0,
+   "w": "Kent's case shows that a single body of teaching can contain an excellent tool, sound observations and a personal theology. Taking or leaving it whole wastes the distinctions that matter."
+  },
+  "WRITTEN": {
+   "q": "In 150 to 250 words, explain one teaching of Kent's that rests mainly on Hahnemann, one that rests mainly on Kent's own convictions, and how you can tell the difference.",
+   "levels": [
+    "Distinction",
+    "Secure",
+    "Developing",
+    "Not yet"
+   ],
+   "rubric": [
+    [
+     "Accuracy",
+     [
+      "Both teachings stated correctly, with their sources.",
+      "Main points correct.",
+      "Partly correct.",
+      "Largely wrong or missing."
+     ]
+    ],
+    [
+     "Sources of doctrine",
+     [
+      "Shows precisely where each teaching comes from, citing texts or documented connections.",
+      "Identifies the sources.",
+      "Asserts sources without support.",
+      "No attention to sources."
+     ]
+    ],
+    [
+     "Method",
+     [
+      "Explains how to tell a founder's text from a later teacher's synthesis (dates, wording, citations).",
+      "Explains some of how.",
+      "Mentions the difference without method.",
+      "No method."
+     ]
+    ],
+    [
+     "Judgement",
+     [
+      "A balanced assessment of Kent's contribution.",
+      "A balanced assessment.",
+      "One-sided.",
+      "None."
+     ]
+    ]
+   ],
+   "standard": "Mastery is “Secure” or better on all four criteria."
+  },
+  "PRINTED": {
+   "letter": [
+    "The letter sets the question. Read it again after the Examination."
+   ],
+   "objectives": [
+    "Every objective is tested; each paper covers all five."
+   ],
+   "laboratory": [
+    "Getting a practice answer wrong costs nothing. Read the explanation."
+   ],
+   "seminar": [
+    "A good seminar answer names the evidence each position uses."
+   ],
+   "examination": [
+    "Every paper covers all five objectives. A retake gives you a different paper."
+   ],
+   "lecture": [
+    "Kent was born six years after Hahnemann died.",
+    "Margaret Tyler taught Kentian homeopathy in London for decades."
+   ],
+   "archives": [
+    "For each teaching, ask: observation, Hahnemann, or Kent?"
+   ]
+  },
+  "QUIZ_ME": [
+   {
+    "q": "Name Kent's two principal works and their dates.",
+    "a": "<i>Repertory</i> (1897–99) and <i>Lectures on Homoeopathic Philosophy</i> (1900)."
+   },
+   {
+    "q": "What did Kent rank highest among symptoms?",
+    "a": "Mental and emotional symptoms, and those of the whole person."
+   },
+   {
+    "q": "Which religious tradition did Kent belong to?",
+    "a": "The New Church, based on the writings of Emanuel Swedenborg."
+   },
+   {
+    "q": "Who led the rival British school favouring low potencies?",
+    "a": "Richard Hughes."
+   }
+  ],
+  "SCHOLAR_KB": [
+   {
+    "k": [
+     "repertory",
+     "1897",
+     "index",
+     "grade",
+     "rubric"
+    ],
+    "a": "Kent's <i>Repertory</i> (1897–99) indexes symptoms by region and kind, each with the remedies associated with it, graded by the strength of the association in his sources. It is a tool for searching a literature, and remains the base of modern repertories.",
+    "c": [
+     1
+    ]
+   },
+   {
+    "k": [
+     "lectures",
+     "1900",
+     "philosophy",
+     "ranking",
+     "mental",
+     "single",
+     "potency",
+     "constitutional"
+    ],
+    "a": "The <i>Lectures</i> (1900) teach a ranking of symptoms with the mental and general first, the single remedy, high potencies, the constitutional approach and the law of cure.",
+    "c": [
+     2
+    ]
+   },
+   {
+    "k": [
+     "swedenborg",
+     "new church",
+     "influx",
+     "will",
+     "understanding",
+     "spiritual",
+     "religion"
+    ],
+    "a": "Kent was a member of the New Church, founded on Swedenborg's writings. Historians trace his account of disease beginning in the will and understanding to Swedenborg's theology. The membership is documented; the parallels are suggestive.",
+    "c": [
+     4
+    ]
+   },
+   {
+    "k": [
+     "hughes",
+     "low",
+     "rival",
+     "school",
+     "britain"
+    ],
+    "a": "Richard Hughes led a rival British school: low potencies, attention to physiological action, prescribing tied to diagnosis. The Kentian school largely prevailed in teaching in the twentieth century, a historical outcome rather than a test.",
+    "c": [
+     3,
+     7
+    ]
+   },
+   {
+    "k": [
+     "conversion",
+     "lucy",
+     "phelan",
+     "eclectic",
+     "career",
+     "born"
+    ],
+    "a": "Born in 1849, Kent trained in eclectic medicine and practised in St Louis. By tradition he turned to homeopathy after his wife Lucy recovered under the homeopath Richard Phelan. He taught in St Louis, Philadelphia and Chicago, and died in 1916.",
+    "c": [
+     5
+    ]
+   }
+  ],
+  "SCHOLAR_EXPLAIN": {
+   "letter": "The letter sets the question: what did Kent add, where did his ideas come from, and why did they last?",
+   "objectives": "Objectives III and V, the sources of doctrine and the difference between tool and philosophy, carry the most weight.",
+   "lecture": "The lecture follows Kent from eclectic medicine (I) through his teaching (II), the Repertory (III) and the Lectures (IV), to the sources of his ideas (V), the rival school (VI) and his legacy (VII).",
+   "archives": "Each document lets you separate observation, Hahnemann's text and Kent's own convictions.",
+   "laboratory": "The exercises attribute ideas to Hahnemann, Kent or Hughes; separate observation, tool and doctrine; and weigh evidence of influence.",
+   "seminar": "Case 1 reads Kent's account of disease through three sets of eyes. Case 2 applies the same method to a modern teacher's framework.",
+   "notebook": "Your notebook gathers your notes, bookmarks and responses. Review it before the examination.",
+   "examination": "I can explain the lesson's ideas, but not the examination's questions."
+  },
+  "SCHOLAR_DOCTRINE": "Sort Kent's teaching into three kinds. <b>Tools:</b> the Repertory and its methods. <b>Doctrines from Hahnemann:</b> similars, the single remedy, the importance of the whole picture. <b>Doctrines of Kent's own:</b> the spiritual origin of disease, very high potencies as standard, the law of cure as central.",
+  "SCHOLAR_COMPARE": "<b>Kent</b> taught high potencies, the constitution and a spiritual account of disease. <b>Hughes</b> taught low potencies and prescribing tied to diagnosis, aiming at scientific medicine. Compare Lecture parts IV and VI.",
+  "SCHOLAR_FALLBACK": "I don't have a prepared answer to that in this demonstration. Try asking about the Repertory, the Lectures, Swedenborg, Richard Hughes, or Kent's career.",
+  "SEMINAR_INSIGHT": "Nobody mentioned the Repertory. Kent's most lasting work is a tool of meticulous organisation, used today even by practitioners who reject his metaphysics.",
+  "REQUIRE": {
+   "keyDoc": {
+    "id": "swedenborg",
+    "label": "Open “Swedenborg and Kent”"
+   },
+   "minDocs": 3,
+   "plateNotes": 0,
+   "reflectionMin": 25
+  },
+  "MINW": 120,
+  "PASS": 7,
+  "NQ": 9
+ },
+ "exam": {
+  "pool": [
+   {
+    "id": "q1",
+    "kind": "Recall",
+    "q": "When did Kent's <i>Repertory of the Homoeopathic Materia Medica</i> first appear?",
+    "o": [
+     "1897",
+     "1810",
+     "1879",
+     "1900"
+    ],
+    "w": "1897 (in parts to 1899). 1900 is the <i>Lectures</i>; 1810 the <i>Organon</i>; 1879 Hering's <i>Guiding Symptoms</i>."
+   },
+   {
+    "id": "q2",
+    "kind": "Recall",
+    "q": "In which kind of medicine did Kent first train and practise?",
+    "o": [
+     "Eclectic medicine",
+     "Military surgery",
+     "Pharmacy",
+     "Homeopathy, from the start"
+    ],
+    "w": "He began as an eclectic physician in St Louis."
+   },
+   {
+    "id": "q14",
+    "kind": "Recall",
+    "q": "Which British homeopath led the school opposed to Kent's, favouring low potencies?",
+    "o": [
+     "Richard Hughes",
+     "Margaret Tyler",
+     "John Weir",
+     "Frederic Quin"
+    ],
+    "w": "Hughes. Tyler and Weir were Kentians; Quin belongs to an earlier generation."
+   },
+   {
+    "id": "q3",
+    "kind": "Conceptual",
+    "q": "In Kent's ranking of symptoms, which ranked highest?",
+    "o": [
+     "The mental and emotional state, and symptoms of the whole person",
+     "The local complaint the patient came with",
+     "The named disease",
+     "The patient's age"
+    ],
+    "w": "Mental and general symptoms first; particular, local symptoms below them."
+   },
+   {
+    "id": "q4",
+    "kind": "Conceptual",
+    "q": "What does a repertory do?",
+    "o": [
+     "Indexes symptoms, listing the remedies associated with each",
+     "Records a single patient's history",
+     "Explains the philosophy of cure",
+     "Measures the strength of a dilution"
+    ],
+    "w": "It turns the materia medica into a searchable index."
+   },
+   {
+    "id": "q16",
+    "kind": "Conceptual",
+    "q": "What do the grades of type in Kent's <i>Repertory</i> record?",
+    "o": [
+     "How strongly a symptom was associated with a remedy in the sources Kent used",
+     "How effective the remedy has been shown to be in trials",
+     "How dangerous the remedy is",
+     "How old the remedy is"
+    ],
+    "w": "They grade an association in the literature, not a measured effect."
+   },
+   {
+    "id": "q5",
+    "kind": "Interpretation of a source",
+    "src": "Kent: disease begins in the will and the understanding before it reaches the tissues.",
+    "q": "Which kind of claim is this?",
+    "o": [
+     "A doctrine about the origin of disease, with roots in Swedenborg's theology",
+     "An observation recorded in a proving",
+     "A finding from a controlled trial",
+     "A quotation from Hahnemann's Organon"
+    ],
+    "w": "It is a doctrine; historians trace it to Swedenborg."
+   },
+   {
+    "id": "q6",
+    "kind": "Interpretation of a source",
+    "src": "“Kent was a member of the New Church, which follows the writings of Emanuel Swedenborg.”",
+    "q": "What does this fact establish on its own?",
+    "o": [
+     "A documented connection that makes influence likely, without showing which ideas he took",
+     "That every idea of Kent's came from Swedenborg",
+     "That Kent's ideas are false",
+     "That Hahnemann was also a Swedenborgian"
+    ],
+    "w": "Membership is a documented connection; particular influences need closer comparison of texts."
+   },
+   {
+    "id": "q7",
+    "kind": "Comparative reasoning",
+    "q": "How did Hughes's homeopathy differ from Kent's?",
+    "o": [
+     "Low potencies and prescribing tied to diagnosis, aiming at scientific medicine, against Kent's high potencies and constitutional, spiritual emphasis",
+     "Hughes rejected similars; Kent accepted them",
+     "They taught exactly the same",
+     "Hughes used only surgery"
+    ],
+    "w": "Two schools within homeopathy, with different aims."
+   },
+   {
+    "id": "q8",
+    "kind": "Comparative reasoning",
+    "q": "How does Kent's teaching relate to Hahnemann's texts?",
+    "o": [
+     "It builds on them, but adds doctrines, such as the spiritual origin of disease, that come from Kent's own convictions",
+     "It repeats Hahnemann word for word",
+     "It rejects the principle of similars",
+     "It predates Hahnemann"
+    ],
+    "w": "A later teacher's synthesis, not the founder's text."
+   },
+   {
+    "id": "q9",
+    "kind": "Historical judgement",
+    "q": "Which statement about Kent's influence is most defensible?",
+    "o": [
+     "His Repertory and Lectures shaped classical homeopathy for a century, through teaching in America, Britain and India",
+     "He had no influence outside St Louis",
+     "His ideas were rejected by all homeopaths",
+     "He invented homeopathy"
+    ],
+    "w": "His tools and teaching spread widely through his pupils."
+   },
+   {
+    "id": "q13",
+    "kind": "Historical judgement",
+    "q": "Why does the Kentian school's dominance not show that it was right?",
+    "o": [
+     "It prevailed through teaching and influence in a historical contest, not by a test against Hughes's approach",
+     "Because Kent died in 1916",
+     "Because Hughes was British",
+     "Because repertories are unreliable"
+    ],
+    "w": "Which school wins in teaching is a historical outcome, not a proof."
+   },
+   {
+    "id": "q10",
+    "kind": "Then and now",
+    "q": "Today's computer repertories descend from Kent's. What does their usefulness show?",
+    "o": [
+     "That an index is useful for searching a literature; not that the literature's claims are true",
+     "That homeopathic remedies are effective",
+     "That Kent's philosophy is correct",
+     "That provings were controlled trials"
+    ],
+    "w": "A good index of a literature is only as good as what it indexes."
+   },
+   {
+    "id": "q11",
+    "kind": "Case analysis",
+    "q": "A popular wellness programme teaches its founder's complete framework as “the philosophy”. What is the most useful approach?",
+    "o": [
+     "Separate its tools and observations from its philosophy, and ask what supports each",
+     "Accept it all because the founder is the authority",
+     "Reject it all because it contains a philosophy",
+     "Accept whatever most graduates believe"
+    ],
+    "w": "The same distinctions that clarify Kent clarify any strong teacher's system."
+   },
+   {
+    "id": "q12",
+    "kind": "Sequence",
+    "type": "order",
+    "q": "Put these in chronological order, earliest first.",
+    "o": [
+     "Hahnemann's <i>Organon</i>",
+     "Hering's <i>Guiding Symptoms</i> begins",
+     "Kent's <i>Repertory</i> begins",
+     "Kent's <i>Lectures on Homoeopathic Philosophy</i>"
+    ],
+    "w": "1810, 1879, 1897, 1900."
+   },
+   {
+    "id": "q15",
+    "kind": "Vocabulary",
+    "q": "In Kent's usage, a “constitutional” remedy is chosen for:",
+    "o": [
+     "The whole person, including temperament and general state",
+     "A single local symptom",
+     "The name of the disease",
+     "The patient's body weight"
+    ],
+    "w": "The constitutional approach treats the whole person."
+   }
+  ],
+  "slots": [
+   [
+    "q12"
+   ],
+   [
+    "q5",
+    "q6"
+   ],
+   [
+    "q11"
+   ],
+   [
+    "q7",
+    "q8"
+   ],
+   [
+    "q9",
+    "q13"
+   ],
+   [
+    "q10"
+   ],
+   [
+    "q3",
+    "q4",
+    "q16"
+   ],
+   [
+    "q1",
+    "q2",
+    "q14"
+   ],
+   [
+    "q15"
+   ]
+  ],
+  "objectives": {
+   "q1": [
+    1
+   ],
+   "q2": [
+    1
+   ],
+   "q14": [
+    4
+   ],
+   "q3": [
+    2
+   ],
+   "q4": [
+    5
+   ],
+   "q16": [
+    5
+   ],
+   "q5": [
+    3
+   ],
+   "q6": [
+    3
+   ],
+   "q7": [
+    4
+   ],
+   "q8": [
+    3,
+    4
+   ],
+   "q9": [
+    1,
+    5
+   ],
+   "q13": [
+    4,
+    5
+   ],
+   "q10": [
+    5
+   ],
+   "q11": [
+    5
+   ],
+   "q12": [
+    1,
+    4
+   ],
+   "q15": [
+    2
+   ]
+  }
+ }
+}
