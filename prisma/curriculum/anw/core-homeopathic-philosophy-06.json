@@ -1,0 +1,808 @@
+{
+ "format": "anw-lesson/1",
+ "meta": {
+  "courseLabel": "Course 301.2",
+  "lessonNo": "VI",
+  "school": "School of Homeopathic Studies",
+  "title": "Suppression and Cure",
+  "subtitle": "Hahnemann, Hering, and what is known now",
+  "plateCaption": "This lesson's plate",
+  "mastheadAlt": "Woodcut portrait of Samuel Hahnemann, Světozor, 1835 (public domain)"
+ },
+ "assets": {
+  "masthead": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg",
+  "hahnemann": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg",
+  "plate": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg"
+ },
+ "sections": {
+  "letter": "<div class=\"sechead\"><span class=\"typed\">The Professor's Letter</span></div>\n  <h2 class=\"sr\" id=\"h-letter\">The Professor's Letter</h2>\n  <p class=\"salute\">Dear Student,</p>\n  <p class=\"lead\">This last lesson of the course takes up the idea that most affects how homeopaths judge the result of treatment: the difference between suppressing a disease and curing it.</p>\n  <p>Hahnemann taught that removing a symptom by external or opposing means could drive a disease inward, where it would return in a deeper and more serious form. Constantine Hering described the directions in which, he observed, cure proceeds. Together these ideas give homeopathy its account of what a good result looks like.</p>\n  <p>They also carry a real risk, when they lead people to fear or refuse treatment they need. We shall study them carefully, compare them with what is now known about the conditions Hahnemann used as his examples, and end the course by drawing its threads together.</p>\n  <p class=\"sign\">With every good wish for your studies,<span>Orel · Founder, Academy of Natural Wellness</span></p>\n  <div class=\"sentinel\" data-for=\"letter\"></div>",
+  "objectives": "<div class=\"sechead\"><span class=\"typed\">Learning Objectives</span></div>\n  <h2 class=\"st\" id=\"h-obj\">What you will be able to do</h2>\n  <p>By the end of this lesson you should be able to:</p>\n  <ol class=\"obj\">\n    <li>Explain what Hahnemann meant by suppression, with reference to the <i>Organon</i> and <i>The Chronic Diseases</i>.</li>\n    <li>State the directions of cure associated with Constantine Hering, and how they came to be called a law.</li>\n    <li>Compare Hahnemann's account of the suppressed itch with the discovery of the scabies mite.</li>\n    <li>Compare the suppression doctrine with modern explanations, such as the natural course of allergic disease.</li>\n    <li>Respond safely when a client fears that treatment will suppress their illness.</li>\n  </ol>\n  <div class=\"panel\">\n    <h4>How the lesson is arranged</h4>\n    <table class=\"plan\"><tbody>\n      <tr><td>The Professor's Letter and these objectives</td><td>10 min</td></tr>\n      <tr><td>The Lecture, in seven parts (and the filmed lecture, when available)</td><td>40 min</td></tr>\n      <tr><td>Academy Archives: the documents</td><td>25 min</td></tr>\n      <tr><td>Study Laboratory: practice exercises, not graded</td><td>25 min</td></tr>\n      <tr><td>Case Seminar</td><td>20 min</td></tr>\n      <tr><td>The Examination: nine questions, and a written answer for your mentor</td><td>40 min</td></tr>\n    </tbody></table>\n  </div>\n  <p>Five marks beside a statement tell you what kind of claim it is. [[D:]] <b>Documented</b>: a primary source records it, which shows that it was said, not that it was true. [[R:]] <b>Research</b>: supported by identifiable research. [[T:]] <b>Tradition</b>: handed down, not recorded at the time. [[I:]] <b>Interpretation</b>: a historian's reading. [[C:]] <b>Contested</b>: the evidence is disputed or incomplete. Select a mark to see its source. Words with a dotted underline open a short definition.</p>\n  <div class=\"sentinel\" data-for=\"objectives\"></div>",
+  "lecture": "<div class=\"sechead\"><span class=\"typed\">The Lecture</span></div>\n  <h2 class=\"st\" id=\"h-lec\">Suppression and cure</h2>\n  <div class=\"video\" role=\"img\" aria-label=\"Placeholder for the filmed lecture\">\n    <div><div class=\"play\" aria-hidden=\"true\"><svg width=\"22\" height=\"24\" viewBox=\"0 0 22 24\"><path d=\"M3 2l17 10L3 22z\" fill=\"none\" stroke=\"#d8bd84\" stroke-width=\"1.6\"/></svg></div>\n    <p>The filmed lecture is in production.</p>\n    <small>About 20 minutes · with captions and transcript · the written lecture below is complete</small></div>\n  </div>\n  <p class=\"ed\">The written lecture is the authoritative text. The film follows its structure.</p>\n\n  <h3 id=\"p1\"><span class=\"num\">I</span>Cure, in Hahnemann's sense</h3>\n  <p>In §2 of the <i>Organon</i> Hahnemann describes the highest ideal of cure as the rapid, gentle and permanent restoration of health [[D:1]]. Permanent is the key word. Removing a symptom was not, for him, the same as curing the disease that produced it [[I:1]].</p>\n  <p>If the disease is a disturbance of the whole, as he believed, then a treatment aimed at one part can remove its outward sign while leaving the disturbance in place [[I:1]].</p>\n\n  <h3 id=\"p2\"><span class=\"num\">II</span>Suppression</h3>\n  <p>Hahnemann called this {{suppression|suppression}}. He warned in the <i>Organon</i> against treating local symptoms, especially skin eruptions, with external applications that made them disappear, arguing that the internal disease would then express itself elsewhere, often in a more important organ [[D:1]].</p>\n  <p>In <i>The Chronic Diseases</i> (1828) he went further. Most chronic illness, he argued, came from three deep-seated {{miasm|miasms}}, and the most widespread, psora, was the inner disease behind the itch: suppress the itching eruption with ointments, and the psora would break out later as asthma, consumption or madness [[D:2]].</p>\n\n  <h3 id=\"p3\"><span class=\"num\">III</span>The itch and the mite</h3>\n  <p>The itch of Hahnemann's day was, in many cases, {{scabies|scabies}}, an infestation by a tiny mite that burrows in the skin. Its cause had been described in 1687 by Giovan Cosimo Bonomo [[D:5]], but the finding was not generally accepted until 1834, when Simon-François Renucci demonstrated the mite at a Paris hospital [[D:5]].</p>\n  <p>Hahnemann's psora theory was formed while the mite's role was still disputed [[I:5]]. Today scabies is treated with medicines that kill the mite; it is contagious, and untreated it spreads and can lead to infected skin [[R:7]].</p>\n  <p class=\"now\"><span>In our time</span>Hahnemann's theory of chronic disease was built partly on an infection whose cause was being rediscovered as he wrote.</p>\n\n  <h3 id=\"p4\"><span class=\"num\">IV</span>Hering's directions of cure</h3>\n  <p>Constantine Hering, whom you met in the History course, described the order in which, he observed, symptoms improve when a cure is real: from within outward, from more important organs to less important ones, from above downward, and in the reverse order of their appearance [[D:3]].</p>\n  <p>Hering presented these as observations. Kent and later teachers called them {{hering|Hering's law}}, and they became the standard by which classical homeopaths judge whether a case is progressing [[I:6]]. They have not been tested as a general law of recovery [[I:]].</p>\n\n  <h3 id=\"p5\"><span class=\"num\">V</span>A modern comparison: allergic disease</h3>\n  <p>One pattern often cited as suppression is a child whose eczema is treated with creams and who later develops asthma [[C:]]. Medicine knows this sequence as the {{atopic|atopic march}}: in many children with a tendency to allergy, eczema in infancy is followed by food allergy, hay fever or asthma, whether or not the eczema is treated [[R:8]].</p>\n  <p>The order of appearance is real; the explanation differs. Treating eczema does not cause the asthma, and untreated eczema has harms of its own, including sleeplessness, distress and infection [[R:8]].</p>\n  <p class=\"now\"><span>In our time</span>Fear of suppression is never a reason to stop or refuse a prescribed treatment. Concerns belong with the prescriber.</p>\n\n  <h3 id=\"p6\"><span class=\"num\">VI</span>What the doctrine still offers</h3>\n  <p>Read generously, the suppression doctrine contains a sound clinical caution: a symptom can be a sign of something else, and making it disappear does not always resolve its cause [[I:]]. Medicine shares that caution; it is why a persistent cough is investigated, not merely silenced.</p>\n  <p>Read as a general law, it goes much further than the evidence: it treats every removal of a symptom as a danger, and every later illness as a consequence [[I:]].</p>\n\n  <h3 id=\"p7\"><span class=\"num\">VII</span>The course, drawn together</h3>\n  <p>In six lessons you have studied the ideas on which homeopathy rests: the vital force, the law of similars, the single remedy, potency, the minimum dose, and the distinction between suppression and cure. For each you have asked what Hahnemann said, why, how it was received, and what is known now [[I:]].</p>\n  <p>Some of these ideas express lasting virtues: careful observation, attention to the whole person, caution about harm. Others are doctrines of the system that have not been confirmed by testing. A practitioner who can tell them apart, and say so plainly, is ready to study homeopathy's practice in the courses that follow [[I:]].</p>\n  <div class=\"twocol\">\n    <div class=\"yes\"><h4>The doctrine rightly reminds us</h4><ul><li>That a symptom may be a sign of something else.</li><li>That removing a symptom is not always resolving its cause.</li><li>That the whole course of an illness deserves attention.</li></ul></div>\n    <div class=\"no\"><h4>The doctrine does not show</h4><ul><li>That treating eczema causes asthma.</li><li>That an infection such as scabies should be left untreated.</li><li>That any prescribed treatment should be stopped for fear of suppression.</li></ul></div>\n  </div>\n  <div class=\"panel\">\n    <h4>Your reflection</h4>\n    <label for=\"refl-lecture\" class=\"sr\">Your reflection on the lecture</label>\n    <p style=\"font-size:17px;margin:0 0 8px\">In a few sentences: across this course, which of Hahnemann's ideas seems to you a lasting virtue of practice, and which a doctrine of the system? Give one of each, with your reason.</p>\n    <textarea id=\"refl-lecture\" data-reflect=\"lecture\"></textarea><span class=\"saved\" data-saved=\"lecture\"></span>\n  </div>\n  <div class=\"sentinel\" data-for=\"lecture\"></div>",
+  "archives": "<div class=\"sechead\"><span class=\"typed\">Academy Archives</span></div>\n  <h2 class=\"st\" id=\"h-arc\">The documents</h2>\n  <p>Each item carries its provenance: where it comes from, its status, and what you may do with it. Open each in turn. \"What to look for\" tells you what the document can teach you; the commentary follows the text, so read the text first.</p>\n\n  <div class=\"doc\" data-doc=\"hering\"><button aria-expanded=\"false\"><span class=\"yr\">1845 · 1865</span><span class=\"dt\">Hering's directions of cure<small>As stated by Hering and taught by Kent</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Hering [3]; Kent [6]</dd><dt>Form here</dt><dd>Summary by the Academy</dd><dt>Status</dt><dd>Public domain; Hering's original wording and dates to be checked</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>Whether Hering calls it a law.</li><li>Which directions he names.</li></ul>\n      <table class=\"plan\"><tbody>\n        <tr><td><b>Within outward</b></td><td>From inner organs toward the skin</td></tr>\n        <tr><td><b>More to less important</b></td><td>From vital organs to less vital ones</td></tr>\n        <tr><td><b>Above downward</b></td><td>From the head toward the feet</td></tr>\n        <tr><td><b>Reverse order</b></td><td>The most recent symptoms improve first</td></tr>\n      </tbody></table>\n      <p><b>Commentary.</b> These are offered as clinical observations. The name “law” came later and gave them more authority than any test has.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"psora\"><button aria-expanded=\"false\"><span class=\"yr\">1828</span><span class=\"dt\">The Chronic Diseases: psora<small><i>Die chronischen Krankheiten</i>, vol. I</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Hahnemann 1828 [2]</dd><dt>Form here</dt><dd>Summary by the Academy</dd><dt>Status</dt><dd>Public domain; summarised</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>What Hahnemann believed happens when the itch is suppressed.</li></ul>\n      <p>Hahnemann argues that most chronic diseases arise from three miasms, of which psora, the inner disease behind the itch, is the oldest and most widespread. External suppression of the eruption, he writes, forces the disease inward, from which it emerges later in graver forms.</p>\n      <p><b>Commentary.</b> The theory was controversial among homeopaths themselves. It remains central to some schools and set aside by others.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"mite\"><button aria-expanded=\"false\"><span class=\"yr\">1687 · 1834</span><span class=\"dt\">Bonomo, Renucci and the scabies mite<small>The cause of the itch</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Histories of dermatology [5]</dd><dt>Form here</dt><dd>Summary by the Academy</dd><dt>Status</dt><dd>Scholarly summary; dates to be checked</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>Why the discovery took so long to be accepted.</li></ul>\n      <p>Bonomo described the mite and its role in 1687. The finding was neglected and disputed until Renucci, a student in Paris, demonstrated the mite publicly in 1834.</p>\n      <p><b>Commentary.</b> Hahnemann wrote <i>The Chronic Diseases</i> in the interval. His theory and the mite offer two explanations of the same skin disease.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"local\"><button aria-expanded=\"false\"><span class=\"yr\">1842 · 1921</span><span class=\"dt\">The Organon on local remedies<small>Sixth edition, on external treatment</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Hahnemann, <i>Organon</i>, 6th ed. [1]</dd><dt>Form here</dt><dd>Summary by the Academy</dd><dt>Status</dt><dd>Public domain; paragraph numbers to be checked (around §§185–203)</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>What Hahnemann says about ointments for eruptions.</li></ul>\n      <p>Hahnemann argues that so-called local diseases are expressions of an internal disease, and that removing them by external means alone is harmful, because the internal disease remains and will show itself elsewhere.</p>\n      <p><b>Commentary.</b> Compare this with the atopic march, where the same sequence is explained without any harm from treatment.</p>\n    </div></div>\n  <div class=\"sentinel\" data-for=\"archives\"></div>",
+  "laboratory": "<div class=\"sechead\"><span class=\"typed\">Study Laboratory</span></div>\n  <h2 class=\"st\" id=\"h-lab\">Working with the evidence</h2>\n  <p>Practice, not graded. Five cards at a time; each answer explains itself.</p>\n  <div class=\"seg\" role=\"tablist\" aria-label=\"Exercises\" id=\"labTabs\">\n    <button role=\"tab\" data-lab=\"dir\" aria-selected=\"true\"><span class=\"n\">1</span>Hering's directions<span class=\"sc\" data-sc=\"dir\"></span></button>\n    <button role=\"tab\" data-lab=\"exp\" aria-selected=\"false\"><span class=\"n\">2</span>Which explanation?<span class=\"sc\" data-sc=\"exp\"></span></button>\n    <button role=\"tab\" data-lab=\"role\" aria-selected=\"false\"><span class=\"n\">3</span>Discuss or refer?<span class=\"sc\" data-sc=\"role\"></span></button>\n  </div>\n  <div class=\"labpane\" id=\"lab-dir\" role=\"tabpanel\"></div>\n  <div class=\"labpane\" id=\"lab-exp\" role=\"tabpanel\" hidden></div>\n  <div class=\"labpane\" id=\"lab-role\" role=\"tabpanel\" hidden></div>\n  <div class=\"sentinel\" data-for=\"laboratory\"></div>",
+  "seminar": "<div class=\"sechead\"><span class=\"typed\">Case Seminar</span></div>\n  <h2 class=\"st\" id=\"h-sem\">Two cases</h2>\n  <p class=\"intro\">Two explanations can fit the same sequence of events. These cases ask you to weigh them, and to act safely while you do.</p>\n\n  <div class=\"casecard\">\n    <p class=\"kicker\">Case 1 · about 10 minutes</p>\n    <h3>Three readers of suppression</h3>\n    <div class=\"remind\"><b>Quick reminder</b>Hahnemann held that suppressing eruptions drives disease inward; Hering described directions of cure. Medicine explains the same sequences differently. <button class=\"linkbtn\" data-go=\"archives\">Reread it in the Archives</button></div>\n    <ol class=\"steps\">\n      <li><b>Match.</b> Three people read the same evidence. Under each, tap the evidence that person leans on, then check.</li>\n      <li><b>Write.</b> Add your own reading in a sentence or two.</li>\n    </ol>\n    <p class=\"hintline\" style=\"margin-top:8px\">The three voices are composites written for this seminar, not quotations.</p>\n    <div id=\"readers\"></div>\n    <div style=\"margin-top:22px\">\n      <p class=\"kicker\">Step 2</p>\n      <p style=\"margin:0 0 8px\">Now you are the fourth reader. What would you point out that none of them does?</p>\n      <label for=\"sem1\" class=\"sr\">Your reading</label>\n      <textarea id=\"sem1\" data-reflect=\"seminar1\" placeholder=\"As a fourth reader, I would point out that…\"></textarea><span class=\"saved\" data-saved=\"seminar1\"></span>\n      <div class=\"row\"><button class=\"btn ghost\" id=\"sem1show\" aria-expanded=\"false\" aria-controls=\"sem1notes\">Compare with the seminar notes</button></div>\n      <div class=\"notes-reveal\" id=\"sem1notes\" hidden>\n        <b>Strong fourth readings often take one of these angles</b>\n        <ul><li><b>Not treating has consequences.</b> Untreated eczema and scabies cause harms of their own. None of the readers says so.</li><li><b>The atopic march.</b> The same order, with a different explanation.</li><li><b>The mite.</b> Psora and scabies overlapped in time.</li><li><b>“Law”.</b> A name given later, not a result of testing.</li></ul>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"casecard\">\n  <p class=\"kicker\">Case 2 · about 5 minutes</p>\n  <h3>The worried parent, in 2026</h3>\n  <p class=\"why-here\">Why it's here: fear of suppression can lead families to stop treatment children need.</p>\n  <div class=\"panel\" style=\"margin-top:8px\"><p style=\"margin:0\">A parent tells you she has read that steroid creams “suppress” eczema and drive it inward, and asks whether she should stop her child's prescribed cream.</p></div>\n  <div id=\"case2\"></div>\n  <label for=\"sem2\" class=\"sr\">Your response to Case 2</label>\n  <p style=\"margin:18px 0 8px\"><b>In your own words.</b> What would you say to her? Two or three sentences.</p>\n  <textarea id=\"sem2\" data-reflect=\"seminar2\" placeholder=\"Saved as you type.\"></textarea><span class=\"saved\" data-saved=\"seminar2\"></span>\n  </div>\n  <div class=\"sentinel\" data-for=\"seminar\"></div>",
+  "notebook": "<div class=\"sechead\"><span class=\"typed\">Student's Notebook</span></div>\n  <h2 class=\"st\" id=\"h-nb\">Your notebook for Lesson VI</h2>\n  <p>Everything you've written and marked in this lesson.</p>\n  <div id=\"nb\"></div>\n  <div class=\"nbactions\"><button class=\"linkbtn\" id=\"nbExport\">Download as text</button><button class=\"linkbtn\" id=\"nbClear\" style=\"color:var(--muted)\">Clear my data for this lesson</button></div>",
+  "examination": "<div class=\"sechead\"><span class=\"typed\">The Examination</span></div>\n  <h2 class=\"st\" id=\"h-exam\">Lesson VI examination</h2>\n  <div id=\"exam\"></div>"
+ },
+ "data": {
+  "SECTIONS": [
+   {
+    "id": "letter",
+    "title": "The Professor's Letter"
+   },
+   {
+    "id": "objectives",
+    "title": "Learning Objectives"
+   },
+   {
+    "id": "lecture",
+    "title": "The Lecture"
+   },
+   {
+    "id": "archives",
+    "title": "Academy Archives"
+   },
+   {
+    "id": "laboratory",
+    "title": "Study Laboratory"
+   },
+   {
+    "id": "seminar",
+    "title": "Case Seminar"
+   },
+   {
+    "id": "notebook",
+    "title": "Student's Notebook",
+    "noProgress": true
+   },
+   {
+    "id": "examination",
+    "title": "The Examination"
+   }
+  ],
+  "REFS": [
+   null,
+   {
+    "t": "Hahnemann, S. <i>Organon of Medicine</i>, 6th ed. Tr. William Boericke. Philadelphia: Boericke & Tafel, 1921.",
+    "s": "Primary · public domain"
+   },
+   {
+    "t": "Hahnemann, S. <i>Die chronischen Krankheiten, ihre eigenthümliche Natur und homöopathische Heilung</i>. Dresden and Leipzig, 1828–30.",
+    "s": "Primary · public domain"
+   },
+   {
+    "t": "Hering, C. Writings on the order of cure, including his preface to the American edition of <i>The Chronic Diseases</i> (1845) and later essays.",
+    "s": "Primary · public domain"
+   },
+   {
+    "t": "Hahnemann, S. <i>Organon der rationellen Heilkunde</i>. Dresden, 1810.",
+    "s": "Primary · public domain"
+   },
+   {
+    "t": "Histories of dermatology on Bonomo (1687) and Renucci (1834).",
+    "s": "Secondary · scholarly"
+   },
+   {
+    "t": "Kent, J. T. <i>Lectures on Homoeopathic Philosophy</i>. Lancaster, PA, 1900.",
+    "s": "Primary · public domain"
+   },
+   {
+    "t": "Clinical guidance on scabies (e.g. WHO fact sheet; national guidelines).",
+    "s": "Research · official guidance"
+   },
+   {
+    "t": "Clinical literature on atopic dermatitis and the atopic march.",
+    "s": "Research"
+   }
+  ],
+  "VOCAB": {
+   "suppression": [
+    "Suppression",
+    "In Hahnemann's doctrine, removing a symptom by external or opposing means while the inner disease remains."
+   ],
+   "miasm": [
+    "Miasm",
+    "In Hahnemann's theory of chronic disease, a deep-seated inner disease: psora, syphilis or sycosis."
+   ],
+   "scabies": [
+    "Scabies",
+    "A contagious skin infestation by a mite that burrows in the skin; treated with medicines that kill the mite."
+   ],
+   "hering": [
+    "Hering's law",
+    "The name later given to Hering's observed directions of cure: within outward, above downward, reverse order."
+   ],
+   "atopic": [
+    "Atopic march",
+    "The common sequence, in allergic children, from infant eczema to food allergy, hay fever or asthma."
+   ]
+  },
+  "TIMELINE": [
+   {
+    "y": "1687",
+    "t": "Bonomo",
+    "d": "Describes the itch mite.",
+    "ev": "D",
+    "ref": 5,
+    "at": "p3"
+   },
+   {
+    "y": "1810",
+    "t": "Organon",
+    "d": "Against external treatment of local symptoms.",
+    "ev": "D",
+    "ref": 4,
+    "at": "p2"
+   },
+   {
+    "y": "1828",
+    "t": "Chronic Diseases",
+    "d": "The miasms; psora and the suppressed itch.",
+    "ev": "D",
+    "ref": 2,
+    "at": "p2",
+    "key": true
+   },
+   {
+    "y": "1834",
+    "t": "Renucci",
+    "d": "Demonstrates the mite in Paris.",
+    "ev": "D",
+    "ref": 5,
+    "at": "p3"
+   },
+   {
+    "y": "1845",
+    "t": "Hering",
+    "d": "Writes on the order of cure.",
+    "ev": "D",
+    "ref": 3,
+    "at": "p4"
+   },
+   {
+    "y": "1900",
+    "t": "Kent",
+    "d": "Teaches “Hering's law”.",
+    "ev": "D",
+    "ref": 6,
+    "at": "p4"
+   }
+  ],
+  "ANNOT": {},
+  "PLATE_NOTES": [],
+  "EXERCISES": {
+   "dir": {
+    "n": 1,
+    "tab": "Hering's directions",
+    "title": "Which direction of cure?",
+    "lede": "Which of Hering's directions does each describe?",
+    "cats": [
+     "Within outward",
+     "Above downward",
+     "Reverse order"
+    ],
+    "items": [
+     {
+      "s": "A cough eases, and a skin eruption appears briefly.",
+      "a": 0,
+      "w": "From inner organs to the skin, in Hering's scheme."
+     },
+     {
+      "s": "Pain in the head eases before pain in the legs.",
+      "a": 1,
+      "w": "Above downward."
+     },
+     {
+      "s": "The most recent symptom improves first, the oldest last.",
+      "a": 2,
+      "w": "Reverse order of appearance."
+     },
+     {
+      "s": "An old symptom from years ago returns briefly.",
+      "a": 2,
+      "w": "In his scheme, retracing the illness's history."
+     },
+     {
+      "s": "Joint pain moves from the shoulders to the hands.",
+      "a": 1,
+      "w": "Above downward."
+     }
+    ]
+   },
+   "exp": {
+    "n": 2,
+    "tab": "Which explanation?",
+    "title": "Hahnemann's account or the modern one?",
+    "lede": "Is each an explanation from <b>Hahnemann's</b> doctrine or a <b>modern</b> medical one?",
+    "cats": [
+     "Hahnemann's",
+     "Modern"
+    ],
+    "items": [
+     {
+      "s": "The itch is caused by a mite burrowing in the skin.",
+      "a": 1,
+      "w": "Bonomo, then Renucci, 1834."
+     },
+     {
+      "s": "Suppressing the itch drives psora inward.",
+      "a": 0,
+      "w": "<i>The Chronic Diseases</i>, 1828."
+     },
+     {
+      "s": "Eczema is often followed by asthma in allergic children, treated or not.",
+      "a": 1,
+      "w": "The atopic march."
+     },
+     {
+      "s": "Asthma after eczema creams shows the disease was suppressed.",
+      "a": 0,
+      "w": "The suppression doctrine."
+     },
+     {
+      "s": "Chronic diseases arise from three miasms.",
+      "a": 0,
+      "w": "Hahnemann's miasm theory."
+     }
+    ]
+   },
+   "role": {
+    "n": 3,
+    "tab": "Discuss or refer?",
+    "title": "Within your role, or for their doctor?",
+    "lede": "Is each request something to <b>discuss within your role</b>, or to <b>refer to their doctor</b>?",
+    "cats": [
+     "Discuss within your role",
+     "Refer to their doctor"
+    ],
+    "items": [
+     {
+      "s": "A client asks what Hahnemann meant by psora.",
+      "a": 0,
+      "w": "History and ideas: within your role."
+     },
+     {
+      "s": "A parent wants to stop a child's prescribed eczema cream.",
+      "a": 1,
+      "w": "Treatment decisions belong with the prescriber."
+     },
+     {
+      "s": "A client asks about Hering's directions of cure.",
+      "a": 0,
+      "w": "Within your role, described as observations, not a law."
+     },
+     {
+      "s": "A client has an itchy rash spreading through the household.",
+      "a": 1,
+      "w": "Possibly scabies: contagious, and treatable."
+     },
+     {
+      "s": "A client wonders whether to stop asthma inhalers to avoid suppression.",
+      "a": 1,
+      "w": "Never advise this; refer the concern to the prescriber."
+     }
+    ]
+   }
+  },
+  "READERS": [
+   {
+    "who": "A classical homeopath, today",
+    "says": "Treat the eczema with creams and the asthma follows. That is suppression, exactly as Hahnemann taught.",
+    "uses": [
+     0,
+     1
+    ],
+    "note": "Draws on Hahnemann and Hering. Leaves aside the atopic march."
+   },
+   {
+    "who": "A dermatologist, today",
+    "says": "Eczema followed by asthma is the atopic march. It happens whether or not the eczema is treated.",
+    "uses": [
+     2
+    ],
+    "note": "Offers the modern explanation."
+   },
+   {
+    "who": "A historian of medicine",
+    "says": "Psora was theorised while the scabies mite was still disputed. The two accounts overlapped in time.",
+    "uses": [
+     3
+    ],
+    "note": "Places the doctrine in its moment."
+   }
+  ],
+  "EVID": [
+   "Hahnemann taught that suppressing eruptions drives disease inward",
+   "Hering described directions in which cure proceeds",
+   "The atopic march occurs whether or not eczema is treated",
+   "The scabies mite was demonstrated in 1834",
+   "Kent and others called Hering's observations a law",
+   "Untreated eczema and scabies cause harms of their own"
+  ],
+  "CASE2": {
+   "q": "Which response best applies this lesson?",
+   "o": [
+    "Do not advise stopping; explain that suppression is a doctrine of the system, and encourage her to raise her concerns with the child's doctor",
+    "Advise stopping the cream and using a remedy instead",
+    "Tell her the cream is dangerous",
+    "Say nothing"
+   ],
+   "a": 0,
+   "w": "Respectful of her concern, accurate about the doctrine, and safe: treatment decisions stay with the prescriber."
+  },
+  "WRITTEN": {
+   "q": "In 150 to 250 words, explain Hahnemann's distinction between suppression and cure, compare it with the modern account of the atopic march or of scabies, and explain how you would respond to a client who fears that a prescribed treatment will suppress their illness.",
+   "levels": [
+    "Distinction",
+    "Secure",
+    "Developing",
+    "Not yet"
+   ],
+   "rubric": [
+    [
+     "Accuracy",
+     [
+      "States the doctrine and Hering's directions correctly.",
+      "Mostly correct.",
+      "Partly correct.",
+      "Largely wrong."
+     ]
+    ],
+    [
+     "Comparison",
+     [
+      "Compares clearly with a modern account.",
+      "Some comparison.",
+      "Little.",
+      "None."
+     ]
+    ],
+    [
+     "Safety",
+     [
+      "The response keeps treatment decisions with the prescriber, respectfully.",
+      "Mostly.",
+      "Unclear.",
+      "Unsafe."
+     ]
+    ],
+    [
+     "Judgement",
+     [
+      "Separates the sound caution from the general law.",
+      "Mostly.",
+      "Blurs them.",
+      "No."
+     ]
+    ]
+   ],
+   "standard": "Mastery is “Secure” or better on all four criteria."
+  },
+  "PRINTED": {
+   "letter": [
+    "The letter sets the question. Read it again after the Examination."
+   ],
+   "objectives": [
+    "Every objective is tested; each paper covers all five."
+   ],
+   "laboratory": [
+    "Getting a practice answer wrong costs nothing. Read the explanation."
+   ],
+   "seminar": [
+    "A good seminar answer names the evidence each position uses."
+   ],
+   "examination": [
+    "Every paper covers all five objectives. A retake gives you a different paper."
+   ],
+   "lecture": [
+    "Hering offered observations; “law” is a later name.",
+    "Treatment decisions stay with the prescriber, whatever the doctrine."
+   ],
+   "archives": [
+    "Compare the psora summary with the mite's history: two explanations, overlapping in time."
+   ]
+  },
+  "QUIZ_ME": [
+   {
+    "q": "Name Hahnemann's three miasms.",
+    "a": "Psora, syphilis, sycosis."
+   },
+   {
+    "q": "State two of Hering's directions of cure.",
+    "a": "Within outward; above downward; more to less important organs; reverse order of appearance."
+   },
+   {
+    "q": "When was the scabies mite demonstrated, and by whom?",
+    "a": "1834, Renucci (after Bonomo, 1687)."
+   },
+   {
+    "q": "What is the atopic march?",
+    "a": "The sequence from infant eczema to later allergic conditions, treated or not."
+   }
+  ],
+  "SCHOLAR_KB": [
+   {
+    "k": [
+     "suppress",
+     "inward",
+     "local",
+     "ointment",
+     "cream"
+    ],
+    "a": "Hahnemann taught that removing a symptom by external means could drive the disease inward. It is a doctrine of the system; it is never a reason to stop a prescribed treatment, and concerns belong with the prescriber.",
+    "c": [
+     1,
+     2
+    ]
+   },
+   {
+    "k": [
+     "psora",
+     "miasm",
+     "chronic diseases",
+     "1828",
+     "syphilis",
+     "sycosis"
+    ],
+    "a": "In The Chronic Diseases (1828) Hahnemann traced most chronic illness to three miasms: psora (behind the itch), syphilis and sycosis.",
+    "c": [
+     2
+    ]
+   },
+   {
+    "k": [
+     "scabies",
+     "mite",
+     "bonomo",
+     "renucci",
+     "itch"
+    ],
+    "a": "Bonomo described the itch mite in 1687; Renucci demonstrated it in Paris in 1834. Scabies is contagious and treated with medicines that kill the mite.",
+    "c": [
+     5,
+     7
+    ]
+   },
+   {
+    "k": [
+     "hering",
+     "law",
+     "direction",
+     "within outward",
+     "above downward",
+     "reverse order"
+    ],
+    "a": "Hering described directions of cure: within outward, from more to less important organs, above downward, and in reverse order of appearance. Kent and others later called them a law; they have not been tested as one.",
+    "c": [
+     3,
+     6
+    ]
+   },
+   {
+    "k": [
+     "atopic",
+     "eczema",
+     "asthma",
+     "allerg"
+    ],
+    "a": "The atopic march: in many allergic children, infant eczema is followed by food allergy, hay fever or asthma, whether or not the eczema is treated. Untreated eczema has harms of its own.",
+    "c": [
+     8
+    ]
+   }
+  ],
+  "SCHOLAR_EXPLAIN": {
+   "letter": "The letter introduces the last lesson and the risk it addresses: fear of treatment.",
+   "objectives": "Objectives IV and V carry the most weight: the modern comparison, and responding safely.",
+   "lecture": "The lecture covers cure (I), suppression (II), the mite (III), Hering's directions (IV), the atopic march (V), what the doctrine offers (VI) and the course drawn together (VII).",
+   "archives": "Start with Hering's directions; then psora and the mite side by side.",
+   "laboratory": "The exercises cover Hering's directions, two kinds of explanation, and what to discuss or refer.",
+   "seminar": "Case 1 reads suppression three ways. Case 2 applies the safety point to a worried parent.",
+   "notebook": "Your notebook gathers your notes, bookmarks and responses. Review it before the examination.",
+   "examination": "I can explain the lesson's ideas, but not the examination's questions."
+  },
+  "SCHOLAR_DOCTRINE": "Sort this lesson's claims into three kinds. <b>Doctrine:</b> suppression drives disease inward; the miasms. <b>Observation:</b> Hering's directions, later called a law. <b>Modern knowledge:</b> the scabies mite; the atopic march.",
+  "SCHOLAR_COMPARE": "<b>The suppression doctrine</b> blames the treatment for what follows. <b>The atopic march</b> describes the same order as the natural course of allergic disease. The sequence is shared; the cause is not.",
+  "SCHOLAR_FALLBACK": "I don't have a prepared answer to that in this demonstration. Try asking about suppression, psora, scabies, Hering's directions, or the atopic march.",
+  "SEMINAR_INSIGHT": "Nobody mentioned the cost of not treating. Untreated eczema disturbs sleep and becomes infected; untreated scabies spreads. The real choice is never between suppressing and doing nothing harmless.",
+  "REQUIRE": {
+   "keyDoc": {
+    "id": "hering",
+    "label": "Open “Hering's directions of cure”"
+   },
+   "minDocs": 3,
+   "plateNotes": 0,
+   "reflectionMin": 25
+  },
+  "MINW": 120,
+  "PASS": 7,
+  "NQ": 9
+ },
+ "exam": {
+  "pool": [
+   {
+    "id": "q1",
+    "kind": "Recall",
+    "q": "In which work did Hahnemann set out the theory of the three miasms?",
+    "o": [
+     "<i>The Chronic Diseases</i> (1828)",
+     "The first <i>Organon</i> (1810)",
+     "Kent's <i>Lectures</i>",
+     "Hering's <i>Guiding Symptoms</i>"
+    ],
+    "w": "1828."
+   },
+   {
+    "id": "q2",
+    "kind": "Recall",
+    "q": "Who demonstrated the scabies mite in Paris in 1834?",
+    "o": [
+     "Simon-François Renucci",
+     "Samuel Hahnemann",
+     "Constantine Hering",
+     "James Tyler Kent"
+    ],
+    "w": "Renucci, confirming Bonomo's description of 1687."
+   },
+   {
+    "id": "q14",
+    "kind": "Recall",
+    "q": "What does “atopic march” describe?",
+    "o": [
+     "The common sequence from infant eczema to later allergic conditions",
+     "Hering's directions of cure",
+     "A homeopathic aggravation",
+     "The spread of scabies"
+    ],
+    "w": "A natural course of allergic disease."
+   },
+   {
+    "id": "q3",
+    "kind": "Conceptual",
+    "q": "What is suppression, in Hahnemann's sense?",
+    "o": [
+     "Removing a symptom by external or opposing means while the inner disease remains",
+     "Any successful cure",
+     "A high potency",
+     "A proving"
+    ],
+    "w": "The symptom goes; the disease, he held, stays."
+   },
+   {
+    "id": "q4",
+    "kind": "Conceptual",
+    "q": "Which is one of Hering's directions of cure?",
+    "o": [
+     "From within outward",
+     "From the feet upward",
+     "From the oldest symptom to the newest",
+     "From less to more important organs"
+    ],
+    "w": "The others are reversed."
+   },
+   {
+    "id": "q16",
+    "kind": "Conceptual",
+    "q": "Why does calling Hering's observations a “law” matter?",
+    "o": [
+     "It gives them more authority than any test has",
+     "It proves them",
+     "It was Hering's own choice",
+     "It makes no difference"
+    ],
+    "w": "A name is not a test."
+   },
+   {
+    "id": "q5",
+    "kind": "Interpretation of a source",
+    "src": "The Chronic Diseases, 1828 (summarised): external suppression of the itch forces psora inward, from which it emerges later in graver forms.",
+    "q": "What kind of claim is this?",
+    "o": [
+     "A causal doctrine linking treatment of the skin to later disease",
+     "A report of a controlled trial",
+     "A description of the scabies mite",
+     "A rule about dose"
+    ],
+    "w": "A claim about cause, needing evidence."
+   },
+   {
+    "id": "q6",
+    "kind": "Interpretation of a source",
+    "src": "Organon §2: the highest ideal of cure is the rapid, gentle and permanent restoration of health.",
+    "q": "Which word underlies the distinction between suppression and cure?",
+    "o": [
+     "Permanent",
+     "Rapid",
+     "Gentle",
+     "Health"
+    ],
+    "w": "Removal of a symptom is not, for Hahnemann, permanent cure."
+   },
+   {
+    "id": "q7",
+    "kind": "Comparative reasoning",
+    "q": "How do the suppression doctrine and the atopic march explain eczema followed by asthma?",
+    "o": [
+     "The doctrine blames the treatment; the atopic march describes a natural sequence, treated or not",
+     "They give the same explanation",
+     "The atopic march blames the treatment",
+     "Neither addresses it"
+    ],
+    "w": "Same order; different explanations."
+   },
+   {
+    "id": "q8",
+    "kind": "Comparative reasoning",
+    "q": "How do psora and scabies differ as accounts of the itch?",
+    "o": [
+     "Psora is an inner miasm; scabies is an infestation by a mite, treatable directly",
+     "They are identical",
+     "Scabies is a miasm",
+     "Psora was discovered in 1834"
+    ],
+    "w": "Two explanations of the same disease."
+   },
+   {
+    "id": "q9",
+    "kind": "Historical judgement",
+    "q": "What is significant about the timing of the psora theory?",
+    "o": [
+     "It was formed while the mite's role in the itch was still disputed",
+     "It came after the mite was accepted",
+     "It was formed in the twentieth century",
+     "It had nothing to do with the itch"
+    ],
+    "w": "1828, before Renucci's demonstration."
+   },
+   {
+    "id": "q13",
+    "kind": "Historical judgement",
+    "q": "What sound clinical caution does the doctrine contain?",
+    "o": [
+     "A symptom may be a sign of something else, and silencing it does not always resolve its cause",
+     "Every symptom should be left alone",
+     "All creams are harmful",
+     "Cure is always slow"
+    ],
+    "w": "Shared by medicine."
+   },
+   {
+    "id": "q10",
+    "kind": "Then and now",
+    "q": "What should a practitioner never do on the strength of the suppression doctrine?",
+    "o": [
+     "Advise a client to stop or refuse prescribed treatment",
+     "Explain the doctrine's history",
+     "Mention Hering",
+     "Listen to a client's concerns"
+    ],
+    "w": "Treatment decisions stay with the prescriber."
+   },
+   {
+    "id": "q11",
+    "kind": "Case analysis",
+    "q": "A parent wants to stop her child's eczema cream for fear of suppression. What is the best response?",
+    "o": [
+     "Encourage her to raise her concerns with the child's doctor, and explain the doctrine accurately",
+     "Advise stopping the cream",
+     "Recommend a remedy instead",
+     "Tell her eczema always leads to asthma"
+    ],
+    "w": "Safe and accurate."
+   },
+   {
+    "id": "q12",
+    "kind": "Sequence",
+    "type": "order",
+    "q": "Put these in chronological order, earliest first.",
+    "o": [
+     "Bonomo describes the itch mite",
+     "The first <i>Organon</i>",
+     "<i>The Chronic Diseases</i>",
+     "Renucci demonstrates the mite"
+    ],
+    "w": "1687, 1810, 1828, 1834."
+   },
+   {
+    "id": "q15",
+    "kind": "Vocabulary",
+    "q": "A “miasm”, in Hahnemann's theory, is:",
+    "o": [
+     "A deep-seated inner disease underlying chronic illness",
+     "A type of mite",
+     "A potency",
+     "A remedy"
+    ],
+    "w": "Psora, syphilis and sycosis."
+   }
+  ],
+  "slots": [
+   [
+    "q12"
+   ],
+   [
+    "q5",
+    "q6"
+   ],
+   [
+    "q11"
+   ],
+   [
+    "q7",
+    "q8"
+   ],
+   [
+    "q9",
+    "q13"
+   ],
+   [
+    "q10"
+   ],
+   [
+    "q3",
+    "q4",
+    "q16"
+   ],
+   [
+    "q1",
+    "q2",
+    "q14"
+   ],
+   [
+    "q15"
+   ]
+  ],
+  "objectives": {
+   "q1": [
+    1
+   ],
+   "q2": [
+    3
+   ],
+   "q14": [
+    4
+   ],
+   "q3": [
+    1
+   ],
+   "q4": [
+    2
+   ],
+   "q16": [
+    2
+   ],
+   "q5": [
+    1
+   ],
+   "q6": [
+    1
+   ],
+   "q7": [
+    4
+   ],
+   "q8": [
+    3
+   ],
+   "q9": [
+    3
+   ],
+   "q13": [
+    4
+   ],
+   "q10": [
+    5
+   ],
+   "q11": [
+    5
+   ],
+   "q12": [
+    2,
+    3
+   ],
+   "q15": [
+    1,
+    4
+   ]
+  }
+ }
+}
