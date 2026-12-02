@@ -15,8 +15,8 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 
 const LESSONS = [
-  { file: "prisma/curriculum/anw/history-of-homeopathy-05.json", course: "history-of-homeopathy", module: 1, order: 5 },
-  { file: "prisma/curriculum/anw/history-of-homeopathy-04.json", course: "history-of-homeopathy", module: 1, order: 4 },
+  { file: "prisma/curriculum/anw/history-of-homeopathy-05.json", course: "history-of-homeopathy", module: 2, order: 2 },
+  { file: "prisma/curriculum/anw/history-of-homeopathy-04.json", course: "history-of-homeopathy", module: 2, order: 1 },
   { file: "prisma/curriculum/anw/history-of-homeopathy-03.json", course: "history-of-homeopathy", module: 1, order: 3 },
   { file: "prisma/curriculum/anw/history-of-homeopathy-01.json", course: "history-of-homeopathy", module: 1, order: 1 },
   { file: "prisma/curriculum/anw/history-of-homeopathy-02.json", course: "history-of-homeopathy", module: 1, order: 2 },
@@ -30,14 +30,15 @@ async function main() {
     throw new Error("Refusing to write to a non-local database without --i-have-founder-approval.");
   }
   const prisma = new PrismaClient({ adapter: new PrismaPg(new Pool({ connectionString: url, max: 1 })) });
+  const skipped: string[] = [];
   for (const spec of LESSONS) {
     const raw = fs.readFileSync(path.join(process.cwd(), spec.file), "utf8");
     const doc = JSON.parse(raw);
     if (doc.format !== "anw-lesson/1") throw new Error(`${spec.file}: not an anw-lesson/1 document`);
     const course = await prisma.course.findUnique({ where: { slug: spec.course }, include: { modules: { orderBy: { order: "asc" }, include: { lessons: { orderBy: { order: "asc" } } } } } });
-    if (!course) { console.log(`Course ${spec.course} not found; skipped.`); continue; }
+    if (!course) { console.log(`SKIPPED: course ${spec.course} not found (${spec.file}).`); skipped.push(spec.file); continue; }
     const lesson = course.modules[spec.module - 1]?.lessons[spec.order - 1];
-    if (!lesson) { console.log(`No lesson at module ${spec.module}, position ${spec.order}; skipped.`); continue; }
+    if (!lesson) { console.log(`SKIPPED: no lesson at module ${spec.module}, position ${spec.order} (${spec.file}).`); skipped.push(spec.file); continue; }
     const quiz = await prisma.quiz.findUnique({ where: { lessonId: lesson.id } });
     const assignment = await prisma.assignment.findFirst({ where: { lessonId: lesson.id } });
     console.log(`${apply ? "Writing" : "Would write"}: ${course.title} › ${lesson.title} (${lesson.id})`);
@@ -58,5 +59,6 @@ async function main() {
   }
   if (!apply) console.log("Dry run. Add --apply to write.");
   await prisma.$disconnect();
+  if (skipped.length) { console.error(`${skipped.length} lesson(s) could not be placed: ${skipped.join(", ")}`); process.exit(1); }
 }
 main().catch((e) => { console.error(e); process.exit(1); });
