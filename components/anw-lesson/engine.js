@@ -689,7 +689,8 @@ on(window, "hashchange", () => { const id = location.hash.slice(1); if (id && id
 function boot() {
   fillImages(); renderTimeline(); renderPlate(); renderVocab(); renderRefs();
   Object.keys(EXERCISES).forEach(k => renderDeck(k)); setLab(S().ui.lab || "plate"); renderCase2(); renderReaders();
-  $$("[data-reflect]").forEach(t => t.value = S().reflect[t.dataset.reflect] || "");
+  /* Saved text goes in as the box's own content: a value set while its part is hidden may not be painted until touched. */
+  $$("[data-reflect]").forEach(t => { const v = S().reflect[t.dataset.reflect] || ""; t.defaultValue = v; t.value = v; });
   if (isMobile()) { S().ui.reading = false; }
   if (window.self !== window.top) $("#nbExport").hidden = true;
   if (!S().reached) S().reached = {};

@@ -33,15 +33,16 @@ Tested as the seeded student Amara, the mentor Helen and the admin. Results:
 - **Office:** an edit that broke the blueprint was refused with a plain message; a valid save was accepted.
 - Type-check and lint are clean.
 
-**Not verified here:** the "read to the end" markers. They rely on the page scrolling, and the browser pane was hidden during the test, which pauses scrolling and visibility events. They worked in the benchmark; confirm with the pane visible.
+- **"Read to the end" markers** were confirmed with a visible browser, by scrolling with the mouse wheel. Letter, Objectives and Lecture ticked in the phone/tablet layout (722px wide), and the Letter ticked in the desktop layout (1440px).
+- **Bug found and fixed during that check:** a saved reflection loaded into a hidden part was not painted until the box was touched, so it looked lost. Saved text is now set as the box's own content, and shows at once.
+- All 17 existing journey tests pass (`npm run local:journeys`).
 
 ## Remaining before production
 
-1. Confirm the "read to the end" markers with a visible browser, on desktop and on a phone.
-2. Run the existing journey and crawl tests (`npm run local:journeys`, `npm run local:crawl`) against the new page.
-3. Scholar is still the prepared-notes preview. A live, source-restricted tutor is a separate piece of work.
-4. Deployment needs Orel's go-ahead:
+1. Run the crawl test (`npm run local:crawl`) and check on a real phone.
+2. Scholar is still the prepared-notes preview. A live, source-restricted tutor is a separate piece of work.
+3. Deployment needs Orel's go-ahead:
    - apply migration `20261130000000_lesson_study` to production through the normal migration process;
    - run the loader against production with `--i-have-founder-approval`;
    - deploy the code.
-5. The content blockers in `PUBLICATION-BLOCKERS.md` (expert sign-offs, filmed lecture, three Founder decisions) still apply before students see Lesson II.
+4. The content blockers in `PUBLICATION-BLOCKERS.md` (expert sign-offs, filmed lecture, three Founder decisions) still apply before students see Lesson II.
