@@ -31,9 +31,9 @@ export default function DashboardLayout({ children, state }: { children: React.R
   }, [mobileOpen]);
 
   return (
-    <div className="ds-root anw-night flex h-screen overflow-hidden font-sans print:block print:h-auto print:overflow-visible print:bg-white">
+    <div data-dash="root" className="ds-root anw-night flex h-screen overflow-hidden font-sans print:block print:h-auto print:overflow-visible print:bg-white">
       {/* Mobile header */}
-      <header className="fixed left-0 right-0 top-0 z-30 flex h-14 flex-shrink-0 items-center gap-3 border-b border-gold/20 bg-night-raised px-3 lg:hidden print:hidden">
+      <header data-dash="chrome" className="fixed left-0 right-0 top-0 z-30 flex h-14 flex-shrink-0 items-center gap-3 border-b border-gold/20 bg-night-raised px-3 lg:hidden print:hidden">
         <button
           onClick={() => setMobileOpen(true)}
           className="flex h-11 w-11 flex-shrink-0 items-center justify-center text-gold"
@@ -66,11 +66,11 @@ export default function DashboardLayout({ children, state }: { children: React.R
       )}
 
       {/* Desktop rail */}
-      <aside className="hidden w-64 flex-shrink-0 flex-col border-r border-gold/15 bg-night-raised lg:flex print:!hidden">
+      <aside data-dash="chrome" className="hidden w-64 flex-shrink-0 flex-col border-r border-gold/15 bg-night-raised lg:flex print:!hidden">
         <DashboardNav state={state} />
       </aside>
 
-      <main className="flex-1 overflow-y-auto pt-14 lg:pt-0 print:overflow-visible print:pt-0">
+      <main data-dash="main" className="flex-1 overflow-y-auto pt-14 lg:pt-0 print:overflow-visible print:pt-0">
         {fullBleed ? (
           children
         ) : (

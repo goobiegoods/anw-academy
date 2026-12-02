@@ -10,6 +10,7 @@ export function mountAnwLesson(root, ctx) {
   const escText = (t) => String(t ?? "").replace(/[&<>"]/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const sections = D.SECTIONS.map((x) => `<section class="sec prose" data-sec="${x.id}" ${x.id === "letter" ? "" : "hidden"} aria-label="${escText(x.title)}">${ctx.doc.sections[x.id] || ""}</section>`).join("\n");
   root.classList.add("anw-lesson");
+  document.documentElement.classList.add("anw-lesson-open");
   root.innerHTML = SHELL
     .split("%%SCHOOL%%").join(escText(ctx.doc.meta.school))
     .split("%%COURSE_LABEL%%").join(escText(ctx.meta.courseLabel))
@@ -704,5 +705,6 @@ boot();
     LISTENERS.forEach(([t, type, fn, o]) => t.removeEventListener(type, fn, o));
     clearTimeout(Store.t); if (Store.t) Store.flush();
     root.innerHTML = ""; root.className = "";
+    document.documentElement.classList.remove("anw-lesson-open");
   };
 }

@@ -15,7 +15,7 @@ export type Exercise = { n: number; title: string; lede: string; cats: string[];
 /** The whole lesson document as stored in Lesson.content. */
 export type AnwLessonDoc = {
   format: typeof ANW_FORMAT;
-  meta: { courseLabel: string; lessonNo: string; school: string; title: string; subtitle: string; plateCaption?: string };
+  meta: { courseLabel: string; lessonNo: string; school: string; title: string; subtitle: string; plateCaption?: string; plate?: { title: string; latinName: string; artKey: string } };
   assets: Record<string, string>;
   sections: Record<Exclude<PartId, never>, string>;
   data: {

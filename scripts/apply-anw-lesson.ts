@@ -43,6 +43,11 @@ async function main() {
     if (!quiz) {
       await prisma.quiz.create({ data: { lessonId: lesson.id, courseId: course.id, title: `${doc.meta.title}: examination`, type: "lesson", passingScore: Math.round((doc.data.PASS / doc.data.NQ) * 100), questionCount: doc.data.NQ, cooldownHours: 0, wuValue: 0 } });
     }
+    const plate = doc.meta.plate;
+    if (plate) {
+      const n = await prisma.collectible.updateMany({ where: { sourceType: "lesson", sourceId: lesson.id }, data: { title: plate.title, latinName: plate.latinName, artKey: plate.artKey } });
+      console.log(`  plate: ${n.count ? "set to " + plate.latinName : "no plate record for this lesson"}`);
+    }
     if (!assignment) {
       await prisma.assignment.create({ data: { courseId: course.id, lessonId: lesson.id, moduleId: lesson.moduleId, title: `${doc.meta.title}: written answer`, prompt: doc.data.WRITTEN.q, wuValue: 0 } });
     }

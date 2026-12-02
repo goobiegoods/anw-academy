@@ -65,6 +65,7 @@ const doc = {
     title: "Cinchona and the Principle of Similars",
     subtitle: "Hahnemann's footnote of 1790, and what it did and did not show",
     plateCaption: "Köhler's cinchona plate",
+    plate: { title: "Cinchona", latinName: "Cinchona calisaya", artKey: "umbel:#e2a7b4" },
   },
   assets: {
     koehler: "/lessons/history-of-homeopathy/koehler-cinchona-calisaya-179.jpg",

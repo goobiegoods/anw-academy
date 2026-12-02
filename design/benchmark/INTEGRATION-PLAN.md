@@ -1,42 +1,47 @@
-# Integration of the approved lesson standard: status and next steps
+# Integration of the approved lesson standard
 
-*Paused on 30 November 2026 (usage limit reached).*
+*Status, 2 December 2026: integrated and tested end to end in the local environment. Not deployed.*
 
-## Done
+## How it works
 
-- `scripts/anw/extract-benchmark.mjs` converts the approved benchmark into a lesson document. Its output is `prisma/curriculum/anw/history-of-homeopathy-02.json`.
-  - **Format:** `"anw-lesson/1"`.
-  - **Contents:** the eight parts as HTML with inline tokens (`[[D:2]]` for marks, `{{key|label}}` for terms, `«key|text»` for annotations), plus all the lesson data.
-  - **Exam pool:** under `exam`, server-only.
-  - **Checked:** no leftover raw marks, terms or annotations; 34 marks, 12 terms, 8 annotations; a pool of 16 questions.
-- The images are copied to `public/lessons/history-of-homeopathy/`.
-
-## Decided design (reuses what the app already has)
-
-| Need | Uses |
+| Piece | Where |
 |---|---|
-| Lesson content | `Lesson.content` holds the document. Old card-format lessons keep their current page (branch on `format`). |
-| Per-student study state (parts reached, notes, bookmarks, practice, seminar) | **New table `LessonStudy`** (`userId`, `lessonId`, `state Json`, `updatedAt`, unique per user and lesson). New migration `prisma/migrations/20261130000000_lesson_study`. |
-| Exam | A `Quiz` row per lesson, plus `QuizAttempt`. `questionIds` holds the drawn ids. `answers` (Json) holds `{draw:[{id,perm}], answers, order, written}`. Drawing and marking happen on the server; the browser never gets the key. |
-| Written answer | An `Assignment` per lesson (`lessonId`), plus `AssignmentSubmission`, which goes into the existing mentor queue (claims, margin notes). The mentor's feedback appears in the student's standing panel. |
-| Completion | Move the transaction in `app/api/lessons/complete/route.ts` (LessonProgress, enrollment %, Wellness Units, `awardForLessonInTransaction`) into `lib/lesson-completion.ts`. A new `tryCompleteAnwLesson` calls it only when every part is studied (shared requirements logic), the paper is passed and the written answer is sent. |
+| **Lesson document** (format `anw-lesson/1`), stored in `Lesson.content`. Card-format lessons keep their existing page. | `prisma/curriculum/anw/history-of-homeopathy-02.json`, generated from the approved benchmark by `scripts/anw/extract-benchmark.mjs` |
+| Shared rules: requirements per part, blueprint draw, marking, word count | `lib/anw-lesson/logic.ts` |
+| Token expansion (`[[D:2]]`, `{{key\|label}}`, `«key\|text»`) and an allowlist sanitiser | `lib/anw-lesson/html.ts` |
+| Loading, client document (exam pool removed), standing, completion | `lib/anw-lesson/server.ts`, `lib/anw-lesson/context.ts` |
+| Completion (shared with card-format lessons): progress, course %, Wellness Units, plate | `lib/lesson-completion.ts`; `/api/lessons/complete` now uses it |
+| **New table** `LessonStudy`: notes, bookmarks, parts reached, practice, seminar | Migration `20261130000000_lesson_study` |
+| `POST /api/anw/state` | Saves the study state, then checks completion |
+| `POST /api/anw/exam` (`start` / `save` / `submit` / `abandon`) | Draws the paper on the server (stored in `QuizAttempt.answers`), sends options without the key, and marks on submission |
+| `POST /api/anw/written` | Sends the written answer to the mentor queue (`AssignmentSubmission`), then checks completion |
+| Lesson page | `components/anw-lesson/Workspace.tsx` mounts `engine.js` (the benchmark's behaviour, ported once by `scripts/anw/build-engine.mjs`, now maintained by hand). Styles are in `anw-lesson.css`, scoped to `.anw-lesson`. While the lesson is open, the dashboard frame is hidden. |
+| Office | `/admin/lessons/[id]` shows an editor for `anw-lesson/1` lessons: title, subtitle, eight parts, lesson data (JSON), and the exam (JSON). Every save is validated by `lib/anw-lesson/validate.ts`. |
+| Loader | `scripts/apply-anw-lesson.ts`. A dry run unless `--apply`, and it refuses non-local databases without an explicit flag. It also ensures the lesson's Quiz, written-answer Assignment and plate (Cinchona calisaya). |
 
-## Remaining steps
+## Tested locally (2 December 2026)
 
-1. **Schema and migration:** add `LessonStudy`.
-2. **`lib/anw-lesson/`:**
-   - `schema.ts`: parse, an allowlist sanitiser, token expansion;
-   - `logic.ts`: requirements, blueprint draw, marking, word count; shared by server and client;
-   - `server.ts`: load the lesson, strip the exam pool, ensure its `Quiz` and `Assignment`.
-3. **APIs:**
-   - `POST /api/anw/state`
-   - `POST /api/anw/exam` (`start` / `save` / `submit`)
-   - `POST /api/anw/written`
+Tested as the seeded student Amara, the mentor Helen and the admin. Results:
 
-   Each checks the student is enrolled and active, as the existing route does.
-4. **UI:** `components/anw-lesson/engine.ts`, the benchmark's script turned into a module. It keeps the benchmark's markup and behaviour, with storage through the APIs instead of the browser. A thin `Workspace.tsx` client wrapper mounts it. The lesson page branches to it.
-5. **Loader:** `scripts/apply-anw-lesson.ts`, a dry run unless `--apply`. It writes the document to Course `history-of-homeopathy`, module 1, lesson 2, and ensures the Quiz and Assignment.
-6. **Office:** a JSON editor with validation for `anw-lesson/1` lessons, as a first version.
-7. **Test locally** (`npm run local`) as a seeded student. Check the mentor (Helen) receives the written answer, and that completion awards the plate.
+- **The lesson page** renders inside the app, with the correct course, position and course list.
+- **Study state** is saved to the account (every save returned 200). Documents opened, plate notes, three practice rounds, seminar work and the reflection were all found in `LessonStudy`.
+- **Weak paper:** answering "A" to everything scored 2/9 and did not pass.
+- **Correct paper:** 9/9, passed. The lesson did *not* complete without the written answer.
+- **No answer key** was found in the page.
+- **Written answer** (165 words) sent from the standing panel. The lesson completed at once: completion panel shown, Wellness Units awarded, course progress 33%, plate awarded.
+- **Mentor loop:** the answer appeared on Helen's desk. Her reply appeared in Amara's standing panel ("Your mentor has replied…").
+- **Office:** an edit that broke the blueprint was refused with a plain message; a valid save was accepted.
+- Type-check and lint are clean.
 
-Rules as before: local only; migrations through `prisma/migrations`; never production; commit with explicit paths; don't push.
+**Not verified here:** the "read to the end" markers. They rely on the page scrolling, and the browser pane was hidden during the test, which pauses scrolling and visibility events. They worked in the benchmark; confirm with the pane visible.
+
+## Remaining before production
+
+1. Confirm the "read to the end" markers with a visible browser, on desktop and on a phone.
+2. Run the existing journey and crawl tests (`npm run local:journeys`, `npm run local:crawl`) against the new page.
+3. Scholar is still the prepared-notes preview. A live, source-restricted tutor is a separate piece of work.
+4. Deployment needs Orel's go-ahead:
+   - apply migration `20261130000000_lesson_study` to production through the normal migration process;
+   - run the loader against production with `--i-have-founder-approval`;
+   - deploy the code.
+5. The content blockers in `PUBLICATION-BLOCKERS.md` (expert sign-offs, filmed lecture, three Founder decisions) still apply before students see Lesson II.

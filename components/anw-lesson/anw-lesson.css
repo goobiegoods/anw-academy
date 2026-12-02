@@ -69,7 +69,7 @@
 .anw-lesson .navfoot p{margin:0 0 8px}
 .anw-lesson .keys{font:11.5px/1.7 var(--mono);color:var(--muted)}
 .anw-lesson .keys kbd{font:inherit;border:1px solid var(--rule2);border-bottom-width:2px;padding:0 4px;background:var(--paper);border-radius:2px}
-.anw-lesson main{padding:0 clamp(18px,4vw,56px) 80px;outline:none}
+.anw-lesson #main{padding:0 clamp(18px,4vw,56px) 80px;outline:none}
 .anw-lesson .wrap{max-width:760px;margin:0 auto}
 .anw-lesson.reading .wrap{max-width:700px}
 .anw-lesson .mast{max-width:980px;margin:0 auto;padding:22px 0 0}
@@ -519,7 +519,7 @@
 .anw-lesson .mbar{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;height:56px;background:var(--char);z-index:36;border-top:1px solid #000}
 .anw-lesson .mbar button{background:none;border:0;color:#e6dcc6;font:500 10px var(--mono);letter-spacing:.1em;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
 .anw-lesson .mbar button[aria-pressed="true"]{color:#f3d99c}
-.anw-lesson main{padding-bottom:110px}
+.anw-lesson #main{padding-bottom:110px}
 .anw-lesson .titlerow{grid-template-columns:1fr 84px;gap:14px}
 .anw-lesson .platewrap,.anw-lesson .twocol,.anw-lesson .exrules{grid-template-columns:1fr}
 .anw-lesson #selbtn{display:none!important}
@@ -545,7 +545,15 @@
 
 
 /* app additions */
+html.anw-lesson-open [data-dash="chrome"]{display:none!important}
+html.anw-lesson-open [data-dash="root"]{display:block!important;height:auto!important;overflow:visible!important}
+html.anw-lesson-open [data-dash="main"]{overflow:visible!important;padding-top:0!important}
+.anw-lesson nav,.anw-lesson .nav{display:block}
+.anw-lesson ol,.anw-lesson ul{list-style-position:outside}
+.anw-lesson .secs,.anw-lesson .lessons{list-style:none;margin:0;padding:0}
 .anw-lesson .lessons a{width:100%;text-align:left;padding:9px 2px;display:grid;grid-template-columns:30px 1fr;gap:6px;font-size:16.5px;line-height:1.25;min-height:44px;align-items:center;color:inherit;text-decoration:none}
 .anw-lesson .lessons a[aria-current="page"]{font-weight:500}
 .anw-lesson .lessons a .n{font:500 11px var(--mono);color:var(--brass)}
 .anw-lesson .top .back{color:#e6dcc6;text-decoration:none;font:500 11px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-right:6px}
+.anw-lesson .lessons a[aria-current="page"],.anw-lesson .lessons a[aria-current="page"] span{color:var(--ink)}
+.anw-lesson .lessons a:hover{color:var(--brass)}
