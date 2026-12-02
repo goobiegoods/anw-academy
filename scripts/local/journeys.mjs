@@ -24,7 +24,6 @@ const post = async (path, body, cookie, method = "POST") => { const r = await fe
 let failed = 0;
 const ok = async (name, fn) => { try { await fn(); console.log(`PASS ${name}`); } catch (e) { failed++; console.log(`FAIL ${name}
      ${String(e.message).slice(0, 300)}`); } };
-const correctIndex = (q) => q.correct.toLowerCase().charCodeAt(0) - 97;
 
 const stamp = Date.now().toString(36);
 const newcomer = { email: `newcomer.${stamp}@example.test`, name: "Iris Vale", password: `local-${stamp}-pw` };
@@ -76,7 +75,8 @@ await ok("student: open the first lesson letter", async () => {
   [firstLesson] = await q(`SELECT l.id, l.content, l."moduleId" FROM "Lesson" l JOIN "Module" m ON m.id = l."moduleId" WHERE m."courseId" = $1 ORDER BY m."order", l."order" LIMIT 1`, [courseId]);
   const r = await get(`/dashboard/courses/history-of-homeopathy/lessons/${firstLesson.id}`, newcomerCookie);
   assert.equal(r.status, 200);
-  assert.match(r.text, /Write back/);
+  /* The first lesson is written to the ANW lesson standard and opens in the lesson workspace. */
+  assert.match(r.text, /anw-lesson/);
 });
 await ok("student: write back to the mentor", async () => {
   const [a] = await q(`SELECT id FROM "Assignment" WHERE "moduleId" = $1`, [firstLesson.moduleId]);
@@ -84,13 +84,36 @@ await ok("student: write back to the mentor", async () => {
   assert.equal(r.status, 200, JSON.stringify(r.json));
   submissionId = r.json.id;
 });
-await ok("student: pass the letter's examination; a plate is pressed", async () => {
-  const pool = JSON.parse(firstLesson.content).cards.find((c) => c.type === "reflection").quizQuestions;
-  const qs = pool.length <= 3 ? pool : [0, 1, 2].map((i) => pool[i % pool.length]);
-  const answers = Object.fromEntries(qs.map((qq, i) => [String(i), correctIndex(qq)]));
-  const r = await post("/api/lessons/complete", { lessonId: firstLesson.id, attempt: 0, answers }, newcomerCookie);
+await ok("student: study the lesson, pass its examination and send the written answer; a plate is pressed", async () => {
+  const doc = JSON.parse(firstLesson.content);
+  const R = doc.data.REQUIRE;
+  const reflection = Array(R.reflectionMin + 5).fill("observation").join(" ");
+  const state = {
+    reached: { letter: true, objectives: true, lecture: true, archives: true, laboratory: true, seminar: true },
+    reflect: { lecture: reflection },
+    docs: [R.keyDoc.id, ...[...doc.sections.archives.matchAll(/data-doc="([^"]+)"/g)].map((m) => m[1])].slice(0, Math.max(R.minDocs, 1) + 3),
+    plate: (doc.data.PLATE_NOTES || []).map((_, i) => i),
+    lab: Object.fromEntries(Object.keys(doc.data.EXERCISES).map((k) => [k, { rounds: 1 }])),
+    sem: { checked: true },
+    case2: 0,
+  };
+  const saved = await post("/api/anw/state", { lessonId: firstLesson.id, state }, newcomerCookie);
+  assert.equal(saved.status, 200, JSON.stringify(saved.json));
+  assert.equal(saved.json.completed, false, "the lesson must not complete before the paper");
+  const start = await post("/api/anw/exam", { lessonId: firstLesson.id, action: "start" }, newcomerCookie);
+  assert.equal(start.status, 200, JSON.stringify(start.json));
+  const answers = {}, order = {};
+  for (const p of start.json.paper) {
+    const pool = JSON.parse(firstLesson.content).exam.pool.find((x) => x.id === p.id);
+    if (p.type === "order") order[p.id] = pool.o.map((t) => p.options.indexOf(t));
+    else answers[p.id] = p.options.indexOf(pool.o[0]);
+  }
+  const written = Array(doc.data.MINW + 10).fill("history").join(" ");
+  const r = await post("/api/anw/exam", { lessonId: firstLesson.id, action: "submit", attemptId: start.json.attemptId, answers, order, written }, newcomerCookie);
   assert.equal(r.status, 200, JSON.stringify(r.json));
   assert.equal(r.json.passed, true);
+  assert.equal(r.json.score, r.json.total);
+  assert.equal(r.json.completed, true, JSON.stringify(r.json));
   assert.equal(r.json.earned.some((e) => e.kind === "plate"), true, "a plate should be pressed");
   assert.match((await get("/dashboard/collection", newcomerCookie)).text, /1 of \d+ plates/);
 });
