@@ -15,6 +15,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { Pool } from "pg";
 
 const LESSONS = [
+  { file: "prisma/curriculum/anw/history-of-homeopathy-03.json", course: "history-of-homeopathy", module: 1, order: 3 },
   { file: "prisma/curriculum/anw/history-of-homeopathy-01.json", course: "history-of-homeopathy", module: 1, order: 1 },
   { file: "prisma/curriculum/anw/history-of-homeopathy-02.json", course: "history-of-homeopathy", module: 1, order: 2 },
 ];

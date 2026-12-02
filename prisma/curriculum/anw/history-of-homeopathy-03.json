@@ -1,0 +1,936 @@
+{
+ "format": "anw-lesson/1",
+ "meta": {
+  "courseLabel": "Course 301.1",
+  "lessonNo": "III",
+  "school": "School of Homeopathic Studies",
+  "title": "Homeopathy's Golden Age",
+  "subtitle": "How a new medicine spread, and what its successes really show",
+  "plateCaption": "This lesson's plate",
+  "mastheadAlt": "Woodcut portrait of Samuel Hahnemann, Světozor, 1835 (public domain)"
+ },
+ "assets": {
+  "masthead": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg",
+  "hahnemann": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg",
+  "plate": "/lessons/history-of-homeopathy/hahnemann-1835-svetozor.jpg"
+ },
+ "sections": {
+  "letter": "<div class=\"sechead\"><span class=\"typed\">The Professor's Letter</span></div>\n  <h2 class=\"sr\" id=\"h-letter\">The Professor's Letter</h2>\n  <p class=\"salute\">Dear Student,</p>\n  <p class=\"lead\">Within thirty years of the essay of 1796, homeopathy had physicians, journals and patients across Germany. Within sixty, it had hospitals in London, colleges in Philadelphia and New York, a national association in the United States older than the American Medical Association, and a following in India. No other new system of medicine in the nineteenth century spread so far, so quickly.</p>\n  <p>This lesson asks how that happened, and what it can and cannot tell us. A movement's growth is a historical fact. Whether its remedies worked is a different question, and the most famous evidence of the period, the death rates in the London cholera of 1854, turns out to answer it less clearly than either side claimed.</p>\n  <p>You will find a scandal in this lesson, and it is real: the official report on that epidemic left out the homeopathic hospital's returns. You will also find that the figures themselves could not have settled the matter. Seeing why both are true is the work of this lesson.</p>\n  <p class=\"sign\">With every good wish for your studies,<span>Orel · Founder, Academy of Natural Wellness</span></p>\n  <div class=\"sentinel\" data-for=\"letter\"></div>",
+  "objectives": "<div class=\"sechead\"><span class=\"typed\">Learning Objectives</span></div>\n  <h2 class=\"st\" id=\"h-obj\">What you will be able to do</h2>\n  <p>By the end of this lesson you should be able to:</p>\n  <ol class=\"obj\">\n    <li>Trace homeopathy's spread between 1830 and 1860 in Germany, Britain, the United States and India.</li>\n    <li>Explain what happened to the homeopathic returns in the London cholera epidemic of 1854.</li>\n    <li>Assess what hospital death rates can and cannot show, and why a fair comparison is hard to make.</li>\n    <li>Describe the professional conflict of the period, including the American Medical Association's code of 1847 and the criticism of Oliver Wendell Holmes.</li>\n    <li>Explain homeopathy's decline after 1910, and distinguish evidence of popularity from evidence of effect.</li>\n  </ol>\n  <div class=\"panel\">\n    <h4>How the lesson is arranged</h4>\n    <table class=\"plan\"><tbody>\n      <tr><td>The Professor's Letter and these objectives</td><td>10 min</td></tr>\n      <tr><td>The Lecture, in seven parts (and the filmed lecture, when available)</td><td>40 min</td></tr>\n      <tr><td>Academy Archives: the documents</td><td>25 min</td></tr>\n      <tr><td>Study Laboratory: practice exercises, not graded</td><td>25 min</td></tr>\n      <tr><td>Case Seminar</td><td>20 min</td></tr>\n      <tr><td>The Examination: nine questions, and a written answer for your mentor</td><td>40 min</td></tr>\n    </tbody></table>\n  </div>\n  <p>Five marks beside a statement tell you what kind of claim it is. [[D:]] <b>Documented</b>: a primary source records it, which shows that it was said, not that it was true. [[R:]] <b>Research</b>: supported by identifiable research. [[T:]] <b>Tradition</b>: handed down, not recorded at the time. [[I:]] <b>Interpretation</b>: a historian's reading. [[C:]] <b>Contested</b>: the evidence is disputed or incomplete. Select a mark to see its source. Words with a dotted underline open a short definition.</p>\n  <div class=\"sentinel\" data-for=\"objectives\"></div>",
+  "lecture": "<div class=\"sechead\"><span class=\"typed\">The Lecture</span></div>\n  <h2 class=\"st\" id=\"h-lec\">How homeopathy spread, and what its success shows</h2>\n  <div class=\"video\" role=\"img\" aria-label=\"Placeholder for the filmed lecture\">\n    <div><div class=\"play\" aria-hidden=\"true\"><svg width=\"22\" height=\"24\" viewBox=\"0 0 22 24\"><path d=\"M3 2l17 10L3 22z\" fill=\"none\" stroke=\"#d8bd84\" stroke-width=\"1.6\"/></svg></div>\n    <p>The filmed lecture is in production.</p>\n    <small>About 20 minutes · with captions and transcript · the written lecture below is complete</small></div>\n  </div>\n  <p class=\"ed\">The written lecture is the authoritative text. The film follows its structure.</p>\n\n  <h3 id=\"p1\"><span class=\"num\">I</span>The founder's later years</h3>\n  <p>Hahnemann lived for nearly fifty years after the essay of 1796, and he kept revising his method. From 1821 he practised in Köthen, in Anhalt, under the protection of the Duke; in 1828 he published <i>The Chronic Diseases</i>, with its theory of deep-seated causes he called miasms; and in 1835, after his first wife's death, he married Mélanie d'Hervilly and moved with her to Paris, where he had a large and fashionable practice until his death in 1843 [[D:2]].</p>\n  <p>By then the method no longer depended on him. It had pupils, journals and institutions of its own, and they did not always agree with the founder, or with each other [[I:2]].</p>\n\n  <h3 id=\"p2\"><span class=\"num\">II</span>Spreading across the world</h3>\n  <p>In Germany, physicians who had studied with Hahnemann founded journals and societies from the 1830s [[I:2]]. In Britain, Frederic Quin, who had met Hahnemann, began practising homeopathy in London in the early 1830s, and founded the British Homoeopathic Society in 1844 [[D:8]]. The London Homoeopathic Hospital was founded in 1849 and opened in Golden Square, Soho, in 1850 [[D:1]].</p>\n  <p>In the United States the method arrived in the 1820s, and grew fastest of all. Constantine Hering, the subject of Lesson IV, founded a homeopathic academy at Allentown, Pennsylvania, in 1835, and the Homoeopathic Medical College of Pennsylvania followed in 1848 [[D:8]]. The American Institute of Homoeopathy, founded in 1844, was the first national medical society in the country, three years older than the American Medical Association [[D:8]].</p>\n  <p>In India, the Transylvanian physician Johann Martin Honigberger treated Maharaja Ranjit Singh at Lahore in the 1830s; in 1867 the Calcutta physician Mahendralal Sircar declared for homeopathy, at some cost to his standing in orthodox medicine [[I:8]]. India later became the country where homeopathy is most widely practised [[I:8]].</p>\n\n  <h3 id=\"p3\"><span class=\"num\">III</span>Cholera</h3>\n  <p>Cholera reached Europe in 1830–32, and it is in cholera that homeopathy made its reputation. Hahnemann published advice on the disease in 1831, recommending camphor in its first stage [[D:2]]. In the London epidemic of 1854, the year of John Snow's Broad Street pump, the London Homoeopathic Hospital gave over its thirty beds to the poor of the district and waived its usual letters of referral [[D:1]].</p>\n  <p>The General Board of Health's Medical Council collected returns from the hospitals to compare treatments. The homeopathic hospital sent its returns, which reported a markedly lower death rate than the averages in the report. The Council left them out [[D:1]]. Its stated reason was that including them \"would not only compromise the value and utility of their averages of cure\", and that \"none of these communications have been used in the construction of the report\" [[D:1]]. When this became known, the omission was raised in Parliament and became a lasting grievance [[I:1]].</p>\n  <p class=\"now\"><span>In our time</span>When a body that collects evidence leaves out what does not suit it, the omission becomes evidence of its own, about the collector rather than about the question.</p>\n\n  <h3 id=\"p4\"><span class=\"num\">IV</span>Reading the cholera figures</h3>\n  <p>Two things are true here.</p>\n  <p>The first is that the omission was wrong by the standards the Council itself claimed. It had asked for returns, received them, and set them aside because of what they showed [[I:1]]. A historian today can call that a suppression of unwelcome data.</p>\n  <p>The second is that the returns, had they been printed, could not have settled whether homeopathic treatment saved lives [[C:]]. A death rate depends first on who is admitted: at what stage of the disease, how certainly diagnosed as cholera, how old and how weak. A small hospital that waived its admission rules may have taken a very different mix of patients from a large one. Nobody allocated patients by chance between the treatments, and the numbers in a thirty-bed hospital were small [[I:]].</p>\n  <p>There is a third point, which historians often make: in 1854 the orthodox treatments for cholera included bleeding, purging and large doses of calomel, a mercury compound. A method that did none of these things may have had better results simply by doing less harm [[I:7]].</p>\n\n  <h3 id=\"p5\"><span class=\"num\">V</span>A profession divided</h3>\n  <p>Homeopathy's success brought open conflict. In 1842 the Boston physician and writer Oliver Wendell Holmes lectured on \"Homoeopathy and its Kindred Delusions\" [[D:5]]. In 1847 the new American Medical Association adopted a code of ethics that forbade its members to consult with practitioners of \"exclusive dogmas\", a clause aimed squarely at homeopaths [[D:8]].</p>\n  <p>Holmes was no simple defender of the orthodox either. In an address of 1860 he said that if most of the materia medica then in use could be sunk in the sea, it would be \"all the better for mankind, — and all the worse for the fishes\" [[D:5]]. His target there was the overuse of drugs by his own colleagues. Read together, his two attacks make the same demand Hahnemann had made: show that a treatment works [[I:]].</p>\n\n  <h3 id=\"p6\"><span class=\"num\">VI</span>Why patients came</h3>\n  <p>Why did homeopathy attract so many patients, many of them educated and wealthy? Historians point to several reasons together [[I:7]]. Its doses were gentle where orthodox treatment was often harsh. Its consultations were long and attentive, and asked about the whole patient. It offered a clear, consistent theory at a time when orthodox medicine offered many conflicting ones. And it had prominent supporters, which in the nineteenth century, as now, gave a method credibility.</p>\n  <p>None of these reasons is evidence that the remedies themselves acted as homeopaths believed. Each is a reason a sensible person might have chosen homeopathy in 1850 [[I:]]. That distinction, between why people chose a medicine and whether it worked, runs through the rest of this course.</p>\n  <p class=\"now\"><span>In our time</span>Popularity is evidence of appeal. It becomes evidence of effect only when the comparison behind it is fair.</p>\n\n  <h3 id=\"p7\"><span class=\"num\">VII</span>Decline</h3>\n  <p>The golden age ended in the early twentieth century. In 1910 Abraham Flexner's report on medical education in the United States and Canada, for the Carnegie Foundation, judged most medical schools by the standards of laboratory science and clinical training; many schools of every kind closed or merged in the years that followed, the homeopathic colleges among them [[D:9]]. Orthodox medicine itself had changed: bleeding had been abandoned, and new sciences of bacteriology and physiology were producing treatments that could be tested [[I:7]].</p>\n  <p>Homeopathy survived, especially in Britain, Germany, France and India, and the London Homoeopathic Hospital continued under the National Health Service [[I:8]]. But the period in which it could claim to be a rival to orthodox medicine on equal terms was over.</p>\n  <div class=\"twocol\">\n    <div class=\"yes\"><h4>The golden age shows</h4><ul><li>That homeopathy spread fast and widely, with institutions on three continents.</li><li>That the 1854 Medical Council set aside the homeopathic returns because of what they showed.</li><li>That patients had sound reasons, in their time, to prefer a gentler method.</li></ul></div>\n    <div class=\"no\"><h4>It does not show</h4><ul><li>That homeopathic treatment lowered cholera deaths; the comparison could not be fair.</li><li>That the remedies acted as homeopaths believed; popularity is not a test of effect.</li><li>That the decline after 1910 was only the work of opponents; medicine itself had changed.</li></ul></div>\n  </div>\n  <div class=\"panel\">\n    <h4>Your reflection</h4>\n    <label for=\"refl-lecture\" class=\"sr\">Your reflection on the lecture</label>\n    <p style=\"font-size:17px;margin:0 0 8px\">In a few sentences: what do you think best explains homeopathy's rapid growth, and what evidence would you want before deciding whether its cholera results were real?</p>\n    <textarea id=\"refl-lecture\" data-reflect=\"lecture\"></textarea><span class=\"saved\" data-saved=\"lecture\"></span>\n  </div>\n  <div class=\"sentinel\" data-for=\"lecture\"></div>",
+  "archives": "<div class=\"sechead\"><span class=\"typed\">Academy Archives</span></div>\n  <h2 class=\"st\" id=\"h-arc\">The documents</h2>\n  <p>Each item carries its provenance: where it comes from, its status, and what you may do with it. Open each in turn. \"What to look for\" tells you what the document can teach you; the commentary follows the text, so read the text first.</p>\n\n  <div class=\"doc\" data-doc=\"report1854\"><button aria-expanded=\"false\"><span class=\"yr\">1854–55</span><span class=\"dt\">The omitted returns<small>General Board of Health, Medical Council report on the cholera treatments</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>The Medical Council's report, as quoted in Dean 2016 [1]. <a href=\"https://www.jameslindlibrary.org/articles/selective-suppression-by-the-medical-establishment-of-unwelcome-research-findings-the-cholera-treatment-evaluation-by-the-general-board-of-health-london-1854/\" target=\"_blank\" rel=\"noopener\">Read the article</a></dd><dt>Form here</dt><dd>Two sentences of the report, quoted via a peer-reviewed article</dd><dt>Status</dt><dd>Quoted via Dean 2016; the original report is to verify</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>The reason the Council gives.</li><li>What the reason assumes about the returns.</li><li>What the Council does not say.</li></ul>\n      <blockquote>None of these communications have been used in the construction of the report … [they] would not only compromise the value and utility of their averages of cure …<cite>Medical Council of the General Board of Health, 1855, as quoted in Dean (2016).</cite></blockquote>\n      <p><b>Commentary.</b> The Council does not say the returns were false or badly kept. It says they would spoil its averages. That is a reason about the result, not about the evidence. At the same time, notice that an average across hospitals with different patients is itself a weak instrument; the Council's averages were never a fair test of any treatment, its own included.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"holmes\"><button aria-expanded=\"false\"><span class=\"yr\">1842 · 1860</span><span class=\"dt\">Holmes, on both sides<small>Oliver Wendell Holmes, two addresses</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Holmes, <i>Homoeopathy and its Kindred Delusions</i> (1842); “Currents and Counter-Currents in Medical Science” (1860), in <i>Medical Essays</i> [5]</dd><dt>Form here</dt><dd>Titles, and a phrase from the 1860 address</dd><dt>Status</dt><dd>Titles confirmed; the exact wording of the 1860 sentence is to verify against the 1860 print</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>Whom Holmes criticises in each.</li><li>What the two addresses have in common.</li></ul>\n      <p>In 1842 Holmes attacked homeopathy by name, as one of several \"kindred delusions\". In 1860, addressing the Massachusetts Medical Society, he turned on his own profession's habit of prescribing too much, and said that sinking most of the drugs then in use would be \"all the better for mankind, — and all the worse for the fishes\".</p>\n      <p><b>Commentary.</b> Holmes is often quoted by one side or the other. Read together, the two addresses are consistent: both demand that a treatment earn its place. That demand is the thread of this whole course.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"aih1844\"><button aria-expanded=\"false\"><span class=\"yr\">1844 · 1847</span><span class=\"dt\">Two national societies<small>The American Institute of Homoeopathy and the American Medical Association</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Standard histories of American medicine [8]</dd><dt>Form here</dt><dd>Summary by the Academy</dd><dt>Status</dt><dd>Dates from reference works; the 1847 code's wording is to verify</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>The order in which the two societies were founded.</li><li>What the 1847 code forbade.</li></ul>\n      <p>The American Institute of Homoeopathy was founded in 1844. The American Medical Association followed in 1847, and its first code of ethics forbade consultation with practitioners whose practice was based on \"an exclusive dogma\". For decades the clause divided American medicine, and it was used against physicians who consulted with homeopaths.</p>\n      <p><b>Commentary.</b> A rule against consultation regulates people, not evidence. It tells us how strongly the profession felt, and how established homeopathy had become; it tells us nothing about whether its remedies worked.</p>\n    </div></div>\n\n  <div class=\"doc\" data-doc=\"flexner1910\"><button aria-expanded=\"false\"><span class=\"yr\">1910</span><span class=\"dt\">The Flexner Report<small>Abraham Flexner, <i>Medical Education in the United States and Canada</i>, Carnegie Foundation Bulletin no. 4</small></span><span class=\"chev\" aria-hidden=\"true\">›</span></button>\n    <div class=\"body\" hidden>\n      <dl class=\"prov\"><dt>Source</dt><dd>Flexner 1910 [9]</dd><dt>Form here</dt><dd>Summary by the Academy</dd><dt>Status</dt><dd>Publication confirmed; any quotation is to be taken from the 1910 print</dd></dl>\n      <p><b>What to look for</b></p>\n      <ul class=\"look\"><li>The standards Flexner applied.</li><li>Which schools they affected.</li></ul>\n      <p>Flexner visited every medical school in the United States and Canada and judged them by the standards of laboratory science, hospital teaching and entrance requirements. His report recommended that many schools close or merge. Over the following years the number of medical schools of every kind fell sharply, and the homeopathic colleges were among those that closed or became conventional schools.</p>\n      <p><b>Commentary.</b> The report applied the same standards to all schools; homeopathic and orthodox schools alike closed. Whether those standards were fair to homeopathy is debated, but the decline also had causes within medicine itself.</p>\n    </div></div>\n  <div class=\"sentinel\" data-for=\"archives\"></div>",
+  "laboratory": "<div class=\"sechead\"><span class=\"typed\">Study Laboratory</span></div>\n  <h2 class=\"st\" id=\"h-lab\">Working with the evidence</h2>\n  <p>Practice, not graded. Five cards at a time; each answer explains itself.</p>\n  <div class=\"seg\" role=\"tablist\" aria-label=\"Exercises\" id=\"labTabs\">\n    <button role=\"tab\" data-lab=\"kind\" aria-selected=\"true\"><span class=\"n\">1</span>What kind of evidence?<span class=\"sc\" data-sc=\"kind\"></span></button>\n    <button role=\"tab\" data-lab=\"fair\" aria-selected=\"false\"><span class=\"n\">2</span>A fair comparison?<span class=\"sc\" data-sc=\"fair\"></span></button>\n    <button role=\"tab\" data-lab=\"rec\" aria-selected=\"false\"><span class=\"n\">3</span>Record or reading?<span class=\"sc\" data-sc=\"rec\"></span></button>\n  </div>\n  <div class=\"labpane\" id=\"lab-kind\" role=\"tabpanel\"></div>\n  <div class=\"labpane\" id=\"lab-fair\" role=\"tabpanel\" hidden></div>\n  <div class=\"labpane\" id=\"lab-rec\" role=\"tabpanel\" hidden></div>\n  <div class=\"sentinel\" data-for=\"laboratory\"></div>",
+  "seminar": "<div class=\"sechead\"><span class=\"typed\">Case Seminar</span></div>\n  <h2 class=\"st\" id=\"h-sem\">Two cases</h2>\n  <p class=\"intro\">Numbers feel like the end of an argument. In history they are usually the start of one. These cases train one skill: asking who was counted, and compared with whom, before deciding what a figure shows.</p>\n\n  <div class=\"casecard\">\n    <p class=\"kicker\">Case 1 · about 10 minutes</p>\n    <h3>Three readers of the 1854 returns</h3>\n    <div class=\"remind\"><b>Quick reminder</b>In 1854 the London Homoeopathic Hospital sent cholera returns showing a lower death rate. The Board of Health's Medical Council left them out of its report, saying they would compromise its averages. <button class=\"linkbtn\" data-go=\"archives\">Reread it in the Archives</button></div>\n    <ol class=\"steps\">\n      <li><b>Match.</b> Three people read the same evidence. Under each, tap the evidence that person leans on, then check.</li>\n      <li><b>Write.</b> Add your own reading in a sentence or two.</li>\n    </ol>\n    <p class=\"hintline\" style=\"margin-top:8px\">The three voices are composites written for this seminar, not quotations.</p>\n    <div id=\"readers\"></div>\n    <div style=\"margin-top:22px\">\n      <p class=\"kicker\">Step 2</p>\n      <p style=\"margin:0 0 8px\">Now you are the fourth reader. What would you point out that none of them does?</p>\n      <label for=\"sem1\" class=\"sr\">Your reading</label>\n      <textarea id=\"sem1\" data-reflect=\"seminar1\" placeholder=\"As a fourth reader, I would point out that…\"></textarea><span class=\"saved\" data-saved=\"seminar1\"></span>\n      <div class=\"row\"><button class=\"btn ghost\" id=\"sem1show\" aria-expanded=\"false\" aria-controls=\"sem1notes\">Compare with the seminar notes</button></div>\n      <div class=\"notes-reveal\" id=\"sem1notes\" hidden>\n        <b>Strong fourth readings often take one of these angles</b>\n        <ul><li><b>Who was admitted.</b> The hospital waived its admission rules for the district's poor; the mix of patients decides a death rate before any treatment. All three readers pass over it.</li><li><b>The orthodox treatments.</b> Bleeding, purging and calomel may have raised deaths elsewhere; a gentler method could look better by doing less harm.</li><li><b>The Council's own averages.</b> They suffered from the same weakness as the returns it rejected.</li><li><b>What a fair test would have needed.</b> Agreed diagnosis, complete counting, comparable patients, and ideally allocation by chance.</li></ul>\n      </div>\n    </div>\n  </div>\n\n  <div class=\"casecard\">\n  <p class=\"kicker\">Case 2 · about 5 minutes</p>\n  <h3>The satisfaction figure, in 2026</h3>\n  <p class=\"why-here\">Why it's here: a clinic's percentage and the 1854 returns raise the same question. Who was counted, and compared with whom?</p>\n  <div class=\"panel\" style=\"margin-top:8px\"><p style=\"margin:0\">A wellness clinic's website says: <i>“95% of our patients report feeling better after their first month.”</i> The figure is printed in large type above the booking button.</p></div>\n  <div id=\"case2\"></div>\n  <label for=\"sem2\" class=\"sr\">Your response to Case 2</label>\n  <p style=\"margin:18px 0 8px\"><b>In your own words.</b> What would you need to know before the figure meant anything? Two or three sentences.</p>\n  <textarea id=\"sem2\" data-reflect=\"seminar2\" placeholder=\"Saved as you type.\"></textarea><span class=\"saved\" data-saved=\"seminar2\"></span>\n  </div>\n  <div class=\"sentinel\" data-for=\"seminar\"></div>",
+  "notebook": "<div class=\"sechead\"><span class=\"typed\">Student's Notebook</span></div>\n  <h2 class=\"st\" id=\"h-nb\">Your notebook for Lesson III</h2>\n  <p>Everything you've written and marked in this lesson.</p>\n  <div id=\"nb\"></div>\n  <div class=\"nbactions\"><button class=\"linkbtn\" id=\"nbExport\">Download as text</button><button class=\"linkbtn\" id=\"nbClear\" style=\"color:var(--muted)\">Clear my data for this lesson</button></div>",
+  "examination": "<div class=\"sechead\"><span class=\"typed\">The Examination</span></div>\n  <h2 class=\"st\" id=\"h-exam\">Lesson III examination</h2>\n  <div id=\"exam\"></div>"
+ },
+ "data": {
+  "SECTIONS": [
+   {
+    "id": "letter",
+    "title": "The Professor's Letter"
+   },
+   {
+    "id": "objectives",
+    "title": "Learning Objectives"
+   },
+   {
+    "id": "lecture",
+    "title": "The Lecture"
+   },
+   {
+    "id": "archives",
+    "title": "Academy Archives"
+   },
+   {
+    "id": "laboratory",
+    "title": "Study Laboratory"
+   },
+   {
+    "id": "seminar",
+    "title": "Case Seminar"
+   },
+   {
+    "id": "notebook",
+    "title": "Student's Notebook",
+    "noProgress": true
+   },
+   {
+    "id": "examination",
+    "title": "The Examination"
+   }
+  ],
+  "REFS": [
+   null,
+   {
+    "t": "Dean, M. E. “Selective suppression by the medical establishment of unwelcome research findings: the cholera treatment evaluation by the General Board of Health, London 1854.” <i>Journal of the Royal Society of Medicine</i> 109 (2016): 200–205.",
+    "s": "Peer-reviewed history · read via the James Lind Library"
+   },
+   {
+    "t": "Haehl, R. <i>Samuel Hahnemann: His Life and Work</i>. 2 vols. London, 1922.",
+    "s": "Biography"
+   },
+   {
+    "t": "Hahnemann, S. <i>Die chronischen Krankheiten</i>. Dresden and Leipzig: Arnold, 1828.",
+    "s": "Primary"
+   },
+   {
+    "t": "Leary, B. “Cholera 1854: update.” <i>British Homoeopathic Journal</i> 83 (1994): 117–121.",
+    "s": "Homeopathic history · to read"
+   },
+   {
+    "t": "Holmes, O. W. <i>Homoeopathy and its Kindred Delusions</i> (Boston, 1842); “Currents and Counter-Currents in Medical Science” (1860), in <i>Medical Essays, 1842–1882</i>.",
+    "s": "Primary · titles confirmed"
+   },
+   {
+    "t": "Coulter, H. L. <i>Divided Legacy</i>, vol. 3. Washington, 1973.",
+    "s": "History of American homeopathy · to read"
+   },
+   {
+    "t": "Porter, R. <i>The Greatest Benefit to Mankind</i>. London, 1997.",
+    "s": "History of medicine"
+   },
+   {
+    "t": "Kaufman, M. <i>Homeopathy in America: The Rise and Fall of a Medical Heresy</i>. Baltimore: Johns Hopkins University Press, 1971.",
+    "s": "Scholarly history"
+   },
+   {
+    "t": "Flexner, A. <i>Medical Education in the United States and Canada</i>. Carnegie Foundation, Bulletin no. 4. New York, 1910.",
+    "s": "Primary"
+   }
+  ],
+  "VOCAB": {
+   "miasm": [
+    "Miasm",
+    "In Hahnemann's later theory (1828), a deep-seated cause underlying chronic disease. Lesson-level detail comes later in the programme."
+   ],
+   "returns": [
+    "Returns",
+    "Reports of cases and outcomes sent by hospitals to an authority."
+   ],
+   "calomel": [
+    "Calomel",
+    "Mercurous chloride, a mercury compound widely given as a purge in the nineteenth century; it could poison."
+   ],
+   "consultation": [
+    "Consultation clause",
+    "The rule in the American Medical Association's 1847 code forbidding members to consult with practitioners of “an exclusive dogma”."
+   ],
+   "allocation": [
+    "Random allocation",
+    "Assigning patients to treatments by chance, so that unknown differences between them are balanced."
+   ]
+  },
+  "TIMELINE": [
+   {
+    "y": "1821",
+    "t": "Köthen",
+    "d": "Hahnemann practises in Köthen under the Duke's protection.",
+    "ev": "D",
+    "ref": 2,
+    "at": "p1"
+   },
+   {
+    "y": "1828",
+    "t": "The Chronic Diseases",
+    "d": "His theory of miasms.",
+    "ev": "D",
+    "ref": 3,
+    "at": "p1"
+   },
+   {
+    "y": "1831",
+    "t": "Cholera in Europe",
+    "d": "Hahnemann advises camphor in its first stage.",
+    "ev": "D",
+    "ref": 2,
+    "at": "p3"
+   },
+   {
+    "y": "1835",
+    "t": "Paris",
+    "d": "Hahnemann marries Mélanie d'Hervilly and moves to Paris.",
+    "ev": "D",
+    "ref": 2,
+    "at": "p1"
+   },
+   {
+    "y": "1842",
+    "t": "Holmes's lectures",
+    "d": "“Homoeopathy and its Kindred Delusions”.",
+    "ev": "D",
+    "ref": 5,
+    "at": "p5"
+   },
+   {
+    "y": "1843",
+    "t": "Hahnemann dies",
+    "d": "In Paris, aged eighty-eight.",
+    "ev": "D",
+    "ref": 2,
+    "at": "p1"
+   },
+   {
+    "y": "1844",
+    "t": "Two societies",
+    "d": "The American Institute of Homoeopathy; the British Homoeopathic Society.",
+    "ev": "D",
+    "ref": 8,
+    "at": "p2"
+   },
+   {
+    "y": "1847",
+    "t": "The AMA's code",
+    "d": "Consultation with homeopaths forbidden.",
+    "ev": "D",
+    "ref": 8,
+    "at": "p5"
+   },
+   {
+    "y": "1850",
+    "t": "Golden Square",
+    "d": "The London Homoeopathic Hospital opens.",
+    "ev": "D",
+    "ref": 1,
+    "at": "p2"
+   },
+   {
+    "y": "1854",
+    "t": "Cholera in London",
+    "d": "The homeopathic returns are left out of the official report.",
+    "ev": "D",
+    "ref": 1,
+    "at": "p3",
+    "key": true
+   },
+   {
+    "y": "1867",
+    "t": "Sircar in Calcutta",
+    "d": "Mahendralal Sircar declares for homeopathy.",
+    "ev": "I",
+    "ref": 8,
+    "at": "p2"
+   },
+   {
+    "y": "1910",
+    "t": "Flexner",
+    "d": "The report on medical education.",
+    "ev": "D",
+    "ref": 9,
+    "at": "p7"
+   }
+  ],
+  "ANNOT": {},
+  "PLATE_NOTES": [],
+  "EXERCISES": {
+   "kind": {
+    "n": 1,
+    "tab": "What kind of evidence?",
+    "title": "Popularity, effect or conflict?",
+    "lede": "Does each item show the method's <b>popularity</b>, bear on its <b>effectiveness</b>, or show <b>professional conflict</b>?",
+    "cats": [
+     "Popularity",
+     "Effectiveness",
+     "Conflict"
+    ],
+    "items": [
+     {
+      "s": "The American Institute of Homoeopathy was founded in 1844.",
+      "a": 0,
+      "w": "An institution shows a following and organisation, not whether the remedies worked."
+     },
+     {
+      "s": "The AMA's code of 1847 forbade consulting with homeopaths.",
+      "a": 2,
+      "w": "A rule about people, showing the strength of the conflict."
+     },
+     {
+      "s": "A hospital reported fewer deaths among its cholera patients.",
+      "a": 1,
+      "w": "It bears on effectiveness, though weakly: the patients were not comparable."
+     },
+     {
+      "s": "Homeopathic colleges were founded in Philadelphia and New York.",
+      "a": 0,
+      "w": "Institutions again: evidence of growth."
+     },
+     {
+      "s": "Holmes called homeopathy one of several “kindred delusions”.",
+      "a": 2,
+      "w": "A public attack from within the profession."
+     },
+     {
+      "s": "A trial allocated patients by chance to two treatments and compared outcomes.",
+      "a": 1,
+      "w": "This is the kind of comparison that bears most directly on effect."
+     },
+     {
+      "s": "Prominent and wealthy patients chose homeopathic physicians.",
+      "a": 0,
+      "w": "Evidence of appeal and standing, not of effect."
+     },
+     {
+      "s": "The Medical Council left the homeopathic returns out of its report.",
+      "a": 2,
+      "w": "An act of the conflict; it tells us about the Council more than about the remedies."
+     }
+    ]
+   },
+   "fair": {
+    "n": 2,
+    "tab": "A fair comparison?",
+    "title": "Would it make the cholera comparison fairer?",
+    "lede": "Is each point a <b>threat</b> to a fair comparison of death rates, or something that <b>would make it fairer</b>?",
+    "cats": [
+     "A threat to fairness",
+     "Would make it fairer"
+    ],
+    "items": [
+     {
+      "s": "Patients arrived at different stages of the disease.",
+      "a": 0,
+      "w": "Stage on admission strongly affects the chance of death."
+     },
+     {
+      "s": "Patients were allocated by chance between the treatments.",
+      "a": 1,
+      "w": "Random allocation balances the unknown differences between groups."
+     },
+     {
+      "s": "One hospital waived its usual admission rules.",
+      "a": 0,
+      "w": "It changes who is admitted, and so the death rate, before any treatment."
+     },
+     {
+      "s": "The same diagnostic rule for cholera was used in every hospital.",
+      "a": 1,
+      "w": "Without it, one hospital's “cholera” may include milder illness."
+     },
+     {
+      "s": "One hospital had thirty beds and another several hundred.",
+      "a": 0,
+      "w": "Small numbers make a death rate unstable."
+     },
+     {
+      "s": "Every case and every outcome was counted, including deaths after discharge.",
+      "a": 1,
+      "w": "Complete counting prevents a better-looking rate from missing cases."
+     },
+     {
+      "s": "The people comparing the figures knew which hospital was which, and had a stake in the result.",
+      "a": 0,
+      "w": "Both sides in 1854 had strong interests in the outcome."
+     },
+     {
+      "s": "The comparison was planned before the epidemic, not assembled afterwards.",
+      "a": 1,
+      "w": "Planning in advance protects against choosing comparisons after seeing the results."
+     }
+    ]
+   },
+   "rec": {
+    "n": 3,
+    "tab": "Record or reading?",
+    "title": "Documented event, or interpretation?",
+    "lede": "Is each statement a <b>documented event</b>, or an <b>interpretation</b> of events?",
+    "cats": [
+     "Documented event",
+     "Interpretation"
+    ],
+    "items": [
+     {
+      "s": "The Medical Council left the homeopathic returns out of its 1855 report.",
+      "a": 0,
+      "w": "Documented, and acknowledged in the report itself."
+     },
+     {
+      "s": "The Council left them out to hide homeopathy's success.",
+      "a": 1,
+      "w": "An interpretation of its motive. Its stated reason was its averages."
+     },
+     {
+      "s": "Flexner's report was published in 1910.",
+      "a": 0,
+      "w": "A documented publication."
+     },
+     {
+      "s": "Flexner's report destroyed American homeopathy.",
+      "a": 1,
+      "w": "An interpretation; other causes were at work."
+     },
+     {
+      "s": "Orthodox cholera treatment in 1854 included bleeding and calomel.",
+      "a": 0,
+      "w": "Documented practice of the time."
+     },
+     {
+      "s": "Homeopathy's better results came from avoiding harmful treatments.",
+      "a": 1,
+      "w": "A plausible interpretation, often made by historians; it cannot be proved from the returns."
+     },
+     {
+      "s": "The AMA adopted a code of ethics in 1847.",
+      "a": 0,
+      "w": "Documented."
+     }
+    ]
+   }
+  },
+  "READERS": [
+   {
+    "who": "A homeopath, 1855",
+    "says": "Our returns proved our treatment saved lives, and the Council buried them because they did.",
+    "uses": [
+     0,
+     1
+    ],
+    "note": "Leans on the reported death rate and on the omission. Leaves aside whether the patients could be compared."
+   },
+   {
+    "who": "A member of the Council, 1855",
+    "says": "Returns from a small, irregular hospital, with patients nobody could compare, would only have spoiled our averages.",
+    "uses": [
+     2,
+     3
+    ],
+    "note": "Leans on the stated reason and on the differences between patients. Leaves aside that its own averages had the same weakness."
+   },
+   {
+    "who": "A historian, today",
+    "says": "A real act of suppression, and a comparison that could never have settled the question. Both are true.",
+    "uses": [
+     1,
+     3
+    ],
+    "note": "Separates the conduct of the Council from the strength of the evidence."
+   }
+  ],
+  "EVID": [
+   "The hospital's reported lower death rate",
+   "The Council left the returns out",
+   "The Council's stated reason: its averages",
+   "Patients differed in stage and diagnosis",
+   "The hospital waived its admission rules for the district's poor"
+  ],
+  "CASE2": {
+   "q": "Which question best applies this lesson to the clinic's claim?",
+   "o": [
+    "Who was counted, compared with whom, and how was improvement measured?",
+    "How many patients does the clinic treat each year?",
+    "Is the clinic's founder qualified?",
+    "Do the patients recommend the clinic to their friends?"
+   ],
+   "a": 0,
+   "w": "A rate means little until you know who is in it and what it is compared with. The cholera returns of 1854 and a clinic's satisfaction figure share the same weakness: the people counted may differ from those in any comparison, and the measure may favour the result. Size, qualifications and recommendations are signs of standing, not of effect."
+  },
+  "WRITTEN": {
+   "q": "In 150 to 250 words, explain what happened to the homeopathic returns in the 1854 cholera epidemic, and why those returns could not, on their own, show whether homeopathic treatment saved lives.",
+   "levels": [
+    "Distinction",
+    "Secure",
+    "Developing",
+    "Not yet"
+   ],
+   "rubric": [
+    [
+     "Accuracy",
+     [
+      "States the facts of the omission and the Council's stated reason correctly, with the source.",
+      "The main facts correct; one detail missing.",
+      "Partly correct; the reason or the events confused.",
+      "The facts are largely missing or wrong."
+     ]
+    ],
+    [
+     "Fair comparison",
+     [
+      "Names several specific threats (selection, stage, diagnosis, numbers, allocation) and explains each.",
+      "Names some threats with explanation.",
+      "Mentions that comparison is hard, without saying why.",
+      "Treats the figures as proof either way."
+     ]
+    ],
+    [
+     "Two truths",
+     [
+      "Holds the suppression and the weakness of the evidence together, without letting one cancel the other.",
+      "Recognises both.",
+      "Emphasises one and neglects the other.",
+      "Sees only one side."
+     ]
+    ],
+    [
+     "Judgement",
+     [
+      "Reaches a balanced, well-argued conclusion.",
+      "Reaches a balanced conclusion.",
+      "The conclusion is one-sided or simply asserted.",
+      "No conclusion."
+     ]
+    ]
+   ],
+   "standard": "Mastery is “Secure” or better on all four criteria."
+  },
+  "PRINTED": {
+   "letter": [
+    "The letter sets the question. Read it again after the Examination."
+   ],
+   "objectives": [
+    "Every objective is tested; each paper covers all five."
+   ],
+   "laboratory": [
+    "Getting a practice answer wrong costs nothing. Read the explanation."
+   ],
+   "seminar": [
+    "A good seminar answer names the evidence each position uses."
+   ],
+   "examination": [
+    "Every paper covers all five objectives. A retake gives you a different paper."
+   ],
+   "lecture": [
+    "Snow's map of the Broad Street pump dates from the same epidemic.",
+    "Hahnemann was eighty when he moved to Paris."
+   ],
+   "archives": [
+    "Read what each source says it is doing, then what it actually does."
+   ]
+  },
+  "QUIZ_ME": [
+   {
+    "q": "In which year was the London Homoeopathic Hospital founded, and where did it open?",
+    "a": "Founded in 1849; opened in Golden Square, Soho, in 1850."
+   },
+   {
+    "q": "What did the AMA's 1847 code forbid?",
+    "a": "Consultation with practitioners of “an exclusive dogma”, aimed at homeopaths."
+   },
+   {
+    "q": "Name two reasons the 1854 returns could not settle the question.",
+    "a": "Any two of: patients at different stages; differing diagnosis; small numbers; no allocation by chance; different admission rules."
+   },
+   {
+    "q": "What did Flexner's report of 1910 judge?",
+    "a": "Medical education in the United States and Canada, by the standards of laboratory science and clinical teaching."
+   }
+  ],
+  "SCHOLAR_KB": [
+   {
+    "k": [
+     "1854",
+     "cholera",
+     "returns",
+     "omitted",
+     "suppress",
+     "golden square",
+     "board of health",
+     "council"
+    ],
+    "a": "In the London cholera of 1854 the London Homoeopathic Hospital sent returns showing a lower death rate. The Medical Council left them out of its report, saying they would compromise its averages of cure. The omission was wrong by the Council's own standards; and the returns could not have settled the question, because the patients could not be fairly compared. See Lecture parts III and IV.",
+    "c": [
+     1
+    ]
+   },
+   {
+    "k": [
+     "fair",
+     "compare",
+     "comparison",
+     "death rate",
+     "statistics",
+     "figures",
+     "selection"
+    ],
+    "a": "A death rate depends first on who is admitted: stage of illness, diagnosis, age and numbers. Without comparable patients, and ideally allocation by chance, two hospitals' rates cannot show which treatment was better. See the exercise “A fair comparison?”.",
+    "c": [
+     1
+    ]
+   },
+   {
+    "k": [
+     "holmes",
+     "fishes",
+     "delusions",
+     "1842",
+     "1860"
+    ],
+    "a": "Holmes attacked homeopathy in 1842 (“Homoeopathy and its Kindred Delusions”) and his own profession's overprescribing in 1860 (“all the worse for the fishes”). Both demand that a treatment earn its place.",
+    "c": [
+     5
+    ]
+   },
+   {
+    "k": [
+     "ama",
+     "1847",
+     "consultation",
+     "aih",
+     "1844",
+     "institute"
+    ],
+    "a": "The American Institute of Homoeopathy was founded in 1844; the American Medical Association in 1847, with a code forbidding consultation with practitioners of “an exclusive dogma”. The rule regulated people, not evidence.",
+    "c": [
+     8
+    ]
+   },
+   {
+    "k": [
+     "flexner",
+     "1910",
+     "decline",
+     "closed",
+     "colleges"
+    ],
+    "a": "Flexner's report of 1910 applied laboratory and clinical standards to all medical schools; many closed or merged, homeopathic colleges among them. Orthodox medicine was also changing, which removed one of homeopathy's advantages.",
+    "c": [
+     9,
+     7
+    ]
+   },
+   {
+    "k": [
+     "why",
+     "popular",
+     "patients",
+     "appeal",
+     "attract"
+    ],
+    "a": "Historians point to gentle doses, long and attentive consultations, a consistent theory, and prominent supporters. Each is a reason a sensible person might have chosen homeopathy; none is evidence that the remedies worked as believed.",
+    "c": [
+     7
+    ]
+   },
+   {
+    "k": [
+     "india",
+     "honigberger",
+     "sircar",
+     "calcutta",
+     "lahore"
+    ],
+    "a": "Honigberger treated Maharaja Ranjit Singh at Lahore in the 1830s; Mahendralal Sircar declared for homeopathy in Calcutta in 1867. India later became the country where homeopathy is most widely practised.",
+    "c": [
+     8
+    ]
+   }
+  ],
+  "SCHOLAR_EXPLAIN": {
+   "letter": "The letter sets the lesson's question: how did homeopathy spread so fast, and what do its successes really show?",
+   "objectives": "Objectives II and III, the cholera returns and fair comparison, carry the most weight.",
+   "lecture": "The lecture moves from Hahnemann's last years (I) and the spread of the method (II), through cholera (III) and how to read its figures (IV), to conflict (V), patients' reasons (VI) and decline (VII).",
+   "archives": "Read the Council's stated reason closely: it is a reason about the result, not about the evidence.",
+   "laboratory": "The exercises separate popularity, effect and conflict; threats to a fair comparison; and documented events from interpretations.",
+   "seminar": "Case 1 reads the 1854 returns through three sets of eyes. Case 2 applies the same questions to a modern satisfaction figure.",
+   "notebook": "Your notebook gathers your notes, bookmarks and responses. Review it before the examination.",
+   "examination": "I can explain the lesson's ideas, but not the examination's questions."
+  },
+  "SCHOLAR_DOCTRINE": "Sort this lesson's claims into three kinds. <b>Facts of growth:</b> societies, hospitals and colleges, which are well documented. <b>Facts of conflict:</b> the omitted returns, the AMA's code, Holmes's attacks. <b>Claims about effect:</b> whether the remedies saved lives, which the evidence of the period cannot settle.",
+  "SCHOLAR_COMPARE": "<b>The Medical Council</b> set aside returns that would have spoiled its averages. <b>The homeopaths</b> treated the same returns as proof. Neither had a comparison that could show which treatment was better. Compare Lecture parts III and IV.",
+  "SCHOLAR_FALLBACK": "I don't have a prepared answer to that in this demonstration. Try asking about the 1854 cholera returns, fair comparison, Holmes, the AMA's code, Flexner, why patients chose homeopathy, or India.",
+  "SEMINAR_INSIGHT": "Nobody asked who the patients were. The hospital waived its admission rules and took in the district's poor; whom a hospital admits decides its death rate before any treatment is given.",
+  "REQUIRE": {
+   "keyDoc": {
+    "id": "report1854",
+    "label": "Open the 1854 report on the omitted returns"
+   },
+   "minDocs": 3,
+   "plateNotes": 0,
+   "reflectionMin": 25
+  },
+  "MINW": 120,
+  "PASS": 7,
+  "NQ": 9
+ },
+ "exam": {
+  "pool": [
+   {
+    "id": "q1",
+    "kind": "Recall",
+    "q": "In which year was the American Institute of Homoeopathy founded?",
+    "o": [
+     "1844",
+     "1847",
+     "1835",
+     "1910"
+    ],
+    "w": "1844, three years before the American Medical Association (1847)."
+   },
+   {
+    "id": "q2",
+    "kind": "Recall",
+    "q": "Where did the London Homoeopathic Hospital open in 1850?",
+    "o": [
+     "Golden Square, Soho",
+     "Broad Street, Soho",
+     "Great Ormond Street",
+     "Harley Street"
+    ],
+    "w": "Golden Square. Broad Street was the site of John Snow's pump in the same epidemic."
+   },
+   {
+    "id": "q14",
+    "kind": "Recall",
+    "q": "Whose report of 1910 on medical education was followed by the closure of many medical schools, homeopathic colleges among them?",
+    "o": [
+     "Abraham Flexner's",
+     "Oliver Wendell Holmes's",
+     "William Osler's",
+     "John Snow's"
+    ],
+    "w": "Flexner's report for the Carnegie Foundation, 1910."
+   },
+   {
+    "id": "q3",
+    "kind": "Conceptual",
+    "q": "Why could the 1854 cholera returns not settle whether homeopathic treatment saved lives?",
+    "o": [
+     "The hospitals' patients could not be compared: stage, diagnosis and numbers differed, and nobody was allocated by chance",
+     "The returns were lost in a fire before anyone read them",
+     "Cholera was not yet known to be a disease",
+     "Homeopaths treated no cholera patients in 1854"
+    ],
+    "w": "A fair comparison needs comparable patients; these returns could not provide them."
+   },
+   {
+    "id": "q4",
+    "kind": "Conceptual",
+    "q": "What reason did the Medical Council give for leaving out the homeopathic returns?",
+    "o": [
+     "They would compromise the value and utility of its averages of cure",
+     "They had arrived after the deadline",
+     "They were written in German",
+     "They had been shown to be forged"
+    ],
+    "w": "In its own words, the returns “would not only compromise the value and utility of their averages of cure”."
+   },
+   {
+    "id": "q16",
+    "kind": "Conceptual",
+    "q": "Which explanation of homeopathy's better reported results in 1854 do historians often offer?",
+    "o": [
+     "It avoided harmful treatments such as bleeding and calomel",
+     "Its remedies killed the cholera organism",
+     "Its patients were all wealthy",
+     "Its physicians were better trained"
+    ],
+    "w": "Doing less harm is a plausible explanation that the returns cannot prove or disprove."
+   },
+   {
+    "id": "q5",
+    "kind": "Interpretation of a source",
+    "src": "“… would not only compromise the value and utility of their averages of cure …”",
+    "q": "What does this phrase reveal about the Council's reasoning?",
+    "o": [
+     "It judged the returns by their effect on its results, not by their reliability",
+     "It had found errors in the homeopathic records",
+     "It doubted that the patients had cholera",
+     "It planned to publish the returns separately"
+    ],
+    "w": "The objection is to what the figures would do to the averages, which is a reason about the result."
+   },
+   {
+    "id": "q6",
+    "kind": "Interpretation of a source",
+    "src": "“… all the better for mankind, — and all the worse for the fishes.” (Holmes, 1860)",
+    "q": "Whom was Holmes criticising in this line?",
+    "o": [
+     "His own profession, for prescribing too many drugs",
+     "Homeopaths, for their small doses",
+     "Fishermen, for polluting the sea",
+     "Patients, for demanding medicine"
+    ],
+    "w": "The 1860 address criticised orthodox overprescribing; his attack on homeopathy came in 1842."
+   },
+   {
+    "id": "q7",
+    "kind": "Comparative reasoning",
+    "q": "How do Holmes's addresses of 1842 and 1860 relate to each other?",
+    "o": [
+     "Both demand that a treatment earn its place; one targets homeopathy, the other orthodox overprescribing",
+     "The second retracts the first",
+     "Both defend orthodox practice without criticism",
+     "Both were written by homeopaths"
+    ],
+    "w": "Read together, they apply one standard to both sides."
+   },
+   {
+    "id": "q8",
+    "kind": "Comparative reasoning",
+    "q": "How does a rule against consultation, like the AMA's in 1847, differ from a comparison of outcomes?",
+    "o": [
+     "The rule regulates people; only a comparison of outcomes bears on whether a treatment works",
+     "Both are tests of effectiveness",
+     "The rule was a form of clinical trial",
+     "A comparison of outcomes regulates who may practise"
+    ],
+    "w": "Professional rules show conflict and standing, not effect."
+   },
+   {
+    "id": "q9",
+    "kind": "Historical judgement",
+    "q": "Which statement about the 1854 episode is most defensible?",
+    "o": [
+     "The Council suppressed returns it had requested, and those returns could not have settled the question anyway",
+     "The returns proved that homeopathy cures cholera",
+     "The Council was right because the returns were fraudulent",
+     "Nothing was left out of the report"
+    ],
+    "w": "Both the suppression and the weakness of the comparison are true."
+   },
+   {
+    "id": "q13",
+    "kind": "Historical judgement",
+    "q": "What best explains homeopathy's decline in the United States after 1910?",
+    "o": [
+     "New standards for medical education, applied to all schools, together with changes in orthodox medicine itself",
+     "A law banning homeopathy in 1910",
+     "The death of Hahnemann",
+     "The cholera epidemic of 1854"
+    ],
+    "w": "Flexner's standards and the transformation of medicine worked together."
+   },
+   {
+    "id": "q10",
+    "kind": "Then and now",
+    "q": "A treatment is popular with many satisfied patients. What does this show on its own?",
+    "o": [
+     "That it appeals to patients; not that it works better than an alternative",
+     "That it is effective",
+     "That it is safe in every case",
+     "That it has been tested by trial"
+    ],
+    "w": "Popularity is evidence of appeal; effect needs a fair comparison."
+   },
+   {
+    "id": "q11",
+    "kind": "Case analysis",
+    "q": "A clinic reports that “95% of our patients improved”. Which question matters most?",
+    "o": [
+     "Who was counted, compared with whom, and how improvement was measured",
+     "How long the clinic has been open",
+     "Whether the founder has a degree",
+     "How many reviews it has online"
+    ],
+    "w": "The same questions decide what the 1854 returns could show."
+   },
+   {
+    "id": "q12",
+    "kind": "Sequence",
+    "type": "order",
+    "q": "Put these events in chronological order, earliest first.",
+    "o": [
+     "The American Institute of Homoeopathy is founded",
+     "The American Medical Association is founded",
+     "The London cholera epidemic and the Golden Square returns",
+     "The Flexner Report"
+    ],
+    "w": "1844, 1847, 1854, 1910."
+   },
+   {
+    "id": "q15",
+    "kind": "Vocabulary",
+    "q": "“Calomel”, a standard treatment in 1854, was:",
+    "o": [
+     "A mercury compound given as a purgative",
+     "A homeopathic remedy made from camphor",
+     "A method of bloodletting",
+     "A disinfectant for drinking water"
+    ],
+    "w": "Calomel (mercurous chloride) was widely given as a purge, and could poison."
+   }
+  ],
+  "slots": [
+   [
+    "q12"
+   ],
+   [
+    "q5",
+    "q6"
+   ],
+   [
+    "q11"
+   ],
+   [
+    "q7",
+    "q8"
+   ],
+   [
+    "q9",
+    "q13"
+   ],
+   [
+    "q10"
+   ],
+   [
+    "q3",
+    "q4",
+    "q16"
+   ],
+   [
+    "q1",
+    "q2",
+    "q14"
+   ],
+   [
+    "q15"
+   ]
+  ],
+  "objectives": {
+   "q1": [
+    1,
+    4
+   ],
+   "q2": [
+    1,
+    2
+   ],
+   "q14": [
+    5
+   ],
+   "q3": [
+    3
+   ],
+   "q4": [
+    2
+   ],
+   "q16": [
+    3
+   ],
+   "q5": [
+    2,
+    3
+   ],
+   "q6": [
+    4
+   ],
+   "q7": [
+    4
+   ],
+   "q8": [
+    4,
+    5
+   ],
+   "q9": [
+    2,
+    3
+   ],
+   "q13": [
+    5
+   ],
+   "q10": [
+    5
+   ],
+   "q11": [
+    3,
+    5
+   ],
+   "q12": [
+    1,
+    4,
+    5
+   ],
+   "q15": [
+    3
+   ]
+  }
+ }
+}
