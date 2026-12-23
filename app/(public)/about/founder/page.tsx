@@ -1,20 +1,17 @@
 import Link from "next/link";
 import AcademySeal from "@/components/ui/academy-seal";
 import { Eyebrow, LetterPaper, Stamp } from "@/components/anw";
+import { getCopy, paragraphs } from "@/lib/copy";
 
 export const metadata = {
-  title: "A Message from Our Founder — Academy of Natural Wellness",
+  title: "A Message from Our Founder · Academy of Natural Wellness",
 };
 
-const LETTER_PARAGRAPHS = [
-  "I built the Academy of Natural Wellness because I believe the oldest healing systems in the world deserve to be taught with the same rigor and respect as any modern discipline.",
-  "For over a decade, I studied homeopathy, Traditional Chinese Medicine, herbalism, and functional wellness — not as hobbies, but as serious disciplines with centuries of clinical evidence behind them. What I found was that the knowledge existed, but the credentialing did not. There was nowhere to study these traditions together, at depth, with the kind of structure that produces real practitioners.",
-  "ANW is that place.",
-  "Every curriculum here draws from primary sources. Every certification is publicly verifiable. Every student earns their standing. This is not a collection of videos — it is an institution, and we intend to build it for generations.",
-  "Welcome to the Academy.",
-];
 
-export default function FounderPage() {
+
+export default async function FounderPage() {
+  const c = await getCopy();
+  const LETTER_PARAGRAPHS = paragraphs(c("founder.body"));
   return (
     <div className="w-full">
       <section className="anw-starfield border-b border-gold/20">
@@ -39,14 +36,14 @@ export default function FounderPage() {
               {LETTER_PARAGRAPHS.map((p, i) => (
                 <p
                   key={i}
-                  className={p === "ANW is that place." ? "m-0 font-display text-[22px] italic leading-snug" : "m-0"}
+                  className="m-0"
                 >
                   {p}
                 </p>
               ))}
             </div>
             <div className="mt-10 border-t border-dashed border-parchment-rule pt-7">
-              <p className="m-0 font-script text-[46px] leading-none text-ink">Orel Fitch</p>
+              <p className="m-0 font-script text-[46px] leading-none text-ink">{c("founder.signature")}</p>
               <p className="m-0 mt-2 font-mono text-[12px] uppercase tracking-[0.16em] text-sepia">
                 Founder &amp; Academic Director
               </p>
