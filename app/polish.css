@@ -28,7 +28,7 @@ html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-render
 .nav a:not(.btn):hover::after, .nav a:not(.btn)[aria-current]::after { left: 0; right: 0; }
 
 /* School catalogue rows: the school glows when you point at it or press it */
-.catalogue li a { position: relative; border-radius: 6px; padding-inline: 16px; margin-inline: -16px; transition: background .6s var(--ease), box-shadow .6s var(--ease), transform .5s var(--ease); }
+ol.catalogue > li > a { position: relative; border-radius: 6px; padding-inline: 16px; margin-inline: -16px; transition: background .6s var(--ease), box-shadow .6s var(--ease), transform .5s var(--ease); }
 .catalogue li a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
   background: radial-gradient(120% 140% at 8% 50%, rgba(217, 181, 101, .16), transparent 55%); }
 .catalogue li a:hover, .catalogue li a:focus-visible { background: linear-gradient(90deg, rgba(217, 181, 101, .07), transparent 75%); box-shadow: inset 0 0 0 1px rgba(217, 181, 101, .22), 0 0 40px -18px rgba(217, 181, 101, .55); transform: translateX(4px); }
