@@ -30,6 +30,7 @@ export function searchIndex() {
   return catalogSchools.map((s) => ({
     slug: s.slug,
     name: s.name,
-    courses: s.courses.map((c) => ({ slug: c.slug, title: c.title, level: c.level })),
+    courses: catalogCourses(s.slug).map((c) => ({ slug: c.slug, title: c.title, level: c.level,
+      lessons: c.modules.flatMap((m) => m.lessons.map((l) => l.title)) })),
   }));
 }

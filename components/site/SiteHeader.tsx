@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { usePathname } from "next/navigation";
+import { KeyHint } from "@/components/site/CommandPalette";
 
 const LINKS = [
   { href: "/schools", label: "The Schools" },
@@ -25,9 +26,9 @@ export default function SiteHeader({ seal, signedIn }: { seal: React.ReactNode; 
         <nav className="nav" aria-label="Primary">
           {LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={!l.href.includes("#") && path.startsWith(l.href) ? "page" : undefined}>{l.label}</Link>)}
           <Link href={signedIn ? "/dashboard" : "/login"}>{signedIn ? "Your Study" : "Sign in"}</Link>
-          <button type="button" className="search-btn" onClick={() => window.dispatchEvent(new Event("anw:search"))} aria-label="Search the Academy" title="Search (⌘K or /)">
+          <button type="button" className="search-btn" onClick={() => window.dispatchEvent(new Event("anw:search"))} aria-label="Search the Academy" title="Search the Academy (/)">
             <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
-            <kbd>⌘K</kbd>
+            <KeyHint />
           </button>
           <Link className="btn btn--gold btn--small" href="/admissions">Apply</Link>
         </nav>

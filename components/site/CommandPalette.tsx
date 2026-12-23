@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 
-type School = { slug: string; name: string; courses: { slug: string; title: string; level: number }[] };
+type School = { slug: string; name: string; courses: { slug: string; title: string; level: number; lessons: string[] }[] };
 type Item = { href: string; label: string; kind: string; hint?: string };
 
 const PAGES: Item[] = [
@@ -33,16 +33,17 @@ export default function CommandPalette({ schools }: { schools: School[] }) {
     ...PAGES,
     ...schools.map((s) => ({ href: `/schools/${s.slug}`, label: s.name, kind: "School", hint: `${s.courses.length} courses` })),
     ...schools.flatMap((s) => s.courses.map((c) => ({ href: `/schools/${s.slug}#${c.slug}`, label: c.title, kind: "Course", hint: `${s.name.replace(/^School of /, "")} · Level ${c.level}` }))),
+    ...schools.flatMap((s) => s.courses.flatMap((c) => c.lessons.map((l) => ({ href: `/schools/${s.slug}#${c.slug}`, label: l, kind: "Lesson", hint: c.title })))),
   ], [schools]);
 
   const results = useMemo(() => {
     const t = norm(q.trim());
-    if (!t) return all.filter((i) => i.kind !== "Course").slice(0, 9);
+    if (!t) return all.filter((i) => i.kind === "Page" || i.kind === "School").slice(0, 9);
     const words = t.split(/\s+/);
     return all
       .map((i) => { const hay = norm(`${i.label} ${i.hint ?? ""}`); const lab = norm(i.label);
         if (!words.every((w) => hay.includes(w))) return null;
-        return { i, score: (lab.startsWith(t) ? 0 : lab.includes(t) ? 1 : 2) + (i.kind === "Course" ? 0.5 : 0) }; })
+        return { i, score: (lab.startsWith(t) ? 0 : lab.includes(t) ? 1 : 2) + (i.kind === "Course" ? 0.5 : i.kind === "Lesson" ? 0.8 : 0) }; })
       .filter((x): x is { i: Item; score: number } => !!x)
       .sort((a, b) => a.score - b.score)
       .slice(0, 12)
@@ -71,7 +72,7 @@ export default function CommandPalette({ schools }: { schools: School[] }) {
       <div className="cmdk-box">
         <div className="cmdk-field">
           <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.6" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" /></svg>
-          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search schools, courses and pages" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-activedescendant={results[sel] ? `cmdk-${sel}` : undefined}
+          <input ref={input} value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search schools, courses, lessons and pages" aria-label="Search" role="combobox" aria-expanded="true" aria-controls="cmdk-list" aria-activedescendant={results[sel] ? `cmdk-${sel}` : undefined}
             onKeyDown={(e) => {
               if (e.key === "ArrowDown") { e.preventDefault(); setSel((s) => Math.min(s + 1, results.length - 1)); }
               else if (e.key === "ArrowUp") { e.preventDefault(); setSel((s) => Math.max(s - 1, 0)); }
@@ -86,8 +87,15 @@ export default function CommandPalette({ schools }: { schools: School[] }) {
             </li>
           )) : <li className="cmdk-empty">Nothing by that name yet.</li>}
         </ul>
-        <div className="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>/</kbd> or <kbd>⌘K</kbd> from anywhere</span></div>
+        <div className="cmdk-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>/</kbd> or <KeyHint /> from anywhere</span></div>
       </div>
     </dialog>
   );
+}
+
+/** ⌘K on a Mac, Ctrl K everywhere else. */
+export function KeyHint() {
+  const [mac, setMac] = useState(true);
+  useEffect(() => { setMac(/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent)); }, []);
+  return <kbd>{mac ? "⌘K" : "Ctrl K"}</kbd>;
 }
