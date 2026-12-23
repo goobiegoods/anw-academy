@@ -6,6 +6,7 @@
 @import "tailwindcss";
 @config "../tailwind.config.ts";
 @import "./ds.css";
+@import "./polish.css";
 
 :root {
   --f-print: var(--font-garamond), "Iowan Old Style", Georgia, serif;

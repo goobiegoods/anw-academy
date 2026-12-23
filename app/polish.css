@@ -1,0 +1,68 @@
+/* ------------------------------------------------------------------
+   Polish layer: hover glows, press states, smooth focus and alignment.
+   Loaded last, after ds.css. Every motion here respects
+   prefers-reduced-motion through the rule in ds.css.
+   ------------------------------------------------------------------ */
+
+html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+::selection { background: rgba(217, 181, 101, .35); color: inherit; }
+
+/* Consistent, soft focus ring everywhere */
+.ds-root :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; border-radius: 2px; box-shadow: 0 0 0 6px rgba(217, 181, 101, .12); }
+
+/* Buttons: lift, glow, press */
+.btn { transition: background var(--slow) var(--ease), color .3s, border-color .3s, transform .35s var(--ease), box-shadow .45s var(--ease); will-change: transform; }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(.98); transition-duration: .12s; }
+.btn--gold:hover { box-shadow: 0 10px 30px -12px rgba(217, 181, 101, .65), 0 0 0 1px rgba(240, 213, 140, .35); }
+.btn--ghost:hover { box-shadow: 0 0 24px -6px rgba(217, 181, 101, .35); }
+.btn--ink:hover { box-shadow: 0 10px 26px -14px rgba(0, 0, 0, .6); }
+
+/* Arrow links: arrow glides, text brightens */
+.link-arrow { transition: color .3s var(--ease), letter-spacing .4s var(--ease); }
+.link-arrow:hover { color: var(--gold-light); }
+
+/* Header navigation: underline grows from the centre */
+.nav a:not(.btn) { position: relative; padding-block: 6px; transition: color .3s var(--ease); }
+.nav a:not(.btn)::after { content: ""; position: absolute; left: 50%; right: 50%; bottom: 0; height: 1px; background: var(--gold); transition: left .45s var(--ease), right .45s var(--ease); }
+.nav a:not(.btn):hover::after, .nav a:not(.btn)[aria-current]::after { left: 0; right: 0; }
+
+/* School catalogue rows: the school glows when you point at it or press it */
+.catalogue li a { position: relative; border-radius: 6px; padding-inline: 16px; margin-inline: -16px; transition: background .6s var(--ease), box-shadow .6s var(--ease), transform .5s var(--ease); }
+.catalogue li a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .6s var(--ease);
+  background: radial-gradient(120% 140% at 8% 50%, rgba(217, 181, 101, .16), transparent 55%); }
+.catalogue li a:hover, .catalogue li a:focus-visible { background: linear-gradient(90deg, rgba(217, 181, 101, .07), transparent 75%); box-shadow: inset 0 0 0 1px rgba(217, 181, 101, .22), 0 0 40px -18px rgba(217, 181, 101, .55); transform: translateX(4px); }
+.catalogue li a:hover::before, .catalogue li a:focus-visible::before { opacity: 1; }
+.catalogue li a:active { transform: translateX(2px) scale(.995); transition-duration: .12s; }
+.catalogue .num { transition: text-shadow .6s var(--ease), color .6s var(--ease); }
+.catalogue li a:hover .num, .catalogue li a:focus-visible .num { color: var(--gold-light); text-shadow: 0 0 18px rgba(240, 213, 140, .65); }
+.catalogue .cat-name { transition: color .5s var(--ease); }
+.catalogue li a:hover .cat-name { color: #fff6dc; }
+.catalogue li a:hover .go::after { transform: translateX(6px); }
+
+/* Paper cards and articles: a gentle lift */
+article.paper { transition: transform .5s var(--ease), box-shadow .6s var(--ease); }
+article.paper:hover { transform: translateY(-3px); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .75), 0 0 0 1px rgba(217, 181, 101, .18); }
+
+/* Garden and campus scenes: places glow on hover and focus */
+.scene .place { cursor: pointer; }
+.scene .place .marker { transition: transform .5s var(--ease), filter .6s var(--ease); transform-box: fill-box; transform-origin: center; }
+.scene .place:hover .marker, .scene .place:focus-visible .marker, .scene .place.is-active .marker { transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(240, 213, 140, .85)); }
+.scene .seat-yours:hover .ring, .scene .seat-yours:focus-visible .ring { filter: drop-shadow(0 0 6px rgba(240, 213, 140, .8)); }
+
+/* Alignment: centred content width, balanced headings, tidy rows */
+.wrap { width: min(1240px, 100% - 48px); margin-inline: auto; }
+h1, h2, h3, .display, .h2, .h3 { text-wrap: balance; }
+p, .lede { text-wrap: pretty; }
+img, svg, video { max-width: 100%; }
+@media (max-width: 860px) {
+  .row { justify-content: center; }
+  .section .wrap > .row:last-child { justify-content: center; }
+}
+
+/* Page entrance: content settles in */
+@keyframes anw-rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+main > section:first-child .wrap > * { animation: anw-rise .9s var(--ease) both; }
+main > section:first-child .wrap > *:nth-child(2) { animation-delay: .06s; }
+main > section:first-child .wrap > *:nth-child(3) { animation-delay: .12s; }
+main > section:first-child .wrap > *:nth-child(4) { animation-delay: .18s; }
