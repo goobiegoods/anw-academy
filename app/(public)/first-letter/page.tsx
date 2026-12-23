@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getSchools } from "@/lib/schools";
 import { getCopy } from "@/lib/copy";
 import { parseLessonContent } from "@/lib/lesson-types";
+import TrustMarks from "@/components/site/TrustMarks";
 import LetterBody from "@/components/letters/LetterBody";
 import { Paper, LetterHead, ButtonLink, Eyebrow } from "@/components/ds";
 import "@/components/letters/letter.css";
@@ -48,6 +49,7 @@ export default async function FirstLetter({ searchParams }: { searchParams: Prom
           </div>
           <p className="scope">{c("lesson.scope")}</p>
         </Paper>
+        <TrustMarks only={["sources", "evidence", "reader", "register", "stripe", "founder"]} heading="If you enrol" className="tm-after-letter" />
       </div>
     </div>
   );

@@ -1,3 +1,4 @@
+import TrustMarks from "@/components/site/TrustMarks";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { prisma } from "@/lib/prisma";
@@ -81,6 +82,7 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
               <p className="faint" style={{ margin: "18px 0 0", fontSize: ".98rem" }}>Tuition: <Placeholderish text={co.tuitionLabel || c("tuition.summary")} /> {c("tuition.refunds")}</p>
             </Paper>
           ))}
+          <TrustMarks only={["syllabus", "sources", "evidence", "sample", "register", "scan"]} heading="How this school is taught" />
           <div className="row"><LinkArrow href="/schools">All schools</LinkArrow><LinkArrow href="/garden">See it in the garden</LinkArrow><Link href="/admissions" className="link-arrow">Apply</Link></div>
         </div>
       </section>

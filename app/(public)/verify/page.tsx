@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { registerEntries } from "@/lib/credentials";
 import { Eyebrow, Paper, LetterHead, Seal } from "@/components/ds";
 import { formatDate } from "@/lib/utils";
+import TrustMarks from "@/components/site/TrustMarks";
 
 export const metadata = { title: "The Register · Academy of Natural Wellness" };
 
@@ -27,6 +28,9 @@ export default async function RegisterPage({ searchParams }: { searchParams: Pro
           <Seal size={200} orbit />
         </div>
       </section>
+      <div className="wrap" style={{ paddingBottom: 40 }}>
+        <TrustMarks only={["register", "scan", "scope", "syllabus"]} heading="What an entry means" />
+      </div>
       <section className="section rule-top" aria-labelledby="reg-h">
         <div className="wrap">
           <Paper className="paper-pad">

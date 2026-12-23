@@ -3,6 +3,7 @@ import { getCopy } from "@/lib/copy";
 import { Placeholderish } from "@/components/ds";
 import { Eyebrow, PageHero, toRoman } from "@/components/anw";
 import AdmissionsForm from "@/components/public/AdmissionsForm";
+import TrustMarks from "@/components/site/TrustMarks";
 
 const STEPS = [
   { title: "You write to us", body: "A short application: who you are, what you have studied, and the school that calls to you." },
@@ -42,6 +43,10 @@ export default async function AdmissionsPage({
           ))}
         </ol>
       </PageHero>
+
+      <div className="wrap" style={{ paddingBlock: 44 }}>
+        <TrustMarks only={["reader", "sample", "syllabus", "register", "stripe", "scope"]} heading="Before you apply" />
+      </div>
 
       <section className="anw-desk">
         <div className="mx-auto max-w-campus px-5 py-20 sm:px-8">

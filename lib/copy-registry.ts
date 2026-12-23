@@ -74,6 +74,13 @@ export const COPY = {
   "garden.hour.dusk": { group: "The garden", label: "At dusk", kind: "line", default: "Evening is coming in. The lanterns along the paths are being lit." },
   "garden.hour.night": { group: "The garden", label: "At night", kind: "line", default: "Night in the garden. The Reading Room stays open, and there is always a lamp on." },
 
+  /* ---------- The Academy's standing ---------- */
+  "standing.intro": { group: "The Academy's standing", label: "Standing page, opening paragraph", kind: "text", default: "A school asks for your trust before you've read a word of it. So here is everything about this one that you can check for yourself, and a plain account of what it is and what it isn't." },
+  "standing.whatWeAre": { group: "The Academy's standing", label: "What the Academy is (and isn't)", kind: "text", default: "The Academy of Natural Wellness is an independent school of traditional medicine. It teaches online, and it was founded in 2026.\n\nIt is not accredited by an agency recognised by the U.S. Department of Education, and it doesn't claim to be. Its diplomas are the Academy's own: they record that you completed a course of study and passed its examination, and they are entered in a public register so that anyone can confirm them.\n\nA diploma here is education. It does not license anyone to diagnose or treat disease. Where you live may have its own rules about practicing, and those are yours to check." },
+  "standing.memberships": { group: "The Academy's standing", label: "Memberships and outside listings (one per line: Name | what it means | https://link to check it). Only list ones the Academy really holds.", kind: "text", default: "" },
+  "standing.reviews": { group: "The Academy's standing", label: "Students' own words (one per line: their words | their name as they agreed to show it | school). Only real students, with their permission.", kind: "text", default: "" },
+  "standing.road": { group: "The Academy's standing", label: "What the Academy is working toward (optional; leave empty to hide)", kind: "text", default: "" },
+
   /* ---------- Footer & legal ---------- */
   "footer.motto": { group: "Footer", label: "Motto", kind: "line", default: "Natura Sanat · Sapientia Docet" },
   "footer.mottoEnglish": { group: "Footer", label: "Motto in English", kind: "line", default: "Nature heals · Wisdom teaches" },
