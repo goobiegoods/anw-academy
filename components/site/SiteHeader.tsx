@@ -16,7 +16,7 @@ export default function SiteHeader({ seal, signedIn }: { seal: React.ReactNode; 
   /* On the homepage the header floats over the garden. */
   const overlay = path === "/";
   return (
-    <header className="site-head" style={overlay ? { position: "absolute", inset: "0 0 auto 0", zIndex: 20 } : { borderBottom: "1px solid rgba(217,181,101,.18)" }}>
+    <header className={overlay ? "site-head" : "site-head site-head--glass"} style={overlay ? { position: "absolute", inset: "0 0 auto 0", zIndex: 20 } : undefined}>
       <div className="wrap bar">
         <Link className="brand" href="/">
           {seal}
@@ -25,6 +25,10 @@ export default function SiteHeader({ seal, signedIn }: { seal: React.ReactNode; 
         <nav className="nav" aria-label="Primary">
           {LINKS.map((l) => <Link key={l.href} href={l.href} aria-current={!l.href.includes("#") && path.startsWith(l.href) ? "page" : undefined}>{l.label}</Link>)}
           <Link href={signedIn ? "/dashboard" : "/login"}>{signedIn ? "Your Study" : "Sign in"}</Link>
+          <button type="button" className="search-btn" onClick={() => window.dispatchEvent(new Event("anw:search"))} aria-label="Search the Academy" title="Search (⌘K or /)">
+            <svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="1.8" /><path d="M20 20l-4-4" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" /></svg>
+            <kbd>⌘K</kbd>
+          </button>
           <Link className="btn btn--gold btn--small" href="/admissions">Apply</Link>
         </nav>
         <button className="menu-btn" type="button" aria-expanded={open} aria-controls="site-menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)}>{open ? "×" : "☰"}</button>
@@ -36,7 +40,8 @@ export default function SiteHeader({ seal, signedIn }: { seal: React.ReactNode; 
               <li key={l.href}><Link href={l.href} onClick={() => setOpen(false)} style={{ display: "flex", alignItems: "center", minHeight: 52, color: "var(--on-night)", textDecoration: "none", fontSize: "1.25rem", borderBottom: "1px solid rgba(217,181,101,.12)" }}>{l.label}</Link></li>
             ))}
           </ul>
-          <Link className="btn btn--gold" href="/admissions" onClick={() => setOpen(false)} style={{ width: "100%", marginTop: 18 }}>Apply for admission</Link>
+          <button type="button" className="btn btn--ghost" onClick={() => { setOpen(false); window.dispatchEvent(new Event("anw:search")); }} style={{ width: "100%", marginTop: 18 }}>Search the Academy</button>
+          <Link className="btn btn--gold" href="/admissions" onClick={() => setOpen(false)} style={{ width: "100%", marginTop: 12 }}>Apply for admission</Link>
         </nav>
       ) : null}
     </header>

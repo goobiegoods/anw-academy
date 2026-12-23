@@ -22,7 +22,7 @@ export type SchoolView = {
 export const getSchools = cache(async (opts: { includeHidden?: boolean } = {}): Promise<SchoolView[]> => {
   const rows = process.env.DATABASE_URL
     ? await readSchools(!!opts.includeHidden)
-    : catalogSchools.map((s, i) => ({ ...s, id: s.slug, order: i + 1, numeral: null, catalogueNo: null, sigil: null, placeKey: null, placeName: null, tagline: null, isHeart: false, published: true, _count: { courses: s._count.courses } }));
+    : catalogSchools.map((s, i) => ({ ...s, id: s.slug, order: i + 1, numeral: null, catalogueNo: null, sigil: null, placeKey: null, placeName: null, tagline: null, isHeart: s.slug === "homeopathic-studies", published: true, _count: { courses: s._count.courses } }));
   return rows.map((s) => {
     const p = schoolPresentation(s.slug, s.order);
     return {

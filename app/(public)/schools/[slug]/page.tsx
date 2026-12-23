@@ -4,31 +4,9 @@ import { prisma } from "@/lib/prisma";
 import { getSchools } from "@/lib/schools";
 import { getCopy } from "@/lib/copy";
 import { Eyebrow, Paper, LetterHead, ButtonLink, LinkArrow, Placeholderish } from "@/components/ds";
-import { catalogSchools } from "@/lib/catalog";
-import { authoredLessonTitle, authoredModuleTitle } from "@/lib/authored-overlay";
+import { catalogCourses, type CatalogCourseRow } from "@/lib/catalog-view";
 
-type CourseRow = {
-  id: string; slug: string; title: string; description: string; level: number; estimatedHours: number;
-  tuitionLabel: string | null;
-  modules: { id: string; title: string; lessons: { id: string; title: string }[] }[];
-};
-
-/** Without a database (a development preview), list the courses from the curriculum source. */
-function catalogCourses(schoolSlug: string): CourseRow[] {
-  const cat = catalogSchools.find((s) => s.slug === schoolSlug);
-  return (cat?.courses ?? []).map((co) => {
-    let n = 0;
-    return {
-      ...co,
-      tuitionLabel: null as string | null,
-      modules: co.modules.map((m, mi) => ({
-        ...m,
-        title: authoredModuleTitle(co.slug, mi, m.title),
-        lessons: m.lessons.map((l) => ({ ...l, title: authoredLessonTitle(co.slug, n++, l.title) })),
-      })),
-    };
-  });
-}
+type CourseRow = CatalogCourseRow;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;

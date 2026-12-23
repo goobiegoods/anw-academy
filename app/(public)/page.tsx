@@ -2,6 +2,7 @@ import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { getCopy, paragraphs, lines } from "@/lib/copy";
 import { getSchools } from "@/lib/schools";
+import { catalogCourses } from "@/lib/catalog-view";
 import { registerEntries } from "@/lib/credentials";
 import SceneStage from "@/components/world/SceneStage";
 import HourLine from "@/components/site/HourLine";
@@ -15,7 +16,7 @@ export default async function HomePage() {
   const schools = await getSchools();
   const heart = schools.find((s) => s.isHeart) ?? schools[0];
   const [heartCourses, register] = await Promise.all([
-    heart && process.env.DATABASE_URL ? prisma.course.findMany({ where: { schoolId: heart.id, status: "published" }, orderBy: { order: "asc" }, select: { id: true, title: true, level: true, slug: true } }) : Promise.resolve([]),
+    heart && process.env.DATABASE_URL ? prisma.course.findMany({ where: { schoolId: heart.id, status: "published" }, orderBy: { order: "asc" }, select: { id: true, title: true, level: true, slug: true } }) : Promise.resolve(heart ? catalogCourses(heart.slug).map(({ id, title, level, slug }) => ({ id, title, level, slug })) : []),
     process.env.DATABASE_URL ? registerEntries(3) : Promise.resolve({ entries: [], next: null }),
   ]);
   const steps = lines(c("home.method.steps")).map((l) => { const i = l.indexOf(":"); return { t: l.slice(0, i), b: l.slice(i + 1).trim() }; });
