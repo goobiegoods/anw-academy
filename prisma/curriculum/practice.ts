@@ -562,7 +562,7 @@ export const PRACTICE: SchoolSpec = {
         { name: "Safety netting", definition: "Telling a client what to watch for and when to seek medical care — a key safe-practice habit." },
       ],
       scenarios: [
-        "A client describes symptoms that you recognize as red flags, and she would rather you 'handle it naturally' than see a doctor.",
+        "A client describes symptoms that you recognize as red flags, and she would rather you 'handle it naturally' than see a medical provider.",
         "A client trusts you more than any physician and resists every referral; helping her accept medical care is the work.",
         "A local physician is open to collaboration, and defining clearly who does what would serve your shared clients.",
       ],

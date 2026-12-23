@@ -15,7 +15,7 @@ export const TCM: SchoolSpec = {
     lineage: [
       "Traditional Chinese Medicine is built on an unbroken written conversation more than two thousand years long. The Huang Di Nei Jing — the Yellow Emperor's Inner Classic, compiled by the Han dynasty — set the theoretical foundation; Zhang Zhongjing's Shang Han Lun systematized treatment of disease; Li Dong Yuan argued for the centrality of digestion in the twelfth century; and modern transmitters like Giovanni Maciocia and Ted Kaptchuk carried the system into Western languages without flattening it. When you study TCM you are not studying folklore. You are entering a literature that physicians have annotated, argued with, and tested on patients for two millennia.",
       "The Nei Jing is framed as a dialogue: the Yellow Emperor asks, and his minister-physician Qi Bo answers. That framing is not decoration — it announces that this medicine advances by questioning. Every great TCM physician since has been part of that dialogue, writing commentaries that disagree with the classics they revere. The tradition's strength is precisely this combination: enormous respect for accumulated observation, and a standing invitation to test it against the patient in front of you.",
-      "TCM survived into the modern era because it kept working. Through dynastic collapses, the arrival of Western medicine, and the upheavals of the twentieth century, people kept returning to pattern diagnosis and the classical methods because they organized clinical reality in usable ways. Ted Kaptchuk's The Web That Has No Weaver made the West understand this: TCM is not a primitive draft of biomedicine but a different, internally coherent way of seeing the body — one that captures relationships biomedicine's lens is not pointed at.",
+      "TCM survived into the modern era because it kept working. Through dynastic collapses, the arrival of modern biomedicine, and the upheavals of the twentieth century, people kept returning to pattern diagnosis and the classical methods because they organized clinical reality in usable ways. Ted Kaptchuk's The Web That Has No Weaver made the West understand this: TCM is not a primitive draft of biomedicine but a different, internally coherent way of seeing the body — one that captures relationships biomedicine's lens is not pointed at.",
       "It is also a medicine of culture and daily life. The same principles that guide the physician guide the cook, the gardener, and the practitioner of qi gong in the morning park. Nourishing life — yang sheng — is the tradition's preventive heart: eat with the seasons, move the body gently and daily, regulate sleep and emotion. The clinic was always meant to be the last resort of a system whose first concern is how to live so that the clinic is rarely needed.",
     ],
     method: [
@@ -407,7 +407,7 @@ export const TCM: SchoolSpec = {
       scenarios: [
         "A client's complaints read like a list — irritability, sighing, bloating after meals, loose stools in stressful weeks — until the Liver-Spleen relationship turns the list into one pattern.",
         "An overworked student cannot fall asleep despite exhaustion: racing mind at midnight, low back ache, night sweats. Her pattern sits squarely on the Heart-Kidney axis.",
-        "A client wants to know why TCM keeps talking about her 'Spleen' when her doctor says her spleen is fine. The translation problem is the consultation.",
+        "A client wants to know why TCM keeps talking about her 'Spleen' when her medical provider says her spleen is fine. The translation problem is the consultation.",
       ],
       modules: [
         {
@@ -717,7 +717,7 @@ export const TCM: SchoolSpec = {
       themes: [
         "TCM concepts serve the wellness practitioner as a pattern-reading and lifestyle-guidance framework.",
         "The two medicines answer different questions; integration means knowing which to ask when.",
-        "Education and lifestyle support are the wellness scope; acupuncture and herbal prescribing belong to licensed clinicians.",
+        "Education and lifestyle support are the wellness scope; acupuncture and herbal prescribing belong to licensed practitioners.",
         "A case followed over months, with notes, is worth a hundred theories.",
       ],
       terms: [
@@ -734,7 +734,7 @@ export const TCM: SchoolSpec = {
       ],
       scenarios: [
         "A client sees an oncologist, an acupuncturist, and you. She asks you to 'coordinate everything' and is disappointed when you describe a more modest — and more honest — role.",
-        "Your pattern observations of a client — pale, exhausted, breathless on stairs — have grown steadily more concerning across three sessions. She has not seen a doctor in years and trusts only 'natural' approaches.",
+        "Your pattern observations of a client — pale, exhausted, breathless on stairs — have grown steadily more concerning across three sessions. She has not seen a medical provider in years and trusts only 'natural' approaches.",
         "A corporate wellness program asks you to design a TCM-themed seasonal living workshop, and to promise it will 'reduce sick days.' The content is easy; the promise is the problem.",
       ],
       modules: [

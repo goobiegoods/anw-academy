@@ -17,6 +17,7 @@ import {
   type GeneratedQuestion,
 } from "./curriculum";
 import { CERTIFICATIONS } from "./curriculum/certifications";
+import { loadAuthoredCourse, applyAuthoredLesson } from "./curriculum/authored";
 
 dotenv.config({ path: ".env.local", override: true });
 dotenv.config();
@@ -203,13 +204,15 @@ async function main() {
         order: ci + 1,
       });
 
-      // Modules & lessons
+      // Modules & lessons (authored prose overrides composed teaching cards)
+      const authored = loadAuthoredCourse(school.slug, ci);
       course.modules.forEach((mod, mi) => {
+        const moduleTitle = authored?.moduleTitles[mi] ?? mod.title;
         const moduleId = randomUUID();
         moduleRows.push({
           id: moduleId,
           courseId,
-          title: mod.title,
+          title: moduleTitle,
           description: `Module ${mi + 1} of ${course.title}.`,
           order: mi + 1,
         });
@@ -217,16 +220,19 @@ async function main() {
         mod.lessons.forEach((lesson, li) => {
           const lessonIndex = mi * 3 + li;
           const lessonId = randomUUID();
-          const content = composeLessonContent(school, course, lesson, ci, lessonIndex);
+          const composed = composeLessonContent(school, course, lesson, ci, lessonIndex);
+          const authoredLesson = authored?.lessons[lessonIndex];
+          const content = authoredLesson ? applyAuthoredLesson(composed, authoredLesson) : composed;
+          const lessonTitle = authoredLesson?.title ?? lesson.title;
 
           lessonRows.push({
             id: lessonId,
             moduleId,
-            title: lesson.title,
+            title: lessonTitle,
             content,
             objectives: [],
             keyTerms: [],
-            reflectionQuestion: null,
+            reflectionQuestion: authoredLesson?.reflection ?? null,
             order: li + 1,
             wuValue: 1,
           });
@@ -244,7 +250,7 @@ async function main() {
             courseId,
             schoolId: null,
             lessonId,
-            title: `${lesson.title} — Lesson Quiz`,
+            title: `${lessonTitle}: Lesson Quiz`,
             type: "lesson",
             passingScore: 70,
             wuValue: 1,
@@ -282,16 +288,16 @@ async function main() {
         assignmentRows.push({
           id: randomUUID(),
           courseId,
-          title: `${mod.title} — Practical Assignment`,
-          prompt: `Drawing on ${mod.title}, write a 500–800 word reflection or wellness plan. Describe your approach, the tools and concepts you would apply, any safety considerations, and how you would evaluate outcomes. This is an educational exercise — use no real client data.`,
+          title: `${authored?.moduleTitles[mi] ?? mod.title} — Practical Assignment`,
+          prompt: `Drawing on ${authored?.moduleTitles[mi] ?? mod.title}, write a 500–800 word reflection or wellness plan. Describe your approach, the tools and concepts you would apply, any safety considerations, and how you would evaluate outcomes. This is an educational exercise — use no real client data.`,
           wuValue: 5,
         });
         discussionRows.push({
           id: randomUUID(),
           courseId,
           moduleId: null, // module IDs are not exposed here; discussions surface at course level
-          title: `${mod.title} — Discussion`,
-          prompt: `Share one insight from ${mod.title} that surprised you or shifted your perspective, and how it will change your practice (minimum 150 words). Then reply thoughtfully to at least one peer (minimum 75 words).`,
+          title: `${authored?.moduleTitles[mi] ?? mod.title} — Discussion`,
+          prompt: `Share one insight from ${authored?.moduleTitles[mi] ?? mod.title} that surprised you or shifted your perspective, and how it will change your practice (minimum 150 words). Then reply thoughtfully to at least one peer (minimum 75 words).`,
           requiredReplies: 1,
           wuOriginalPost: 2,
           wuReply: 1,
@@ -423,8 +429,8 @@ async function main() {
   // ── 6. WU transactions (sample ledger for first student) ─────────────────
   console.log("Creating sample WU ledger…");
   const wuRows = [
-    { sourceType: "lesson", amount: 1, description: "Lesson completed: Plant Medicine — The Original Pharmacy" },
-    { sourceType: "lesson", amount: 1, description: "Lesson completed: How Plants Communicate — The Doctrine of Signatures" },
+    { sourceType: "lesson", amount: 1, description: "Lesson completed: Introduction" },
+    { sourceType: "lesson", amount: 1, description: "Lesson completed: Gathering and Drying" },
     { sourceType: "discussion", amount: 2, description: "Discussion post: Foundations of Plant Medicine" },
     { sourceType: "discussion", amount: 1, description: "Discussion reply to peer" },
     { sourceType: "midterm", amount: 10, description: "Midterm passed: Introduction to Herbal Medicine" },

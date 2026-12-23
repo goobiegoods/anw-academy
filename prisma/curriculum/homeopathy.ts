@@ -26,7 +26,7 @@ export const HOMEOPATHY: SchoolSpec = {
     ],
     caution: [
       "Let this school's position be stated without fog: homeopathic potentization beyond Avogadro's limit implies remedies containing no molecules of the original substance, and the consensus of modern evidence reviews finds homeopathy's clinical effects consistent with context and placebo responses. A student of this school learns that sentence and learns the tradition deeply anyway — because educated practice requires knowing both what a tradition claims and what the evidence shows, and because the history, philosophy, and case-discipline of homeopathy remain instructive regardless of the remedy question.",
-      "The serious dangers in this field are practical, and they are non-negotiable in this school. Homeopathy must never substitute for medical care in serious or acute conditions; the documented tragedies in this tradition's modern history are almost all failures of referral — practitioners or parents withholding effective treatment. The wellness student of homeopathy is, before anything else, a person who says 'see a doctor' early, clearly, and without embarrassment.",
+      "The serious dangers in this field are practical, and they are non-negotiable in this school. Homeopathy must never substitute for medical care in serious or acute conditions; the documented tragedies in this tradition's modern history are almost all failures of referral — practitioners or parents withholding effective treatment. The wellness student of homeopathy is, before anything else, a person who says 'see your medical provider' early, clearly, and without embarrassment.",
       "Beware the certainty the system can breed. The repertory's precision, the materia medica's rich portraits, the satisfaction of a well-matched remedy picture — all of it can produce practitioners more confident than their evidence. Hahnemann himself revised his own system through six editions, contradicting his earlier positions repeatedly; he modeled the revisable mind far better than many of his followers. Hold your conclusions the way he held his: firmly enough to act, loosely enough to revise.",
       "Finally, respect the regulatory reality. In most jurisdictions, homeopathy for the unlicensed is education, not treatment: you may teach the history, the philosophy, and the system's logic; you may not diagnose, treat disease, or advise anyone to alter prescribed medical care. That boundary is not hostile to the tradition — Hahnemann held a medical degree, and the tradition's own golden age ran through licensed physicians. It is simply the line between studying a tradition and practicing medicine.",
     ],
@@ -697,7 +697,7 @@ export const HOMEOPATHY: SchoolSpec = {
             {
               title: "The Referral Line — Where This Subject's Ethics Live",
               focus:
-                "The documented harms in this field are nearly all failures of referral — effective care delayed or refused — so this school's hardest rule is its simplest: the student of homeopathy is first a person who recognizes red flags and says 'doctor, now' without hedging, every single time.",
+                "The documented harms in this field are nearly all failures of referral — effective care delayed or refused — so this school's hardest rule is its simplest: the student of homeopathy is first a person who recognizes red flags and says 'medical care, now' without hedging, every single time.",
               figures: ["Samuel Hahnemann", "George Vithoulkas"],
             },
           ],
@@ -733,7 +733,7 @@ export const HOMEOPATHY: SchoolSpec = {
         { name: "Lifelong study", definition: "The standing obligation: the Organon reread, the cases revisited, the evidence followed as it develops." },
       ],
       scenarios: [
-        "A community center asks you to teach 'An Honest History of Homeopathy.' Your outline must satisfy a room that will contain believers, skeptics, and a retired pharmacist in the front row.",
+        "A community center asks you to teach 'An Honest History of Homeopathy.' Your outline must satisfy a room that will contain believers, skeptics, and a retired man who spent his career dispensing medicines in the front row.",
         "A client mentions she is delaying a biopsy because her online homeopathy forum says remedies should be tried first. Every principle of this school converges on the next sixty seconds.",
         "A professional homeopath in your town suggests cross-referrals. Defining who does what — in writing — is the collaboration's foundation.",
       ],
