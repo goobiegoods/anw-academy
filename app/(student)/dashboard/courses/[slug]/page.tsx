@@ -6,6 +6,7 @@ import EnrolPanel from "@/components/dashboard/EnrolPanel";
 import { checkoutReady, priceFor } from "@/lib/billing";
 import { getCopy } from "@/lib/copy";
 import { authoredLessonTitle, authoredModuleTitle } from "@/lib/authored-overlay";
+import { openEnrolRequest } from "@/lib/onboarding";
 
 
 export default async function CourseDetailPage({
@@ -54,6 +55,7 @@ export default async function CourseDetailPage({
   const enrollment = user ? await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: user.id, courseId: course.id } } }) : null;
   const enrolled = !!enrollment && ["active", "completed"].includes(enrollment.status);
   const c = await getCopy();
+  const asked = user && !enrolled ? await openEnrolRequest(user.id, course.title) : null;
 
   const completedLessonIds = progress
     .filter((p) => p.completed)
@@ -62,7 +64,7 @@ export default async function CourseDetailPage({
   return (
     <>
     {!enrolled && user ? (
-      <EnrolPanel courseId={course.id} courseTitle={course.title} tuition={course.tuitionLabel || c("tuition.summary")} checkout={checkoutReady() && !!priceFor(course)} notOpen={c("tuition.notOpen")} name={user.name} email={user.email} />
+      <EnrolPanel courseId={course.id} courseTitle={course.title} tuition={course.tuitionLabel || c("tuition.summary")} checkout={checkoutReady() && !!priceFor(course)} notOpen={c("tuition.notOpen")} name={user.name} email={user.email} requestedAt={asked ? asked.createdAt.toISOString() : null} />
     ) : null}
     <CourseContent
       course={{
@@ -106,6 +108,7 @@ export default async function CourseDetailPage({
         })),
       }}
       completedLessonIds={completedLessonIds}
+      enrolled={enrolled}
       taughtBy={
         instructor
           ? {

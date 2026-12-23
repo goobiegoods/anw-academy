@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import AcademySeal from "@/components/ui/academy-seal";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 
@@ -12,6 +12,21 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const [resetSent, setResetSent] = useState(false);
+  useEffect(() => {
+    const e = new URLSearchParams(window.location.search).get("error");
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    if (e) setError(e === "academy-profile" ? "You're signed in, but your Academy record couldn't be opened. Please sign in again; if it happens twice, write to the Registrar." : "That link has expired or was already used. Sign in below, or ask for a new link.");
+  }, []);
+
+  const sendReset = async () => {
+    setError("");
+    if (!email) { setError("Type your email address above, then press Forgot your password again."); return; }
+    if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) { setError("Password reset is unavailable on this preview."); return; }
+    const { error: e } = await createClient().auth.resetPasswordForEmail(email, { redirectTo: `${window.location.origin}/api/auth/callback?next=/reset-password` });
+    if (e) { setError(e.message); return; }
+    setResetSent(true);
+  };
 
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -113,23 +128,31 @@ export default function LoginPage() {
               placeholder="••••••••"
             />
           </div>
+          <div className="flex justify-end -mt-1">
+            <button type="button" onClick={sendReset} className="min-h-10 text-sm font-medium text-copper-deep hover:underline">Forgot your password?</button>
+          </div>
+          {resetSent ? <p role="status" className="text-sm text-sepia">If {email} has an account, a link to choose a new password is on its way.</p> : null}
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-ink text-white font-semibold py-3 hover:bg-ink transition-colors disabled:opacity-60 mt-2"
+            className="w-full min-h-12 bg-ink text-white font-semibold py-3 hover:bg-ink transition-colors disabled:opacity-60 mt-2"
           >
             {loading ? "Signing in…" : "Sign In"}
           </button>
         </form>
 
         <div className="mt-6 text-center text-sm text-sepia">
-          Don&apos;t have an account?{" "}
+          New here?{" "}
           <Link
             href="/admissions"
             className="text-copper-deep font-medium hover:underline"
           >
             Apply to ANW
           </Link>
+          <span className="block mt-2">
+            Already accepted?{" "}
+            <Link href="/register" className="text-copper-deep font-medium hover:underline">Create your account</Link>
+          </span>
         </div>
       </div>
     </div>

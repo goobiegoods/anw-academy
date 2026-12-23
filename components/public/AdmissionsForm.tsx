@@ -26,7 +26,7 @@ const labelClass = "block font-mono text-[12px] uppercase tracking-[0.14em] text
  * The application, set as a typed form on paper. Submits exactly the same
  * payload to /api/applications as before.
  */
-export default function AdmissionsForm({ initialSchool = "", schools = ADMISSION_SCHOOLS, thanks }: { initialSchool?: string; schools?: string[]; thanks?: string }) {
+export default function AdmissionsForm({ initialSchool = "", schools = ADMISSION_SCHOOLS, thanks, schoolSlugs = {} }: { initialSchool?: string; schools?: string[]; thanks?: string; schoolSlugs?: Record<string, string> }) {
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -68,6 +68,7 @@ export default function AdmissionsForm({ initialSchool = "", schools = ADMISSION
     }
   };
 
+  const schoolSlug = schoolSlugs[form.schoolInterest] ?? "";
   if (submitted) {
     return (
       <div className="anw-paper relative mx-auto max-w-2xl border border-parchment-fold p-[clamp(28px,5vw,56px)] text-center shadow-letter">
@@ -79,12 +80,25 @@ export default function AdmissionsForm({ initialSchool = "", schools = ADMISSION
         <p className="m-0 mt-4 font-mono text-[14px] leading-[1.8] text-sepia-deep">
           {thanks ?? "Thank you. Your application has arrived and a person will read it."} <span className="text-ink">({form.email})</span>
         </p>
-        <Link
-          href="/"
-          className="mt-8 inline-flex min-h-12 items-center border border-ink px-6 font-mono text-[13px] uppercase tracking-[0.14em] text-ink no-underline hover:bg-ink/5"
-        >
-          Return to the Academy
-        </Link>
+        <ol className="mx-auto mt-8 max-w-md list-none p-0 text-left font-mono text-[13px] leading-[1.7] text-sepia-deep">
+          <li className="flex gap-3 border-t border-parchment-rule py-3"><span className="text-copper-deep">✓</span><span><strong className="font-medium text-ink">Today.</strong> Your application is with the Registrar.</span></li>
+          <li className="flex gap-3 border-t border-parchment-rule py-3"><span className="text-copper-deep">II</span><span><strong className="font-medium text-ink">Within five business days.</strong> A person reads it and writes to you.</span></li>
+          <li className="flex gap-3 border-y border-parchment-rule py-3"><span className="text-copper-deep">III</span><span><strong className="font-medium text-ink">When you&rsquo;re accepted.</strong> Your letter has a link to create your account and arrive.</span></li>
+        </ol>
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          <Link
+            href={`/first-letter${schoolSlug ? `?school=${encodeURIComponent(schoolSlug)}` : ""}`}
+            className="inline-flex min-h-12 items-center bg-ink px-6 font-mono text-[13px] uppercase tracking-[0.14em] text-parchment no-underline hover:bg-ink-lift"
+          >
+            Read a first letter while you wait
+          </Link>
+          <Link
+            href="/"
+            className="inline-flex min-h-12 items-center border border-ink px-6 font-mono text-[13px] uppercase tracking-[0.14em] text-ink no-underline hover:bg-ink/5"
+          >
+            Return to the Academy
+          </Link>
+        </div>
       </div>
     );
   }

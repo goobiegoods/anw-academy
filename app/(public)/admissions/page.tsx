@@ -5,9 +5,10 @@ import { Eyebrow, PageHero, toRoman } from "@/components/anw";
 import AdmissionsForm from "@/components/public/AdmissionsForm";
 
 const STEPS = [
-  { title: "You write to us", body: "A short application: who you are, what you have studied, and the school that calls to you." },
-  { title: "A person reads it", body: "Every application is read personally by our admissions team. Expect a reply within five business days." },
-  { title: "Your first lesson arrives", body: "Once you are admitted, your first lesson letter and lecture are waiting in your study." },
+  { title: "You write to us", body: "A short application: who you are, what you have studied, and the school that calls to you. About five minutes." },
+  { title: "A person reads it", body: "Every application is read personally by our admissions team. Expect a letter within five business days." },
+  { title: "You arrive", body: "Your letter has a link. Create your account, choose your school and your pace, and read the opening of your first letter. About three minutes." },
+  { title: "Your first course opens", body: "The Registrar opens your first course, usually within a business day, and your first lesson letter is waiting on your desk." },
 ];
 
 export default async function AdmissionsPage({
@@ -32,7 +33,7 @@ export default async function AdmissionsPage({
           <p className="m-0"><Placeholderish text={c("admissions.intro")} /></p>
         }
       >
-        <ol className="m-0 grid max-w-[640px] list-none gap-px border border-gold/20 bg-gold/20 p-0 sm:grid-cols-3">
+        <ol className="m-0 grid max-w-[860px] list-none gap-px border border-gold/20 bg-gold/20 p-0 sm:grid-cols-2 lg:grid-cols-4">
           {STEPS.map((s, i) => (
             <li key={s.title} className="flex flex-col gap-2 bg-night px-5 py-5">
               <span className="font-mono text-[12px] tracking-[0.2em] text-gold">{toRoman(i + 1)}.</span>
@@ -51,7 +52,7 @@ export default async function AdmissionsPage({
               Tuition: <Placeholderish text={c("tuition.summary")} /> {c("tuition.refunds")}
             </p>
           </div>
-          <AdmissionsForm initialSchool={initialSchool} schools={names} thanks={c("admissions.thanks")} />
+          <AdmissionsForm initialSchool={initialSchool} schools={names} thanks={c("admissions.thanks")} schoolSlugs={Object.fromEntries(all.map((s) => [s.name, s.slug]))} />
         </div>
       </section>
     </div>

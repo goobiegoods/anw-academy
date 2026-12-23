@@ -18,6 +18,8 @@ export default function RegisterPage() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [confirmationSent, setConfirmationSent] = useState(false);
+  const [show, setShow] = useState(false);
+  const invited = !!form.email && !!form.name && typeof window !== "undefined" && new URLSearchParams(window.location.search).has("email");
 
   const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -40,7 +42,7 @@ export default function RegisterPage() {
       password: form.password,
       options: {
         data: { name: form.name },
-        emailRedirectTo: `${window.location.origin}/api/auth/callback`,
+        emailRedirectTo: `${window.location.origin}/api/auth/callback?next=/dashboard/welcome`,
       },
     });
 
@@ -77,7 +79,7 @@ export default function RegisterPage() {
       return;
     }
 
-    router.push("/dashboard");
+    router.push("/dashboard/welcome");
   };
 
   return (
@@ -86,11 +88,12 @@ export default function RegisterPage() {
         <Link href="/" className="inline-flex items-center gap-2 mb-4">
           <AcademySeal size="md" variant="gold" />
         </Link>
-        <h1 className="font-display text-[40px] font-normal text-parchment">
-          Create your account
+        <p className="m-0 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Your account · one minute</p>
+        <h1 className="mt-2 font-display text-[clamp(32px,8vw,40px)] font-normal leading-tight text-parchment">
+          {invited ? `Welcome, ${form.name.split(" ")[0]}.` : "Create your account"}
         </h1>
         <p className="mt-2 text-parchment/75">
-          Begin your studies at the Academy
+          {invited ? "Your place is waiting. Choose a password and you'll step straight into the Academy." : "One minute here, then about two more to your first letter."}
         </p>
       </div>
 
@@ -101,8 +104,11 @@ export default function RegisterPage() {
               Check your email
             </p>
             <p className="text-sm text-sepia mt-3 leading-relaxed">
-              We sent a confirmation link to <strong>{form.email}</strong>. Your
-              Academy record will be created after you confirm your address.
+              We sent a confirmation link to <strong>{form.email}</strong>. Open
+              it on this device and you&apos;ll step straight into the Academy.
+            </p>
+            <p className="text-xs text-sepia mt-3 leading-relaxed">
+              Nothing there after a few minutes? Check your spam or promotions folder, or write to the Registrar.
             </p>
             <Link
               href="/login"
@@ -162,11 +168,12 @@ export default function RegisterPage() {
                 >
                   Password
                 </label>
+                <div className="relative">
                 <input
                   required
                   id="password"
                   autoComplete="new-password"
-                  type="password"
+                  type={show ? "text" : "password"}
                   value={form.password}
                   onChange={(e) =>
                     setForm({ ...form, password: e.target.value })
@@ -174,18 +181,27 @@ export default function RegisterPage() {
                   className="w-full border border-parchment-rule px-4 py-2.5 text-sm focus:outline-none bg-parchment-paper text-ink focus:border-copper-deep focus:outline-none focus:ring-1 focus:ring-copper-deep"
                   placeholder="At least 8 characters"
                   minLength={8}
+                  aria-describedby="pw-hint"
                 />
+                <button type="button" onClick={() => setShow((v) => !v)} className="absolute right-1 top-1/2 -translate-y-1/2 min-h-10 px-3 text-xs font-semibold uppercase tracking-wider text-copper-deep" aria-pressed={show} aria-controls="password">
+                  {show ? "Hide" : "Show"}
+                </button>
+                </div>
+                <p id="pw-hint" className="mt-1.5 text-xs text-sepia">{form.password.length >= 8 ? "✓ Long enough" : `${Math.max(0, 8 - form.password.length)} more characters`}</p>
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full bg-ink text-white font-semibold py-3 hover:bg-ink transition-colors disabled:opacity-60 mt-2"
+                className="w-full min-h-12 bg-ink text-white font-semibold py-3 hover:bg-ink transition-colors disabled:opacity-60 mt-2"
               >
-                {loading ? "Creating account…" : "Create Account"}
+                {loading ? "Opening the gate…" : "Create my account"}
               </button>
             </form>
 
             <div className="mt-6 text-center text-sm text-sepia">
+              Not applied yet?{" "}
+              <Link href="/admissions" className="text-copper-deep font-medium hover:underline">Apply first</Link>
+              <span aria-hidden="true"> · </span>
               Already have an account?{" "}
               <Link
                 href="/login"

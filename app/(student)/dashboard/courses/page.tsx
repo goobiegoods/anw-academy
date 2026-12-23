@@ -4,6 +4,7 @@ import { getCurrentUser } from "@/lib/auth";
 import ProgressBar from "@/components/shared/ProgressBar";
 import StudyHeader from "@/components/study/StudyHeader";
 import { ButtonLink, SchoolSigil, TextLink, schoolPresentation, toRoman } from "@/components/anw";
+import { getOnboarding } from "@/lib/onboarding";
 
 
 export default async function CoursesPage() {
@@ -36,12 +37,19 @@ export default async function CoursesPage() {
   const completedSet = new Set(completedLessons.map((c) => c.lessonId));
 
   const enrolledCourseIds = enrollments.map((e) => e.courseId);
+  const onboarding = user ? await getOnboarding(user.id) : null;
+  /* Lead with the school the student chose on arrival; otherwise the first school they're enrolled in. */
+  const homeSchool = onboarding?.schoolSlug ?? enrollments[0]?.course.school.slug ?? null;
   const availableCourses = await prisma.course.findMany({
-    where: enrolledCourseIds.length ? { id: { notIn: enrolledCourseIds } } : {},
+    where: { status: "published", ...(enrolledCourseIds.length ? { id: { notIn: enrolledCourseIds } } : {}), ...(homeSchool ? { school: { slug: homeSchool } } : {}) },
     include: { school: true },
     orderBy: [{ school: { order: "asc" } }, { order: "asc" }],
-    take: 6,
+    take: homeSchool ? 8 : 6,
   });
+  const requested = onboarding?.requestedCourseId && !enrolledCourseIds.includes(onboarding.requestedCourseId)
+    ? await prisma.course.findUnique({ where: { id: onboarding.requestedCourseId }, select: { title: true, slug: true } })
+    : null;
+  const firstPick = availableCourses[0] ?? null;
 
   return (
     <div className="flex flex-col gap-12">
@@ -56,7 +64,18 @@ export default async function CoursesPage() {
         <h2 id="enrolled" className="m-0 mb-5 font-display text-[26px] font-normal text-parchment">Enrolled</h2>
         {enrollments.length === 0 ? (
           <div className="border border-gold/20 bg-night-raised p-8 text-center">
-            <p className="m-0 text-[15px] text-parchment/75">You are not enrolled in any courses yet.</p>
+            {requested ? (
+              <>
+                <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Requested</p>
+                <p className="m-0 mt-2 font-display text-[22px] text-parchment">{requested.title}</p>
+                <p className="m-0 mt-2 text-[15px] text-parchment/75">The Registrar opens it by hand, usually within one business day. It will appear here, and on your desk, the moment it&apos;s open.</p>
+              </>
+            ) : (
+              <>
+                <p className="m-0 text-[15px] text-parchment/75">You aren&apos;t enrolled in a course yet.{firstPick ? ` Most students in ${firstPick.school.name.replace("School of ", "")} begin with ${firstPick.title}.` : ""}</p>
+                {firstPick ? <ButtonLink href={`/dashboard/courses/${firstPick.slug}`} variant="gold" size="sm" className="mt-5">Start with {firstPick.title}</ButtonLink> : null}
+              </>
+            )}
           </div>
         ) : (
           <div className="grid gap-px border border-gold/20 bg-gold/20 md:grid-cols-2 lg:grid-cols-3">
@@ -98,7 +117,7 @@ export default async function CoursesPage() {
       <section aria-labelledby="continue">
         <div className="mb-5 flex items-center justify-between gap-4">
           <h2 id="continue" className="m-0 font-display text-[26px] font-normal text-parchment">
-            From the catalogue
+            {homeSchool && availableCourses[0] ? `From ${availableCourses[0].school.name.replace("School of ", "")}` : "From the catalogue"}
           </h2>
           <TextLink href="/schools">All six schools</TextLink>
         </div>
@@ -108,7 +127,7 @@ export default async function CoursesPage() {
             return (
               <div key={course.id} className="flex flex-col gap-3 bg-night-raised p-6">
                 <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">
-                  No. {pres.catalogue} · {course.school.name.replace("School of ", "")}
+                  Course {pres.catalogue}.{course.order} · {course.school.name.replace("School of ", "")}
                 </p>
                 <h3 className="m-0 font-display text-[21px] font-normal leading-snug text-parchment">{course.title}</h3>
                 <p className="m-0 font-mono text-[11.5px] text-parchment/60">

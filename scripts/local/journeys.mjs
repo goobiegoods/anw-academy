@@ -53,21 +53,60 @@ await ok("visitor: sign up and land in an empty Study", async () => {
   assert.equal(reg.status, 200, JSON.stringify(reg.json));
   newcomerId = reg.json.id;
   const s = await get("/dashboard", newcomerCookie);
-  assert.equal(s.status, 200);
-  assert.match(s.text, /Choose (a|your first) course/);
+  assert.equal(s.status, 307, "a new student is taken to arrival first");
+  assert.match(s.location ?? "", /\/dashboard\/welcome$/);
+  assert.match((await get("/dashboard/welcome", newcomerCookie)).text, /the gate is open/);
+});
+/* Post a page's own server-action form the way a browser without JavaScript does. */
+async function action(path, cookie, fields = {}, match = /./) {
+  const html = (await get(path, cookie)).text;
+  const form = [...html.matchAll(/<form[\s\S]*?<\/form>/g)].map((m) => m[0]).find((f) => /\$ACTION_ID_/.test(f) && match.test(f));
+  assert.ok(form, `no action form on ${path}`);
+  const fd = new FormData();
+  for (const [tag] of form.matchAll(/<input[^>]*type="hidden"[^>]*>/g)) {
+    const name = tag.match(/name="([^"]+)"/)?.[1];
+    if (name) fd.append(name, tag.match(/value="([^"]*)"/)?.[1] ?? "");
+  }
+  for (const [k, v] of Object.entries(fields)) fd.append(k, v);
+  const r = await fetch(BASE + path, { method: "POST", body: fd, headers: { cookie, origin: BASE }, redirect: "manual" });
+  return { status: r.status, location: r.headers.get("location") };
+}
+await ok("visitor: arrive (school, rhythm, plan, the opening of the first letter, ask for the first course)", async () => {
+  assert.match((await get("/dashboard/welcome?step=plan", newcomerCookie)).text, /Which school is calling you/, "later steps wait for a school");
+  let r = await action("/dashboard/welcome?step=school", newcomerCookie, { school: "homeopathic-studies" }, /name="school"/);
+  assert.equal(r.location, "/dashboard/welcome?step=rhythm");
+  r = await action("/dashboard/welcome?step=rhythm", newcomerCookie, { rhythm: "steady", hour: "dusk", pathway: "practitioner" }, /name="rhythm"/);
+  assert.equal(r.location, "/dashboard/welcome?step=plan");
+  assert.match((await get("/dashboard/welcome?step=plan", newcomerCookie)).text, /Your Homeopathic Studies diploma/);
+  const letter = await get("/dashboard/welcome?step=letter", newcomerCookie);
+  assert.match(letter.text, /Dear Iris,/);
+  assert.match(letter.text, /Ask the Registrar to open History of Homeopathy/);
+  r = await action("/dashboard/welcome?step=letter", newcomerCookie, {}, /Ask the Registrar/);
+  assert.equal(r.location, "/dashboard?arrived=1");
+  assert.doesNotMatch((await get("/dashboard/welcome?step=letter", newcomerCookie)).text, /Ask the Registrar to open/, "the button gives way to the request once sent");
+  const asks = await q(`SELECT count(*)::int AS n FROM "SupportMessage" WHERE "userId" = $1 AND subject = 'Enrolment request: History of Homeopathy'`, [newcomerId]);
+  assert.equal(asks[0].n, 1, "one request, however many times they press");
+  const study = (await get("/dashboard?arrived=1", newcomerCookie)).text;
+  assert.match(study, /Your arrival · 4 of 6/);
+  assert.match(study, /The Registrar has your request/);
+  assert.match((await get("/dashboard/courses/history-of-homeopathy", newcomerCookie)).text, /Your request is with the Registrar/);
 });
 await ok("visitor: enrolment (online payment is not configured here, so the Registrar path)", async () => {
   [{ id: courseId }] = await q(`SELECT id FROM "Course" WHERE slug = 'history-of-homeopathy'`);
-  const page = await get("/dashboard/courses/history-of-homeopathy", newcomerCookie);
-  assert.match(page.text, /Ask the Registrar to enrol me/);
   const checkout = await post("/api/billing/checkout", { courseId }, newcomerCookie);
   assert.equal(checkout.status, 503, "checkout should be closed without Stripe keys");
-  const ask = await post("/api/support", { name: newcomer.name, email: newcomer.email, subject: "Enrolment request: History of Homeopathy", message: "Please enrol me." }, newcomerCookie);
-  assert.equal(ask.status, 200);
   const admin = await signIn("orelfitch@gmail.com");
-  const enrol = await post("/api/admin/enrollments", { userId: newcomerId, courseId }, admin);
-  assert.equal(enrol.status, 200, JSON.stringify(enrol.json));
-  assert.match((await get("/dashboard", newcomerCookie)).text, /On your desk/);
+  const home = await get("/admin", admin);
+  assert.match(home.text, /waiting for a course/);
+  assert.match(home.text, /Iris Vale/);
+  const [ticket] = await q(`SELECT id FROM "SupportMessage" WHERE "userId" = $1 AND status = 'open'`, [newcomerId]);
+  const r = await action("/admin", admin, {}, new RegExp(`value="${ticket.id}"`));
+  assert.ok([303, 307].includes(r.status), `enrol press: ${r.status}`);
+  const [e] = await q(`SELECT status FROM "Enrollment" WHERE "userId" = $1 AND "courseId" = $2`, [newcomerId, courseId]);
+  assert.equal(e?.status, "active");
+  const desk = (await get("/dashboard", newcomerCookie)).text;
+  assert.match(desk, /On your desk/);
+  assert.match(desk, /Your arrival · 5 of 6/);
 });
 
 /* ---------- Student ---------- */

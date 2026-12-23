@@ -448,3 +448,23 @@ export async function saveAnwLesson(f: FormData) {
   await prisma.lesson.update({ where: { id }, data: { title: s(f, "title", 240) || lesson.title, content: JSON.stringify(next) } });
   done(`/admin/lessons/${id}`);
 }
+
+/* ---------- Enrolment requests (from a new student's arrival or a course page) ---------- */
+export async function enrolFromRequest(f: FormData) {
+  await admin();
+  const id = s(f, "id", 100);
+  const ticket = await prisma.supportMessage.findUnique({ where: { id } });
+  if (!ticket || !ticket.subject.startsWith("Enrolment request: ")) return bad("That request was not found.");
+  const courseId = ticket.message.match(/\(course ([0-9a-zA-Z-]{8,64})\)/)?.[1];
+  const [user, course] = await Promise.all([
+    ticket.userId ? prisma.user.findUnique({ where: { id: ticket.userId } }) : prisma.user.findUnique({ where: { email: ticket.email.toLowerCase() } }),
+    courseId ? prisma.course.findFirst({ where: { id: courseId, status: "published" } }) : null,
+  ]);
+  if (!user || user.role !== "STUDENT") return bad("No student account matches this request.");
+  if (!course) return bad("The requested course isn't published.");
+  await prisma.$transaction([
+    prisma.enrollment.upsert({ where: { userId_courseId: { userId: user.id, courseId: course.id } }, update: { status: "active" }, create: { userId: user.id, courseId: course.id } }),
+    prisma.supportMessage.update({ where: { id }, data: { status: "resolved", resolvedAt: new Date() } }),
+  ]);
+  done("/admin");
+}

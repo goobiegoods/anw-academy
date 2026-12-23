@@ -30,6 +30,15 @@ export default function DashboardLayout({ children, state }: { children: React.R
     return () => window.removeEventListener("keydown", onKey);
   }, [mobileOpen]);
 
+  /* Arrival is its own quiet room: no rail, no menu, just the next step. */
+  if (pathname.startsWith("/dashboard/welcome")) {
+    return (
+      <div data-dash="root" className="ds-root anw-night h-screen overflow-y-auto font-sans">
+        <main data-dash="main" className="min-h-full">{children}</main>
+      </div>
+    );
+  }
+
   return (
     <div data-dash="root" className="ds-root anw-night flex h-screen overflow-hidden font-sans print:block print:h-auto print:overflow-visible print:bg-white">
       {/* Mobile header */}

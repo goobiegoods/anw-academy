@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
+import EnrolmentRequests from "@/components/office/EnrolmentRequests";
 import {
   Users,
   BookOpen,
@@ -249,6 +250,8 @@ export default async function AdminOverviewPage() {
           )}
         </div>
       </div>
+
+      <EnrolmentRequests />
 
       {/* ── Signups this week banner ─────────────────────────────────────────── */}
       <div

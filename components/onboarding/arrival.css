@@ -1,0 +1,104 @@
+/* Arrival: a new student's first two minutes. Night sky, one card at a time.
+   Mobile first; every tap target is at least 48px. Uses ds.css tokens. */
+.arrival { position: relative; min-height: 100%; overflow-x: hidden; color: var(--on-night); padding-bottom: 72px; }
+.arrival-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    radial-gradient(1px 1px at 12% 18%, rgba(240,213,140,.7), transparent 60%),
+    radial-gradient(1px 1px at 78% 12%, rgba(240,213,140,.55), transparent 60%),
+    radial-gradient(1.5px 1.5px at 62% 34%, rgba(240,213,140,.45), transparent 60%),
+    radial-gradient(1px 1px at 30% 60%, rgba(240,213,140,.35), transparent 60%),
+    radial-gradient(1px 1px at 88% 70%, rgba(240,213,140,.4), transparent 60%),
+    radial-gradient(120% 70% at 50% 0%, #1a2b22 0%, var(--night) 62%); }
+.arrival > * { position: relative; z-index: 1; }
+
+.arrival-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px clamp(16px, 4vw, 40px); }
+.arrival-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--on-night) !important; text-decoration: none; font-size: 1.05rem; min-height: 48px; }
+.arrival-brand span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 52vw; }
+.arrival-skip { background: none; border: 0; color: var(--on-night-muted); font-family: var(--f-typed); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; min-height: 48px; padding: 0 6px; cursor: pointer; text-decoration: underline; text-underline-offset: 4px; }
+.arrival-skip:hover { color: var(--gold-light); }
+
+.arrival-rail { max-width: 760px; margin: 4px auto 0; padding: 0 clamp(16px, 4vw, 40px); }
+.arrival-rail ol { display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; gap: 4px; }
+.arrival-rail li { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; color: var(--on-night-faint); }
+.arrival-rail .dot { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font-family: var(--f-typed); font-size: 12px; border: 1px solid rgba(217,181,101,.35); }
+.arrival-rail li.done .dot { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.arrival-rail li.now .dot { border-color: var(--gold-light); color: var(--gold-light); box-shadow: 0 0 0 4px rgba(217,181,101,.14); }
+.arrival-rail li.now { color: var(--on-night); }
+.arrival-rail .lbl { font-family: var(--f-typed); font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; }
+.arrival-bar { height: 2px; background: rgba(217,181,101,.18); margin-top: 12px; }
+.arrival-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold-light)); transition: width var(--slow) var(--ease); }
+@media (max-width: 520px) { .arrival-rail .lbl { display: none; } .arrival-rail li.now .lbl { display: block; position: absolute; margin-top: 36px; } .arrival-rail li { position: relative; } }
+
+.arrival-main { max-width: 760px; margin: 28px auto 0; padding: 0 clamp(14px, 4vw, 40px); }
+.arrival-card { background: rgba(19,33,26,.82); border: var(--rule); padding: clamp(22px, 5vw, 48px); box-shadow: 0 30px 60px -30px rgba(0,0,0,.6); backdrop-filter: blur(2px); }
+.arrival-card .eyebrow { color: var(--gold); }
+.arrival-seal { display: flex; justify-content: center; margin-bottom: 18px; }
+.arrival-h { font-family: var(--f-print); font-weight: 400; font-size: clamp(2rem, 6vw, 3rem); line-height: 1.08; margin: 10px 0 12px; color: var(--on-night); }
+.arrival-lede { color: var(--on-night-muted); font-size: 1.12rem; margin: 0 0 18px; max-width: 36em; }
+.arrival-err { border: 1px solid var(--copper); background: rgba(168,88,46,.15); color: #f3c9ad; padding: 10px 14px; margin: 0 0 16px; font-size: 1rem; }
+
+.arrival-founder { margin: 18px 0 8px; padding: 0 0 0 18px; border-left: 2px solid rgba(217,181,101,.5); }
+.arrival-founder blockquote { margin: 0; }
+.arrival-founder p { margin: 0 0 10px; font-size: 1.1rem; color: var(--on-night); font-style: italic; }
+.arrival-founder p:last-child { font-style: normal; font-family: var(--f-typed); font-size: 12px; letter-spacing: .08em; color: var(--gold); }
+.arrival-video { width: 100%; aspect-ratio: 16 / 9; background: #000; margin: 0 0 14px; border: var(--rule); }
+
+.arrival-promises { list-style: none; padding: 0; margin: 18px 0 0; display: grid; gap: 10px; }
+.arrival-promises li { padding-left: 26px; position: relative; color: var(--on-night-muted); font-size: 1.05rem; }
+.arrival-promises li::before { content: "✦"; position: absolute; left: 0; color: var(--gold); font-size: .9rem; top: 3px; }
+.arrival-promises b { color: var(--on-night); font-weight: 500; }
+
+.arrival-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; margin-top: 26px; }
+.arrival-actions .btn { min-height: 50px; }
+@media (max-width: 520px) { .arrival-actions .btn { flex: 1 1 100%; justify-content: center; text-align: center; } }
+
+.arrival-schools { border: 0; padding: 0; margin: 0; display: grid; gap: 10px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .arrival-schools { grid-template-columns: 1fr 1fr; } }
+.arrival-school, .arrival-choice .opt { position: relative; display: block; cursor: pointer; }
+.arrival-school input, .arrival-choice .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.arrival-school .sch-in { display: flex; flex-direction: column; gap: 6px; min-height: 100%; padding: 16px 18px; border: 1px solid rgba(217,181,101,.22); background: rgba(11,21,16,.5); transition: border-color .3s var(--ease), background .3s var(--ease); }
+.arrival-school:hover .sch-in { border-color: rgba(217,181,101,.5); }
+.arrival-school input:checked + .sch-in { border-color: var(--gold); background: rgba(217,181,101,.1); box-shadow: inset 0 0 0 1px var(--gold); }
+.arrival-school input:focus-visible + .sch-in, .arrival-choice .opt input:focus-visible + span { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.sch-top { display: flex; align-items: center; gap: 10px; }
+.sch-heart { margin-left: auto; font-family: var(--f-typed); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); border: 1px solid rgba(217,181,101,.4); padding: 2px 6px; }
+.sch-name { font-size: 1.35rem; line-height: 1.15; color: var(--on-night); }
+.sch-line { color: var(--on-night-muted); font-size: 1rem; }
+
+.arrival-choice { border: 0; padding: 0; margin: 0 0 20px; }
+.arrival-choice legend { font-family: var(--f-typed); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin-bottom: 10px; padding: 0; }
+.arrival-choice .opts { display: grid; gap: 8px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .arrival-choice .opts { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+.arrival-choice .opt span { display: flex; flex-direction: column; gap: 4px; min-height: 52px; height: 100%; padding: 12px 14px; border: 1px solid rgba(217,181,101,.22); background: rgba(11,21,16,.5); }
+.arrival-choice .opt b { font-weight: 500; font-size: 1.08rem; color: var(--on-night); }
+.arrival-choice .opt small { font-size: .95rem; color: var(--on-night-muted); line-height: 1.35; }
+.arrival-choice .opt input:checked + span { border-color: var(--gold); background: rgba(217,181,101,.1); box-shadow: inset 0 0 0 1px var(--gold); }
+
+.arrival-plan { list-style: none; padding: 0; margin: 10px 0 14px; border-left: 1px solid rgba(217,181,101,.35); }
+.arrival-plan li { position: relative; display: grid; grid-template-columns: 1fr; gap: 2px; padding: 0 0 18px 22px; }
+.arrival-plan li::before { content: ""; position: absolute; left: -5px; top: 6px; width: 9px; height: 9px; border-radius: 50%; background: var(--night); border: 1px solid var(--gold); }
+.arrival-plan li:first-child::before { background: var(--gold); }
+.arrival-plan .when { font-family: var(--f-typed); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); }
+.arrival-plan .what { font-size: 1.1rem; color: var(--on-night-muted); }
+.arrival-plan .what b { color: var(--on-night); font-weight: 500; }
+@media (min-width: 640px) { .arrival-plan li { grid-template-columns: 170px 1fr; gap: 16px; } }
+
+.arrival-letter { max-width: 900px; margin: 0 auto; }
+.arrival-letter .eyebrow { color: var(--gold); margin-bottom: 14px; }
+.arrival-asked { margin-top: 22px; padding: 16px 18px; border: 1px solid var(--paper-rule); background: rgba(94,122,90,.12); color: var(--on-paper); }
+.arrival-asked p { margin: 0; }
+.arrival-open { margin-top: 22px; }
+.arrival-open p { margin: 0 0 6px; }
+
+/* The arrival checklist in the Study */
+.arrival-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 2px; }
+.arrival-list li { display: flex; align-items: center; gap: 12px; min-height: 44px; border-bottom: 1px solid rgba(217,181,101,.12); }
+.arrival-list li:last-child { border-bottom: 0; }
+.arrival-list .tick { width: 24px; height: 24px; flex: 0 0 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; border: 1px solid rgba(217,181,101,.4); color: var(--gold); font-family: var(--f-typed); }
+.arrival-list li.done .tick { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.arrival-list li.done .t { color: var(--on-night-faint); text-decoration: line-through; text-decoration-color: rgba(217,181,101,.4); }
+.arrival-list li.next .t { color: var(--on-night); }
+.arrival-list .t { flex: 1; font-size: 1.02rem; color: var(--on-night-muted); }
+.arrival-list a { font-family: var(--f-typed); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; white-space: nowrap; }
+.arrival-meter { height: 4px; background: rgba(217,181,101,.15); margin-top: 10px; }
+.arrival-meter i { display: block; height: 100%; background: var(--gold); }

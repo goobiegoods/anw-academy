@@ -11,17 +11,27 @@ import { CAMERAS, placeholderPresence, look } from "@/lib/world/scene";
 import SceneStage from "@/components/world/SceneStage";
 import HourLine from "@/components/site/HourLine";
 import { Paper, Plate, WaxSeal, ButtonLink, LinkArrow, Placeholderish } from "@/components/ds";
+import { getOnboarding, arrivalSteps, RHYTHMS } from "@/lib/onboarding";
 import "@/components/study/study.css";
+import "@/components/onboarding/arrival.css";
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
 const fmtTime = (d: Date) => d.toLocaleString("en-GB", { weekday: "long", hour: "numeric", minute: "2-digit" });
 
-export default async function StudyPage() {
+export default async function StudyPage({ searchParams }: { searchParams: Promise<{ arrived?: string }> }) {
   const user = await getCurrentUser();
   if (!user) redirect("/login");
-  const [c, flags, schools, pos, letter, mentor, shelf] = await Promise.all([
+  const [c, flags, schools, pos, letter, mentor, shelf, onboarding, lessonsDone, sp] = await Promise.all([
     getCopy(), flagsFor(user), getSchools(), studyPosition(user.id), latestReturnedLetter(user.id), mentorOf(user.id), shelfFor(user.id),
+    getOnboarding(user.id), prisma.lessonProgress.count({ where: { userId: user.id, completed: true } }), searchParams,
   ]);
+  /* A new student arrives through the welcome steps first (they can skip them). */
+  if (!pos && !onboarding.completedAt && user.role === "STUDENT") redirect("/dashboard/welcome");
+  const steps = arrivalSteps(onboarding, { enrolled: !!pos, firstLessonDone: lessonsDone > 0, firstLessonHref: pos?.next ? `/dashboard/courses/${pos.course.slug}/lessons/${pos.next.id}` : null });
+  const stepsDone = steps.filter((x) => x.done).length;
+  const nextStep = steps.find((x) => !x.done);
+  const arriving = lessonsDone === 0;
+  const chosenSchool = schools.find((s) => s.slug === onboarding.schoolSlug);
   const first = user.name.split(" ")[0];
   const [lecture, nextEvent, circle, accepted] = await Promise.all([
     pos?.next ? prisma.lecture.findFirst({ where: { lessonId: pos.next.id, published: true }, include: { progress: { where: { userId: user.id } } } }) : null,
@@ -47,11 +57,16 @@ export default async function StudyPage() {
         <div className="mullions" aria-hidden="true" />
         <div className="greet">
           <div className="typed eyebrow">Your Study{school ? ` · School ${school.numeral}, ${school.shortName}` : ""}</div>
-          <h1 style={{ marginTop: 12 }}>Welcome back, <em>{first}.</em></h1>
+          <h1 style={{ marginTop: 12 }}>{arriving ? "Welcome" : "Welcome back"}, <em>{first}.</em></h1>
           <HourLine lines={hours} />
         </div>
       </header>
 
+      {sp.arrived ? (
+        <div role="status" className="wrap" style={{ maxWidth: 1100, margin: "18px auto 0", padding: "12px 18px", border: "1px solid rgba(217,181,101,.4)", background: "rgba(217,181,101,.08)" }}>
+          <strong style={{ fontWeight: 500 }}>You&apos;ve arrived, {first}.</strong> Your first course is requested and your plan is saved. {c("welcome.registrarLine")}
+        </div>
+      ) : null}
       <main className="desk" id="desk">
         <div className="col">
           {pos?.next ? (
@@ -80,10 +95,17 @@ export default async function StudyPage() {
             <section className="card"><div className="typed eyebrow">Your courses</div><h3>Every letter in your courses is finished.</h3><p>Choose your next course, or sit the examination.</p><LinkArrow href="/dashboard/courses">Lesson letters</LinkArrow></section>
           ) : (
             <Paper className="paper-pad">
-              <div className="typed" style={{ color: "var(--copper-deep)" }}>{accepted ? "Your place is confirmed" : "Welcome to the Academy"}</div>
-              <h2 className="h3" style={{ margin: "10px 0" }}>{accepted ? `We're glad you're here, ${first}.` : "Choose your first course"}</h2>
-              <p className="muted">{accepted ? `Your application to ${accepted.schoolInterest} was accepted. Choose your first course and your first lesson letter will be waiting on this desk.` : "When you're enrolled in a course, your lesson letter will be waiting here."}</p>
-              <ButtonLink href="/dashboard/courses" variant="ink">Choose a course</ButtonLink>
+              <div className="typed" style={{ color: "var(--copper-deep)" }}>{onboarding.enrolRequestedAt ? "Your first course is on its way" : accepted ? "Your place is confirmed" : "Welcome to the Academy"}</div>
+              <h2 className="h3" style={{ margin: "10px 0" }}>{onboarding.enrolRequestedAt ? `The Registrar has your request, ${first}.` : accepted ? `We're glad you're here, ${first}.` : "Choose your first course"}</h2>
+              <p className="muted">{onboarding.enrolRequestedAt ? c("welcome.registrarLine") : accepted ? `Your application to ${accepted.schoolInterest} was accepted. Choose your first course and your first lesson letter will be waiting on this desk.` : "When you're enrolled in a course, your lesson letter will be waiting here."}</p>
+              {onboarding.enrolRequestedAt ? (
+                <div className="row" style={{ gap: 12, flexWrap: "wrap" }}>
+                  <ButtonLink href="/dashboard/welcome?step=letter" variant="ink">Read the opening again</ButtonLink>
+                  <ButtonLink href="/dashboard/reading-room" variant="ghost" style={{ color: "var(--copper-deep)" }}>Visit the Reading Room</ButtonLink>
+                </div>
+              ) : (
+                <ButtonLink href={onboarding.schoolSlug ? "/dashboard/welcome?step=letter" : "/dashboard/welcome?step=school"} variant="ink">{onboarding.schoolSlug ? "Open my first course" : "Choose my school"}</ButtonLink>
+              )}
             </Paper>
           )}
 
@@ -117,6 +139,25 @@ export default async function StudyPage() {
         </div>
 
         <div className="col">
+          {arriving ? (
+            <section className="card" aria-labelledby="arr-h">
+              <div className="typed eyebrow">Your arrival · {stepsDone} of {steps.length}</div>
+              <h3 id="arr-h">{nextStep ? `Next: ${nextStep.label.toLowerCase()}` : "You've arrived"}</h3>
+              <div className="arrival-meter" role="progressbar" aria-valuemin={0} aria-valuemax={steps.length} aria-valuenow={stepsDone} aria-label="Arrival progress"><i style={{ width: `${(stepsDone / steps.length) * 100}%` }} /></div>
+              <ol className="arrival-list">
+                {steps.map((x) => (
+                  <li key={x.key} className={x.done ? "done" : x === nextStep ? "next" : ""}>
+                    <span className="tick" aria-hidden="true">{x.done ? "✓" : ""}</span>
+                    <span className="t">{x.label}{x.done ? <span className="sr"> (done)</span> : null}</span>
+                    {!x.done && x === nextStep && !(x.key === "enrol" && onboarding.enrolRequestedAt) ? <Link href={x.href}>{x.cta}</Link> : null}
+                    {!x.done && x.key === "enrol" && onboarding.enrolRequestedAt ? <span className="typed faint" style={{ fontSize: 11 }}>Requested</span> : null}
+                  </li>
+                ))}
+              </ol>
+              {chosenSchool && onboarding.rhythm ? <p className="faint" style={{ fontSize: ".95rem", margin: "12px 0 0" }}>{chosenSchool.shortName} · {RHYTHMS[onboarding.rhythm].label.toLowerCase()}. <Link href="/dashboard/welcome?step=plan">Your plan</Link></p> : null}
+            </section>
+          ) : null}
+
           <section className="card" aria-labelledby="rr-h">
             <div className="typed eyebrow">In the Reading Room</div>
             <h3 id="rr-h">There&apos;s a seat by the window</h3>

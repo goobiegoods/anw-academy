@@ -30,6 +30,8 @@ type CourseContentProps = {
     exams: { id: string; title: string; type: string; wuValue: number }[];
   };
   completedLessonIds: string[];
+  /** Not enrolled: show the course of study, but no lesson links (they would only bounce back). */
+  enrolled?: boolean;
   taughtBy?: {
     name: string;
     title: string;
@@ -38,7 +40,7 @@ type CourseContentProps = {
   } | null;
 };
 
-export default function CourseContent({ course, completedLessonIds, taughtBy }: CourseContentProps) {
+export default function CourseContent({ course, completedLessonIds, taughtBy, enrolled = true }: CourseContentProps) {
   const [completed] = useState(new Set(completedLessonIds));
 
   const orderedLessons = useMemo(
@@ -47,6 +49,7 @@ export default function CourseContent({ course, completedLessonIds, taughtBy }: 
   );
 
   const isUnlocked = (lessonId: string) => {
+    if (!enrolled) return false;
     const idx = orderedLessons.findIndex((l) => l.id === lessonId);
     return orderedLessons.slice(0, idx).every((l) => completed.has(l.id));
   };
@@ -184,10 +187,12 @@ export default function CourseContent({ course, completedLessonIds, taughtBy }: 
                           ? "Completed — review anytime"
                           : unlocked
                           ? `10 cards · ${lesson.wuValue} WU on completion`
+                          : !enrolled
+                          ? li === 0 && mi === 0 ? "Opens the moment you're enrolled" : "Opens in order, one letter at a time"
                           : "Prerequisite Required — complete the previous lesson"}
                       </span>
                     </span>
-                    {!unlocked && <span className="font-mono text-[10px] tracking-[0.14em] text-parchment/50">SEALED</span>}
+                    {!unlocked && <span className="font-mono text-[10px] tracking-[0.14em] text-parchment/50">{enrolled ? "SEALED" : "ON ENROLMENT"}</span>}
                     {unlocked && !done && (
                       <span
                         className="text-[11px] font-bold uppercase tracking-[0.1em] whitespace-nowrap"
