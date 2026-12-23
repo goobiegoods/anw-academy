@@ -69,3 +69,6 @@ main > section:first-child .wrap > *:nth-child(4) { animation-delay: .18s; }
 
 /* Garden and campus page headings line up with the site header */
 .c-head { padding-inline: max(24px, calc((100% - 1240px) / 2)); }
+
+/* The development-preview notice floats as a small pill, so it never covers the header */
+.preview-notice { position: fixed; left: 16px; bottom: 16px; z-index: 60; max-width: min(560px, calc(100% - 32px)); border: 1px solid rgba(212, 169, 74, .45) !important; border-radius: 999px; padding: 8px 16px !important; box-shadow: 0 12px 30px -14px rgba(0, 0, 0, .6); opacity: .92; }
