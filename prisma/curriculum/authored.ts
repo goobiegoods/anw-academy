@@ -7,9 +7,9 @@
 import * as fs from "fs";
 import * as path from "path";
 
-// Show each lesson's verification note (sources and [F] faculty checks) as an
-// extra card. Keep false for students; set true for faculty review.
-export const SHOW_FACULTY_NOTES = false;
+import type { AuthoredLesson } from "../../lib/authored-cards";
+export { applyAuthoredLesson } from "../../lib/authored-cards";
+export type { AuthoredLesson };
 
 const SCHOOL_KEYS: Record<string, string> = {
   "herbal-medicine": "herbal",
@@ -23,13 +23,6 @@ const SCHOOL_KEYS: Record<string, string> = {
 // Herbal 101 is the approved pilot, written without module headings.
 const DEFAULT_MODULE_TITLES: Record<string, string[]> = {
   "herbal-101": ["Foundations of Plant Medicine", "First Preparations"],
-};
-
-export type AuthoredLesson = {
-  title: string;
-  paragraphs: string[];
-  verification: string;
-  reflection: string;
 };
 
 export type AuthoredCourse = {
@@ -129,42 +122,4 @@ export function loadAuthoredCourse(
     course.moduleTitles = DEFAULT_MODULE_TITLES[`${key}-${num}`] ?? course.moduleTitles;
   }
   return course;
-}
-
-type Card = { type: string; [k: string]: unknown };
-
-/**
- * Replace the composer's generated prose with the authored lesson.
- * Keeps the composer's objectives, inline quiz, vocabulary and final-quiz pool;
- * drops its generated quote, "deeper" and clinical cards.
- */
-export function applyAuthoredLesson(composedJson: string, lesson: AuthoredLesson): string {
-  const composed = JSON.parse(composedJson) as { cards: Card[] };
-  const byType = (t: string) => composed.cards.find((c) => c.type === t);
-  const paras = lesson.paragraphs;
-  const n = paras.length;
-  const a = Math.max(1, Math.round(n * 0.25));
-  const b = Math.max(a + 1, Math.round(n * 0.62));
-  const firstSentence = (paras[0].match(/^.*?[.!?](\s|$)/)?.[0] ?? paras[0]).trim();
-
-  const cards: Card[] = [];
-  const objectives = byType("objectives");
-  if (objectives) cards.push(objectives);
-  cards.push({ type: "hook", title: lesson.title, subtitle: firstSentence, body: paras.slice(0, a).join("\n\n") });
-  cards.push({ type: "teaching", title: lesson.title, part: 1, body: paras.slice(a, b).join("\n\n") });
-  const quiz = byType("quiz");
-  if (quiz) cards.push(quiz);
-  if (b < n) cards.push({ type: "teaching", title: `${lesson.title}, continued`, part: 2, body: paras.slice(b).join("\n\n") });
-  const vocab = byType("vocabulary");
-  if (vocab) cards.push(vocab);
-  if (SHOW_FACULTY_NOTES && lesson.verification) {
-    cards.push({ type: "deeper", title: "Sources and faculty checks (draft)", body: lesson.verification });
-  }
-  const reflection = byType("reflection");
-  cards.push({
-    type: "reflection",
-    prompt: lesson.reflection || (reflection?.prompt as string) || "",
-    quizQuestions: (reflection?.quizQuestions as unknown[]) ?? [],
-  });
-  return JSON.stringify({ cards });
 }

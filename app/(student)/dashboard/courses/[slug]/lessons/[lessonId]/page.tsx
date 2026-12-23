@@ -3,6 +3,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser } from "@/lib/auth";
 import { parseLessonContent } from "@/lib/lesson-types";
 import LessonPageLayout from "@/components/lesson/LessonPageLayout";
+import { authoredLessonContent, authoredLessonTitle, authoredModuleTitle } from "@/lib/authored-overlay";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +34,8 @@ export default async function LessonDetailPage({
   const rawLesson = orderedLessons.find((l) => l.id === lessonId);
   if (!rawLesson) notFound();
 
-  const parsedContent = parseLessonContent(rawLesson.content);
+  const rawIdx = orderedLessons.findIndex((l) => l.id === lessonId);
+  const parsedContent = parseLessonContent(authoredLessonContent(course.slug, rawIdx, rawLesson.content));
   if (!parsedContent) notFound();
 
   const completedIds = user
@@ -73,15 +75,15 @@ export default async function LessonDetailPage({
           color: course.school.color,
           icon: course.school.icon,
         },
-        modules: course.modules.map((m) => ({
+        modules: course.modules.map((m, mi) => ({
           id: m.id,
-          title: m.title,
+          title: authoredModuleTitle(course.slug, mi, m.title),
           order: m.order,
           lessons: m.lessons.map((l, _) => {
             const idx = orderedLessons.findIndex((ol) => ol.id === l.id);
             return {
               id: l.id,
-              title: l.title,
+              title: authoredLessonTitle(course.slug, idx, l.title),
               order: l.order,
               isCompleted: completedIds.has(l.id),
               isCurrent: l.id === lessonId,
@@ -92,7 +94,7 @@ export default async function LessonDetailPage({
       }}
       lesson={{
         id: rawLesson.id,
-        title: rawLesson.title,
+        title: authoredLessonTitle(course.slug, rawIdx, rawLesson.title),
         wuValue: rawLesson.wuValue,
         heroImageUrl: rawLesson.heroImageUrl ?? null,
         content: parsedContent,
