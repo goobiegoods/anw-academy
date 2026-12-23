@@ -170,7 +170,7 @@ export default async function HomePage() {
             <ButtonLink href="/admissions">Apply for admission</ButtonLink>
             <ButtonLink href="/first-letter" variant="ghost">{c("home.cta.primary")}</ButtonLink>
           </div>
-          <p className="faint" style={{ fontSize: "1rem" }}>Tuition: <Placeholderish text={c("tuition.summary")} /></p>
+          <p className="faint" style={{ fontSize: "1rem" }}>Tuition: <Placeholderish text={c("tuition.summary")} /> {c("tuition.refunds")}</p>
         </div>
       </section>
     </>

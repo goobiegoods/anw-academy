@@ -48,6 +48,7 @@ export const COPY = {
 
   /* ---------- Admissions & tuition ---------- */
   "tuition.summary": { group: "Admissions & tuition", label: "Tuition, as shown on the homepage and admissions", kind: "placeholder", default: "[PLACEHOLDER: price] per course, paid when you enrol. To pay in parts, write to the Registrar." },
+  "tuition.refunds": { group: "Admissions & tuition", label: "Refunds, shown after the tuition line", kind: "text", default: "Refund requests are reviewed by the Academy one at a time; refunds are not usually given." },
   "tuition.notOpen": { group: "Admissions & tuition", label: "When online payment isn't switched on", kind: "text", default: "Online payment for this course isn't open yet. Write to the Registrar and we will enrol you by hand." },
   "admissions.intro": { group: "Admissions & tuition", label: "Admissions introduction", kind: "text", default: "Tell us who you are and why you've come. A person reads every application and writes back, usually within [PLACEHOLDER: days] days." },
   "admissions.thanks": { group: "Admissions & tuition", label: "After someone applies", kind: "text", default: "Thank you. Your application has arrived and a person will read it. We'll write to you at the address you gave." },

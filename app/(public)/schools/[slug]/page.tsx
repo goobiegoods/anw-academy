@@ -78,7 +78,7 @@ export default async function SchoolDetailPage({ params }: { params: Promise<{ s
                   </div>
                 ))}
               </div>
-              <p className="faint" style={{ margin: "18px 0 0", fontSize: ".98rem" }}>Tuition: <Placeholderish text={co.tuitionLabel || c("tuition.summary")} /></p>
+              <p className="faint" style={{ margin: "18px 0 0", fontSize: ".98rem" }}>Tuition: <Placeholderish text={co.tuitionLabel || c("tuition.summary")} /> {c("tuition.refunds")}</p>
             </Paper>
           ))}
           <div className="row"><LinkArrow href="/schools">All schools</LinkArrow><LinkArrow href="/garden">See it in the garden</LinkArrow><Link href="/admissions" className="link-arrow">Apply</Link></div>

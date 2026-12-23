@@ -48,7 +48,7 @@ export default async function AdmissionsPage({
           <div className="mx-auto mb-10 max-w-3xl text-center">
             <Eyebrow tone="copper">Form A-1</Eyebrow>
             <p className="m-0 mt-3 font-display text-[20px] italic text-sepia-deep">
-              Tuition: <Placeholderish text={c("tuition.summary")} />
+              Tuition: <Placeholderish text={c("tuition.summary")} /> {c("tuition.refunds")}
             </p>
           </div>
           <AdmissionsForm initialSchool={initialSchool} schools={names} thanks={c("admissions.thanks")} />
