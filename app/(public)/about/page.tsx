@@ -10,7 +10,7 @@ const LINKS = [
   {
     href: "/about/founder",
     title: "Welcome from the Founder",
-    body: "A letter from Orel Fitch on why the Academy exists and where it is going.",
+    body: "A letter from Orel Aaron Fitch on why the Academy exists and where it is going.",
   },
   {
     href: "/about/philosophy",

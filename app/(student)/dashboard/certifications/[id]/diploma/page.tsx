@@ -119,7 +119,7 @@ export default async function DiplomaPage({
 
               <div className="relative mt-7 flex w-full flex-wrap items-end justify-between gap-6">
                 <div className="flex-[1_1_160px] text-center">
-                  <p className="m-0 font-script text-[30px] leading-none text-ink">Orel Fitch</p>
+                  <p className="m-0 font-script text-[30px] leading-none text-ink">Orel Aaron Fitch</p>
                   <p className="m-0 mt-1.5 border-t border-ink pt-1.5 font-mono text-[10.5px] tracking-[0.16em] text-ink">
                     FOUNDER &amp; ACADEMIC DIRECTOR
                   </p>

@@ -62,7 +62,7 @@ async function main() {
     school.courses.forEach((course, ci) => {
       const courseId = randomUUID();
       const slug = slugify(course.title);
-      courseRows.push({ id: courseId, schoolId, departmentId: deptIds[course.department] ?? deptIds[0], title: course.title, slug, description: course.description, level: course.level, estimatedHours: course.estimatedHours, wuValue: course.wuValue, status: "published", order: ci + 1, tuitionLabel: "[PLACEHOLDER: tuition]" });
+      courseRows.push({ id: courseId, schoolId, departmentId: deptIds[course.department] ?? deptIds[0], title: course.title, slug, description: course.description, level: course.level, estimatedHours: course.estimatedHours, wuValue: course.wuValue, status: "published", order: ci + 1, tuitionLabel: null });
       const c = { id: courseId, slug, schoolSlug: school.slug, title: course.title, modules: [] as any[] };
       course.modules.forEach((mod, mi) => {
         const moduleId = randomUUID();
