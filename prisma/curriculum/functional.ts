@@ -562,7 +562,7 @@ export const FUNCTIONAL: SchoolSpec = {
         { name: "Adrenal function", definition: "The adrenal glands' role in the stress response and cortisol production — often mislabeled in popular 'adrenal fatigue' claims." },
       ],
       scenarios: [
-        "A client self-diagnoses 'adrenal fatigue' from a website, wants a supplement protocol, and has not seen a doctor — while describing symptoms that genuinely warrant medical evaluation.",
+        "A client self-diagnoses 'adrenal fatigue' from a website, wants a supplement protocol, and has not seen a medical provider — while describing symptoms that genuinely warrant medical evaluation.",
         "A perimenopausal client is overwhelmed by conflicting hormone advice online and wants to know what lifestyle foundations are actually within reach and evidence-based.",
         "A client with fatigue, weight change, and cold intolerance asks you to 'fix her thyroid naturally.' Recognizing this as a referral, while supporting foundations, is the lesson.",
       ],
@@ -728,7 +728,7 @@ export const FUNCTIONAL: SchoolSpec = {
       scenarios: [
         "A client arrives with a binder of lab panels from three providers, forty supplements, and the question 'what should I add?' Nothing has been simplified, sequenced, or measured.",
         "Three months into supporting a client's fatigue, progress has stalled; your notes reveal you changed five things at once and never set a baseline.",
-        "A long-term client reports new symptoms clearly outside your scope but, trusting you over her doctor, asks you to 'handle it functionally.' The whole school's ethics converge here.",
+        "A long-term client reports new symptoms clearly outside your scope but, trusting you over her medical provider, asks you to 'handle it functionally.' The whole school's ethics converge here.",
       ],
       modules: [
         {

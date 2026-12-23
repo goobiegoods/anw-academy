@@ -18,6 +18,7 @@ import "@/components/letters/letter.css";
 import { parseAnwLesson } from "@/lib/anw-lesson/server";
 import { anwLessonContext } from "@/lib/anw-lesson/context";
 import AnwLessonWorkspace from "@/components/anw-lesson/Workspace";
+import { authoredLessonContent, authoredLessonTitle, authoredModuleTitle } from "@/lib/authored-overlay";
 
 export default async function LessonLetterPage({ params }: { params: Promise<{ slug: string; lessonId: string }> }) {
   const { slug, lessonId } = await params;
@@ -51,7 +52,8 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
     return <AnwLessonWorkspace ctx={ctx} />;
   }
 
-  const content = lesson ? parseLessonContent(lesson.content) : null;
+  /* Authored course prose (prisma/curriculum/authored) replaces generated cards. */
+  const content = lesson ? parseLessonContent(authoredLessonContent(slug, idx, lesson.content)) : null;
   if (!lesson || !content) notFound();
   const mod = course.modules.find((m) => m.id === lesson.moduleId)!;
   const modIdx = course.modules.indexOf(mod);
@@ -72,8 +74,10 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
   const done = doneIds.has(lessonId);
   const next = ordered[idx + 1];
   const nextHref = next ? `/dashboard/courses/${slug}/lessons/${next.id}` : null;
-  const titleMain = lesson.title.split(" — ")[0];
-  const titleSub = lesson.title.includes(" — ") ? lesson.title.split(" — ")[1] : `Module ${["I", "II", "III", "IV", "V", "VI"][modIdx] ?? modIdx + 1}, ${mod.title}`;
+  const lessonTitle = authoredLessonTitle(slug, idx, lesson.title);
+  const moduleTitle = authoredModuleTitle(slug, modIdx, mod.title);
+  const titleMain = lessonTitle.split(" — ")[0];
+  const titleSub = lessonTitle.includes(" — ") ? lessonTitle.split(" — ")[1] : `Module ${["I", "II", "III", "IV", "V", "VI"][modIdx] ?? modIdx + 1}, ${moduleTitle}`;
   const src = lectureSource(lecture, lesson.videoUrl);
   const firstName = user.name.split(" ")[0];
 
@@ -96,9 +100,9 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
               return (
                 <li key={l.id}>
                   {sealed ? (
-                    <span className="sealed" style={{ display: "grid", gridTemplateColumns: "30px 1fr", gap: 8, padding: "10px 12px", minHeight: 44, background: "#2a3a30", color: "var(--on-night-muted)", fontSize: "1rem", lineHeight: 1.2 }}><span className="no">{String(i + 1).padStart(2, "0")}</span><span>{l.title.split(" — ")[0]}<span className="st">SEALED</span></span></span>
+                    <span className="sealed" style={{ display: "grid", gridTemplateColumns: "30px 1fr", gap: 8, padding: "10px 12px", minHeight: 44, background: "#2a3a30", color: "var(--on-night-muted)", fontSize: "1rem", lineHeight: 1.2 }}><span className="no">{String(i + 1).padStart(2, "0")}</span><span>{authoredLessonTitle(slug, i, l.title).split(" — ")[0]}<span className="st">SEALED</span></span></span>
                   ) : (
-                    <Link href={`/dashboard/courses/${slug}/lessons/${l.id}`} aria-current={l.id === lessonId ? "page" : undefined}><span className="no">{String(i + 1).padStart(2, "0")}</span><span>{l.title.split(" — ")[0]}<span className="st">{state}</span></span></Link>
+                    <Link href={`/dashboard/courses/${slug}/lessons/${l.id}`} aria-current={l.id === lessonId ? "page" : undefined}><span className="no">{String(i + 1).padStart(2, "0")}</span><span>{authoredLessonTitle(slug, i, l.title).split(" — ")[0]}<span className="st">{state}</span></span></Link>
                   )}
                 </li>
               );
@@ -109,7 +113,7 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
 
         <main id="letter">
           <Paper as="article" className="letter" aria-labelledby="lt">
-            <div className="lhead"><span>LESSON LETTER No. {String(idx + 1).padStart(2, "0")}</span><span>COURSE {school?.catalogueNo}.{course.order} · MODULE {["I", "II", "III", "IV", "V", "VI"][modIdx]}, {mod.title.toUpperCase()}</span></div>
+            <div className="lhead"><span>LESSON LETTER No. {String(idx + 1).padStart(2, "0")}</span><span>COURSE {school?.catalogueNo}.{course.order} · MODULE {["I", "II", "III", "IV", "V", "VI"][modIdx]}, {moduleTitle.toUpperCase()}</span></div>
             <div className="double-rule" style={{ marginTop: 14 }} />
             <h1 id="lt">{titleMain}</h1>
             <p className="sub">{titleSub}</p>

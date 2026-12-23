@@ -14,7 +14,7 @@ export const HERBAL: SchoolSpec = {
   voice: {
     lineage: [
       "Herbal medicine is the longest continuously running experiment in human history. The Ebers Papyrus recorded plant remedies in Egypt thirty-five centuries ago; Dioscorides catalogued six hundred plants for the Roman world; Hildegard of Bingen wrote her Physica in a Rhineland convent; Nicholas Culpeper translated the physicians' Latin so that ordinary Londoners could treat themselves; and Maude Grieve gathered the whole inheritance into A Modern Herbal in 1931. None of these people knew each other, and all of them were describing the same plants doing the same things. When a remedy survives that many independent witnesses, the survival itself is evidence worth taking seriously.",
-      "Every culture that has ever lived among plants developed an herbal tradition, and the convergences between them are striking. Chinese physicians, Ayurvedic vaidyas, Greek doctors, and the village herbwives of Europe all classified plants by heating and cooling, drying and moistening — without ever comparing notes. They all found the mints to settle digestion, the bitter roots to wake the liver, the mucilaginous leaves to soothe what is raw. The vocabulary differs; the observations rhyme. Modern herbalism is the heir of all of these lineages at once, which is both its richness and its responsibility.",
+      "Every culture that has ever lived among plants developed an herbal tradition, and the convergences between them are striking. Chinese physicians, Ayurvedic vaidyas, Greek healers, and the village herbwives of Europe all classified plants by heating and cooling, drying and moistening — without ever comparing notes. They all found the mints to settle digestion, the bitter roots to wake the liver, the mucilaginous leaves to soothe what is raw. The vocabulary differs; the observations rhyme. Modern herbalism is the heir of all of these lineages at once, which is both its richness and its responsibility.",
       "It is worth remembering that until roughly a century ago, herbal medicine simply was medicine. The Eclectic physicians of nineteenth-century America ran medical schools, hospitals, and journals built on botanical therapeutics; the United States Pharmacopoeia of 1900 was full of tinctures and fluid extracts. The split between 'conventional' and 'herbal' is historically recent, and a serious student should hold it lightly. The plants did not change in 1910. What changed was economics, regulation, and fashion — forces worth understanding, but not forces that decide what helps a human body.",
       "The herbalists we cite in this school — Culpeper, Grieve, Gladstar, Weed, Wood, Hoffmann, Bergner — are not interchangeable authorities. They disagree with each other, sometimes sharply, about energetics, dosing, and philosophy. We quote them anyway, and we quote their disagreements, because a tradition that pretends to unanimity is selling something. Your job as a student is not to pick a guru. It is to triangulate: where independent, experienced observers agree, trust accumulates; where they diverge, curiosity should sharpen.",
     ],
@@ -164,7 +164,7 @@ export const HERBAL: SchoolSpec = {
       ],
       scenarios: [
         "A friend who knows you are studying herbalism asks you to 'recommend something natural' for her constant stress. She is taking a prescription antidepressant and drinks five coffees a day. She expects a quick answer.",
-        "At a family gathering, an uncle declares that herbal medicine is 'placebo for hippies,' pointing out that his doctor told him St. John's Wort is dangerous with his heart medication. The room looks at you.",
+        "At a family gathering, an uncle declares that herbal medicine is 'placebo for hippies,' pointing out that his medical provider told him St. John's Wort is dangerous with his heart medication. The room looks at you.",
         "A neighbor brings you a bag of dried herbs she bought online — unlabeled, strong-smelling, sold as a 'detox blend' — and asks whether she should drink it daily. She is six weeks pregnant and mentions this casually.",
       ],
       modules: [
@@ -245,8 +245,8 @@ export const HERBAL: SchoolSpec = {
         { name: "Galenical preparation", definition: "A traditional whole-plant preparation — tea, tincture, syrup — named for Galen, as distinct from isolated or standardized pharmaceutical forms." },
       ],
       scenarios: [
-        "A client mentions, in passing, that she takes warfarin — and that she has started drinking strong ginger and turmeric tea twice daily 'for inflammation' on a friend's advice. She sees no connection worth mentioning to her doctor.",
-        "A man in his fifties asks for an herbal answer to his fatigue. As he talks, he mentions he has been losing weight without trying and waking at night soaked in sweat for a month. He is hoping to avoid doctors entirely.",
+        "A client mentions, in passing, that she takes warfarin — and that she has started drinking strong ginger and turmeric tea twice daily 'for inflammation' on a friend's advice. She sees no connection worth mentioning to her medical provider.",
+        "A man in his fifties asks for an herbal answer to his fatigue. As he talks, he mentions he has been losing weight without trying and waking at night soaked in sweat for a month. He is hoping to avoid medical appointments entirely.",
         "A mother asks you for the right dose of an adult sleep formula to give her four-year-old, reasoning that 'half should be safe.' The formula contains valerian, hops, and California poppy.",
       ],
       modules: [
@@ -291,7 +291,7 @@ export const HERBAL: SchoolSpec = {
             {
               title: "When to Refer — The Most Important Skill",
               focus:
-                "The most valuable sentence in a wellness practice is 'that needs a doctor, and here is why': recognizing red-flag symptoms and referring warmly, promptly, and without defensiveness protects clients, protects practitioners, and is the clearest mark of professional maturity.",
+                "The most valuable sentence in a wellness practice is 'that needs a medical provider, and here is why': recognizing red-flag symptoms and referring warmly, promptly, and without defensiveness protects clients, protects practitioners, and is the clearest mark of professional maturity.",
               figures: ["David Hoffmann", "Rosemary Gladstar"],
             },
           ],
@@ -329,7 +329,7 @@ export const HERBAL: SchoolSpec = {
       scenarios: [
         "A client with sluggish digestion, bloating after meals, and low appetite asks whether she should buy the expensive enzyme supplements she saw advertised, or whether 'one of those herbal bitters' might be relevant.",
         "A gardener shows you a tray of seedlings — yarrow, calendula, peppermint — and asks which to plant for a first home medicine garden, and what she would actually do with each at harvest.",
-        "A runner asks about ginger for his pre-race nausea but mentions he bruises easily and takes daily fish oil plus aspirin his doctor recommended.",
+        "A runner asks about ginger for his pre-race nausea but mentions he bruises easily and takes daily fish oil plus aspirin his medical provider recommended.",
       ],
       modules: [
         {
@@ -739,7 +739,7 @@ export const HERBAL: SchoolSpec = {
       scenarios: [
         "Your new client brings a shopping bag of seventeen supplements, four practitioners' worth of conflicting advice, and the question 'what should I add?' Nothing has been reviewed together, ever.",
         "Three follow-ups into a digestive case, progress has stalled. The client is pleasant, vague about whether she takes the formula, and keen for 'something stronger.' Your notes show you never established a baseline measure.",
-        "A long-term client you have supported for a year mentions new symptoms that are clearly outside your scope. She trusts you more than her doctor and asks you to 'handle it herbally' instead.",
+        "A long-term client you have supported for a year mentions new symptoms that are clearly outside your scope. She trusts you more than her medical provider and asks you to 'handle it herbally' instead.",
       ],
       modules: [
         {

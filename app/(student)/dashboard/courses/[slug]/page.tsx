@@ -5,6 +5,7 @@ import CourseContent from "@/components/lesson/CourseContent";
 import EnrolPanel from "@/components/dashboard/EnrolPanel";
 import { checkoutReady, priceFor } from "@/lib/billing";
 import { getCopy } from "@/lib/copy";
+import { authoredLessonTitle, authoredModuleTitle } from "@/lib/authored-overlay";
 
 
 export default async function CourseDetailPage({
@@ -77,13 +78,17 @@ export default async function CourseDetailPage({
           color: course.school.color,
           slug: course.school.slug,
         },
-        modules: course.modules.map((m) => ({
+        modules: course.modules.map((m, mi) => ({
           id: m.id,
-          title: m.title,
+          title: authoredModuleTitle(course.slug, mi, m.title),
           order: m.order,
-          lessons: m.lessons.map((l) => ({
+          lessons: m.lessons.map((l, li) => ({
             id: l.id,
-            title: l.title,
+            title: authoredLessonTitle(
+              course.slug,
+              course.modules.slice(0, mi).reduce((sum, prev) => sum + prev.lessons.length, 0) + li,
+              l.title
+            ),
             order: l.order,
             wuValue: l.wuValue,
           })),
