@@ -141,3 +141,6 @@ ol.catalogue > li > a::before { background: radial-gradient(260px circle at var(
     @keyframes anw-reveal { from { opacity: 0; transform: translateY(28px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
   }
 }
+
+/* Jump links land below the pinned header */
+.ds-root [id] { scroll-margin-top: 96px; }
