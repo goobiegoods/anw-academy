@@ -7,7 +7,7 @@ import TrustMarks from "@/components/site/TrustMarks";
 
 const STEPS = [
   { title: "You write to us", body: "A short application: who you are, what you have studied, and the school that calls to you." },
-  { title: "A person reads it", body: "Every application is read personally by our admissions team. Expect a reply within five business days." },
+  { title: "A person reads it", body: "Every application is read by a person at the Academy, who writes back to you." },
   { title: "Your first lesson arrives", body: "Once you are admitted, your first lesson letter and lecture are waiting in your study." },
 ];
 

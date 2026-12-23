@@ -2,6 +2,7 @@ import Link from "next/link";
 import { getCopy, paragraphs } from "@/lib/copy";
 import { publishedStandards, parseMemberships, parseStudentWords } from "@/lib/standing";
 import TrustMarks from "@/components/site/TrustMarks";
+import { checkoutReady } from "@/lib/billing";
 import { Eyebrow, GoldTitle, Paper, LetterHead, Seal, ButtonLink, LinkArrow, Placeholderish } from "@/components/ds";
 import "./standing.css";
 
@@ -22,6 +23,7 @@ export default async function StandingPage() {
   const memberships = parseMemberships(c("standing.memberships"));
   const words = parseStudentWords(c("standing.reviews"));
   const road = c("standing.road").trim();
+  const online = checkoutReady();
 
   return (
     <div className="standing">
@@ -160,7 +162,9 @@ export default async function StandingPage() {
           <Eyebrow>Tuition</Eyebrow>
           <h2 id="pay-h" className="h2" style={{ margin: "16px 0 18px" }}>Paying, <em>plainly.</em></h2>
           <p className="lede">Tuition is <Placeholderish text={c("tuition.summary")} /></p>
-          <p>When you pay online, you pay on Stripe&apos;s own checkout page. Your card number goes to Stripe, not to the Academy, and we never see or store it.</p>
+          {online
+            ? <p>When you pay online, you pay on Stripe&apos;s own checkout page. Your card number goes to Stripe, not to the Academy, and we never see or store it.</p>
+            : <p>Online payment isn&apos;t open yet. For now, the Registrar enrols each student by hand.</p>}
           <p className="muted">{c("tuition.refunds")}</p>
         </div>
       </section>

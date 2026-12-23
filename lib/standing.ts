@@ -11,6 +11,7 @@
 import { prisma } from "@/lib/prisma";
 import { catalogSchools } from "@/lib/catalog";
 import { lines } from "@/lib/copy";
+import { checkoutReady } from "@/lib/billing";
 
 export type MarkGlyph = "ledger" | "qr" | "letter" | "syllabus" | "book" | "scales" | "quill" | "lock" | "leaf" | "nib";
 
@@ -22,6 +23,8 @@ export type Mark = {
   glyph: MarkGlyph;
   /** Where the site proves it (kept for whoever edits this list). */
   proof: string;
+  /** Shown only while this is true. */
+  when?: () => boolean;
 };
 
 export const MARKS: Mark[] = [
@@ -32,14 +35,15 @@ export const MARKS: Mark[] = [
   { key: "sources", title: "Taught from the sources", line: "The Organon, the Nei Jing, Culpeper and Grieve, in their own words.", href: "/about/methodology", glyph: "book", proof: "app/(public)/about/methodology" },
   { key: "evidence", title: "Evidence beside tradition", line: "What the research says is taught next to what the masters wrote.", href: "/about/methodology", glyph: "scales", proof: "lib/academy-2.0/evidence-standard" },
   { key: "reader", title: "A person reads it", line: "Every application is read by a person, who writes back.", href: "/admissions", glyph: "quill", proof: "Admin › Applications; admissions copy" },
-  { key: "stripe", title: "Card payments by Stripe", line: "You pay on Stripe's own checkout. The Academy never sees your card.", href: "/standing#payments", glyph: "lock", proof: "app/api/billing/checkout uses a hosted Stripe Checkout session" },
+  { key: "stripe", title: "Card payments by Stripe", line: "You pay on Stripe's own checkout. The Academy never sees your card.", href: "/standing#payments", glyph: "lock", proof: "app/api/billing/checkout uses a hosted Stripe Checkout session", when: checkoutReady },
   { key: "scope", title: "Plain about scope", line: "Our diplomas are education, not a licence to practice. We say so up front.", href: "/standing#what-we-are", glyph: "leaf", proof: "footer disclaimer; lesson scope note" },
   { key: "founder", title: "Signed by its founder", line: "Why the school exists, in a letter with a name at the bottom.", href: "/about/founder", glyph: "nib", proof: "founder.signature copy" },
 ];
 
 export function marks(keys?: string[]): Mark[] {
-  if (!keys) return MARKS;
-  return keys.map((k) => MARKS.find((m) => m.key === k)).filter((m): m is Mark => !!m);
+  const live = MARKS.filter((m) => !m.when || m.when());
+  if (!keys) return live;
+  return keys.map((k) => live.find((m) => m.key === k)).filter((m): m is Mark => !!m);
 }
 
 export type StandardRow = { name: string; slug: string; courses: number; modules: number; lessons: number; hours: number; wu: number };
