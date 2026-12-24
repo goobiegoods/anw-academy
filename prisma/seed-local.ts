@@ -241,6 +241,42 @@ async function main() {
     { name: "Marco Bell", email: "marco@example.test", motivation: "I want to build a small practice and teach classes.", experienceLevel: "beginner", schoolInterest: "Multiple Schools / Undecided", pathway: "entrepreneur", status: "UNDER_REVIEW", submittedAt: daysAgo(2) },
   ] });
 
+  /* ---------- Practitioner OS: sample clients on Leah's desk (all invented) ---------- */
+  {
+    const pid = (await prisma.practitionerProfile.findUniqueOrThrow({ where: { userId: leah.id } })).id;
+    const tok = () => randomBytes(24).toString("base64url");
+    const consent = "I understand that my practitioner offers traditional wellness education and support, and does not diagnose, treat or cure disease or replace my medical provider.";
+    const qs = [
+      { id: "goals", label: "What would you most like help with? In your own words.", kind: "long", required: true },
+      { id: "medications", label: "Please list every medicine, supplement, herb and remedy you take now.", kind: "long", required: true },
+      { id: "pregnant", label: "Are you pregnant, trying to conceive, or breastfeeding?", kind: "choice", options: ["No", "Pregnant", "Trying to conceive", "Breastfeeding"], required: true },
+      { id: "sleep", label: "How is your sleep? (1 to 10)", kind: "scale" },
+    ];
+    const rosa = await prisma.client.create({ data: { practitionerId: pid, name: "Rosa Lindqvist", email: "rosa@example.test", phone: "(555) 010-2201", stage: "active", tags: ["sleep", "stress"], goals: "Falling asleep is hard after long shifts; wants a calmer evening routine.", medications: "None besides a daily multivitamin.", aiConsent: true, emailOptIn: true, smsOptIn: true, smsOptInAt: daysAgo(20), portalToken: tok(), lastContactAt: daysAgo(6), createdAt: daysAgo(30) } });
+    await prisma.intakeResponse.create({ data: { clientId: rosa.id, practitionerId: pid, title: "Herbal consultation intake", questions: qs, consentText: consent, token: tok(), status: "completed", answers: { goals: "I work nights twice a week and can't switch off afterwards.", medications: "Daily multivitamin.", pregnant: "No", sleep: "4" }, consentSignedName: "Rosa Lindqvist", consentSignedAt: daysAgo(21), consentAi: true, consentSms: true, consentEmail: true, completedAt: daysAgo(21), createdAt: daysAgo(23) } });
+    await prisma.clientSession.create({ data: { clientId: rosa.id, practitionerId: pid, sessionDate: daysAgo(20), notes: "First visit. Talked through her shift pattern and evenings. Runs warm, dry skin. Tongue slightly red at the tip. Agreed a wind-down hour and a calming evening tea.", summary: "Shift work is breaking her evenings. Agreed a wind-down hour and an evening tea. Review in three weeks.", followUpDate: daysAgo(-1), resourcesShared: [] } });
+    await prisma.protocol.create({ data: { clientId: rosa.id, practitionerId: pid, title: "Evenings after a night shift", intro: "Rosa, here's the plan we talked about. Small steps, and tell me how it goes.", status: "shared", sharedAt: daysAgo(20), reviewDate: daysAgo(-6), items: [
+      { kind: "herb", name: "Chamomile", preparation: "Tea", dose: "[PLACEHOLDER: dose you set]", timing: "An hour before bed", duration: "Until we review", notes: "Cover the cup while it steeps.", sources: [] },
+      { kind: "herb", name: "Lemon balm", preparation: "Tea, with the chamomile", dose: "[PLACEHOLDER: dose you set]", timing: "An hour before bed", duration: "Until we review", notes: "", sources: [] },
+      { kind: "lifestyle", name: "Wind-down hour", timing: "After you get home", notes: "Lights low, phone in the kitchen, a warm shower.", sources: [] },
+    ] } });
+    await prisma.portalMessage.createMany({ data: [
+      { clientId: rosa.id, practitionerId: pid, body: "Hi Rosa, how have the evenings been this week?", createdAt: daysAgo(7), readAt: daysAgo(7) },
+      { clientId: rosa.id, practitionerId: pid, fromClient: true, body: "Better on my days off. The tea helps but I still wake at 4.", createdAt: daysAgo(1) },
+    ] });
+    const tom = await prisma.client.create({ data: { practitionerId: pid, name: "Tomás Reyes", email: "tomas@example.test", stage: "booked", tags: ["digestion"], goals: "Bloating after meals for a year.", portalToken: tok(), createdAt: daysAgo(4) } });
+    await prisma.intakeResponse.create({ data: { clientId: tom.id, practitionerId: pid, title: "Functional wellness intake", questions: qs, consentText: consent, token: tok(), status: "sent", createdAt: daysAgo(3) } });
+    const ada = await prisma.client.create({ data: { practitionerId: pid, name: "Ada Okafor", email: "ada@example.test", stage: "active", tags: ["energy"], goals: "Tired all the time since the winter.", medications: "Warfarin, prescribed by her doctor.", aiConsent: false, portalToken: tok(), lastContactAt: daysAgo(2), createdAt: daysAgo(10) } });
+    await prisma.intakeResponse.create({ data: { clientId: ada.id, practitionerId: pid, title: "General wellness intake", questions: qs, consentText: consent, token: tok(), status: "completed", answers: { goals: "Tired all the time. Sometimes short of breath on the stairs.", medications: "Warfarin from my doctor.", pregnant: "No", sleep: "6" }, consentSignedName: "Ada Okafor", consentSignedAt: daysAgo(2), completedAt: daysAgo(2), redFlags: ["Trouble breathing", "High-interaction medicine listed"], createdAt: daysAgo(5) } });
+    await prisma.client.create({ data: { practitionerId: pid, name: "June Park", email: "june@example.test", stage: "lead", goals: "Asked about herbal support during perimenopause.", createdAt: daysAgo(1) } });
+    await prisma.client.create({ data: { practitionerId: pid, name: "Hal Brennan", stage: "past", goals: "Seasonal allergies; finished a spring protocol.", lastContactAt: daysAgo(120), createdAt: daysAgo(200) } });
+    await prisma.practiceEvent.createMany({ data: [
+      { practitionerId: pid, clientId: rosa.id, actor: "practitioner", action: "Shared protocol \"Evenings after a night shift\" in the client's portal", createdAt: daysAgo(20) },
+      { practitionerId: pid, clientId: ada.id, actor: "client", action: "Completed intake \"General wellness intake\" and signed consent as Ada Okafor", detail: "Needs a look: Trouble breathing, High-interaction medicine listed", createdAt: daysAgo(2) },
+      { practitionerId: pid, clientId: rosa.id, actor: "client", action: "Wrote a message in their portal", createdAt: daysAgo(1) },
+    ] });
+  }
+
   await prisma.announcement.create({ data: { title: "The Reading Room is open at all hours", body: "Take a seat whenever you study. Live presence is coming soon.", audience: "all" } });
   console.log(`  people: ${accounts.length} local accounts (see .local/ACCOUNTS.md)`);
   console.log("Done.");

@@ -3,11 +3,14 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  LayoutDashboard,
   Users,
   UserCircle,
   Library,
   GraduationCap,
+  Sun,
+  ClipboardList,
+  BookOpen,
+  Gem,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import SignOutButton from "@/components/shared/SignOutButton";
@@ -15,8 +18,10 @@ import AcademySeal from "@/components/ui/academy-seal";
 
 const navItems = [
   { href: "/dashboard", label: "Academic Studies", icon: GraduationCap },
-  { href: "/practitioner", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/practitioner/clients", label: "My Clients", icon: Users },
+  { href: "/practitioner", label: "Today", icon: Sun },
+  { href: "/practitioner/clients", label: "Clients", icon: Users },
+  { href: "/practitioner/library", label: "Academy library", icon: BookOpen },
+  { href: "/practitioner/intake-forms", label: "Intake forms", icon: ClipboardList },
   {
     href: "/practitioner/directory-profile",
     label: "Directory Profile",
@@ -28,6 +33,7 @@ const navItems = [
     label: "Continuing Education",
     icon: GraduationCap,
   },
+  { href: "/practitioner/plans", label: "Plans", icon: Gem },
 ];
 
 interface PractitionerLayoutProps {

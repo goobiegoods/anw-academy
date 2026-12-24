@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { prisma } from "@/lib/prisma";
 import { requirePractitioner } from "@/lib/practitioner";
 import { apiError, HttpError, readObject, textField } from "@/lib/http";
+import { isStage, logEvent } from "@/lib/practice/core";
 export async function POST(req: Request) {
   try {
     const { profile } = await requirePractitioner();
@@ -17,8 +18,11 @@ export async function POST(req: Request) {
         email: email || null,
         goals: textField(body, "goals", 4000),
         notes: textField(body, "notes", 8000),
+        phone: textField(body, "phone", 40) || null,
+        stage: isStage(String(body.stage || "")) ? String(body.stage) : "lead",
       },
     });
+    await logEvent(profile.id, client.id, "practitioner", "Added the client");
     return NextResponse.json({ id: client.id }, { status: 201 });
   } catch (error) {
     return apiError(error);

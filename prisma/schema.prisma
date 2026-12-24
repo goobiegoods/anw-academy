@@ -437,6 +437,8 @@ model PractitionerProfile {
   verifiedGraduate Boolean  @default(false)
   bookingUrl       String?
   clients          Client[]
+  intakeForms      IntakeForm[]
+  practiceEvents   PracticeEvent[]
 }
 
 model Client {
@@ -449,6 +451,102 @@ model Client {
   notes          String?
   createdAt      DateTime            @default(now())
   sessions       ClientSession[]
+  // Practice OS
+  stage          String              @default("active") // lead, booked, active, maintenance, past
+  phone          String?
+  tags           String[]            @default([])
+  medications    String?
+  portalToken    String?             @unique
+  emailOptIn     Boolean             @default(false)
+  smsOptIn       Boolean             @default(false)
+  smsOptInAt     DateTime?
+  aiConsent      Boolean             @default(false)
+  lastContactAt  DateTime?
+  intakes        IntakeResponse[]
+  protocols      Protocol[]
+  messages       PortalMessage[]
+  events         PracticeEvent[]
+}
+
+/// A reusable intake form a practitioner sends to clients.
+model IntakeForm {
+  id             String              @id @default(uuid())
+  practitionerId String
+  practitioner   PractitionerProfile @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+  title          String
+  modality       String              // herbal, homeopathy, tcm, functional, general
+  questions      Json                // [{ id, label, kind: text|long|yesno|scale|choice, options?, required? }]
+  consentText    String
+  createdAt      DateTime            @default(now())
+  responses      IntakeResponse[]
+}
+
+/// One intake sent to one client; filled in through a private link.
+model IntakeResponse {
+  id                String      @id @default(uuid())
+  clientId          String
+  client            Client      @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  practitionerId    String
+  formId            String?
+  form              IntakeForm? @relation(fields: [formId], references: [id], onDelete: SetNull)
+  title             String
+  questions         Json        // copy of the form's questions at the time it was sent
+  consentText       String
+  answers           Json?
+  token             String      @unique
+  status            String      @default("sent") // sent, completed
+  consentSignedName String?
+  consentSignedAt   DateTime?
+  consentAi         Boolean     @default(false)
+  consentSms        Boolean     @default(false)
+  consentEmail      Boolean     @default(false)
+  redFlags          String[]    @default([])
+  createdAt         DateTime    @default(now())
+  completedAt       DateTime?
+}
+
+/// A protocol the practitioner writes for a client. Doses are always typed by the practitioner.
+model Protocol {
+  id             String    @id @default(uuid())
+  clientId       String
+  client         Client    @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  practitionerId String
+  title          String
+  intro          String?
+  items          Json      // [{ kind, name, preparation, dose, timing, duration, notes, sources }]
+  status         String    @default("draft") // draft, shared, archived
+  sharedAt       DateTime?
+  reviewDate     DateTime?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+/// Messages between practitioner and client inside the client's private portal.
+model PortalMessage {
+  id             String   @id @default(uuid())
+  clientId       String
+  client         Client   @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  practitionerId String
+  fromClient     Boolean  @default(false)
+  body           String
+  readAt         DateTime?
+  createdAt      DateTime @default(now())
+}
+
+/// Audit trail for every client record: who opened, changed, shared or drafted what.
+model PracticeEvent {
+  id             String              @id @default(uuid())
+  practitionerId String
+  practitioner   PractitionerProfile @relation(fields: [practitionerId], references: [id], onDelete: Cascade)
+  clientId       String?
+  client         Client?             @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  actor          String              // practitioner, client, apprentice
+  action         String
+  detail         String?
+  createdAt      DateTime            @default(now())
+
+  @@index([practitionerId, createdAt])
+  @@index([clientId, createdAt])
 }
 
 model ClientSession {
@@ -460,6 +558,7 @@ model ClientSession {
   notes          String?
   resourcesShared String[]
   followUpDate   DateTime?
+  summary        String?
 }
 
 model Resource {
