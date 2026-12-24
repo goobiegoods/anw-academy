@@ -57,7 +57,7 @@ export const COPY = {
   "admissions.thanks": { group: "Admissions & tuition", label: "After someone applies", kind: "text", default: "Thank you. Your application has arrived and a person will read it. We'll write to you at the address you gave." },
   "welcome.founderNote": { group: "Arrival (new students)", label: "The founder's welcome, shown on a new student's first screen", kind: "text", default: "You're here. That already says something about you.\n\nTake the next two minutes slowly. Choose your school, tell us how you like to study, and read the opening of your first letter. Everything after that, we'll do together.\n\nOrel Aaron Fitch, Founder" },
   "welcome.founderVideo": { group: "Arrival (new students)", label: "Founder's welcome video (an https link to a video file; leave empty to show the written welcome)", kind: "line", default: "" },
-  "welcome.registrarLine": { group: "Arrival (new students)", label: "What happens after a student asks for their first course", kind: "text", default: "The Registrar opens your first course by hand, usually within one business day. You'll find it on your desk in the Study the moment it's open." },
+  "welcome.registrarLine": { group: "Arrival (new students)", label: "What happens after a student asks for their first course", kind: "text", default: "The Registrar opens your first course by hand. You'll find it on your desk in the Study the moment it's open." },
   "admissions.accepted": { group: "Admissions & tuition", label: "Acceptance letter (sent by you; {name} and {link} are filled in)", kind: "text", default: "Dear {name},\n\nWe're glad to offer you a place at the Academy of Natural Wellness. When you're ready, create your account here and your Study will be waiting for you:\n\n{link}\n\nTake your time with it.\n\nThe Registrar" },
   "registrar.email": { group: "Admissions & tuition", label: "Registrar's email address", kind: "placeholder", default: "[PLACEHOLDER: registrar email]" },
 
@@ -79,6 +79,13 @@ export const COPY = {
   "garden.hour.day": { group: "The garden", label: "By day", kind: "line", default: "Daytime in the garden. The glasshouse is warm and the paths are dry." },
   "garden.hour.dusk": { group: "The garden", label: "At dusk", kind: "line", default: "Evening is coming in. The lanterns along the paths are being lit." },
   "garden.hour.night": { group: "The garden", label: "At night", kind: "line", default: "Night in the garden. The Reading Room stays open, and there is always a lamp on." },
+
+  /* ---------- The Academy's standing ---------- */
+  "standing.intro": { group: "The Academy's standing", label: "Standing page, opening paragraph", kind: "text", default: "A school asks for your trust before you've read a word of it. So here is everything about this one that you can check for yourself, and a plain account of what it is and what it isn't." },
+  "standing.whatWeAre": { group: "The Academy's standing", label: "What the Academy is (and isn't)", kind: "text", default: "The Academy of Natural Wellness is an independent school of traditional medicine. It teaches online, and it was founded in 2026.\n\nIt is not accredited by an agency recognised by the U.S. Department of Education, and it doesn't claim to be. Its diplomas are the Academy's own: they record that you completed a course of study and passed its examination, and they are entered in a public register so that anyone can confirm them.\n\nA diploma here is education. It does not license anyone to diagnose or treat disease. Where you live may have its own rules about practicing, and those are yours to check." },
+  "standing.memberships": { group: "The Academy's standing", label: "Memberships and outside listings (one per line: Name | what it means | https://link to check it). Only list ones the Academy really holds.", kind: "text", default: "" },
+  "standing.reviews": { group: "The Academy's standing", label: "Students' own words (one per line: their words | their name as they agreed to show it | school). Only real students, with their permission.", kind: "text", default: "" },
+  "standing.road": { group: "The Academy's standing", label: "What the Academy is working toward (optional; leave empty to hide)", kind: "text", default: "" },
 
   /* ---------- Footer & legal ---------- */
   "footer.motto": { group: "Footer", label: "Motto", kind: "line", default: "Natura Sanat · Sapientia Docet" },

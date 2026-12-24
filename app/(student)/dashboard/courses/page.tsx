@@ -68,7 +68,7 @@ export default async function CoursesPage() {
               <>
                 <p className="m-0 font-mono text-[11px] uppercase tracking-[0.16em] text-gold">Requested</p>
                 <p className="m-0 mt-2 font-display text-[22px] text-parchment">{requested.title}</p>
-                <p className="m-0 mt-2 text-[15px] text-parchment/75">The Registrar opens it by hand, usually within one business day. It will appear here, and on your desk, the moment it&apos;s open.</p>
+                <p className="m-0 mt-2 text-[15px] text-parchment/75">The Registrar opens it by hand. It will appear here, and on your desk, the moment it&apos;s open.</p>
               </>
             ) : (
               <>

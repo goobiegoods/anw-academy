@@ -6,6 +6,7 @@ import { catalogCourses } from "@/lib/catalog-view";
 import { registerEntries } from "@/lib/credentials";
 import SceneStage from "@/components/world/SceneStage";
 import HourLine from "@/components/site/HourLine";
+import TrustMarks from "@/components/site/TrustMarks";
 import { CAMERAS } from "@/lib/world/scene";
 import { GoldTitle, Eyebrow, Paper, LetterHead, Seal, Stamp, Signature, ButtonLink, LinkArrow, Placeholderish } from "@/components/ds";
 import { formatDate } from "@/lib/utils";
@@ -115,6 +116,19 @@ export default async function HomePage() {
             <p className="lede">{c("home.mentor.lede")}</p>
             <p className="faint" style={{ fontSize: "1rem" }}>The letter shown is an example written for this page.</p>
           </div>
+        </div>
+      </section>
+
+      <section className="section rule-top" id="standing" aria-labelledby="standing-h">
+        <div className="wrap">
+          <div className="row between" style={{ alignItems: "end", marginBottom: 34 }}>
+            <div>
+              <Eyebrow>Before you trust us</Eyebrow>
+              <GoldTitle id="standing-h" className="h2" value="Don't take our word.|Check it." style={{ marginTop: 16 }} />
+            </div>
+            <p className="muted" style={{ maxWidth: "26em", margin: 0 }}>Every mark below is something you can open and see for yourself. We don&apos;t show badges we haven&apos;t earned.</p>
+          </div>
+          <TrustMarks variant="band" />
         </div>
       </section>
 
