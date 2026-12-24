@@ -12,6 +12,8 @@ const PAGES: Item[] = [
   { href: "/garden", label: "The Garden", kind: "Page", hint: "Walk the physic garden" },
   { href: "/garden/herbarium", label: "The Herbarium", kind: "Page", hint: "Every herb in the garden, as a list" },
   { href: "/garden/grounds", label: "The Grounds", kind: "Page", hint: "Map of the schools and the Reading Room" },
+  { href: "/cafe", label: "The Café", kind: "Page", hint: "Herbs learned as drinks" },
+  { href: "/cafe/blend", label: "The blending table", kind: "Page", hint: "Make a blend and read its cautions" },
   { href: "/admissions", label: "Apply for admission", kind: "Page" },
   { href: "/faculty", label: "Faculty", kind: "Page" },
   { href: "/academic-calendar", label: "Academic calendar", kind: "Page" },

@@ -7,7 +7,7 @@ export type FlagKey =
   | "world.explore" | "world.3d" | "presence.live" | "collection"
   | "credentials.portable" | "mentor.queue" | "mentor.margin"
   | "community.circles" | "community.commons" | "lectures.live"
-  | "lectures.archive" | "i18n.es" | "arrival.freeFirstLetter";
+  | "lectures.archive" | "i18n.es" | "arrival.freeFirstLetter" | "cafe";
 
 export const FLAG_DEFAULTS: Record<FlagKey, { default: boolean; title: string; description: string; hinge: number; ready: boolean }> = {
   "world.explore": { default: true, hinge: 1, ready: true, title: "The garden", description: "The Campus garden and the public garden page. Places are chosen from the scene or the list." },
@@ -22,6 +22,7 @@ export const FLAG_DEFAULTS: Record<FlagKey, { default: boolean; title: string; d
   "lectures.live": { default: true, hinge: 7, ready: true, title: "Evening lectures", description: "Scheduled live lectures on the calendar and noticeboard. They join the archive afterwards." },
   "lectures.archive": { default: true, hinge: 7, ready: true, title: "Lecture archive", description: "Every lecture in one place, with the student's place saved." },
   "arrival.freeFirstLetter": { default: true, hinge: 1, ready: true, title: "Letter 1 free for accepted students", description: "An accepted student can read and finish Letter 1 of their school's first course before enrolling, straight from their arrival. Turn off to keep every lesson behind enrolment." },
+  "cafe": { default: true, hinge: 1, ready: true, title: "The Café", description: "Herbs learned as drinks: the Café page, its pantry, the blending table and each cup's recipe card. Measures come from Admin › The Café." },
   "i18n.es": { default: false, hinge: 8, ready: false, title: "Spanish", description: "Offer Spanish where translations exist. Translations are added per lesson, course and school." },
 };
 

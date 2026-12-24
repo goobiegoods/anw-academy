@@ -21,6 +21,7 @@ const GROUPS: { heading: string; items: { href: string; label: string; hint?: st
     { href: "/admin/courses", label: "Courses, letters & lessons" },
     { href: "/admin/calendar", label: "Lectures & calendar" },
     { href: "/admin/collection", label: "Plates & seals" },
+    { href: "/admin/cafe", label: "The Café", hint: "Measures and times for every Café cup" },
     { href: "/admin/switches", label: "Switches" },
   ] },
   { heading: "People", items: [
