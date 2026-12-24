@@ -82,7 +82,7 @@ export default function AdmissionsForm({ initialSchool = "", schools = ADMISSION
         </p>
         <ol className="mx-auto mt-8 max-w-md list-none p-0 text-left font-mono text-[13px] leading-[1.7] text-sepia-deep">
           <li className="flex gap-3 border-t border-parchment-rule py-3"><span className="text-copper-deep">✓</span><span><strong className="font-medium text-ink">Today.</strong> Your application is with the Registrar.</span></li>
-          <li className="flex gap-3 border-t border-parchment-rule py-3"><span className="text-copper-deep">II</span><span><strong className="font-medium text-ink">Within five business days.</strong> A person reads it and writes to you.</span></li>
+          <li className="flex gap-3 border-t border-parchment-rule py-3"><span className="text-copper-deep">II</span><span><strong className="font-medium text-ink">A person reads it.</strong> Then they write to you.</span></li>
           <li className="flex gap-3 border-y border-parchment-rule py-3"><span className="text-copper-deep">III</span><span><strong className="font-medium text-ink">When you&rsquo;re accepted.</strong> Your letter has a link to create your account and arrive.</span></li>
         </ol>
         <div className="mt-8 flex flex-wrap justify-center gap-3">

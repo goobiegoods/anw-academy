@@ -36,7 +36,7 @@ export default function EnrolPanel({ courseId, courseTitle, tuition, checkout, n
       {checkout ? (
         <button className="btn btn--ink" type="button" disabled={busy} onClick={pay}>{busy ? "Opening checkout…" : "Pay tuition and enrol"}</button>
       ) : asked ? (
-        <p role="status">Your request is with the Registrar{requestedAt ? ` (sent ${new Date(requestedAt).toLocaleDateString("en-US", { month: "long", day: "numeric" })})` : ""}. You&apos;ll find the course on your desk in the Study as soon as you&apos;re enrolled, usually within one business day.</p>
+        <p role="status">Your request is with the Registrar{requestedAt ? ` (sent ${new Date(requestedAt).toLocaleDateString("en-US", { month: "long", day: "numeric" })})` : ""}. You&apos;ll find the course on your desk in the Study as soon as you&apos;re enrolled.</p>
       ) : (
         <>
           <p style={{ fontSize: "1.05rem" }}>{notOpen}</p>
