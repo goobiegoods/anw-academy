@@ -1,0 +1,161 @@
+/**
+ * The garden walk, as markup. Pure string builders like the scene engine
+ * (lib/world/engine.js): the page renders this on the server, and one small
+ * client island (lib/garden/walk-client.ts) makes it walkable. Without
+ * JavaScript every plant is a plain link to its herb page.
+ */
+import { HERBS, ROOMS, herbsIn, ROOM_BY_KEY, monthName, type Herb } from "./herbs";
+import { plantSvg, plantSymbol, plantUse } from "./forms";
+import { landmarkSvg, railingSvg } from "./landmarks";
+import type { HerbLesson } from "./lessons";
+import type { CafeLink } from "./cafe";
+
+export const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+
+export const herbNo = (key: string) => String(HERBS.findIndex((h) => h.key === key) + 1).padStart(2, "0");
+
+/** "May to August", "June and September", "All year". */
+export function seasonSpan(months: number[]): string {
+  if (months.length >= 12) return "All year";
+  const set = new Set(months);
+  const runs: number[][] = [];
+  for (let m = 1; m <= 12; m++) {
+    if (!set.has(m) || set.has(m === 1 ? 12 : m - 1)) continue;
+    const run = [m];
+    let k = m;
+    while (set.has(k === 12 ? 1 : k + 1) && run.length < 12) { k = k === 12 ? 1 : k + 1; run.push(k); }
+    runs.push(run);
+  }
+  const words = runs.map((r) => (r.length === 1 ? monthName(r[0]) : `${monthName(r[0])} to ${monthName(r[r.length - 1])}`));
+  return words.length > 1 ? `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}` : words[0] ?? "";
+}
+
+export type WalkData = {
+  lessons: Record<string, HerbLesson[]>;
+  cafe?: Record<string, CafeLink[]>;
+  cafeHref?: string | null;
+  /** Click-through preview: lesson and Café links explain themselves instead of leaving. */
+  preview?: boolean;
+};
+
+/* ---------------------------------------------------------------- cards */
+
+/** The herb card: shown in the walk's sheet and on the herb's own page. */
+export function renderHerbCard(h: Herb, lessons: HerbLesson[], cafe: CafeLink[] = [], opts: { headingLevel?: 1 | 2; id?: string; sprite?: boolean } = {}): string {
+  const room = ROOM_BY_KEY.get(h.room)!;
+  const H = `h${opts.headingLevel ?? 2}`;
+  const studied = lessons.filter((l) => l.kind === "studied");
+  const lessonList = lessons.length
+    ? `<ul class="hc-lessons">${lessons.map((l) => `<li><a href="${esc(l.href)}" data-lesson><span class="hc-l-kind">${l.kind === "studied" ? "Studied in" : "Comes up in"}</span><span class="hc-l-title">${esc(l.title)}</span><span class="hc-l-course">${esc(l.courseTitle)} · ${esc(l.schoolName.replace(/^School of /, ""))}</span>${l.quote ? `<q>${esc(l.quote)}</q>` : ""}</a></li>`).join("")}</ul>`
+    : `<p class="hc-quiet">No lesson is written around ${esc(h.common.toLowerCase())} yet. It lives here, in the herbarium${cafe.length ? " and at the Café" : ""}.</p>`;
+  return `<article class="hc${h.poison ? " hc--poison" : ""}" data-card="${h.key}">
+<div class="hc-top">
+<figure class="hc-plate"><span class="hc-plate-art">${opts.sprite ? plantUse(h.key) : plantSvg(h.art)}</span><figcaption><span class="typed">No. ${herbNo(h.key)}</span></figcaption></figure>
+<div class="hc-head"><p class="typed hc-where">${room.numeral} · ${esc(room.name)}</p><${H} class="hc-name"${opts.id ? ` id="${opts.id}"` : ""}>${esc(h.common)}</${H}><p class="hc-latin">${esc(h.latin)}</p>${h.poison ? `<p class="hc-stamp">Poisonous · look, never pick</p>` : ""}</div>
+</div>
+<dl class="hc-facts"><div><dt>Part used</dt><dd>${esc(h.part)}</dd></div><div><dt>Taste</dt><dd>${esc(h.taste)}</dd></div><div><dt>Nature</dt><dd>${esc(h.nature)}</dd></div><div><dt>${esc(h.season.what)}</dt><dd>${esc(seasonSpan(h.season.months))}</dd></div></dl>
+<section class="hc-sec"><h3>Meet it</h3><p>${esc(h.meet)}</p></section>
+<section class="hc-sec"><h3>${h.poison ? "In the dispensary" : "In the cup"}</h3><p>${esc(h.cup)}</p></section>
+<section class="hc-sec hc-care"><h3>Take care</h3><p>${esc(h.care)}</p></section>
+<section class="hc-sec"><h3>${studied.length ? "Where it is taught" : "In your lessons"}</h3>${lessonList}</section>
+${cafe.length ? `<section class="hc-sec hc-cafe"><h3>At the Café</h3><ul>${cafe.map((c) => `<li><a href="${esc(c.href)}" data-cafe><span class="hc-l-title">${esc(c.name)}</span>${c.note ? `<span class="hc-l-course">${esc(c.note)}</span>` : ""}</a></li>`).join("")}</ul></section>` : ""}
+<p class="hc-note">For learning, not medical advice. Before taking any herb as medicine, talk with a qualified practitioner or your doctor, above all in pregnancy, for children, or alongside other medicines.</p>
+</article>`;
+}
+
+/* ---------------------------------------------------------------- the walk */
+
+function herbLink(h: Herb, i: number): string {
+  const s = h.size ?? 1;
+  const tall = s >= 1.6;
+  const plant = plantUse(h.key);
+  const clump = tall
+    ? `<span class="gw-p gw-p0">${plant}</span>`
+    : `<span class="gw-p gw-p1">${plant}</span><span class="gw-p gw-p2">${plant}</span><span class="gw-p gw-p0">${plant}</span>`;
+  return `<a class="gw-herb${tall ? " gw-herb--tall" : ""}${h.poison ? " gw-herb--poison" : ""}" href="/garden/herbs/${h.key}" data-herb="${h.key}" data-season="${h.season.months.length < 12 ? h.season.months.join(",") : ""}" style="--s:${s};--d:${(-((i * 0.73) % 3)).toFixed(2)}s" aria-label="${esc(`${h.common}, ${h.latin}`)}"><span class="gw-plant" aria-hidden="true">${clump}</span><span class="gw-stake"><span class="gw-stake-name">${esc(h.common)}</span><span class="gw-stake-latin">${esc(h.latin)}</span><i class="gw-met-dot" aria-hidden="true"></i></span></a>`;
+}
+
+const walker = `<svg viewBox="0 0 60 100" aria-hidden="true" focusable="false"><g class="gw-walker-body"><circle cx="46" cy="16" r="16" class="s-glow" fill="url(#gwWalkGlow)"/><path d="M30 36 C22 38 18 60 18 72 L42 72 C42 60 38 38 30 36Z" fill="#1d2a22" stroke="#a8873f" stroke-width="1"/><circle cx="30" cy="28" r="7" fill="#1d2a22" stroke="#a8873f" stroke-width="1"/><path d="M23 27 C24 18 36 18 37 27 C37 23 34 20 30 20 C26 20 23 23 23 27Z" fill="#5e7a5a"/><path d="M36 46 L46 22" stroke="#a8873f" stroke-width="1.6"/><path d="M42 18 h8 v10 h-8Z" fill="#d9b565"/><rect x="43.5" y="20" width="5" height="6" class="s-lit"/></g><g class="gw-legs" stroke="#1d2a22" stroke-width="4" stroke-linecap="round"><path class="gw-leg gw-leg-a" d="M26 72 L24 92"/><path class="gw-leg gw-leg-b" d="M34 72 L36 92"/></g><defs><radialGradient id="gwWalkGlow"><stop offset="0" class="s-lit-stop" stop-opacity=".7"/><stop offset="1" class="s-lit-stop" stop-opacity="0"/></radialGradient></defs></svg>`;
+
+/** Plot positions on the garden plan (top-down), in room order. */
+const PLAN: [number, number][] = [[60, 250], [150, 190], [250, 236], [330, 150], [250, 84], [150, 70], [70, 120], [380, 60], [430, 200]];
+
+function planSvg(): string {
+  const path = "M20 280 C60 250 90 220 150 190 S240 250 250 236 S320 170 330 150 S280 90 250 84 S170 60 150 70 S60 140 70 120 S300 30 380 60 S440 160 430 200";
+  return `<svg viewBox="0 0 470 300" class="gw-plan-map" aria-hidden="true" focusable="false">
+<rect x="6" y="6" width="458" height="288" fill="none" stroke="#a8873f" stroke-width="1.2" stroke-dasharray="1 4"/>
+<path d="${path}" fill="none" stroke="#cdbfa2" stroke-width="12" stroke-linecap="round"/><path d="${path}" fill="none" stroke="#a99c80" stroke-width="1" stroke-dasharray="2 5"/>
+${ROOMS.map((r, i) => { const [x, y] = PLAN[i]; return `<g class="gw-plot" data-plot="${r.key}" transform="translate(${x} ${y})"><circle r="24" fill="#efe6cf" stroke="#5b4a36" stroke-width="1.2"/><circle r="19" fill="none" stroke="#5e7a5a" stroke-width="5" stroke-dasharray="3 3" opacity=".55"/><text y="6" text-anchor="middle" font-family="var(--f-print)" font-style="italic" font-size="17" fill="#5b4a36">${r.numeral}</text></g>`; }).join("")}
+<g class="gw-here" data-gw-here transform="translate(${PLAN[0][0]} ${PLAN[0][1]})"><circle r="30" fill="none" stroke="#a8582e" stroke-width="2"/><circle r="30" fill="none" stroke="#a8582e" stroke-width="1" class="gw-here-ring"/></g>
+<g transform="translate(430 266)"><path d="M0 -16 L4 -4 L0 -6 L-4 -4Z" fill="#5b4a36"/><text y="10" text-anchor="middle" font-family="var(--f-typed)" font-size="9" fill="#5b4a36">N</text></g>
+</svg>`;
+}
+
+/** The whole walk: bar, stage, sheet, plan and the card templates. */
+export function renderWalk(data: WalkData): string {
+  const cafeHref = data.cafeHref ?? null;
+  const rooms = ROOMS.map((r, ri) => {
+    const herbs = herbsIn(r.key);
+    const bed = herbs.map((h) => herbLink(h, HERBS.indexOf(h))).join("");
+    const extra =
+      r.key === "gate"
+        ? `<p class="gw-plaque-more">${HERBS.length} plants grow along this path. Tap any of them to learn its name, how it is taken, what to watch for, and where it is taught.</p><p class="gw-season" data-gw-season hidden></p>`
+        : r.key === "locked"
+          ? `<p class="gw-plaque-more">Every plant here is poisonous. They are grown to be recognised, and so that homeopathy students can meet the sources of their remedies.</p>`
+          : "";
+    const terrace =
+      r.key === "cafe"
+        ? `<div class="gw-terrace"><div class="gw-terrace-card"><p class="typed">The end of the path</p><h3>Your basket</h3><p data-gw-basket-line>Nothing gathered yet. Tap any plant, then press Gather.</p><ul class="gw-basket-mini" data-gw-basket-mini></ul><div class="gw-terrace-row">${cafeHref ? `<a class="btn btn--gold" href="${esc(cafeHref)}" data-cafe>Go into the Café</a>` : `<a class="btn btn--gold" href="/garden/herbarium">Read the whole herbarium</a>`}<button type="button" class="btn btn--ghost" data-gw-go="gate">Walk back to the gate</button></div></div></div>`
+        : "";
+    return `<section class="gw-room gw-room--${r.key}" id="gw-${r.key}" data-room="${r.key}" data-name="${esc(r.name)}" data-numeral="${r.numeral}" style="--n:${Math.max(herbs.length, r.key === "cafe" ? 3 : 2)}" aria-labelledby="gw-h-${r.key}">
+<div class="gw-landmark scene" data-gw-par>${landmarkSvg(r.landmark, `${r.name}: ${r.line}`)}</div>
+<div class="gw-soil" aria-hidden="true"></div>
+<header class="gw-plaque"><span class="gw-plaque-num">${r.numeral}</span><h2 id="gw-h-${r.key}">${esc(r.name)}</h2><p>${esc(r.line)}</p>${extra}</header>
+<div class="gw-bed">${bed}</div>${r.key === "locked" ? `<div class="gw-railing">${railingSvg()}</div>` : ""}${terrace}
+${ri > 0 ? `<div class="gw-yew" aria-hidden="true"></div>` : ""}${ri < ROOMS.length - 1 ? `<div class="gw-yew gw-yew--r" aria-hidden="true"></div>` : ""}<div class="gw-lamp gw-lamp--a" aria-hidden="true"></div>${ri % 2 ? "" : `<div class="gw-lamp gw-lamp--b" aria-hidden="true"></div>`}
+</section>`;
+  }).join("");
+
+  const cards = HERBS.map((h) => `<template data-gw-card="${h.key}">${renderHerbCard(h, data.lessons[h.key] ?? [], data.cafe?.[h.key] ?? [], { id: "gw-sheet-title", sprite: true })}</template>`).join("");
+  const sprite = `<svg class="gw-sprite" width="0" height="0" aria-hidden="true" focusable="false">${HERBS.map((h) => plantSymbol(h.key, h.art)).join("")}</svg>`;
+
+  return `<div class="gw" data-gw${data.preview ? " data-preview" : ""}>
+${sprite}
+<div class="gw-bar">
+<div class="gw-title"><div class="typed eyebrow">The physic garden</div><h1>Walk the garden</h1></div>
+<div class="gw-tools"><span class="typed gw-count" data-gw-met-count>${HERBS.length} plants</span><button type="button" class="gw-tool" data-gw-basket-open aria-label="Your basket">Basket <b data-gw-basket-count>0</b></button><button type="button" class="gw-tool" data-gw-plan-open>Garden plan</button><a class="gw-tool gw-tool--plain" href="/garden/herbarium">Herb list</a><a class="gw-tool gw-tool--plain" href="/garden/grounds">Grounds map</a></div>
+</div>
+<a class="skip gw-skip" href="/garden/herbarium">Skip the walk: read every herb as a list</a>
+<div class="gw-stage">
+<div class="gw-sky" aria-hidden="true"><div class="gw-stars"></div><div class="gw-sun"></div><div class="gw-moon"></div><div class="gw-clouds"></div><div class="gw-hills gw-hills--3"></div><div class="gw-hills gw-hills--2"></div><div class="gw-mist"></div></div>
+<div class="gw-track" data-gw-track tabindex="0" aria-label="The garden path. Swipe, scroll or use the arrow keys to walk; open any plant to meet it.">${rooms}</div>
+<div class="gw-flies" aria-hidden="true">${Array.from({ length: 14 }, (_, i) => `<i style="--i:${i};--t:${(i * 37) % 80}%"></i>`).join("")}</div>
+<div class="gw-walker" data-gw-walker aria-hidden="true">${walker}</div>
+<div class="gw-roomtag" aria-live="polite"><span data-gw-room-num>I</span><span data-gw-room-name>${esc(ROOMS[0].name)}</span></div>
+<div class="gw-hud"><button type="button" class="gw-step gw-step--prev" data-gw-step="-1"><span aria-hidden="true">←</span><span class="gw-step-name" data-gw-prev-name>Back</span></button><button type="button" class="gw-step gw-step--next" data-gw-step="1"><span class="gw-step-name" data-gw-next-name>${esc(ROOMS[1].name)}</span><span aria-hidden="true">→</span></button></div>
+<p class="gw-hint" data-gw-hint hidden><span data-touch>Swipe to walk · tap a plant to meet it</span><span data-fine>Scroll, drag or use ← → to walk · click a plant to meet it</span></p>
+</div>
+<div class="gw-sheet" data-gw-sheet hidden>
+<div class="gw-scrim" data-gw-close></div>
+<div class="gw-panel" role="dialog" aria-modal="true" aria-labelledby="gw-sheet-title" tabindex="-1" data-gw-panel>
+<div class="gw-grip" data-gw-grip aria-hidden="true"><span></span></div>
+<div class="gw-panel-bar"><button type="button" class="gw-icon" data-gw-herb-step="-1" aria-label="Previous plant">‹</button><span class="typed" data-gw-panel-where></span><button type="button" class="gw-icon" data-gw-herb-step="1" aria-label="Next plant">›</button><button type="button" class="gw-icon gw-x" data-gw-close aria-label="Close">×</button></div>
+<div class="gw-panel-body" data-gw-panel-body></div>
+<div class="gw-panel-foot" data-gw-panel-foot><button type="button" class="btn btn--gold" data-gw-gather aria-pressed="false">Gather into my basket</button><a class="btn btn--ghost" data-gw-page href="/garden/herbarium">Its own page</a></div>
+</div>
+</div>
+<div class="gw-planbox" data-gw-planbox hidden role="dialog" aria-modal="true" aria-labelledby="gw-plan-h">
+<div class="gw-scrim" data-gw-plan-close></div>
+<div class="gw-plan">
+<div class="gw-plan-head"><div><p class="typed">Drawn for visitors</p><h2 id="gw-plan-h">The garden plan</h2></div><button type="button" class="gw-icon gw-x" data-gw-plan-close aria-label="Close the plan">×</button></div>
+${planSvg()}
+<ol class="gw-plan-list">${ROOMS.map((r) => `<li><button type="button" data-gw-go="${r.key}"><span class="n">${r.numeral}</span><span class="nm">${esc(r.name)}</span><span class="ct" data-gw-room-met="${r.key}">${herbsIn(r.key).length ? `${herbsIn(r.key).length} plants` : "the Café"}</span></button></li>`).join("")}</ol>
+</div>
+</div>
+<div class="gw-toast" data-gw-toast role="status" hidden></div>
+${cards}
+</div>`;
+}
+
+/** Plan coordinates, exported for the client's "you are here" marker. */
+export const PLAN_POINTS = Object.fromEntries(ROOMS.map((r, i) => [r.key, PLAN[i]]));
