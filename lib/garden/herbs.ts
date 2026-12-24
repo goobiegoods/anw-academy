@@ -270,6 +270,23 @@ export const HERBS: Herb[] = [
     season: { months: [10, 11], what: "Root dug" }, aka: ["Marshmallow", "Althaea"],
   },
 
+  {
+    key: "chicory", common: "Chicory", latin: "Cichorium intybus", room: "hedgerow", art: "daisy:#7a9ad8", size: 1.2,
+    part: "Root", taste: "Bitter", nature: "Cooling",
+    meet: "Sky-blue flowers along the lane that open in the morning and close by noon. The roasted root has stood in for coffee for centuries.",
+    cup: "Roasted root simmered ten minutes, alone or with dandelion.",
+    care: "A daisy-family plant, so watch for allergy. People with gallstones should ask before using it often.",
+    season: { months: [9, 10, 11], what: "Root dug" }, aka: ["Chicory", "Cichorium"],
+  },
+  {
+    key: "wild-cherry", common: "Wild cherry", latin: "Prunus serotina", room: "hedgerow", art: "berry:#5a1a2a", size: 1.9,
+    part: "Inner bark", taste: "Bitter, astringent, of almond", nature: "Cooling",
+    meet: "Scratch a young twig and smell bitter almond. The old cough syrups were built on its inner bark.",
+    cup: "Dried inner bark steeped in hot water, never boiled, and most often made into a syrup.",
+    care: "Bark, leaves and pits hold compounds that release cyanide. Use only properly dried bark, in small amounts for short spells, and never in pregnancy.",
+    season: { months: [9, 10], what: "Bark gathered" }, aka: ["Wild Cherry", "Prunus serotina"],
+  },
+
   /* ---------- V · The Moon Garden ---------- */
   {
     key: "valerian", common: "Valerian", latin: "Valeriana officinalis", room: "moon", art: "umbel:#f0d8e0", size: 1.4,
@@ -362,6 +379,31 @@ export const HERBS: Herb[] = [
     season: { months: [10, 11, 12], what: "Calyxes picked" }, aka: ["Hibiscus", "Roselle"],
   },
 
+  {
+    key: "cardamom", common: "Cardamom", latin: "Elettaria cardamomum", room: "glasshouse", art: "leafy:#7a9a5a", size: 1.3,
+    part: "Seed pod", taste: "Pungent, sweet", nature: "Warming",
+    meet: "Crack a green pod: inside are sticky black seeds that smell of lemon and eucalyptus. By weight it is one of the dearest spices on earth.",
+    cup: "Two or three pods, crushed, simmered with tea, milk or coffee.",
+    care: "Safe as a spice. People with gallstones should keep to food amounts.",
+    season: { months: [10, 11, 12, 1, 2], what: "Pods picked" }, aka: ["Cardamom", "Elettaria"],
+  },
+  {
+    key: "clove", common: "Clove", latin: "Syzygium aromaticum", room: "glasshouse", art: "tree:#b0503a", size: 1.8,
+    part: "Flower bud", taste: "Pungent, numbing", nature: "Hot",
+    meet: "Each clove is a flower bud, picked pink before it opens and dried brown. Bite one and your tongue goes numb: that is eugenol at work.",
+    cup: "Two or three cloves in a pot of spiced tea or warm cider.",
+    care: "Clove oil can burn the mouth and is never for children. Large amounts add to the effect of blood thinners.",
+    season: { months: [9, 10, 11, 12, 1, 2], what: "Buds picked" }, aka: ["Syzygium", "Clove Oil", "Oil of Cloves"], strict: true,
+  },
+  {
+    key: "black-pepper", common: "Black pepper", latin: "Piper nigrum", room: "glasshouse", art: "vine:#5a4a3a", size: 1.3, strict: true,
+    part: "Fruit", taste: "Pungent", nature: "Hot, drying",
+    meet: "A climbing vine whose green berries dry into peppercorns. Its piperine helps the body take up turmeric.",
+    cup: "A few crushed peppercorns in golden milk or a ginger decoction.",
+    care: "Fine in food. Large amounts irritate a sensitive stomach.",
+    season: { months: [12, 1, 2, 3], what: "Berries picked" }, aka: ["Black Pepper", "Piper nigrum", "Peppercorn", "Peppercorns"],
+  },
+
   /* ---------- VII · The Bark Grove ---------- */
   {
     key: "willow", common: "White willow", latin: "Salix alba", room: "grove", art: "weeping:#a8b878", size: 2.3,
@@ -434,6 +476,15 @@ export const HERBS: Herb[] = [
     cup: "Slices simmered for an hour or more into a dark, bitter tea.",
     care: "Can add to blood thinners and blood-pressure medicine. Rare liver problems have been reported with powders.",
     season: { months: [8, 9, 10], what: "Shelves cut" }, aka: ["Reishi", "Ganoderma", "Ling Zhi"],
+  },
+
+  {
+    key: "goji", common: "Goji", latin: "Lycium barbarum", room: "grove", art: "berry:#e04a2a", size: 1.4,
+    part: "Berry", taste: "Sweet, a little sour", nature: "Neutral",
+    meet: "Arching branches hung with small scarlet berries. In Chinese kitchens they are simmered into soups and rice porridge.",
+    cup: "A small handful of dried berries soaked or simmered in hot water, then eaten.",
+    care: "A nightshade cousin that may add to the effect of warfarin. Ask first if you take blood thinners.",
+    season: { months: [8, 9, 10], what: "Berries picked" }, aka: ["Goji", "Wolfberry", "Lycium", "Gou Qi Zi"],
   },
 
   /* ---------- VIII · The Locked Garden ---------- */
