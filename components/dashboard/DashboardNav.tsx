@@ -39,6 +39,15 @@ function CampusIcon({ size = 18, className }: { size?: number; className?: strin
     </svg>
   );
 }
+function CafeIcon({ size = 18, className }: { size?: number; className?: string }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className={className}>
+      <path d="M4 10h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" />
+      <path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17" />
+      <path d="M8 3c-1 1.5 1 2.5 0 4M12 3c-1 1.5 1 2.5 0 4" />
+    </svg>
+  );
+}
 function ReadingIcon({ size = 18, className }: { size?: number; className?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className={className}>
@@ -65,6 +74,7 @@ function groupsFor(s: NavState): { heading: string; items: Item[] }[] {
       { href: "/dashboard/courses", label: "Lesson letters", icon: BookOpen },
       { href: "/dashboard/reading-room", label: "The Reading Room", icon: ReadingIcon },
       ...(s.flags["world.explore"] ? [{ href: "/dashboard/campus", label: "The Garden", icon: CampusIcon }] : []),
+      ...(s.flags["cafe"] ? [{ href: "/cafe", label: "The Café", icon: CafeIcon }] : []),
     ] },
     { heading: "Correspondence", items: [
       { href: "/dashboard/letters", label: "Letters", icon: FileText, count: s.newLetters },

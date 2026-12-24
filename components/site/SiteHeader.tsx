@@ -8,6 +8,7 @@ const LINKS = [
   { href: "/schools", label: "The Schools" },
   { href: "/#method", label: "How We Teach" },
   { href: "/garden", label: "The Garden" },
+  { href: "/cafe", label: "The Café" },
   { href: "/verify", label: "The Register" },
 ];
 
