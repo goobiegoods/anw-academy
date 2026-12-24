@@ -9,7 +9,7 @@ import "@/components/garden/garden.css";
 
 export const metadata = {
   title: "Walk the Garden · Academy of Natural Wellness",
-  description: "Walk the Academy's physic garden: fifty-two plants in nine rooms, from the kitchen bed to the locked garden. Meet each herb, see how it is taken and what to watch for, and open the lessons where it is taught.",
+  description: "Walk the Academy's physic garden: nine rooms of medicinal plants, from the kitchen bed to the glasshouse and the locked garden. Meet each herb, see how it is taken and what to watch for, and open the lessons where it is taught.",
 };
 
 /** The physic garden, walkable. The map of the schools lives at /garden/grounds. */
