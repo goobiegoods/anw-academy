@@ -313,3 +313,94 @@ html.gw-lock { overflow: hidden; }
 .hp-walk { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
 .hp-next { display: flex; justify-content: space-between; gap: 12px; margin-top: 22px; }
 .hp-next a { color: var(--gold); text-decoration: none; font-style: italic; font-size: 1.1rem; }
+
+/* ---------- seasons ---------- */
+.gw-tool--season b { background: none; color: var(--gold-light); min-width: 0; padding: 0; font-weight: 500; }
+.gw-tool--season[data-auto="true"] b::after { content: " · now"; color: var(--on-night-faint); }
+.gw-weather { position: absolute; inset: 0 0 calc(var(--path-h) * .6) 0; z-index: 3; pointer-events: none; overflow: hidden; }
+.gw-weather i { position: absolute; left: var(--x); top: -6%; display: none; }
+.gw.is-away .gw-weather i, .gw-sheet:not([hidden]) ~ .gw-weather i { animation-play-state: paused; }
+@keyframes gw-fall { from { transform: translate3d(0, 0, 0) rotate(0); } to { transform: translate3d(var(--sway, 40px), 100svh, 0) rotate(var(--spin, 0deg)); } }
+.gw[data-season="winter"] .gw-weather i { display: block; width: 4px; height: 4px; border-radius: 50%; background: #f6f4ee; opacity: .85; box-shadow: 0 0 4px rgba(255,255,255,.6); --sway: 24px; animation: gw-fall var(--dr) var(--dl) linear infinite; }
+.gw[data-season="winter"] .gw-weather i:nth-child(3n) { width: 2.5px; height: 2.5px; opacity: .6; }
+.gw[data-season="autumn"] .gw-weather i { display: block; width: 10px; height: 6px; border-radius: 80% 10% 80% 10%; background: #c8742a; opacity: .9; --sway: 90px; --spin: 540deg; animation: gw-fall calc(var(--dr) * 1.3) var(--dl) ease-in-out infinite; }
+.gw[data-season="autumn"] .gw-weather i:nth-child(3n) { background: #a8582e; }
+.gw[data-season="autumn"] .gw-weather i:nth-child(3n+1) { background: #d9b565; }
+.gw[data-season="autumn"] .gw-weather i:nth-child(2n) { display: none; }
+.gw[data-season="spring"] .gw-weather i { display: block; width: 7px; height: 5px; border-radius: 60% 40% 60% 40%; background: #f2c6cf; opacity: .85; --sway: 120px; --spin: 300deg; animation: gw-fall calc(var(--dr) * 1.5) var(--dl) ease-in-out infinite; }
+.gw[data-season="spring"] .gw-weather i:nth-child(3n) { background: #fbf2f0; }
+.gw[data-season="spring"] .gw-weather i:nth-child(2n+1) { display: none; }
+@keyframes gw-mote { 0% { transform: translate(0, 0); opacity: 0; } 30% { opacity: .9; } 100% { transform: translate(30px, -40px); opacity: 0; } }
+.gw[data-season="summer"] .gw-weather i { display: block; top: calc(30% + (var(--i) * 2%)); width: 3px; height: 3px; border-radius: 50%; background: #f6e3a0; animation: gw-mote calc(var(--dr) * .8) var(--dl) ease-in-out infinite; opacity: calc(var(--sun-o) * .9); }
+.gw[data-season="summer"] .gw-weather i:nth-child(3n) { display: none; }
+
+/* Winter: herbs rest below ground, trees stand bare, frost on the beds. */
+.gw[data-season="winter"] .gw-herb[data-habit="herb"]:not(.is-season) .gw-plant { opacity: .38; filter: saturate(.15); }
+.gw[data-season="winter"] .gw-herb[data-habit="tree"] .gw-plant { opacity: .78; filter: saturate(.12) brightness(1.06); }
+.gw[data-season="winter"] .gw-soil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(244, 244, 238, .34), rgba(244, 244, 238, .1) 60%, transparent); pointer-events: none; }
+.gw[data-season="winter"] .gw-room::after { filter: brightness(1.06) saturate(.7); }
+/* Autumn: the trees turn. */
+.gw[data-season="autumn"] .gw-herb[data-habit="tree"] .gw-plant { filter: hue-rotate(-38deg) saturate(1.45); }
+.gw[data-season="autumn"] .gw-herb[data-habit="herb"]:not(.is-season) .gw-plant { filter: saturate(.7) sepia(.15); }
+.gw[data-season="autumn"] .gw-soil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(168, 88, 46, .16), transparent 70%); pointer-events: none; }
+/* Spring: fresh green. */
+.gw[data-season="spring"] .gw-herb[data-habit="tree"] .gw-plant, .gw[data-season="spring"] .gw-herb[data-habit="herb"] .gw-plant { filter: saturate(1.2) brightness(1.04); }
+.gw[data-season="spring"] .gw-soil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(150, 200, 120, .14), transparent 70%); pointer-events: none; }
+.hc-rest { margin: 8px 0 0; font-style: italic; color: var(--sepia); font-size: .98rem; }
+@media (prefers-reduced-motion: reduce) { .gw-weather { display: none; } }
+
+/* ---------- your plot ---------- */
+.gw-plotbed { position: absolute; z-index: 2; left: var(--pad); right: var(--pad); bottom: calc(var(--path-h) + 1%); height: clamp(150px, 34%, 300px); display: flex; align-items: flex-end; gap: 14px; }
+.gw-plot-sign { flex: none; align-self: stretch; display: flex; align-items: flex-end; }
+.gw-plot-sign span { position: relative; display: block; padding: 8px 12px; background: var(--wood, #4a3624); color: #f2ecdc; font-family: var(--f-signed); font-size: 1.35rem; line-height: 1; transform: rotate(-3deg); box-shadow: 0 4px 10px -4px rgba(0,0,0,.6); margin-bottom: 34px; white-space: nowrap; }
+.gw-plot-sign span::after { content: ""; position: absolute; left: 50%; top: 100%; width: 5px; height: 34px; background: var(--wood-2, #2a1d13); transform: translateX(-50%); }
+.gw-plot-soil { position: relative; flex: 1; min-width: 0; height: 100%; display: flex; flex-wrap: wrap-reverse; align-content: flex-start; align-items: flex-end; gap: 2px 10px; padding: 0 14px 22px; border-bottom: 18px solid var(--wood, #4a3624); background: linear-gradient(to top, rgba(40, 28, 18, .55), transparent 55%); --pi: var(--herb-ink); }
+.gw-plot-soil::before { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 14px; background: repeating-linear-gradient(90deg, rgba(0,0,0,.25) 0 2px, transparent 2px 26px), #3a2a1c; }
+.gw-plotbed--empty .gw-plot-soil::after { content: ""; position: absolute; left: 14px; right: 14px; bottom: 22px; height: 30px; background: repeating-linear-gradient(0deg, rgba(0,0,0,.22) 0 3px, transparent 3px 10px); opacity: .7; }
+.gw-plot-herb { all: unset; position: relative; z-index: 1; cursor: pointer; display: flex; flex-direction: column; align-items: center; --plant: clamp(80px, 16svh, 140px); }
+.gw-plot-herb .gw-plant { width: calc(var(--plant) * var(--s) * .8); height: calc(var(--plant) * var(--s)); }
+.gw-plot-herb .gw-plant svg { width: 100%; height: 100%; display: block; overflow: visible; }
+.gw-plot-tag { margin-top: -2px; padding: 2px 6px; background: #e9dfc4; color: var(--on-paper); font-style: italic; font-size: .82rem; }
+.gw-plot-herb:hover .gw-plot-tag, .gw-plot-herb:focus-visible .gw-plot-tag { background: var(--gold-light); }
+.gw-plot-herb:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+.gw-sprout { position: relative; z-index: 1; display: block; width: 18px; height: 24px; }
+.gw-sprout svg { width: 100%; height: 100%; display: block; }
+.gw-room.is-near .gw-sprout { animation: gw-sway 4s calc(var(--k) * -.37s) ease-in-out infinite alternate; transform-origin: 50% 100%; }
+.gw-plot-words { margin: 8px 0 0 !important; }
+.gw-plot-next { margin: 6px 0 0 !important; font-size: .95rem !important; }
+.gw-plot-next a, .gw-plot-act .link-arrow { color: var(--gold-light); }
+.gw-plot-act { margin: 10px 0 0 !important; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.gw-plot-sample { margin: 6px 0 0 !important; font-family: var(--f-typed); font-size: 10.5px !important; letter-spacing: .08em; text-transform: uppercase; color: var(--gold) !important; }
+@media (max-width: 640px) { .gw-plot-sign span { font-size: 1.05rem; } .gw-plotbed { gap: 8px; } }
+
+/* ---------- guided walks ---------- */
+.gw-walks-lead { margin: 0 0 10px; color: var(--on-paper-muted); }
+.gw-walks { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.gw-walks button { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; display: grid; gap: 2px; padding: 12px 14px; background: var(--paper-aged); border: var(--rule-paper); }
+.gw-walks button:hover, .gw-walks button:focus-visible { border-color: var(--copper); }
+.gw-walks button:focus-visible { outline: 2px solid var(--copper); outline-offset: 2px; }
+.gw-walks .nm { font-style: italic; font-size: 1.25rem; }
+.gw-walks .ln { color: var(--on-paper-muted); font-size: 1rem; line-height: 1.35; }
+.gw-walks .ct { font-family: var(--f-typed); font-size: 9.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--on-paper-faint); }
+.gw-walked { color: var(--moss); }
+.gw-guide { position: absolute; z-index: 6; left: 50%; top: 12px; transform: translateX(-50%); width: min(460px, calc(100% - 24px)); padding: 10px 12px 12px 16px; background: rgba(251, 247, 236, .96); color: var(--on-paper); box-shadow: var(--shadow-paper); }
+.gw-guide-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.gw-guide-top .typed { font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--copper-deep); }
+.gw-guide .gw-icon { width: 36px; height: 36px; font-size: 22px; }
+.gw-guide-name { margin: 0; font-style: italic; font-size: 1.4rem; line-height: 1.15; }
+.gw-guide-note { margin: 4px 0 0; font-size: 1.02rem; line-height: 1.4; color: var(--on-paper-muted); }
+.gw-guide-note a { color: var(--copper-deep); }
+.gw-guide-row { display: flex; gap: 8px; align-items: center; justify-content: space-between; margin-top: 10px; }
+.gw-gbtn { all: unset; box-sizing: border-box; cursor: pointer; min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; border: var(--rule-paper); font-family: var(--f-typed); font-size: 11px; letter-spacing: .06em; }
+.gw-gbtn:hover, .gw-gbtn:focus-visible { border-color: var(--copper); color: var(--copper-deep); }
+.gw-gbtn[disabled] { opacity: .35; cursor: default; }
+.gw[data-tour] .gw-roomtag, .gw[data-tour] .gw-room .gw-plaque { opacity: .25; }
+.gw[data-tour] .gw-herb:not(.is-tour-stop) .gw-plant { opacity: .45; }
+.gw-herb[data-stop]::after { content: attr(data-stop); position: absolute; left: calc(50% - 12px); bottom: -24px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--ink); color: var(--gold-light); border: 1px solid var(--gold); font-family: var(--f-typed); font-size: 11px; z-index: 2; }
+.gw-herb.is-tour .gw-plant { opacity: 1 !important; }
+.gw-herb.is-tour::after { background: var(--gold); color: var(--ink); box-shadow: 0 0 0 6px rgba(240, 213, 140, .25), 0 0 24px 6px rgba(240, 213, 140, .5); }
+.gw-herb.is-tour .gw-stake { background: var(--gold-light); }
+@media (max-width: 640px) { .gw-guide { top: 8px; padding: 8px 10px 10px 12px; } .gw-guide-name { font-size: 1.2rem; } .gw-guide-note { font-size: .95rem; } }
+.gw-tool--sound b, .gw-tool--season b { background: none; color: var(--gold-light); min-width: 0; padding: 0; font-weight: 500; }
+.gw-tool--sound[aria-pressed="false"] b { color: var(--on-night-faint); }
+@media (max-width: 640px) { .gw-tools { gap: 5px; } .gw-tool { min-height: 36px; padding: 0 9px; font-size: 10px; letter-spacing: .06em; } }

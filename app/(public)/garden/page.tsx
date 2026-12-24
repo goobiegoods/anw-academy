@@ -4,6 +4,8 @@ import { HERBS } from "@/lib/garden/herbs";
 import { renderWalk } from "@/lib/garden/walk";
 import { allHerbLessons } from "@/lib/garden/lessons";
 import { CAFE_HREF, cafeFor } from "@/lib/garden/cafe";
+import { plotFor } from "@/lib/garden/plot";
+import { getCurrentUser } from "@/lib/auth";
 import GardenWalkClient from "@/components/garden/GardenWalkClient";
 import "@/components/garden/garden.css";
 
@@ -15,7 +17,10 @@ export const metadata = {
 /** The physic garden, walkable. The map of the schools lives at /garden/grounds. */
 export default async function GardenPage() {
   if (!(await isOn("world.explore"))) notFound();
+  const user = await getCurrentUser();
+  const plot = await plotFor(user ? { id: user.id, name: user.name } : null).catch(() => ({ state: "guest" as const }));
   const html = renderWalk({
+    plot,
     lessons: allHerbLessons(),
     cafe: Object.fromEntries(HERBS.map((h) => [h.key, cafeFor(h.key)])),
     cafeHref: CAFE_HREF,

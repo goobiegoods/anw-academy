@@ -11,9 +11,13 @@
  * this device only (localStorage), never sent anywhere.
  */
 
+import { createSound } from "./sound";
+
 const MET_KEY = "anw-garden-met";
 const BASKET_KEY = "anw-garden-basket";
 const HINT_KEY = "anw-garden-hint";
+const SEASON_KEY = "anw-garden-season";
+const WALKED_KEY = "anw-garden-walked";
 
 type Off = () => void;
 
@@ -44,6 +48,7 @@ export function attachWalk(root: HTMLElement): Off {
   const where = $("[data-gw-panel-where]")!;
   const planbox = $("[data-gw-planbox]")!;
   const toast = $("[data-gw-toast]")!;
+  const walksbox = $("[data-gw-walksbox]")!;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
   const fine = window.matchMedia("(hover: hover) and (pointer: fine)");
   const offs: Off[] = [];
@@ -52,6 +57,7 @@ export function attachWalk(root: HTMLElement): Off {
     offs.push(() => el.removeEventListener(type, fn as EventListener, opts));
   };
   const behavior = (): ScrollBehavior => (reduce.matches ? "auto" : "smooth");
+  const sound = createSound();
   const met = readSet(MET_KEY);
   const basket = readSet(BASKET_KEY);
   const herbName = (key: string) => root.querySelector(`.gw-herb[data-herb="${key}"] .gw-stake-name`)?.textContent ?? key;
@@ -85,6 +91,7 @@ export function attachWalk(root: HTMLElement): Off {
     const here = $("[data-gw-here]"), plot = $(`[data-plot="${r.dataset.room}"]`);
     if (here && plot) here.setAttribute("transform", plot.getAttribute("transform") ?? "");
     root.dataset.room = r.dataset.room ?? "";
+    sound.setPlace(r.dataset.room ?? "", root.dataset.season ?? "summer");
   }
 
   function paint() {
@@ -105,6 +112,7 @@ export function attachWalk(root: HTMLElement): Off {
     if (Math.abs(dx) > 0.5) {
       walker.dataset.dir = dx > 0 ? "right" : "left";
       root.classList.add("is-walking");
+      sound.step();
       window.clearTimeout(walkTimer);
       walkTimer = window.setTimeout(() => root.classList.remove("is-walking"), 160);
       hideHint();
@@ -120,7 +128,7 @@ export function attachWalk(root: HTMLElement): Off {
     for (const e of entries) (e.target as HTMLElement).classList.toggle("is-near", e.isIntersecting);
   }, { root: track, rootMargin: "0px 60% 0px 60%" });
   rooms.forEach((r) => io.observe(r));
-  const stageIo = new IntersectionObserver(([e]) => root.classList.toggle("is-away", !e.isIntersecting));
+  const stageIo = new IntersectionObserver(([e]) => { root.classList.toggle("is-away", !e.isIntersecting); sound.setAway(!e.isIntersecting || document.hidden); });
   stageIo.observe(stage);
   offs.push(() => { io.disconnect(); stageIo.disconnect(); });
 
@@ -167,7 +175,7 @@ export function attachWalk(root: HTMLElement): Off {
   });
   /* Arrow keys work anywhere on the page while nothing else wants them. */
   on(document, "keydown", (e: KeyboardEvent) => {
-    if (!sheet.hidden || !planbox.hidden) return;
+    if (!sheet.hidden || !planbox.hidden || !walksbox.hidden) return;
     const t = e.target as HTMLElement;
     if (t === track || t.closest("input, textarea, select, [contenteditable], dialog")) return;
     if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && !e.altKey && !e.metaKey && !e.ctrlKey) {
@@ -248,13 +256,20 @@ export function attachWalk(root: HTMLElement): Off {
     requestAnimationFrame(() => sheet.classList.add("is-open"));
   }
 
-  function openHerb(key: string, from?: HTMLElement | null) {
+  function openHerb(key: string, from?: HTMLElement | null, scroll = true) {
     const tpl = root.querySelector<HTMLTemplateElement>(`template[data-gw-card="${key}"]`);
     if (!tpl) return;
     if (!openKey && !returnFocus) returnFocus = from ?? (document.activeElement as HTMLElement | null);
     openKey = key;
     sheet.dataset.mode = "herb";
     body.replaceChildren(tpl.content.cloneNode(true));
+    const herbEl = herbs.find((h) => h.dataset.herb === key);
+    if (herbEl && root.dataset.season === "winter" && herbEl.dataset.habit === "herb" && !herbEl.classList.contains("is-season")) {
+      const rest = document.createElement("p");
+      rest.className = "hc-rest";
+      rest.textContent = "Resting below ground for the winter. It comes back in spring.";
+      body.querySelector(".hc-head")?.append(rest);
+    }
     body.scrollTop = 0;
     foot.hidden = false;
     const a = herbs.find((h) => h.dataset.herb === key);
@@ -264,8 +279,9 @@ export function attachWalk(root: HTMLElement): Off {
     herbs.forEach((h) => h.classList.toggle("is-open", h.dataset.herb === key));
     syncGather();
     if (!met.has(key)) { met.add(key); writeSet(MET_KEY, met); refreshMet(); }
+    sound.chime();
     openSheet();
-    if (a) showHerb(key);
+    if (a && scroll) showHerb(key);
     try { history.replaceState(null, "", `#${key}`); } catch { /* sandboxed preview */ }
     panel.focus({ preventScroll: true });
   }
@@ -316,7 +332,7 @@ export function attachWalk(root: HTMLElement): Off {
   on(root, "click", (e: MouseEvent) => {
     const t = e.target as HTMLElement;
     const opener = t.closest<HTMLElement>("[data-gw-open]");
-    if (opener) { e.preventDefault(); openHerb(opener.dataset.gwOpen!); return; }
+    if (opener) { e.preventDefault(); openHerb(opener.dataset.gwOpen!, opener, !opener.closest(".gw-plotbed")); return; }
     const unpick = t.closest<HTMLElement>("[data-gw-unpick]");
     if (unpick) { basket.delete(unpick.dataset.gwUnpick!); writeSet(BASKET_KEY, basket); refreshBasket(); openBasket(); return; }
     if (root.hasAttribute("data-preview")) {
@@ -334,12 +350,13 @@ export function attachWalk(root: HTMLElement): Off {
   });
   $$("[data-gw-basket-open]").forEach((b) => on(b, "click", openBasket));
   on(document, "keydown", (e: KeyboardEvent) => {
-    if (e.key === "Escape") { if (!planbox.hidden) closePlan(); else closeSheet(); return; }
+    if (e.key === "Escape") { if (!walksbox.hidden) closeWalks(); else if (!planbox.hidden) closePlan(); else closeSheet(); return; }
     if (!sheet.hidden && sheet.dataset.mode === "herb" && (e.key === "ArrowRight" || e.key === "ArrowLeft") && !(e.target as HTMLElement).closest("input, textarea")) {
       e.preventDefault(); stepOpenHerb(e.key === "ArrowRight" ? 1 : -1);
     }
     if (e.key === "Tab" && !sheet.hidden) trap(e, panel);
     else if (e.key === "Tab" && !planbox.hidden) trap(e, planbox.querySelector(".gw-plan") as HTMLElement);
+    else if (e.key === "Tab" && !walksbox.hidden) trap(e, walksbox.querySelector(".gw-plan") as HTMLElement);
   });
 
   function trap(e: KeyboardEvent, box: HTMLElement) {
@@ -388,6 +405,91 @@ export function attachWalk(root: HTMLElement): Off {
   $$("[data-gw-plan-open]").forEach((b) => on(b, "click", openPlan));
   $$("[data-gw-plan-close]").forEach((b) => on(b, "click", closePlan));
 
+  /* ---------------- guided walks ---------------- */
+  type Tour = { key: string; name: string; line: string; stops: { herb: string; note: string }[]; end?: { name: string; href: string; cafe?: boolean } };
+  let tours: Tour[] = [];
+  try { tours = JSON.parse($("[data-gw-tours]")?.textContent || "[]") as Tour[]; } catch { tours = []; }
+  const walked = readSet(WALKED_KEY);
+  const guide = $("[data-gw-guide]"), gHead = $("[data-gw-guide-head]"), gBody = $("[data-gw-guide-body]"), gRow = $("[data-gw-guide-row]");
+  let tour: { t: Tour; i: number } | null = null;
+  const escText = (x: string) => x.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]!);
+  function refreshWalked() { $$("[data-gw-walked]").forEach((el) => { el.hidden = !walked.has(el.dataset.gwWalked ?? ""); }); }
+  function openWalks() {
+    returnFocus = document.activeElement as HTMLElement | null;
+    walksbox.hidden = false;
+    (walksbox.querySelector("[data-gw-tour]") as HTMLElement | null)?.focus();
+  }
+  function closeWalks() {
+    if (walksbox.hidden) return;
+    walksbox.hidden = true;
+    returnFocus?.focus?.({ preventScroll: true });
+    returnFocus = null;
+  }
+  function markTour() {
+    herbs.forEach((h) => { h.classList.remove("is-tour", "is-tour-stop"); h.removeAttribute("data-stop"); });
+    if (!tour) return;
+    tour.t.stops.forEach((st, n) => { const h = herbs.find((x) => x.dataset.herb === st.herb); if (h) { h.classList.add("is-tour-stop"); h.dataset.stop = String(n + 1); } });
+    const cur = tour.t.stops[tour.i];
+    if (cur) herbs.find((x) => x.dataset.herb === cur.herb)?.classList.add("is-tour");
+  }
+  function drawGuide() {
+    if (!tour || !guide || !gHead || !gBody || !gRow) return;
+    const { t, i } = tour;
+    guide.hidden = false;
+    root.dataset.tour = t.key;
+    if (i >= t.stops.length) {
+      gHead.textContent = `${t.name} · the end`;
+      gBody.innerHTML = `<p class="gw-guide-name">You walked all ${t.stops.length} stops.</p>${t.end ? `<p class="gw-guide-note">${t.end.cafe ? "Finish where the garden meets the cup:" : "Read on:"} <a href="${escText(t.end.href)}" ${t.end.cafe ? "data-cafe" : "data-lesson"}>${escText(t.end.name)}</a>.</p>` : ""}`;
+      gRow.innerHTML = `<button type="button" class="gw-gbtn" data-gw-tour-step="-1">‹ Back</button><button type="button" class="btn btn--gold btn--small" data-gw-walks-open>Another walk</button><button type="button" class="gw-gbtn" data-gw-tour-end>Done</button>`;
+      if (!walked.has(t.key)) { walked.add(t.key); writeSet(WALKED_KEY, walked); refreshWalked(); }
+      markTour();
+      return;
+    }
+    const st = t.stops[i];
+    gHead.textContent = `${t.name} · stop ${i + 1} of ${t.stops.length}`;
+    gBody.innerHTML = `<p class="gw-guide-name">${escText(herbName(st.herb))}</p><p class="gw-guide-note">${escText(st.note)}</p>`;
+    gRow.innerHTML = `<button type="button" class="gw-gbtn" data-gw-tour-step="-1"${i === 0 ? " disabled" : ""}>‹ Back</button><button type="button" class="btn btn--gold btn--small" data-gw-tour-meet>Meet it</button><button type="button" class="gw-gbtn" data-gw-tour-step="1">${i === t.stops.length - 1 ? "Finish ›" : "Next stop ›"}</button>`;
+    markTour();
+    showHerb(st.herb);
+  }
+  function startTour(key: string) {
+    const t = tours.find((x) => x.key === key);
+    if (!t) return;
+    closeWalks();
+    closeSheet();
+    tour = { t, i: 0 };
+    drawGuide();
+  }
+  function endTour() {
+    tour = null;
+    if (guide) guide.hidden = true;
+    root.removeAttribute("data-tour");
+    markTour();
+  }
+  on(root, "click", (e: MouseEvent) => {
+    const t = e.target as HTMLElement;
+    const pick = t.closest<HTMLElement>("[data-gw-tour]");
+    if (pick) { startTour(pick.dataset.gwTour!); return; }
+    if (t.closest("[data-gw-walks-open]")) { openWalks(); return; }
+    if (t.closest("[data-gw-walks-close]")) { closeWalks(); return; }
+    if (t.closest("[data-gw-tour-end]")) { endTour(); return; }
+    const step = t.closest<HTMLElement>("[data-gw-tour-step]");
+    if (step && tour) { tour.i = Math.max(0, Math.min(tour.t.stops.length, tour.i + Number(step.dataset.gwTourStep))); drawGuide(); return; }
+    if (t.closest("[data-gw-tour-meet]") && tour) { const st = tour.t.stops[tour.i]; if (st) openHerb(st.herb); }
+  });
+  refreshWalked();
+
+  /* ---------------- sound (off until switched on) ---------------- */
+  const soundBtn = $<HTMLButtonElement>("[data-gw-sound]");
+  if (soundBtn) on(soundBtn, "click", async () => {
+    if (sound.isOn()) { sound.stop(); soundBtn.setAttribute("aria-pressed", "false"); soundBtn.querySelector("b")!.textContent = "off"; return; }
+    const ok = await sound.start();
+    soundBtn.setAttribute("aria-pressed", String(ok));
+    soundBtn.querySelector("b")!.textContent = ok ? "on" : "off";
+    if (!ok) say("This browser can't play the garden's sound.");
+  });
+  on(document, "visibilitychange", () => sound.setAway(document.hidden || root.classList.contains("is-away")));
+
   /* ---------------- small things ---------------- */
   let toastTimer = 0;
   function say(text: string) {
@@ -412,18 +514,42 @@ export function attachWalk(root: HTMLElement): Off {
     offs.push(() => window.clearTimeout(t));
   }
 
-  /* What is in season in the visitor's own month. */
+  /* Seasons: the visitor's own month by default, or a season they pick. */
   const month = new Date().getMonth() + 1;
-  const seasonal = herbs.filter((h) => (h.dataset.season ?? "").split(",").map(Number).includes(month));
-  seasonal.forEach((h) => h.classList.add("is-season"));
-  const note = $("[data-gw-season]");
-  if (note && seasonal.length) {
-    const names = seasonal.slice(0, 6).map((h) => h.querySelector(".gw-stake-name")?.textContent ?? "");
-    const more = seasonal.length - names.length;
-    const list = more > 0 ? `${names.join(", ")} and ${more} more` : names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
-    note.innerHTML = `<b>This ${MONTHS[month - 1]}:</b> ${list} ${seasonal.length === 1 ? "is" : "are"} in season. Their labels carry a small gold light.`;
-    note.hidden = false;
+  const SEASON_MONTHS: Record<string, number[]> = { spring: [3, 4, 5], summer: [6, 7, 8], autumn: [9, 10, 11], winter: [12, 1, 2] };
+  const SEASON_NAMES = ["spring", "summer", "autumn", "winter"];
+  const seasonOf = (m: number) => SEASON_NAMES.find((k) => SEASON_MONTHS[k].includes(m)) ?? "winter";
+  let seasonPick = "auto";
+  try { seasonPick = localStorage.getItem(SEASON_KEY) || "auto"; } catch { /* ignore */ }
+  if (seasonPick !== "auto" && !SEASON_MONTHS[seasonPick]) seasonPick = "auto";
+  const seasonBtn = $<HTMLButtonElement>("[data-gw-season-btn]");
+  function applySeason() {
+    const season = seasonPick === "auto" ? seasonOf(month) : seasonPick;
+    const months = seasonPick === "auto" ? [month] : SEASON_MONTHS[season];
+    root.dataset.season = season;
+    sound.setPlace(root.dataset.room ?? "gate", season);
+    const seasonal = herbs.filter((h) => (h.dataset.season ?? "").split(",").map(Number).some((m) => months.includes(m)));
+    herbs.forEach((h) => h.classList.toggle("is-season", seasonal.includes(h)));
+    const label = season[0].toUpperCase() + season.slice(1);
+    if (seasonBtn) { seasonBtn.querySelector("b")!.textContent = label; seasonBtn.setAttribute("aria-label", `Season: ${label}${seasonPick === "auto" ? ", this month" : ""}. Press to change.`); seasonBtn.dataset.auto = String(seasonPick === "auto"); }
+    const note = $("[data-gw-season]");
+    if (note) {
+      const names = seasonal.slice(0, 6).map((h) => h.querySelector(".gw-stake-name")?.textContent ?? "");
+      const more = seasonal.length - names.length;
+      const list = more > 0 ? `${names.join(", ")} and ${more} more` : names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}` : names[0];
+      const when = seasonPick === "auto" ? `This ${MONTHS[month - 1]}` : `In ${season}`;
+      note.innerHTML = seasonal.length ? `<b>${when}:</b> ${list} ${seasonal.length === 1 ? "is" : "are"} in season. Their labels carry a small gold light.` : "";
+      note.hidden = !seasonal.length;
+    }
   }
+  if (seasonBtn) on(seasonBtn, "click", () => {
+    const order = ["auto", ...SEASON_NAMES];
+    seasonPick = order[(order.indexOf(seasonPick) + 1) % order.length];
+    try { localStorage.setItem(SEASON_KEY, seasonPick); } catch { /* ignore */ }
+    applySeason();
+    say(seasonPick === "auto" ? `Back to this month: ${root.dataset.season}.` : `The garden in ${seasonPick}.`);
+  });
+  applySeason();
 
   refreshMet();
   refreshBasket();
@@ -443,5 +569,6 @@ export function attachWalk(root: HTMLElement): Off {
     window.clearTimeout(walkTimer);
     window.clearTimeout(toastTimer);
     document.documentElement.classList.remove("gw-lock");
+    sound.dispose();
   };
 }

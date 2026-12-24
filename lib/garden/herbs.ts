@@ -1,6 +1,7 @@
 /**
  * The physic garden: every herb a student can walk up to, grouped into the
- * rooms of the walk (lib/garden/walk.ts draws them). Pure data, no imports, so
+ * rooms of the walk (Your Plot holds no herbs of its own: it shows the
+ * student's, see lib/garden/plot.ts) (lib/garden/walk.ts draws them). Pure data, no imports, so
  * the walk, the herbarium list, the herb pages and the Café can all share it.
  *
  * Keys match lib/world/plants.ts where a plant already exists there.
@@ -14,7 +15,7 @@
  * plant is in flower in a temperate northern garden.
  */
 
-export type RoomKey = "gate" | "kitchen" | "meadow" | "hedgerow" | "moon" | "glasshouse" | "grove" | "locked" | "cafe";
+export type RoomKey = "gate" | "plot" | "kitchen" | "meadow" | "hedgerow" | "moon" | "glasshouse" | "grove" | "locked" | "cafe";
 
 export type Room = {
   key: RoomKey;
@@ -51,14 +52,15 @@ export type Herb = {
 
 export const ROOMS: Room[] = [
   { key: "gate", numeral: "I", name: "The Wicket Gate", line: "Rosemary for remembrance at the gate, and lavender to walk you in.", landmark: "gate" },
-  { key: "kitchen", numeral: "II", name: "The Kitchen Bed", line: "The herbs that belong in every cup. Start here, and taste everything.", landmark: "kitchen" },
-  { key: "meadow", numeral: "III", name: "The Bee Meadow", line: "Flowers first. The bees found these long before we wrote them down.", landmark: "meadow" },
-  { key: "hedgerow", numeral: "IV", name: "The Hedgerow", line: "The ones that find you. Most people walk past them and call them weeds.", landmark: "hedgerow" },
-  { key: "moon", numeral: "V", name: "The Moon Garden", line: "Pale flowers that open for the evening, and the herbs that bring it on.", landmark: "moon" },
-  { key: "glasshouse", numeral: "VI", name: "The Glasshouse", line: "Warmth carried from far away: beans, barks and roots from the tropics.", landmark: "glasshouse" },
-  { key: "grove", numeral: "VII", name: "The Bark Grove", line: "Bark, root and the slow medicines that take years to grow.", landmark: "grove" },
-  { key: "locked", numeral: "VIII", name: "The Locked Garden", line: "Look, never pick. The poisons, and the remedies homeopathy makes from them.", landmark: "locked" },
-  { key: "cafe", numeral: "IX", name: "The Café Terrace", line: "Sit down. Most of what you met can be poured into a cup.", landmark: "cafe" },
+  { key: "plot", numeral: "II", name: "Your Plot", line: "Every student has a bed here. It fills as you finish lessons.", landmark: "plot" },
+  { key: "kitchen", numeral: "III", name: "The Kitchen Bed", line: "The herbs that belong in every cup. Start here, and taste everything.", landmark: "kitchen" },
+  { key: "meadow", numeral: "IV", name: "The Bee Meadow", line: "Flowers first. The bees found these long before we wrote them down.", landmark: "meadow" },
+  { key: "hedgerow", numeral: "V", name: "The Hedgerow", line: "The ones that find you. Most people walk past them and call them weeds.", landmark: "hedgerow" },
+  { key: "moon", numeral: "VI", name: "The Moon Garden", line: "Pale flowers that open for the evening, and the herbs that bring it on.", landmark: "moon" },
+  { key: "glasshouse", numeral: "VII", name: "The Glasshouse", line: "Warmth carried from far away: beans, barks and roots from the tropics.", landmark: "glasshouse" },
+  { key: "grove", numeral: "VIII", name: "The Bark Grove", line: "Bark, root and the slow medicines that take years to grow.", landmark: "grove" },
+  { key: "locked", numeral: "IX", name: "The Locked Garden", line: "Look, never pick. The poisons, and the remedies homeopathy makes from them.", landmark: "locked" },
+  { key: "cafe", numeral: "X", name: "The Café Terrace", line: "Sit down. Most of what you met can be poured into a cup.", landmark: "cafe" },
 ];
 
 export const HERBS: Herb[] = [

@@ -49,6 +49,19 @@ const LANDMARKS: Record<string, string> = {
     /* sign */
     `<g transform="translate(600 250)"><rect x="-4" y="0" width="8" height="150" class="s-wood2"/><rect x="-74" y="-46" width="148" height="52" class="s-wood"/><rect x="-68" y="-40" width="136" height="40" fill="none" class="s-trim-s" stroke-width="1"/><text x="0" y="-24" text-anchor="middle" font-family="var(--f-typed)" font-size="11" letter-spacing="2.5" class="s-trim">THE PHYSIC</text><text x="0" y="-9" text-anchor="middle" font-family="var(--f-typed)" font-size="11" letter-spacing="2.5" class="s-trim">GARDEN</text></g>`,
 
+  plot:
+    hedge(-700, 2200, 100, "s-leaf0", 9) +
+    /* potting shed */
+    `<path d="M470 400 V250 L560 200 L650 250 V400Z" class="s-wood"/><path d="M458 254 L560 192 L662 254 L650 262 L560 210 L470 262Z" class="s-roof"/>` +
+    `<rect x="500" y="300" width="44" height="100" class="s-wood2"/><circle cx="536" cy="352" r="3" class="s-trim"/>` +
+    `<rect x="574" y="282" width="50" height="40" class="s-pane"/><rect x="574" y="282" width="50" height="40" class="s-lit" opacity=".8"/><path d="M599 282 V322 M574 302 H624" class="s-trim-s" stroke-width="2"/>` +
+    `<ellipse cx="560" cy="330" rx="150" ry="80" fill="url(#gwGlow)" class="s-glow"/>` +
+    /* picket fence */
+    `<g class="s-woodtop">${Array.from({ length: 16 }, (_, i) => `<path d="M${70 + i * 22} 400 V346 l5 -8 l5 8 V400Z"/>`).join("")}</g><rect x="66" y="356" width="356" height="6" class="s-wood"/><rect x="66" y="382" width="356" height="6" class="s-wood"/>` +
+    /* watering can and fork */
+    `<g transform="translate(700 400)"><path d="M-24 0 h40 l-4 -30 h-32Z" class="s-stone2"/><path d="M16 -22 l26 -18" style="stroke:var(--stone-2)" stroke-width="4"/><path d="M-24 -26 c-14 -6 -14 -20 0 -14" fill="none" style="stroke:var(--stone-2)" stroke-width="3"/></g>` +
+    `<g transform="translate(436 400) rotate(-8)" style="stroke:var(--trunk)" stroke-width="3" fill="none"><path d="M0 0 V-84 M-8 -84 h16 M-6 0 V18 M0 0 V20 M6 0 V18"/></g>`,
+
   kitchen:
     hedge(-700, 2200, 120, "s-leaf0", 4) +
     /* bean poles */
