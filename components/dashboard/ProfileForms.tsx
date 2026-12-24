@@ -257,8 +257,8 @@ export default function ProfileForms({
           Contact Support
         </h2>
         <p className="text-[13px] text-parchment/75 mb-5">
-          Have a question or issue? Our team typically responds within one
-          business day.
+          Have a question or issue? Write to us here, and a person will
+          reply.
         </p>
 
         {supportStatus === "sent" ? (
