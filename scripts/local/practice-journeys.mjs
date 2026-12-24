@@ -150,6 +150,24 @@ await ok("Intake forms and plans pages open; a template copies into my forms", a
   assert.match(f.text, /Traditional Chinese Medicine intake/);
   assert.equal((await get("/practitioner/plans", leah)).status, 200);
 });
+await ok("My page: Leah's page opens, a visitor's enquiry lands on her board", async () => {
+  assert.equal((await get("/practitioner/my-page", leah)).status, 200);
+  const page = await get("/with/leah-morgan");
+  assert.equal(page.status, 200);
+  assert.match(page.text, /Verified graduate of the/);
+  const bad = await send("/api/with/leah-morgan/enquire", { name: "Sol", email: "sol@example.test", message: "Hello" });
+  assert.equal(bad.status, 400, "consent box is required");
+  const r = await send("/api/with/leah-morgan/enquire", { name: "Sol Vega", email: "sol@example.test", message: "I'd like help with my digestion.", consent: true });
+  assert.equal(r.status, 201, JSON.stringify(r.json));
+  const [c] = await q(`SELECT stage, tags FROM "Client" WHERE email='sol@example.test'`);
+  assert.equal(c.stage, "lead");
+  assert.match((await get("/practitioner", leah)).text, /New enquiry from Sol Vega/);
+  const save = await send("/api/practitioner/page", { slug: "Leah Morgan", theme: "meridian", headline: "Herbal care", about: "About.", services: [{ name: "First visit", price: "" }], published: false }, leah, "PUT");
+  assert.equal(save.status, 200, JSON.stringify(save.json));
+  assert.equal((await get("/with/leah-morgan")).status, 404, "a closed page is hidden");
+  assert.equal((await send("/api/practitioner/page", { slug: "admin", published: true }, leah, "PUT")).status, 400);
+  await send("/api/practitioner/page", { slug: "leah-morgan", theme: "garden", headline: "Herbal care for tired, busy people", about: "About.", services: [{ name: "First consultation" }], published: true }, leah, "PUT");
+});
 await ok("Audit: the activity log records the client's own actions", async () => {
   const rows = await q(`SELECT actor, action FROM "PracticeEvent" WHERE "clientId"=$1`, [clientId]);
   assert.ok(rows.some((r) => r.actor === "client" && /Completed intake/.test(r.action)));

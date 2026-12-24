@@ -1,4 +1,13 @@
 -- AlterTable
+ALTER TABLE "PractitionerProfile" ADD COLUMN     "pageAbout" TEXT,
+ADD COLUMN     "pageEnquiries" BOOLEAN NOT NULL DEFAULT true,
+ADD COLUMN     "pageHeadline" TEXT,
+ADD COLUMN     "pagePublished" BOOLEAN NOT NULL DEFAULT false,
+ADD COLUMN     "pageServices" JSONB,
+ADD COLUMN     "pageSlug" TEXT,
+ADD COLUMN     "pageTheme" TEXT NOT NULL DEFAULT 'garden';
+
+-- AlterTable
 ALTER TABLE "Client" ADD COLUMN     "aiConsent" BOOLEAN NOT NULL DEFAULT false,
 ADD COLUMN     "emailOptIn" BOOLEAN NOT NULL DEFAULT false,
 ADD COLUMN     "lastContactAt" TIMESTAMP(3),
@@ -101,6 +110,9 @@ CREATE INDEX "PracticeEvent_practitionerId_createdAt_idx" ON "PracticeEvent"("pr
 
 -- CreateIndex
 CREATE INDEX "PracticeEvent_clientId_createdAt_idx" ON "PracticeEvent"("clientId", "createdAt");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "PractitionerProfile_pageSlug_key" ON "PractitionerProfile"("pageSlug");
 
 -- CreateIndex
 CREATE UNIQUE INDEX "Client_portalToken_key" ON "Client"("portalToken");

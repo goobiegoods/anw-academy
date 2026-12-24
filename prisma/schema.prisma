@@ -439,6 +439,14 @@ model PractitionerProfile {
   clients          Client[]
   intakeForms      IntakeForm[]
   practiceEvents   PracticeEvent[]
+  // Their own public page (Practitioner OS)
+  pageSlug         String?  @unique
+  pagePublished    Boolean  @default(false)
+  pageTheme        String   @default("garden") // garden, remedy, meridian
+  pageHeadline     String?
+  pageAbout        String?
+  pageServices     Json?    // [{ name, length, price, blurb }]
+  pageEnquiries    Boolean  @default(true)
 }
 
 model Client {

@@ -11,6 +11,7 @@ import {
   ClipboardList,
   BookOpen,
   Gem,
+  Globe,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import SignOutButton from "@/components/shared/SignOutButton";
@@ -22,6 +23,7 @@ const navItems = [
   { href: "/practitioner/clients", label: "Clients", icon: Users },
   { href: "/practitioner/library", label: "Academy library", icon: BookOpen },
   { href: "/practitioner/intake-forms", label: "Intake forms", icon: ClipboardList },
+  { href: "/practitioner/my-page", label: "My page", icon: Globe },
   {
     href: "/practitioner/directory-profile",
     label: "Directory Profile",

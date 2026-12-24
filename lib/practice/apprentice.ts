@@ -12,7 +12,7 @@ const DAY = 86_400_000;
 
 export async function remindersFor(practitionerId: string): Promise<Reminder[]> {
   const now = new Date();
-  const [followups, waiting, flagged, reviews, unread, quiet] = await Promise.all([
+  const [followups, waiting, flagged, reviews, unread, quiet, enquiries] = await Promise.all([
     prisma.clientSession.findMany({
       where: { practitionerId, followUpDate: { lte: new Date(now.getTime() + 2 * DAY) } },
       include: { client: { select: { id: true, name: true, stage: true } } },
@@ -44,11 +44,18 @@ export async function remindersFor(practitionerId: string): Promise<Reminder[]> 
       where: { practitionerId, stage: { in: ["active", "maintenance"] }, OR: [{ lastContactAt: null }, { lastContactAt: { lte: new Date(now.getTime() - 45 * DAY) } }], createdAt: { lte: new Date(now.getTime() - 45 * DAY) } },
       take: 6,
     }),
+    prisma.client.findMany({
+      where: { practitionerId, stage: "lead", tags: { has: "from my page" }, createdAt: { gte: new Date(now.getTime() - 7 * DAY) } },
+      orderBy: { createdAt: "desc" },
+      take: 6,
+    }),
   ]);
   const r: Reminder[] = [];
   for (const i of flagged)
     r.push({ tone: "urgent", clientName: i.client.name, href: `/practitioner/clients/${i.client.id}?tab=intake`, text: `${i.client.name}'s intake mentions: ${i.redFlags.join(", ")}. Read it before the session and consider referring them to medical care.` });
-  const seenMsg = new Set<string>();
+  for (const c of enquiries)
+    r.push({ tone: "due", clientName: c.name, href: `/practitioner/clients/${c.id}?tab=messages`, text: `New enquiry from ${c.name} through your page. A reply within a day makes a good first impression.` });
+  const seenMsg = new Set<string>(enquiries.map((c) => c.id));
   for (const m of unread) {
     if (seenMsg.has(m.client.id)) continue;
     seenMsg.add(m.client.id);
