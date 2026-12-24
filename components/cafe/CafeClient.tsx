@@ -205,3 +205,7 @@ export function BrewMode({ name, steps }: { name: string; steps: BrewStep[] }) {
     </>
   );
 }
+
+export function PrintButton() {
+  return <button type="button" className="btn btn--ghost btn--small" onClick={() => window.print()}>Print this card</button>;
+}

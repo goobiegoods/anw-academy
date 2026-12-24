@@ -75,3 +75,33 @@ export function herbSvg(artKey: string): string {
   if (!draw) return plateSvg(artKey);
   return `<svg viewBox="0 0 100 130" aria-hidden="true">${draw(tint || "#a8582e")}</svg>`;
 }
+
+/* ---------- the drawn cup on each recipe card ---------- */
+const LIQUID: Record<string, string> = {
+  "cacao-and-water": "#5a3220", "garden-water": "#d8e4c8", "cacao-husk-tea": "#8a4a2a",
+  "peppermint-tea": "#9ab04a", "chamomile-two-ways": "#e0c060", "lemon-balm-tea": "#c8d070", "nettle-overnight": "#4a6a2a",
+  "evening-blend": "#d8b860", "after-supper-blend": "#b8a850", "winter-three": "#a89a4a", "tulsi-and-rose": "#c88060",
+  "cold-hibiscus": "#a8203a", "cold-marshmallow": "#e8dcc8",
+  "ginger-simmered": "#d8a040", "masala-chai": "#b07a4a", "roasted-root-coffee": "#3a2418", "licorice-root": "#a87830",
+  "ceylon-cinnamon-bark": "#a0482a", "slippery-elm-gruel": "#d8c4a0", "willow-bark": "#a8803a", "cramp-bark": "#8a4a30", "wild-cherry-bark": "#7a3028", "reishi-long-simmer": "#5a2a1a",
+  "golden-milk": "#e8b030", "ashwagandha-moon-milk": "#e0d0b0", "forest-cacao": "#6a4030",
+  "elderberry-syrup": "#3a1430", "cellar-oxymel": "#c8903a", "thyme-honey": "#d8a030", "rosehip-syrup": "#c03a20",
+  "astragalus-broth": "#d8b060", "ginger-scallion-broth": "#d8c880", "goji-ginger-congee": "#efe6d8",
+};
+type Vessel = "teacup" | "glass" | "mug" | "bowl" | "bottle";
+const VESSEL: Record<string, Vessel> = { "first-cup": "teacup", "leaf-flower": "teacup", "cold-pot": "glass", "seed-root": "mug", "bark-wood": "mug", milks: "bowl", "honey-vinegar": "bottle", broth: "bowl" };
+
+/** A cup of this recipe, steaming if it's served hot. Ink and wash, like the plates. */
+export function cupSvg(slug: string, rung: string, hot: boolean): string {
+  const c = LIQUID[slug] ?? "#c8903a";
+  const v = VESSEL[rung] ?? "teacup";
+  const steam = hot ? [38, 50, 62].map((x, i) => `<path class="cup-steam" style="animation-delay:${i * 1.1}s" d="M${x} 40 c-6 -8 6 -14 0 -22 c-6 -8 6 -14 0 -20" fill="none" stroke="#f2ecdc" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"/>`).join("") : "";
+  const body: Record<Vessel, string> = {
+    teacup: `${p("M22 58 h56 c0 26 -12 40 -28 40 c-16 0 -28 -14 -28 -40Z", "#f4ecd8", 1.3)}<ellipse cx="50" cy="58" rx="28" ry="6" fill="${c}" stroke="${INK}" stroke-width="1"/>${p("M78 64 c14 0 14 18 -2 18", "none", 1.6)}${p("M14 102 c10 6 62 6 72 0", "#efe6cf", 1.1)}`,
+    glass: `${p("M28 46 l6 56 h32 l6 -56Z", "rgba(240,240,230,.25)", 1.3)}${p("M30 60 l5 40 h30 l5 -40Z", c, 0.8, 0.85)}<rect x="40" y="64" width="9" height="9" fill="#fff" fill-opacity=".5" transform="rotate(14 44 68)"/><rect x="52" y="74" width="8" height="8" fill="#fff" fill-opacity=".45" transform="rotate(-10 56 78)"/>${p("M58 40 l10 -16", "none", 2)}<circle cx="70" cy="22" r="5" fill="#4f7a4a"/>`,
+    mug: `${p("M26 48 h44 v46 c0 6 -4 8 -8 8 h-28 c-4 0 -8 -2 -8 -8Z", "#e8dcc4", 1.3)}<ellipse cx="48" cy="50" rx="21" ry="4.5" fill="${c}" stroke="${INK}" stroke-width="1"/>${p("M70 58 c16 0 16 26 0 26", "none", 2)}`,
+    bowl: `${p("M14 58 h72 c0 26 -16 40 -36 40 c-20 0 -36 -14 -36 -40Z", "#f4ecd8", 1.3)}<ellipse cx="50" cy="58" rx="36" ry="7" fill="${c}" stroke="${INK}" stroke-width="1"/>${p("M40 104 h20", "none", 3)}`,
+    bottle: `${p("M40 30 h20 v14 c10 6 14 14 14 24 v30 c0 4 -3 6 -6 6 h-36 c-3 0 -6 -2 -6 -6 v-30 c0 -10 4 -18 14 -24Z", "rgba(240,240,230,.25)", 1.3)}${p("M28 70 c0 -6 4 -10 8 -12 h28 c4 2 8 6 8 12 v28 c0 2 -2 4 -4 4 h-36 c-2 0 -4 -2 -4 -4Z", c, 0.8, 0.9)}<rect x="38" y="22" width="24" height="10" fill="#a8873f" stroke="${INK}" stroke-width="1"/><rect x="34" y="76" width="32" height="16" fill="#efe6cf" stroke="${INK}" stroke-width=".8"/>`,
+  };
+  return `<svg viewBox="0 0 100 110" aria-hidden="true">${steam}${body[v]}</svg>`;
+}

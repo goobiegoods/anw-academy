@@ -284,3 +284,25 @@
 
 .cafe-room-n { font-style: italic; color: var(--gold); margin-right: 12px; }
 .cafe-herb-where a { color: var(--copper-deep); }
+
+/* ---------- the drawn cup, seasons, print ---------- */
+.cafe-cup-head { position: relative; }
+.cafe-cup-art { position: absolute; right: var(--pad); top: 6px; width: clamp(96px, 14vw, 150px); }
+.cafe-cup-art svg { width: 100%; height: auto; display: block; overflow: visible; }
+.cup-steam { animation: cafe-steam 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: 50% 100%; opacity: 0; }
+@media (max-width: 700px) { .cafe-cup-art { position: static; width: 96px; margin-bottom: 6px; } }
+@media (prefers-reduced-motion: reduce) { .cup-steam { animation: none; opacity: .5; } }
+.cafe-cup-head h1 { padding-right: clamp(0px, 16vw, 170px); }
+@media (max-width: 700px) { .cafe-cup-head h1 { padding-right: 0; } }
+.cafe-season { display: inline-block; margin-left: 10px; font-family: var(--f-typed); font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; color: #8fb08a; border: 1px solid rgba(143,176,138,.5); padding: 2px 6px; vertical-align: middle; }
+.cafe-print { margin: 18px 0 0; }
+@media print {
+  .site-head, .site-foot, footer, .cafe-crumbs, .cafe-cup-plates, .cafe-brew-cta, .cafe-print, .cafe-cup-lower, .cafe-prevnext, .cafe-taught, .cafe-grows, .scroll-progress, .preview-notice { display: none !important; }
+  .ds-root, body { background: #fff !important; color: #000 !important; }
+  .cafe-cup-grid { grid-template-columns: 1fr 1fr; padding: 0; gap: 18px; }
+  .cafe-recipe { box-shadow: none; background: #fff !important; }
+  .cafe-safety { background: #fff; border-color: #999; color: #000; }
+  .cafe-safety p, .cafe-also, .cafe-safety-foot { color: #000 !important; }
+  .cafe-cup-head h1, .cafe-cup-line { color: #000; }
+  .cafe-cup-art { display: none; }
+}
