@@ -5,7 +5,7 @@ import { useState } from "react";
  * How to join a course you're not enrolled in. If online checkout is ready,
  * pay; otherwise ask the Registrar, who enrols you from Admin › Students.
  */
-export default function EnrolPanel({ courseId, courseTitle, tuition, checkout, notOpen, name, email, requestedAt = null }: { courseId: string; courseTitle: string; tuition: string; checkout: boolean; notOpen: string; name: string; email: string; requestedAt?: string | null }) {
+export default function EnrolPanel({ courseId, courseTitle, tuition, checkout, notOpen, name, email, requestedAt = null, freeHref = null }: { courseId: string; courseTitle: string; tuition: string; checkout: boolean; notOpen: string; name: string; email: string; requestedAt?: string | null; freeHref?: string | null }) {
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [asked, setAsked] = useState(!!requestedAt);
@@ -31,6 +31,7 @@ export default function EnrolPanel({ courseId, courseTitle, tuition, checkout, n
     <section className="paper paper-pad" aria-labelledby="enrol-h" style={{ marginBottom: 28 }}>
       <div className="typed" style={{ color: "var(--copper-deep)" }}>{asked ? "Requested" : "You're not enrolled in this course yet"}</div>
       <h2 id="enrol-h" className="h3" style={{ margin: "10px 0 8px" }}>Join {courseTitle}</h2>
+      {freeHref ? <p style={{ fontSize: "1.08rem" }}>Letter 1 is open to you, free. <a href={freeHref}>Read it now</a>.</p> : null}
       <p className="muted" style={{ fontSize: "1.08rem" }}>Tuition: {tuition}</p>
       {checkout ? (
         <button className="btn btn--ink" type="button" disabled={busy} onClick={pay}>{busy ? "Opening checkout…" : "Pay tuition and enrol"}</button>

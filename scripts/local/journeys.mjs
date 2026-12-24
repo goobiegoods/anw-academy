@@ -91,6 +91,23 @@ await ok("visitor: arrive (school, rhythm, plan, the opening of the first letter
   assert.match(study, /The Registrar has your request/);
   assert.match((await get("/dashboard/courses/history-of-homeopathy", newcomerCookie)).text, /Your request is with the Registrar/);
 });
+await ok("accepted student: Letter 1 opens free before enrolling (switch arrival.freeFirstLetter)", async () => {
+  const admin = await signIn("orelfitch@gmail.com");
+  const r = await action(`/admin/applications/${appId}`, admin, { note: "Dear Iris, welcome." }, /name="note"/);
+  assert.ok([303, 307].includes(r.status), `accept: ${r.status}`);
+  const letter = (await get("/dashboard/welcome?step=letter", newcomerCookie)).text;
+  assert.match(letter, /The whole letter is yours, free/);
+  const open = await action("/dashboard/welcome?step=letter", newcomerCookie, {}, /Read the whole letter/);
+  assert.match(open.location ?? "", /\/dashboard\/courses\/history-of-homeopathy\/lessons\//);
+  const lesson = await get(open.location, newcomerCookie);
+  assert.equal(lesson.status, 200, "the free letter opens");
+  const lessonId = open.location.split("/").pop();
+  const paper = await post("/api/lessons/complete", { lessonId, attempt: 0, answers: { 0: 0, 1: 0, 2: 0 } }, newcomerCookie);
+  assert.notEqual(paper.status, 403, `its questions can be taken: ${JSON.stringify(paper.json)}`);
+  const [{ id: second }] = await q(`SELECT l.id FROM "Lesson" l JOIN "Module" m ON m.id = l."moduleId" JOIN "Course" c ON c.id = m."courseId" WHERE c.slug = 'history-of-homeopathy' ORDER BY m."order", l."order" OFFSET 1 LIMIT 1`);
+  assert.equal((await get(`/dashboard/courses/history-of-homeopathy/lessons/${second}`, newcomerCookie)).status, 307, "Letter 2 waits for enrolment");
+  assert.match((await get("/dashboard", newcomerCookie)).text, /Letter 1 · free/);
+});
 await ok("visitor: enrolment (online payment is not configured here, so the Registrar path)", async () => {
   [{ id: courseId }] = await q(`SELECT id FROM "Course" WHERE slug = 'history-of-homeopathy'`);
   const checkout = await post("/api/billing/checkout", { courseId }, newcomerCookie);

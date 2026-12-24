@@ -53,8 +53,9 @@ export async function completeLessonInTransaction(tx: Prisma.TransactionClient, 
 
   const ids = orderedLessonIds(lesson);
   const done = await tx.lessonProgress.count({ where: { userId, lessonId: { in: ids }, completed: true } });
-  await tx.enrollment.update({
-    where: { userId_courseId: { userId, courseId: lesson.module.course.id } },
+  /* updateMany: a free Letter 1 is finished before any enrolment exists. */
+  await tx.enrollment.updateMany({
+    where: { userId, courseId: lesson.module.course.id },
     data: { progressPercent: Math.round((done / ids.length) * 100), completedAt: done === ids.length ? new Date() : null },
   });
 

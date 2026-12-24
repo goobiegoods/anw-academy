@@ -11,7 +11,8 @@ import { CAMERAS, placeholderPresence, look } from "@/lib/world/scene";
 import SceneStage from "@/components/world/SceneStage";
 import HourLine from "@/components/site/HourLine";
 import { Paper, Plate, WaxSeal, ButtonLink, LinkArrow, Placeholderish } from "@/components/ds";
-import { getOnboarding, arrivalSteps, RHYTHMS } from "@/lib/onboarding";
+import { getOnboarding, arrivalSteps, firstCourseOf, RHYTHMS } from "@/lib/onboarding";
+import { freeLetterOpen } from "@/lib/free-letter";
 import "@/components/study/study.css";
 import "@/components/onboarding/arrival.css";
 
@@ -27,7 +28,11 @@ export default async function StudyPage({ searchParams }: { searchParams: Promis
   ]);
   /* A new student arrives through the welcome steps first (they can skip them). */
   if (!pos && !onboarding.completedAt && user.role === "STUDENT") redirect("/dashboard/welcome");
-  const steps = arrivalSteps(onboarding, { enrolled: !!pos, firstLessonDone: lessonsDone > 0, firstLessonHref: pos?.next ? `/dashboard/courses/${pos.course.slug}/lessons/${pos.next.id}` : null });
+  /* Letter 1, free for an accepted student (switch arrival.freeFirstLetter), until they enrol. */
+  const freeCourse = !pos && onboarding.schoolSlug ? await firstCourseOf(onboarding.schoolSlug) : null;
+  const freeLesson = freeCourse?.modules[0]?.lessons[0] ?? null;
+  const freeHref = freeCourse && freeLesson && (await freeLetterOpen(user.id, freeLesson.id)) ? `/dashboard/courses/${freeCourse.slug}/lessons/${freeLesson.id}` : null;
+  const steps = arrivalSteps(onboarding, { enrolled: !!pos, firstLessonDone: lessonsDone > 0, firstLessonHref: pos?.next ? `/dashboard/courses/${pos.course.slug}/lessons/${pos.next.id}` : freeHref });
   const stepsDone = steps.filter((x) => x.done).length;
   const nextStep = steps.find((x) => !x.done);
   const arriving = lessonsDone === 0;
@@ -64,7 +69,7 @@ export default async function StudyPage({ searchParams }: { searchParams: Promis
 
       {sp.arrived ? (
         <div role="status" className="wrap" style={{ maxWidth: 1100, margin: "18px auto 0", padding: "12px 18px", border: "1px solid rgba(217,181,101,.4)", background: "rgba(217,181,101,.08)" }}>
-          <strong style={{ fontWeight: 500 }}>You&apos;ve arrived, {first}.</strong> Your first course is requested and your plan is saved. {c("welcome.registrarLine")}
+          <strong style={{ fontWeight: 500 }}>You&apos;ve arrived, {first}.</strong> {user.studentId ? <>Your name is in the register as student <span style={{ fontFamily: "var(--f-typed)", letterSpacing: ".06em", color: "var(--gold-light)" }}>{user.studentId}</span>. </> : null}Your plan is saved and your first course is requested. {c("welcome.registrarLine")}
         </div>
       ) : null}
       <main className="desk" id="desk">
@@ -93,6 +98,20 @@ export default async function StudyPage({ searchParams }: { searchParams: Promis
             </section>
           ) : pos ? (
             <section className="card"><div className="typed eyebrow">Your courses</div><h3>Every letter in your courses is finished.</h3><p>Choose your next course, or sit the examination.</p><LinkArrow href="/dashboard/courses">Lesson letters</LinkArrow></section>
+          ) : freeHref && lessonsDone === 0 && freeCourse && freeLesson ? (
+            <section aria-labelledby="desk-h">
+              <div className="label-row"><h2 id="desk-h">On your desk</h2><span className="typed faint">{freeCourse.title} · Letter 1 · free</span></div>
+              <Paper as="article" className="lesson-letter">
+                <div className="letter-head"><span>{freeCourse.title.toUpperCase()}</span><span>LESSON LETTER No. 01</span></div>
+                <div>
+                  <h3>{freeLesson.title.split(" — ")[0]}</h3>
+                  <p style={{ fontSize: "1.1rem", color: "var(--on-paper-muted)" }}>Your first letter is open to you, free: the whole letter, its lecture and its three questions. Enrol in {freeCourse.title} whenever you&apos;re ready for Letter 2.</p>
+                  <div className="row" style={{ marginTop: 20 }}>
+                    <ButtonLink href={freeHref} variant="ink">Open the letter</ButtonLink>
+                  </div>
+                </div>
+              </Paper>
+            </section>
           ) : (
             <Paper className="paper-pad">
               <div className="typed" style={{ color: "var(--copper-deep)" }}>{onboarding.enrolRequestedAt ? "Your first course is on its way" : accepted ? "Your place is confirmed" : "Welcome to the Academy"}</div>

@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { getCurrentUser } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
+import { freeLetterOpen } from "@/lib/free-letter";
 import { getSchools } from "@/lib/schools";
 import { firstCourseOf, getOnboarding, requestEnrolment, saveOnboarding, HOURS, PATHWAYS, RHYTHMS, type Pathway, type Rhythm, type StudyHour } from "@/lib/onboarding";
 
@@ -56,4 +57,17 @@ export async function skipArrival() {
   const user = await student();
   await saveOnboarding(user.id, { completedAt: new Date().toISOString() });
   redirect("/dashboard");
+}
+
+/** Letter 1, free (switch arrival.freeFirstLetter): note the arrival as done and open the real letter. */
+export async function readFreeLetter() {
+  const user = await student();
+  const o = await getOnboarding(user.id);
+  if (!o.schoolSlug) redirect("/dashboard/welcome?step=school");
+  const course = await firstCourseOf(o.schoolSlug);
+  const first = course?.modules[0]?.lessons[0];
+  if (!course || !first || !(await freeLetterOpen(user.id, first.id))) redirect("/dashboard/welcome?step=letter");
+  const now = new Date().toISOString();
+  await saveOnboarding(user.id, { firstLetterReadAt: o.firstLetterReadAt ?? now, completedAt: o.completedAt ?? now });
+  redirect(`/dashboard/courses/${course.slug}/lessons/${first.id}`);
 }

@@ -7,6 +7,7 @@ import { checkoutReady, priceFor } from "@/lib/billing";
 import { getCopy } from "@/lib/copy";
 import { authoredLessonTitle, authoredModuleTitle } from "@/lib/authored-overlay";
 import { openEnrolRequest } from "@/lib/onboarding";
+import { freeLetterOpen } from "@/lib/free-letter";
 
 
 export default async function CourseDetailPage({
@@ -56,6 +57,8 @@ export default async function CourseDetailPage({
   const enrolled = !!enrollment && ["active", "completed"].includes(enrollment.status);
   const c = await getCopy();
   const asked = user && !enrolled ? await openEnrolRequest(user.id, course.title) : null;
+  const firstLessonId = course.modules[0]?.lessons[0]?.id ?? null;
+  const freeLessonId = user && !enrolled && firstLessonId && (await freeLetterOpen(user.id, firstLessonId)) ? firstLessonId : null;
 
   const completedLessonIds = progress
     .filter((p) => p.completed)
@@ -64,7 +67,7 @@ export default async function CourseDetailPage({
   return (
     <>
     {!enrolled && user ? (
-      <EnrolPanel courseId={course.id} courseTitle={course.title} tuition={course.tuitionLabel || c("tuition.summary")} checkout={checkoutReady() && !!priceFor(course)} notOpen={c("tuition.notOpen")} name={user.name} email={user.email} requestedAt={asked ? asked.createdAt.toISOString() : null} />
+      <EnrolPanel courseId={course.id} courseTitle={course.title} tuition={course.tuitionLabel || c("tuition.summary")} checkout={checkoutReady() && !!priceFor(course)} notOpen={c("tuition.notOpen")} name={user.name} email={user.email} requestedAt={asked ? asked.createdAt.toISOString() : null} freeHref={freeLessonId ? `/dashboard/courses/${course.slug}/lessons/${freeLessonId}` : null} />
     ) : null}
     <CourseContent
       course={{
@@ -109,6 +112,7 @@ export default async function CourseDetailPage({
       }}
       completedLessonIds={completedLessonIds}
       enrolled={enrolled}
+      freeLessonId={freeLessonId}
       taughtBy={
         instructor
           ? {

@@ -17,6 +17,39 @@ export function enhanceArrival(root) {
   const cleanups = [];
   const on = (el, ev, fn, opt) => { el.addEventListener(ev, fn, opt); cleanups.push(() => el.removeEventListener(ev, fn, opt)); };
 
+  const store = (() => { try { return win.sessionStorage; } catch { return null; } })();
+  const still = win.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- the gate opens once per visit ---------- */
+  root.querySelectorAll(".gate").forEach((g) => {
+    if (still || (store && store.getItem("anw-gate"))) g.remove();
+    else if (store) store.setItem("anw-gate", "1");
+  });
+
+  /* ---------- the sealed envelope: break the seal to open the first letter ---------- */
+  root.querySelectorAll("[data-envelope]").forEach((sec) => {
+    const stage = sec.querySelector(".env-stage");
+    const seal = sec.querySelector(".env-seal");
+    if (!stage || !seal || still || (store && store.getItem("anw-letter-opened"))) return;
+    stage.hidden = false;
+    sec.classList.add("sealed");
+    on(seal, "click", () => {
+      if (sec.classList.contains("opening")) return;
+      sec.classList.add("opening");
+      if (store) store.setItem("anw-letter-opened", "1");
+      win.setTimeout(() => {
+        sec.classList.remove("sealed", "opening");
+        stage.hidden = true;
+        sec.classList.add("opened");
+        sec.dispatchEvent(new CustomEvent("arrival:opened", { bubbles: true }));
+        const h = sec.querySelector("h1, [data-pager-mount] h1");
+        if (h && h.focus) { h.setAttribute("tabindex", "-1"); h.focus({ preventScroll: true }); }
+        sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 1900);
+    });
+    cleanups.push(() => { sec.classList.remove("sealed", "opening"); stage.hidden = true; });
+  });
+
   /* ---------- the pace slider ---------- */
   root.querySelectorAll("[data-pace]").forEach((wrap) => {
     const input = wrap.querySelector("input[type=range]");
@@ -158,7 +191,10 @@ export function enhanceArrival(root) {
       on(track, "scroll", () => { win.clearTimeout(t); t = win.setTimeout(() => { const w = track.clientWidth || 1; at = Math.round(track.scrollLeft / w); paint(); }, 60); }, { passive: true });
       paint();
     };
-    build();
+    /* Measure only when the letter can be seen (it waits behind the envelope). */
+    const visible = () => paper.offsetParent !== null || paper.getClientRects().length > 0;
+    if (visible()) build();
+    on(root, "arrival:opened", () => build());
     let w = win.innerWidth, rt = 0;
     on(win, "resize", () => { if (Math.abs(win.innerWidth - w) < 40) return; w = win.innerWidth; win.clearTimeout(rt); rt = win.setTimeout(build, 200); });
     cleanups.push(() => { mount.innerHTML = ""; mount.hidden = true; source.hidden = false; paper.classList.remove("paged"); });

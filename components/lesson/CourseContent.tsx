@@ -32,6 +32,8 @@ type CourseContentProps = {
   completedLessonIds: string[];
   /** Not enrolled: show the course of study, but no lesson links (they would only bounce back). */
   enrolled?: boolean;
+  /** Letter 1, open free before enrolment (switch arrival.freeFirstLetter). */
+  freeLessonId?: string | null;
   taughtBy?: {
     name: string;
     title: string;
@@ -40,7 +42,7 @@ type CourseContentProps = {
   } | null;
 };
 
-export default function CourseContent({ course, completedLessonIds, taughtBy, enrolled = true }: CourseContentProps) {
+export default function CourseContent({ course, completedLessonIds, taughtBy, enrolled = true, freeLessonId = null }: CourseContentProps) {
   const [completed] = useState(new Set(completedLessonIds));
 
   const orderedLessons = useMemo(
@@ -49,7 +51,7 @@ export default function CourseContent({ course, completedLessonIds, taughtBy, en
   );
 
   const isUnlocked = (lessonId: string) => {
-    if (!enrolled) return false;
+    if (!enrolled) return lessonId === freeLessonId;
     const idx = orderedLessons.findIndex((l) => l.id === lessonId);
     return orderedLessons.slice(0, idx).every((l) => completed.has(l.id));
   };
@@ -198,7 +200,7 @@ export default function CourseContent({ course, completedLessonIds, taughtBy, en
                         className="text-[11px] font-bold uppercase tracking-[0.1em] whitespace-nowrap"
                         style={{ color: "#D9B565" }}
                       >
-                        {isCurrent ? "Continue →" : "Open →"}
+                        {!enrolled ? "Read free →" : isCurrent ? "Continue →" : "Open →"}
                       </span>
                     )}
                   </>
