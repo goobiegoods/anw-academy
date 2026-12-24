@@ -10,7 +10,7 @@ import { HERBS } from "./index";
 export type Spot = { room: string; numeral: string; roomKey: string; href: string; page: string } | null;
 
 export function gardenSpot(h: Herb): Spot {
-  const g = GARDEN.get(h.key) ?? (h.plantKey ? GARDEN.get(h.plantKey) : undefined);
+  const g = GARDEN.get(h.key) ?? (h.plantKey ? GARDEN.get(h.plantKey) : undefined) ?? (h.key === "rosehip" ? GARDEN.get("rose") : undefined);
   if (!g) return null;
   const room = ROOM_BY_KEY.get(g.room);
   if (!room) return null;

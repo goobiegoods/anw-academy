@@ -2,11 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ELIXIRS, ELIXIR, RUNG, HERB, tempWord, moistWord, minutesIn, fillMeasures, type SafetyLevel } from "@/lib/cafe";
 import { gardenSpot } from "@/lib/cafe/garden";
-import { herbSvg } from "@/lib/cafe/art";
+import { herbSvg, cupSvg } from "@/lib/cafe/art";
 import { authoredLessonTitle } from "@/lib/authored-overlay";
 import { isOn } from "@/lib/flags";
 import { loadMeasures, MeasureLine, measureHtml } from "@/components/cafe/Measure";
-import { BrewMode, TastingJournal } from "@/components/cafe/CafeClient";
+import { BrewMode, TastingJournal, PrintButton } from "@/components/cafe/CafeClient";
 import { Eyebrow } from "@/components/ds";
 import "@/components/cafe/cafe.css";
 
@@ -40,6 +40,7 @@ export default async function ElixirPage({ params }: { params: Promise<{ slug: s
       </nav>
 
       <header className="cafe-cup-head">
+        <div className="cafe-cup-art" dangerouslySetInnerHTML={{ __html: cupSvg(e.slug, e.rung, !["cold-pot", "honey-vinegar"].includes(e.rung) && !/^(cool|over ice)/i.test(e.serve)) }} />
         <Eyebrow>{rung.method}</Eyebrow>
         <h1>{e.name}</h1>
         <p className="cafe-cup-line">{e.line}</p>
@@ -76,6 +77,7 @@ export default async function ElixirPage({ params }: { params: Promise<{ slug: s
             <div><dt>To serve</dt><dd><MeasureLine slug={e.slug} text={e.serve} values={values} /></dd></div>
             <div><dt>It keeps</dt><dd><MeasureLine slug={e.slug} text={e.keeps} values={values} /></dd></div>
           </dl>
+          <div className="cafe-print"><PrintButton /></div>
           <p className="cafe-signed"><span className="hand">Write down what you did, every time. A cup you can&apos;t repeat isn&apos;t a skill yet.</span></p>
         </article>
 
