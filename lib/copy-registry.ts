@@ -48,6 +48,9 @@ export const COPY = {
 
   /* ---------- Admissions & tuition ---------- */
   "tuition.summary": { group: "Admissions & tuition", label: "Tuition, as shown on the homepage and admissions", kind: "placeholder", default: "$395 a course, or $2,750 for all eight courses in a school, paid when you enrol. To pay in parts, write to the Registrar." },
+  "tuition.course": { group: "Admissions & tuition", label: "Tuition for one course (the price only, e.g. $395), shown in the tuition table", kind: "line", default: "$395" },
+  "tuition.school": { group: "Admissions & tuition", label: "Tuition for a whole school of eight courses (the price only, e.g. $2,750)", kind: "line", default: "$2,750" },
+  "tuition.pay": { group: "Admissions & tuition", label: "How tuition is paid, shown under the tuition table", kind: "text", default: "Paid when you enrol. To pay in parts, write to the Registrar and we'll set it up with you." },
   "tuition.refunds": { group: "Admissions & tuition", label: "Refunds, shown after the tuition line", kind: "text", default: "Refund requests are reviewed by the Academy one at a time; refunds are not usually given." },
   "tuition.notOpen": { group: "Admissions & tuition", label: "When online payment isn't switched on", kind: "text", default: "Online payment for this course isn't open yet. Write to the Registrar and we will enrol you by hand." },
   "admissions.intro": { group: "Admissions & tuition", label: "Admissions introduction", kind: "text", default: "Tell us who you are and why you've come. A person reads every application and writes back, usually within [PLACEHOLDER: days] days." },

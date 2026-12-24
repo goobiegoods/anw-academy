@@ -23,7 +23,9 @@ export async function chooseSchool(f: FormData) {
 
 export async function chooseRhythm(f: FormData) {
   const user = await student();
-  const rhythm = val(f, "rhythm") as Rhythm, hour = val(f, "hour") as StudyHour, pathway = val(f, "pathway") as Pathway;
+  /* The pace arrives from the slider (1 to 3); older forms sent its name. */
+  const paces: Rhythm[] = ["light", "steady", "devoted"];
+  const rhythm = (paces[Number(val(f, "pace")) - 1] ?? val(f, "rhythm")) as Rhythm, hour = val(f, "hour") as StudyHour, pathway = val(f, "pathway") as Pathway;
   if (!(rhythm in RHYTHMS) || !(hour in HOURS) || !(pathway in PATHWAYS)) redirect("/dashboard/welcome?step=rhythm&error=rhythm");
   await saveOnboarding(user.id, { rhythm, hour, pathway, plannedAt: new Date().toISOString() });
   redirect("/dashboard/welcome?step=plan");

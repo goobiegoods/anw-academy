@@ -75,7 +75,7 @@ await ok("visitor: arrive (school, rhythm, plan, the opening of the first letter
   assert.match((await get("/dashboard/welcome?step=plan", newcomerCookie)).text, /Which school is calling you/, "later steps wait for a school");
   let r = await action("/dashboard/welcome?step=school", newcomerCookie, { school: "homeopathic-studies" }, /name="school"/);
   assert.equal(r.location, "/dashboard/welcome?step=rhythm");
-  r = await action("/dashboard/welcome?step=rhythm", newcomerCookie, { rhythm: "steady", hour: "dusk", pathway: "practitioner" }, /name="rhythm"/);
+  r = await action("/dashboard/welcome?step=rhythm", newcomerCookie, { pace: "2", hour: "dusk", pathway: "practitioner" }, /name="pace"/);
   assert.equal(r.location, "/dashboard/welcome?step=plan");
   assert.match((await get("/dashboard/welcome?step=plan", newcomerCookie)).text, /Your Homeopathic Studies diploma/);
   const letter = await get("/dashboard/welcome?step=letter", newcomerCookie);
