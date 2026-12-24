@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ELIXIRS, RUNGS, byRung, todaysPour, HOUR_WORDS, tempWord, HERBS } from "@/lib/cafe";
+import { ELIXIRS, RUNGS, byRung, todaysPour, HOUR_WORDS, tempWord, HERBS, seasonOf } from "@/lib/cafe";
 import { isOn } from "@/lib/flags";
 import CafeScene from "@/components/cafe/CafeScene";
 import { TodaysPour, CafeCard, PourName, type PourOption } from "@/components/cafe/CafeClient";
@@ -24,6 +24,7 @@ export default async function CafePage() {
   const server = todaysPour(new Date(), "day");
   const fallback = options.find((o) => o.slug === server.slug)!;
   const rungOf = Object.fromEntries(ELIXIRS.map((e) => [e.slug, e.rung]));
+  const season = seasonOf(new Date().getMonth());
 
   return (
     <div className="cafe">
@@ -76,7 +77,7 @@ export default async function CafePage() {
                   {byRung(r.key).map((e) => (
                     <li key={e.slug}>
                       <Link href={`/cafe/${e.slug}`}>
-                        <span className="cafe-board-name">{e.name}</span>
+                        <span className="cafe-board-name">{e.name}{e.seasons.includes(season) && e.seasons.length < 4 ? <span className="cafe-season" title={`In season: ${season}`}>in season</span> : null}</span>
                         <span className="cafe-board-dots" aria-hidden="true" />
                         <span className="cafe-board-temp">{tempWord(e.temp)}</span>
                         <span className="cafe-board-line">{e.line}</span>
