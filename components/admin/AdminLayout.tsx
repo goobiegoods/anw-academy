@@ -14,6 +14,7 @@ const GROUPS: { heading: string; items: { href: string; label: string; hint?: st
     { href: "/admin/applications", label: "Admissions" },
     { href: "/admin/reviews", label: "Letters awaiting review" },
     { href: "/admin/support", label: "Messages & requests" },
+    { href: "/admin/free-lessons", label: "Free lesson sign-ups" },
   ] },
   { heading: "The Academy", items: [
     { href: "/admin/site", label: "Words on the site", hint: "Homepage, founder letter, tuition, placeholders" },

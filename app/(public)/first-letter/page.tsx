@@ -40,7 +40,7 @@ export default async function FirstLetter({ searchParams }: { searchParams: Prom
           <LetterBody content={content} intro={lesson.letterIntro} salutation="Dear reader," printedNotes={lesson.printedNotes} limit={3} />
           <div className="task" style={{ marginTop: 34 }}>
             <h2>THE REST OF THIS LETTER</h2>
-            <p>Enrolled students receive the whole letter, the lecture given in full, the examination, and a mentor who reads what they write back.</p>
+            <p>Enrolled students receive the whole letter, the lecture given in full, the examination, and a mentor who reads what they write back. You can <a href={`/free-lesson?school=${encodeURIComponent(school.slug)}`}>read this whole letter free</a>.</p>
           </div>
           <div className="row" style={{ marginTop: 22 }}>
             <ButtonLink href={`/admissions?school=${encodeURIComponent(school.name)}`} variant="ink">Apply to {school.shortName}</ButtonLink>

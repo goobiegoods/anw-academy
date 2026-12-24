@@ -1,0 +1,26 @@
+/* The first lesson, free. Night hero, then the letter on paper. */
+.fl { background: radial-gradient(120% 60% at 50% 0%, #1a2b22 0%, var(--night) 62%); }
+.fl-hero { padding: clamp(48px, 8vw, 96px) clamp(16px, 3vw, 40px) 28px; }
+.fl-title { font-size: clamp(2.4rem, 6vw, 4.2rem); line-height: 1.04; margin: 16px 0 18px; color: var(--on-night); }
+.fl-title em { color: var(--gold); font-style: italic; }
+.fl-lede { max-width: 34em; color: var(--on-night-muted); }
+.fl-schools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 26px; }
+.fl-schools a { font-family: var(--f-typed); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; text-decoration: none; color: var(--on-night-muted); border: 1px solid rgba(217,181,101,.3); padding: 10px 14px; min-height: 44px; display: inline-flex; align-items: center; border-radius: 999px; transition: background .2s, color .2s; }
+.fl-schools a:hover { color: var(--on-night); background: rgba(217,181,101,.08); }
+.fl-schools a[aria-current="page"] { background: var(--gold); color: var(--night); border-color: var(--gold); }
+.fl-paper { padding: 12px clamp(12px, 3vw, 40px) 100px; }
+
+.fl-form { position: relative; margin-top: 8px; padding: 26px 24px 22px; background: rgba(168,88,46,.06); border: 1px solid rgba(168,88,46,.28); }
+.fl-form::before { content: ""; position: absolute; left: 0; right: 0; top: -120px; height: 120px; background: linear-gradient(to bottom, transparent, var(--paper)); pointer-events: none; }
+.fl-form h2 { font-family: var(--f-typed); font-size: 11.5px; letter-spacing: .14em; color: var(--copper-deep); font-weight: 500; margin: 0 0 8px; }
+.fl-form > p { margin: 0 0 16px; font-size: 1.15rem; }
+.fl-fields { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 18px; }
+.fl-fields .input { width: 100%; min-height: 48px; font-size: 1.05rem; }
+.fl-small { margin: 14px 0 0; font-size: .95rem; color: var(--on-paper-muted); }
+.fl-error { margin: 0 0 14px; color: var(--copper-deep); font-weight: 600; }
+.fl-hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+.fl-after { margin-top: 26px; }
+.fl-thanks { font-family: var(--f-typed); font-size: 12px; letter-spacing: .1em; color: var(--copper-deep); }
+.fl-founder { font-size: 1.24rem; line-height: 1.6; font-style: italic; max-width: 32em; margin: 26px 0 8px; }
+.fl-founder-role { font-family: var(--f-typed); font-size: 11px; letter-spacing: .12em; color: var(--on-paper-faint); text-transform: uppercase; margin: 4px 0 0; }

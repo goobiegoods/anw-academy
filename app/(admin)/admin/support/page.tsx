@@ -1,12 +1,14 @@
 import { prisma } from "@/lib/prisma";
 import { requireAdmin } from "@/lib/admin";
 import SupportInbox from "@/components/admin/SupportInbox";
+import { FREE_LESSON_STATUS } from "@/lib/free-lesson";
 
 
 export default async function AdminSupportPage() {
   await requireAdmin();
 
   const tickets = await prisma.supportMessage.findMany({
+    where: { NOT: { status: FREE_LESSON_STATUS } },
     orderBy: [{ status: "asc" }, { createdAt: "desc" }],
   });
 
