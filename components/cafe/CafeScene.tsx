@@ -20,14 +20,14 @@ function Jar({ x, y, k, i }: { x: number; y: number; k: (typeof HERBS)[number]; 
   return (
     <a href={`/cafe/pantry#${k.key}`} className="cafe-jar" aria-label={`${k.common}, in the pantry`}>
       <title>{`${k.common} · ${k.latin}`}</title>
-      <g transform={`translate(${x} 0)`}>
+      <g transform={`translate(${x} 0)`}><g className="cafe-jar-in">
         <rect x={-w / 2} y={top + 10} width={w} height={h - 10} rx="7" fill="var(--glass)" fillOpacity="var(--glass-o)" stroke="rgba(240,213,140,.28)" />
         <rect x={-w / 2 + 4} y={top + 10 + (h - 10) * 0.32} width={w - 8} height={(h - 10) * 0.68 - 4} rx="4" fill={t} fillOpacity=".58" />
         <rect x={-w / 2 + 3} y={top + 2} width={w - 6} height="10" rx="2" fill="var(--trim)" />
         <rect x={-w / 2 + 5} y={top + 10 + (h - 10) * 0.42} width={w - 10} height="15" fill="#efe6cf" fillOpacity=".92" />
         <text x="0" y={top + 10 + (h - 10) * 0.42 + 10.5} textAnchor="middle" fontSize={Math.min(8.5, ((w - 14) / label.length) * 1.85)} fill="#3d4a3a" fontFamily="var(--f-print)" fontStyle="italic">{label}</text>
         <rect x={-w / 2 + 6} y={top + 14} width="4" height={h - 22} rx="2" fill="#fff" fillOpacity=".09" />
-      </g>
+      </g></g>
     </a>
   );
 }

@@ -10,6 +10,8 @@ const PAGES: Item[] = [
   { href: "/schools", label: "The Schools", kind: "Page", hint: "The prospectus" },
   { href: "/first-letter", label: "Read the first lesson", kind: "Page" },
   { href: "/garden", label: "The Garden", kind: "Page", hint: "Walk the grounds" },
+  { href: "/cafe", label: "The Café", kind: "Page", hint: "Herbs learned as drinks" },
+  { href: "/cafe/blend", label: "The blending table", kind: "Page", hint: "Make a blend and read its cautions" },
   { href: "/admissions", label: "Apply for admission", kind: "Page" },
   { href: "/faculty", label: "Faculty", kind: "Page" },
   { href: "/academic-calendar", label: "Academic calendar", kind: "Page" },
