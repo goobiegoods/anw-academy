@@ -13,7 +13,8 @@ import LetterBody from "@/components/letters/LetterBody";
 import { Paper, LetterHead } from "@/components/ds";
 import { checkoutReady, priceFor } from "@/lib/billing";
 import ArrivalEnhance from "@/components/onboarding/ArrivalEnhance";
-import { chooseSchool, chooseRhythm, openFirstCourse, skipArrival } from "./actions";
+import { freeLetterOffered } from "@/lib/free-letter";
+import { chooseSchool, chooseRhythm, openFirstCourse, readFreeLetter, skipArrival } from "./actions";
 import "@/components/letters/letter.css";
 import "@/components/onboarding/arrival.css";
 
@@ -57,6 +58,9 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
   const enrolled = !!enrolment && ["active", "completed"].includes(enrolment.status);
   const asked = course && !enrolled ? await openEnrolRequest(user.id, course.title) : null;
   const planFor = (r: Rhythm) => studyPlan({ rhythm: r, firstCourseLetters: lessons.length || 6, schoolCourses: school?.courseCount ?? 8, lettersPerCourse: lessons.length || 6 });
+  const founderPhoto = /^https:\/\/\S+$/.test(c("welcome.founderPhoto").trim()) ? c("welcome.founderPhoto").trim() : "";
+  const founderVideo = /^https:\/\/\S+$/.test(c("welcome.founderVideo").trim()) ? c("welcome.founderVideo").trim() : "";
+  const free = course && !enrolled ? await freeLetterOffered(user) : false;
   const appPathway = application?.pathway && application.pathway in PATHWAYS ? (application.pathway as Pathway) : undefined;
 
   return (
@@ -69,35 +73,43 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
       </header>
 
       <nav className="arrival-rail" aria-label="Arrival steps">
-        <ol>
+        <ol className="rail-line">
           {STEPS.map((s, i) => (
             <li key={s.key} className={i < at ? "done" : i === at ? "now" : ""} aria-current={i === at ? "step" : undefined}>
-              <span className="dot">{i < at ? "✓" : i + 1}</span>
-              <span className="lbl">{s.label}</span>
+              <span className="seg" aria-hidden="true"><i /></span>
+              <span className="lbl">{i < at ? <span className="sr">Done: </span> : null}{s.label}</span>
             </li>
           ))}
         </ol>
-        <div className="arrival-bar" role="progressbar" aria-valuemin={0} aria-valuemax={STEPS.length} aria-valuenow={at} aria-label={`Step ${at + 1} of ${STEPS.length}`}><i style={{ width: `${(at / (STEPS.length - 1)) * 100}%` }} /></div>
-        <p className="arrival-now">Step {at + 1} of {STEPS.length} · {STEPS[at].label}</p>
+        <p className="arrival-now"><span>{STEPS[at].label}</span><span className="of">{at + 1} of {STEPS.length}</span></p>
       </nav>
 
       <main className="arrival-main">
         {step === "arrive" ? (
-          <section className="arrival-card reveal" aria-labelledby="a-h">
-            <div className="arrival-seal"><AcademySeal size="md" variant="gold" decorative /></div>
-            <p className="arrival-kicker">Student {user.studentId ?? ""} · {application?.status === "ACCEPTED" ? "Place confirmed" : "Welcome"}</p>
-            <h1 id="a-h" className="arrival-h">{first}, the gate is open.</h1>
-            <FounderWelcome note={c("welcome.founderNote")} video={c("welcome.founderVideo")} />
-            <ul className="arrival-promises">
-              <li><b>Every lesson is a letter</b> written in full, with its lecture.</li>
-              <li><b>A mentor reads</b> everything you write back.</li>
-              <li><b>Your diploma</b> is entered in a public register under its own number.</li>
-            </ul>
-            <div className="arrival-actions">
-              <Link className="btn btn--gold" href="/dashboard/welcome?step=school">Step inside</Link>
-              <span className="arrival-note">About two minutes to your first letter</span>
-            </div>
-          </section>
+          <>
+            <div className="gate" aria-hidden="true"><span className="gate-door gate-l" /><span className="gate-door gate-r" /><span className="gate-light" /></div>
+            <div className="fireflies" aria-hidden="true">{Array.from({ length: 9 }, (_, i) => <i key={i} style={{ left: `${8 + i * 10.5}%`, top: `${18 + ((i * 37) % 60)}%`, animationDelay: `${(i * 0.9) % 6}s` }} />)}</div>
+            <section className={`arrival-card arrival-welcome reveal${founderPhoto || founderVideo ? " has-portrait" : ""}`} aria-labelledby="a-h">
+              {founderPhoto || founderVideo ? <FounderPortrait photo={founderPhoto} video={founderVideo} name={c("welcome.founderName")} /> : null}
+              <div className="welcome-words">
+                <div className="arrival-seal"><AcademySeal size="sm" variant="gold" decorative /></div>
+                <p className="arrival-kicker">{application?.status === "ACCEPTED" ? "Your place is confirmed" : "Welcome to the Academy"}</p>
+                <h1 id="a-h" className="arrival-h">{first}, the gate is open.</h1>
+                <div className="arrival-founder">{paragraphs(c("welcome.founderNote")).map((p, i) => <p key={i}>{p}</p>)}
+                  <p className="founder-sign"><span className="sig">{c("welcome.founderName")}</span><span className="role">Founder</span></p>
+                </div>
+                <ul className="arrival-promises">
+                  <li><b>Every lesson is a letter</b>, written in full, with its lecture.</li>
+                  <li><b>A mentor reads</b> everything you write back.</li>
+                  <li><b>Your diploma</b> is entered in a public register under its own number.</li>
+                </ul>
+                <div className="arrival-actions arrival-actions--sticky arrival-actions--solo">
+                  <Link className="btn btn--gold btn--begin" href="/dashboard/welcome?step=school">Begin</Link>
+                  <span className="arrival-note">About two minutes to your first letter</span>
+                </div>
+              </div>
+            </section>
+          </>
         ) : null}
 
         {step === "school" ? (
@@ -116,6 +128,7 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
                       <span className="sch-top"><SchoolSigil sigil={pres.sigil} size={28} color="#D9B565" /><span className="sch-no">School {s.numeral}</span>{s.isHeart ? <span className="sch-heart">The heart</span> : null}<span className="sch-tick" aria-hidden="true">✓</span></span>
                       <span className="sch-name">{s.shortName}</span>
                       <span className="sch-line">{s.tagline}</span>
+                      <span className="sch-more">{s.courseCount} courses · {s.placeName}</span>
                     </span>
                   </label>
                 );
@@ -175,20 +188,20 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
             <section className="arrival-card arrival-card--wide reveal" aria-labelledby="p-h">
               <h1 id="p-h" className="arrival-h">Here&apos;s your path, {first}.</h1>
               <p className="arrival-lede">{RHYTHMS[o.rhythm].label}, {HOURS[o.hour ?? "day"].label.toLowerCase()}. {PATHWAYS[o.pathway ?? "personal"].line}</p>
-              <ol className="arrival-plan">
+              <ol className="arrival-plan plan-draw">
                 <li><span className="when">This week</span><span className="what"><b>Letter 1:</b> {authoredLessonTitle(course.slug, 0, lessons[0]?.title ?? "").split(" — ")[0]}</span></li>
                 <li><span className="when">{fmt(plan.firstSeal)}</span><span className="what"><b>Your first wax seal</b>, for finishing Module I</span></li>
                 <li><span className="when">{fmt(plan.firstCourseDone)}</span><span className="what"><b>{course.title}</b> finished: {lessons.length} letters, {course.estimatedHours} hours</span></li>
                 <li><span className="when">{fmt(plan.diplomaBy)}</span><span className="what"><b>Your {school?.shortName} diploma</b>, all {school?.courseCount ?? 8} courses at this pace</span></li>
               </ol>
               <p className="arrival-note">Dates follow the pace you chose. Go faster or slower whenever you like, and the plan moves with you.</p>
-              <div className="arrival-actions"><Link className="btn btn--ghost" href="/dashboard/welcome?step=rhythm">Change it</Link><Link className="btn btn--gold" href="/dashboard/welcome?step=letter">Read my first letter</Link></div>
+              <div className="arrival-actions arrival-actions--sticky"><Link className="btn btn--ghost" href="/dashboard/welcome?step=rhythm">Change</Link><Link className="btn btn--gold" href="/dashboard/welcome?step=letter">Open my first letter</Link></div>
             </section>
           );
         })() : null}
 
         {step === "letter" ? (
-          course ? <FirstLetter course={course} lessonsCount={lessons.length} first={first} enrolled={enrolled} askedAt={asked?.createdAt ?? null} c={c} checkout={checkoutReady() && !!priceFor(course)} courseCount={school?.courseCount ?? 8} schoolName={school?.shortName ?? ""} /> : (
+          course ? <FirstLetter course={course} lessonsCount={lessons.length} first={first} enrolled={enrolled} askedAt={asked?.createdAt ?? null} c={c} checkout={checkoutReady() && !!priceFor(course)} courseCount={school?.courseCount ?? 8} schoolName={school?.shortName ?? ""} free={free} /> : (
             <section className="arrival-card reveal"><h1 className="arrival-h">This school&apos;s first letter is still being written.</h1><p className="arrival-lede">Choose another school for now, or go to your Study.</p><div className="arrival-actions"><Link className="btn btn--ghost" href="/dashboard/welcome?step=school">Choose again</Link><Link className="btn btn--gold" href="/dashboard">My Study</Link></div></section>
           )
         ) : null}
@@ -197,12 +210,16 @@ export default async function WelcomePage({ searchParams }: { searchParams: Prom
   );
 }
 
-function FounderWelcome({ note, video }: { note: string; video: string }) {
-  const src = /^https:\/\/\S+$/.test(video.trim()) ? video.trim() : "";
+function FounderPortrait({ photo, video, name }: { photo: string; video: string; name: string }) {
   return (
-    <figure className="arrival-founder">
-      {src ? <video className="arrival-video" src={src} controls playsInline preload="metadata" aria-label="A welcome from the founder" /> : null}
-      <blockquote>{paragraphs(note).map((p, i) => <p key={i}>{p}</p>)}</blockquote>
+    <figure className="founder-portrait">
+      {video ? (
+        <video className="portrait-media" src={video} poster={photo || undefined} controls playsInline preload="metadata" aria-label={`A welcome from ${name}`} />
+      ) : (
+        /* eslint-disable-next-line @next/next/no-img-element */
+        <img className="portrait-media" src={photo} alt={name} />
+      )}
+      <figcaption>{video ? "A welcome from " : ""}{name}, Founder</figcaption>
     </figure>
   );
 }
@@ -233,12 +250,20 @@ function Tuition({ c, courseCount, schoolName }: { c: Copy; courseCount: number;
 }
 
 type FirstCourse = NonNullable<Awaited<ReturnType<typeof firstCourseOf>>>;
-function FirstLetter({ course, lessonsCount, first, enrolled, askedAt, c, checkout, courseCount, schoolName }: { course: FirstCourse; lessonsCount: number; first: string; enrolled: boolean; askedAt: Date | null; c: Copy; checkout: boolean; courseCount: number; schoolName: string }) {
+function FirstLetter({ course, lessonsCount, first, enrolled, askedAt, c, checkout, courseCount, schoolName, free }: { course: FirstCourse; lessonsCount: number; first: string; enrolled: boolean; askedAt: Date | null; c: Copy; checkout: boolean; courseCount: number; schoolName: string; free: boolean }) {
   const lesson = course.modules[0]?.lessons[0];
   const content = lesson ? parseLessonContent(authoredLessonContent(course.slug, 0, lesson.content)) : null;
   const title = lesson ? authoredLessonTitle(course.slug, 0, lesson.title) : course.title;
   return (
-    <section className="arrival-letter reveal" aria-labelledby="l-h">
+    <section className="arrival-letter reveal" aria-labelledby="l-h" data-envelope>
+      <div className="env-stage" hidden>
+        <div className="envelope" aria-hidden="true">
+          <div className="env-back" />
+          <div className="env-flap" />
+          <div className="env-front"><span className="env-to">For {first}</span><span className="env-from">From the Academy of Natural Wellness · {course.title}</span></div>
+        </div>
+        <button type="button" className="env-seal" aria-label="Break the seal and open your first letter"><span className="wax-mark">A</span><span className="env-cta">Break the seal</span></button>
+      </div>
       <Paper as="article" className="letter arrival-openletter" data-pager>
         <LetterHead left="Lesson letter No. 01" right={`${course.title}`} />
         <div data-pager-source>
@@ -251,7 +276,7 @@ function FirstLetter({ course, lessonsCount, first, enrolled, askedAt, c, checko
           )}
           <div className="task">
             <h2>THE REST OF THIS LETTER</h2>
-            <p>The whole letter, its lecture in full, the examination and your mentor&apos;s reply are inside {course.title}: {lessonsCount} letters in all.</p>
+            <p>{free ? <>The whole of this letter, its lecture and its three questions are open to you now, free. Your mentor&apos;s replies and Letters 2 to {lessonsCount} come with {course.title}.</> : <>The whole letter, its lecture in full, the examination and your mentor&apos;s reply are inside {course.title}: {lessonsCount} letters in all.</>}</p>
           </div>
         </div>
         <div data-pager-mount hidden />
@@ -262,6 +287,14 @@ function FirstLetter({ course, lessonsCount, first, enrolled, askedAt, c, checko
           <>
             <h2 className="arrival-h2">Your course is open.</h2>
             <form action={openFirstCourse} className="arrival-actions"><button className="btn btn--gold" type="submit">Read the whole letter</button></form>
+          </>
+        ) : free ? (
+          <>
+            <h2 className="arrival-h2">The whole letter is yours, free.</h2>
+            <p className="arrival-lede">Read all of Letter 1, hear its lecture and take its three questions now. Enrol in {course.title} whenever you&apos;re ready for Letter 2.</p>
+            <form action={readFreeLetter} className="arrival-actions"><button className="btn btn--gold" type="submit">Read the whole letter</button></form>
+            {askedAt ? <p className="arrival-note">You&apos;ve also asked the Registrar to open {course.title}.</p> : null}
+            <Tuition c={c} courseCount={courseCount} schoolName={schoolName} />
           </>
         ) : askedAt ? (
           <>

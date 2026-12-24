@@ -88,7 +88,10 @@ export default function RegisterPage() {
         <Link href="/" className="inline-flex items-center gap-2 mb-4">
           <AcademySeal size="md" variant="gold" />
         </Link>
-        <p className="m-0 font-mono text-[11px] uppercase tracking-[0.18em] text-gold">Your account · one minute</p>
+        <div aria-hidden="true" className="mx-auto mb-3 grid max-w-[260px] grid-cols-6 gap-1.5">
+          {Array.from({ length: 6 }, (_, i) => <span key={i} className="h-[3px] rounded-sm" style={{ background: i === 0 ? "linear-gradient(90deg,#a8873f,#f0d58c)" : "rgba(217,181,101,.18)", boxShadow: i === 0 ? "0 0 10px rgba(240,213,140,.6)" : "none" }} />)}
+        </div>
+        <p className="m-0 text-[15px] text-gold">Your account, then two minutes to your first letter</p>
         <h1 className="mt-2 font-display text-[clamp(32px,8vw,40px)] font-normal leading-tight text-parchment">
           {invited ? `Welcome, ${form.name.split(" ")[0]}.` : "Create your account"}
         </h1>

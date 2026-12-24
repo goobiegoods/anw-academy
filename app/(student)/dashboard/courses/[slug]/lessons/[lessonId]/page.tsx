@@ -19,6 +19,7 @@ import { parseAnwLesson } from "@/lib/anw-lesson/server";
 import { anwLessonContext } from "@/lib/anw-lesson/context";
 import AnwLessonWorkspace from "@/components/anw-lesson/Workspace";
 import { authoredLessonContent, authoredLessonTitle, authoredModuleTitle } from "@/lib/authored-overlay";
+import { freeLetterOpen } from "@/lib/free-letter";
 
 export default async function LessonLetterPage({ params }: { params: Promise<{ slug: string; lessonId: string }> }) {
   const { slug, lessonId } = await params;
@@ -32,7 +33,10 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
   const idx = ordered.findIndex((l) => l.id === lessonId);
   if (idx === -1) notFound();
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId: user.id, courseId: course.id } } });
-  if (!enrollment || !["active", "completed"].includes(enrollment.status)) redirect(`/dashboard/courses/${slug}`);
+  const enrolledHere = !!enrollment && ["active", "completed"].includes(enrollment.status);
+  /* Letter 1 may be open free for an accepted student (switch: arrival.freeFirstLetter). */
+  const freeLetter = !enrolledHere && idx === 0 && (await freeLetterOpen(user.id, lessonId));
+  if (!enrolledHere && !freeLetter) redirect(`/dashboard/courses/${slug}`);
   const doneIds = new Set((await prisma.lessonProgress.findMany({ where: { userId: user.id, completed: true, lessonId: { in: ordered.map((l) => l.id) } }, select: { lessonId: true } })).map((p) => p.lessonId));
   const firstOpen = ordered.findIndex((l) => !doneIds.has(l.id));
   const reachable = firstOpen === -1 ? ordered.length - 1 : firstOpen;
@@ -129,7 +133,14 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
           </Paper>
 
           <div className="after">
-            {assignment ? (
+            {assignment && freeLetter ? (
+              <section className="panel panel-pad" aria-labelledby="free-h">
+                <div className="typed eyebrow">Letter 1 · free</div>
+                <h2 id="free-h" className="h3" style={{ fontSize: "1.4rem", margin: "8px 0" }}>Your mentor reads your letters once you&apos;re enrolled</h2>
+                <p className="muted" style={{ fontSize: "1.04rem" }}>Finish this letter and its three questions now. When you enrol in {course.title}, write back and your mentor will answer.</p>
+                <a className="btn btn--ink btn--small" href={`/dashboard/courses/${slug}`}>Enrol in {course.title}</a>
+              </section>
+            ) : assignment ? (
               <WriteBack assignmentId={assignment.id} title={assignment.title} prompt={assignment.prompt} existing={submission ? { id: submission.id, status: submission.status, content: submission.content, feedback: submission.feedback } : null} replyDays={c("mentor.replyDays")} mentorName={mentor?.name ?? null} />
             ) : null}
             <div className="exam-finish">
@@ -137,7 +148,7 @@ export default async function LessonLetterPage({ params }: { params: Promise<{ s
                 <div className="typed eyebrow">Examination · this letter</div>
                 <h2 id="ex-h" className="h3" style={{ fontSize: "1.5rem", margin: "8px 0" }}>{done ? "Passed" : "Three questions"}</h2>
                 {!done ? <p className="muted" style={{ fontSize: "1.04rem" }}>Take them when you&apos;re ready. If it doesn&apos;t go well, read the letter again and try once more.</p> : null}
-                {enrollment.status === "active" || done ? (
+                {enrollment?.status === "active" || freeLetter || done ? (
                   <LessonExam lessonId={lessonId} pool={pool} done={done} nextHref={nextHref} plateSvgs={plate ? { [plate.artKey]: plateSvg(plate.artKey) } : {}} />
                 ) : <p className="muted">This course is complete.</p>}
               </section>

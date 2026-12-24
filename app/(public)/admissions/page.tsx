@@ -3,12 +3,13 @@ import { getCopy } from "@/lib/copy";
 import { Placeholderish } from "@/components/ds";
 import { Eyebrow, PageHero, toRoman } from "@/components/anw";
 import AdmissionsForm from "@/components/public/AdmissionsForm";
+import TrustMarks from "@/components/site/TrustMarks";
 
 const STEPS = [
   { title: "You write to us", body: "A short application: who you are, what you have studied, and the school that calls to you. About five minutes." },
-  { title: "A person reads it", body: "Every application is read personally by our admissions team. Expect a letter within five business days." },
+  { title: "A person reads it", body: "Every application is read by a person at the Academy, who writes back to you." },
   { title: "You arrive", body: "Your letter has a link. Create your account, choose your school and your pace, and read the opening of your first letter. About three minutes." },
-  { title: "Your first course opens", body: "The Registrar opens your first course, usually within a business day, and your first lesson letter is waiting on your desk." },
+  { title: "Your first course opens", body: "The Registrar opens your first course, and your first lesson letter is waiting on your desk." },
 ];
 
 export default async function AdmissionsPage({
@@ -43,6 +44,10 @@ export default async function AdmissionsPage({
           ))}
         </ol>
       </PageHero>
+
+      <div className="wrap" style={{ paddingBlock: 44 }}>
+        <TrustMarks only={["reader", "sample", "syllabus", "register", "stripe", "scope"]} heading="Before you apply" />
+      </div>
 
       <section className="anw-desk">
         <div className="mx-auto max-w-campus px-5 py-20 sm:px-8">

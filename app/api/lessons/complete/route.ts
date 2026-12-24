@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { freeLetterOpen } from "@/lib/free-letter";
 import { getCurrentUser } from "@/lib/auth";
 import { gradeLessonFinal } from "@/lib/lesson-types";
 import { prisma } from "@/lib/prisma";
@@ -44,7 +45,7 @@ export async function POST(req: Request) {
     where: { userId_courseId: { userId: user.id, courseId: lesson.module.course.id } },
     select: { status: true },
   });
-  if (!enrollment || enrollment.status !== "active") {
+  if ((!enrollment || enrollment.status !== "active") && !(!enrollment && (await freeLetterOpen(user.id, lessonId)))) {
     return NextResponse.json({ error: "This lesson is not available in your active studies." }, { status: 403 });
   }
   if (!(await prerequisitesMet(user.id, lesson))) {

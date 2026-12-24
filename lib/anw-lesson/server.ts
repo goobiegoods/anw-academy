@@ -1,4 +1,5 @@
 import "server-only";
+import { freeLetterOpen } from "@/lib/free-letter";
 import { prisma } from "@/lib/prisma";
 import { renderLessonHtml, sanitizeHtml } from "./html";
 import { ANW_FORMAT, allStudied, words, type AnwClientDoc, type AnwLessonDoc, type Draw, type MarkedResult, type StudyState } from "./logic";
@@ -69,7 +70,9 @@ export async function enrolledFor(userId: string, lessonId: string, activeOnly =
   if (!lesson) return null;
   const enrollment = await prisma.enrollment.findUnique({ where: { userId_courseId: { userId, courseId: lesson.module.courseId } } });
   const ok = enrollment && (activeOnly ? enrollment.status === "active" : ["active", "completed"].includes(enrollment.status));
-  return ok ? lesson : null;
+  if (ok) return lesson;
+  /* Letter 1, free for an accepted student before enrolling (switch: arrival.freeFirstLetter). */
+  return !enrollment && (await freeLetterOpen(userId, lessonId)) ? lesson : null;
 }
 
 /**
