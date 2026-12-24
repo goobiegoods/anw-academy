@@ -2,6 +2,7 @@
    Lit by the same tables as every scene (app/ds.css › ANW scene lighting):
    colours come from --sky-*, --hill-*, --path, --lit, --lamp-o and friends. */
 
+.gw [hidden] { display: none !important; }
 .gw { --sx: 0; --path-h: 13%; --ground-h: 27%; --step: clamp(150px, 15vw, 228px); --pad: clamp(32px, 7vw, 140px); --plant: clamp(96px, 25svh, 224px); color: var(--on-night); position: relative; }
 
 /* ---------- bar ---------- */
@@ -61,7 +62,7 @@
 .gw-bed { position: absolute; left: 0; right: 0; bottom: calc(var(--path-h) - 1%); height: 78%; z-index: 2; display: flex; align-items: flex-end; justify-content: space-evenly; padding: 0 var(--pad); pointer-events: none; }
 .gw-herb { position: relative; pointer-events: auto; display: flex; flex-direction: column; align-items: center; color: inherit; text-decoration: none; scroll-snap-align: center; flex: 0 1 var(--step); min-width: 0; -webkit-tap-highlight-color: transparent; outline: none; }
 .gw-herb::before { content: ""; position: absolute; left: 50%; bottom: 4px; width: calc(var(--step) * 1.1); height: 60px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(240, 213, 140, .32), transparent); opacity: var(--lamp-o); pointer-events: none; }
-.gw-plant { position: relative; display: block; width: calc(var(--plant) * var(--s) * .8); height: calc(var(--plant) * var(--s)); max-height: 62svh; transform-origin: 50% 100%; transition: transform .35s var(--ease); }
+.gw-plant { position: relative; display: block; width: calc(var(--plant) * var(--s) * .8); height: calc(var(--plant) * var(--s)); max-height: 50svh; transform-origin: 50% 100%; transition: transform .35s var(--ease); }
 .gw-herb--tall .gw-plant { width: calc(var(--plant) * var(--s) * .76); }
 .gw-p { position: absolute; left: 50%; bottom: 0; width: 100%; height: 100%; transform-origin: 50% 100%; }
 .gw-p svg { display: block; width: 100%; height: 100%; overflow: visible; }
@@ -87,7 +88,8 @@
 .gw-herb.is-gathered .gw-stake { box-shadow: 0 0 0 2px var(--gold), 0 6px 14px -8px rgba(0,0,0,.6); }
 .gw-herb--poison .gw-stake { background: #f2ecdc; border-top: 3px solid var(--copper); }
 .gw-herb--poison .gw-stake-name::after { content: " · poison"; font-style: normal; font-family: var(--f-typed); font-size: 8px; letter-spacing: .08em; color: var(--copper-deep); text-transform: uppercase; }
-.gw-herb:hover .gw-plant, .gw-herb:focus-visible .gw-plant { transform: translateY(-4px) scale(1.03); }
+.gw-herb { transition: transform .35s var(--ease); }
+.gw-herb:hover, .gw-herb:focus-visible { transform: translateY(-4px); }
 .gw-herb:hover .gw-stake, .gw-herb:focus-visible .gw-stake, .gw-herb.is-open .gw-stake { background: var(--gold-light); }
 .gw-herb:focus-visible .gw-stake { outline: 2px solid var(--gold-light); outline-offset: 3px; }
 

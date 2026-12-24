@@ -107,7 +107,7 @@ export function renderWalk(data: WalkData): string {
       r.key === "cafe"
         ? `<div class="gw-terrace"><div class="gw-terrace-card"><p class="typed">The end of the path</p><h3>Your basket</h3><p data-gw-basket-line>Nothing gathered yet. Tap any plant, then press Gather.</p><ul class="gw-basket-mini" data-gw-basket-mini></ul><div class="gw-terrace-row">${cafeHref ? `<a class="btn btn--gold" href="${esc(cafeHref)}" data-cafe>Go into the Café</a>` : `<a class="btn btn--gold" href="/garden/herbarium">Read the whole herbarium</a>`}<button type="button" class="btn btn--ghost" data-gw-go="gate">Walk back to the gate</button></div></div></div>`
         : "";
-    return `<section class="gw-room gw-room--${r.key}" id="gw-${r.key}" data-room="${r.key}" data-name="${esc(r.name)}" data-numeral="${r.numeral}" style="--n:${Math.max(herbs.length, r.key === "cafe" ? 3 : 2)}" aria-labelledby="gw-h-${r.key}">
+    return `<section class="gw-room gw-room--${r.key}" id="gw-${r.key}" data-room="${r.key}" data-name="${esc(r.name)}" data-numeral="${r.numeral}" style="--n:${Math.max(herbs.length, 2)}" aria-labelledby="gw-h-${r.key}">
 <div class="gw-landmark scene" data-gw-par>${landmarkSvg(r.landmark, `${r.name}: ${r.line}`)}</div>
 <div class="gw-soil" aria-hidden="true"></div>
 <header class="gw-plaque"><span class="gw-plaque-num">${r.numeral}</span><h2 id="gw-h-${r.key}">${esc(r.name)}</h2><p>${esc(r.line)}</p>${extra}</header>
